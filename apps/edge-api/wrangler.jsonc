@@ -17,7 +17,8 @@
     }
   ],
   "vars": {
-    "APP_ENV": "local"
+    "APP_ENV": "local",
+    "NOTIFY_DEAD_LETTER_QUEUE": "ny-notify-dead-local"
   },
   "d1_databases": [
     {
@@ -43,6 +44,11 @@
     "consumers": [
       {
         "queue": "ny-notify-local",
+        "max_retries": 5,
+        "dead_letter_queue": "ny-notify-dead-local"
+      },
+      {
+        "queue": "ny-notify-dead-local",
         "max_retries": 5
       }
     ]
@@ -106,7 +112,8 @@
     "staging": {
       "name": "ny-api-staging",
       "vars": {
-        "APP_ENV": "staging"
+        "APP_ENV": "staging",
+        "NOTIFY_DEAD_LETTER_QUEUE": "ny-notify-dead-staging"
       },
       "d1_databases": [
         {
@@ -132,6 +139,11 @@
         "consumers": [
           {
             "queue": "ny-notify-staging",
+            "max_retries": 5,
+            "dead_letter_queue": "ny-notify-dead-staging"
+          },
+          {
+            "queue": "ny-notify-dead-staging",
             "max_retries": 5
           }
         ]
@@ -195,7 +207,8 @@
     "production": {
       "name": "ny-api-production",
       "vars": {
-        "APP_ENV": "production"
+        "APP_ENV": "production",
+        "NOTIFY_DEAD_LETTER_QUEUE": "ny-notify-dead-production"
       },
       "d1_databases": [
         {
@@ -221,6 +234,11 @@
         "consumers": [
           {
             "queue": "ny-notify-production",
+            "max_retries": 5,
+            "dead_letter_queue": "ny-notify-dead-production"
+          },
+          {
+            "queue": "ny-notify-dead-production",
             "max_retries": 5
           }
         ]

@@ -1,2004 +1,675 @@
 [
-  {
-    "method": "GET",
-    "route": "/api/size-charts",
-    "status": 200,
-    "body": {
-      "version": "<redacted>",
-      "revision": 0,
-      "charts": [
-        {
-          "id": "<redacted>",
-          "gender": "<redacted>",
-          "category": "<redacted>",
-          "rows": []
-        }
-      ],
-      "products": {
-        "ember": {
-          "gender": "<redacted>",
-          "category": "<redacted>",
-          "chartId": "<redacted>"
-        }
-      },
-      "collections": {
-        "clover:men": {
-          "productIds": [
-            "<redacted>",
-            "<redacted>"
-          ],
-          "profile": {
-            "gender": "<redacted>",
-            "category": "<redacted>"
-          }
-        }
-      }
-    }
-  },
-  {
-    "method": "GET",
-    "route": "/api/shop/catalogue",
-    "status": 200,
-    "body": {
-      "revision": 0,
-      "currency": "<redacted>",
-      "products": [],
-      "collections": [],
-      "heroes": {
-        "website": {
-          "style": "<redacted>",
-          "media": [
-            "<redacted>",
-            "<redacted>"
-          ],
-          "eyebrow": "<redacted>",
-          "title": "<redacted>",
-          "text": null,
-          "button": {
-            "label": "<redacted>",
-            "to": "<redacted>"
-          }
-        },
-        "services": {
-          "style": "<redacted>",
-          "media": [
-            "<redacted>",
-            "<redacted>"
-          ],
-          "eyebrow": null,
-          "title": "<redacted>",
-          "text": null,
-          "button": null
-        }
-      },
-      "promotions": []
-    }
-  },
-  {
-    "method": "GET",
-    "route": "/api/shop/catalogue",
-    "status": 200,
-    "body": {
-      "revision": 0,
-      "currency": "<redacted>",
-      "products": [
-        {
-          "id": "<redacted>",
-          "name": "<redacted>",
-          "description": null,
-          "type": "<redacted>",
-          "section": null,
-          "priceMinor": 0,
-          "offerPriceMinor": null,
-          "isNew": false,
-          "sizing": [],
-          "photos": [],
-          "colours": []
-        }
-      ],
-      "collections": [
-        {
-          "id": "<redacted>",
-          "title": "<redacted>",
-          "copy": null,
-          "cover": {
-            "src": "<redacted>",
-            "alt": "<redacted>"
-          },
-          "photos": [
-            {
-              "src": "<redacted>",
-              "alt": "<redacted>"
-            }
-          ],
-          "featuredOn": {
-            "website": false,
-            "rtw": true,
-            "app": true
-          },
-          "heroVideo": null,
-          "story": [],
-          "productIds": [
-            "<redacted>"
-          ]
-        },
-        {
-          "id": "<redacted>",
-          "title": "<redacted>",
-          "copy": null,
-          "cover": {
-            "src": "<redacted>",
-            "alt": "<redacted>"
-          },
-          "photos": [
-            {
-              "src": "<redacted>",
-              "alt": "<redacted>"
-            },
-            {
-              "src": "<redacted>",
-              "alt": "<redacted>"
-            }
-          ],
-          "featuredOn": {
-            "website": true,
-            "rtw": false,
-            "app": false
-          },
-          "heroVideo": null,
-          "story": [],
-          "productIds": [
-            "<redacted>"
-          ]
-        },
-        {
-          "id": "<redacted>",
-          "title": "<redacted>",
-          "copy": null,
-          "cover": null,
-          "photos": [],
-          "featuredOn": {
-            "website": false,
-            "rtw": false,
-            "app": false
-          },
-          "heroVideo": null,
-          "story": [],
-          "productIds": []
-        }
-      ],
-      "heroes": [],
-      "promotions": []
-    }
-  },
-  {
-    "method": "POST",
-    "route": "/api/consultations",
-    "status": 200,
-    "body": {
-      "id": "<redacted>",
-      "status": "<redacted>"
-    }
-  },
-  {
-    "method": "POST",
-    "route": "/api/consultations/{id}/view",
-    "status": 200,
-    "body": {
-      "id": "<redacted>",
-      "version": 0,
-      "status": "<redacted>",
-      "purpose": "<redacted>",
-      "method": "<redacted>",
-      "preferredDate": "<redacted>",
-      "preferredTime": "<redacted>",
-      "confirmedDate": null,
-      "confirmedTime": null,
-      "options": [
-        {
-          "date": "<redacted>",
-          "time": "<redacted>"
-        },
-        {
-          "date": "<redacted>",
-          "time": "<redacted>"
-        }
-      ]
-    }
-  },
-  {
-    "method": "POST",
-    "route": "/api/consultations/{id}/reply",
-    "status": 200,
-    "body": {
-      "id": "<redacted>",
-      "version": 0,
-      "status": "<redacted>",
-      "purpose": "<redacted>",
-      "method": "<redacted>",
-      "preferredDate": "<redacted>",
-      "preferredTime": "<redacted>",
-      "confirmedDate": null,
-      "confirmedTime": null,
-      "options": []
-    }
-  },
-  {
-    "method": "POST",
-    "route": "/api/consultations",
-    "status": 201,
-    "body": {
-      "id": "<redacted>",
-      "status": "<redacted>"
-    }
-  },
-  {
-    "method": "GET",
-    "route": "/api/shop/catalogue",
-    "status": 200,
-    "body": {
-      "revision": 0,
-      "currency": "<redacted>",
-      "products": [
-        {
-          "id": "<redacted>",
-          "name": "<redacted>",
-          "description": null,
-          "type": "<redacted>",
-          "section": null,
-          "priceMinor": 0,
-          "offerPriceMinor": null,
-          "isNew": false,
-          "sizing": [],
-          "photos": [
-            {
-              "src": "<redacted>",
-              "alt": "<redacted>"
-            },
-            {
-              "src": "<redacted>",
-              "alt": "<redacted>"
-            }
-          ],
-          "colours": []
-        }
-      ],
-      "collections": [],
-      "heroes": [],
-      "promotions": []
-    }
-  },
-  {
-    "method": "GET",
-    "route": "/api/shop/catalogue",
-    "status": 200,
-    "body": {
-      "revision": 0,
-      "currency": "<redacted>",
-      "products": [],
-      "collections": [
-        {
-          "id": "<redacted>",
-          "title": "<redacted>",
-          "copy": null,
-          "cover": {
-            "src": "<redacted>",
-            "alt": "<redacted>"
-          },
-          "photos": [
-            {
-              "src": "<redacted>",
-              "alt": "<redacted>"
-            }
-          ],
-          "featuredOn": {
-            "website": false,
-            "rtw": false,
-            "app": false
-          },
-          "heroVideo": "<redacted>",
-          "story": [
-            {
-              "title": "<redacted>",
-              "text": "<redacted>",
-              "photos": [
+    {
+        "method": "GET",
+        "route": "/api/size-charts",
+        "status": 200,
+        "body": {
+            "version": "<redacted>",
+            "revision": 0,
+            "charts": [
                 {
-                  "src": "<redacted>",
-                  "alt": "<redacted>"
+                    "id": "<redacted>",
+                    "gender": "<redacted>",
+                    "category": "<redacted>",
+                    "rows": []
+                }
+            ],
+            "products": {
+                "ember": {
+                    "gender": "<redacted>",
+                    "category": "<redacted>",
+                    "chartId": "<redacted>"
+                }
+            },
+            "collections": {
+                "clover:men": {
+                    "productIds": [
+                        "<redacted>",
+                        "<redacted>"
+                    ],
+                    "profile": {
+                        "gender": "<redacted>",
+                        "category": "<redacted>"
+                    }
+                }
+            }
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/shop/catalogue",
+        "status": 200,
+        "body": {
+            "revision": 0,
+            "currency": "<redacted>",
+            "products": [],
+            "collections": [],
+            "heroes": {
+                "website": {
+                    "style": "<redacted>",
+                    "media": [
+                        "<redacted>",
+                        "<redacted>"
+                    ],
+                    "eyebrow": "<redacted>",
+                    "title": "<redacted>",
+                    "text": null,
+                    "button": {
+                        "label": "<redacted>",
+                        "to": "<redacted>"
+                    }
+                },
+                "services": {
+                    "style": "<redacted>",
+                    "media": [
+                        "<redacted>",
+                        "<redacted>"
+                    ],
+                    "eyebrow": null,
+                    "title": "<redacted>",
+                    "text": null,
+                    "button": null
+                }
+            },
+            "promotions": []
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/shop/catalogue",
+        "status": 200,
+        "body": {
+            "revision": 0,
+            "currency": "<redacted>",
+            "products": [
+                {
+                    "id": "<redacted>",
+                    "name": "<redacted>",
+                    "description": null,
+                    "type": "<redacted>",
+                    "section": null,
+                    "priceMinor": 0,
+                    "offerPriceMinor": null,
+                    "isNew": false,
+                    "sizing": [],
+                    "photos": [],
+                    "colours": []
+                }
+            ],
+            "collections": [
+                {
+                    "id": "<redacted>",
+                    "title": "<redacted>",
+                    "copy": null,
+                    "cover": {
+                        "src": "<redacted>",
+                        "alt": "<redacted>"
+                    },
+                    "photos": [
+                        {
+                            "src": "<redacted>",
+                            "alt": "<redacted>"
+                        }
+                    ],
+                    "featuredOn": {
+                        "website": false,
+                        "rtw": true,
+                        "app": true
+                    },
+                    "heroVideo": null,
+                    "story": [],
+                    "productIds": [
+                        "<redacted>"
+                    ]
                 },
                 {
-                  "src": "<redacted>",
-                  "alt": "<redacted>"
-                }
-              ]
-            },
-            {
-              "title": null,
-              "text": "<redacted>",
-              "photos": []
-            }
-          ],
-          "productIds": []
-        },
-        {
-          "id": "<redacted>",
-          "title": "<redacted>",
-          "copy": null,
-          "cover": null,
-          "photos": [],
-          "featuredOn": {
-            "website": false,
-            "rtw": false,
-            "app": false
-          },
-          "heroVideo": null,
-          "story": [],
-          "productIds": []
-        },
-        {
-          "id": "<redacted>",
-          "title": "<redacted>",
-          "copy": null,
-          "cover": null,
-          "photos": [],
-          "featuredOn": {
-            "website": false,
-            "rtw": false,
-            "app": false
-          },
-          "heroVideo": null,
-          "story": [],
-          "productIds": []
-        },
-        {
-          "id": "<redacted>",
-          "title": "<redacted>",
-          "copy": null,
-          "cover": null,
-          "photos": [],
-          "featuredOn": {
-            "website": false,
-            "rtw": false,
-            "app": false
-          },
-          "heroVideo": null,
-          "story": [],
-          "productIds": []
-        }
-      ],
-      "heroes": [],
-      "promotions": []
-    }
-  },
-  {
-    "method": "POST",
-    "route": "/api/consultations",
-    "status": 422,
-    "body": {
-      "message": "<redacted>",
-      "errors": {
-        "email": [
-          "<redacted>"
-        ]
-      }
-    }
-  },
-  {
-    "method": "GET",
-    "route": "/api/shop/catalogue",
-    "status": 200,
-    "body": {
-      "revision": 0,
-      "currency": "<redacted>",
-      "products": [],
-      "collections": [
-        {
-          "id": "<redacted>",
-          "title": "<redacted>",
-          "copy": null,
-          "cover": null,
-          "photos": [],
-          "featuredOn": {
-            "website": false,
-            "rtw": true,
-            "app": true
-          },
-          "heroVideo": null,
-          "story": [],
-          "productIds": []
-        }
-      ],
-      "heroes": [],
-      "promotions": []
-    }
-  },
-  {
-    "method": "POST",
-    "route": "/api/consultations",
-    "status": 409,
-    "body": {
-      "message": "<redacted>",
-      "exception": "<redacted>",
-      "file": "<redacted>",
-      "line": 0,
-      "trace": [
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>"
-        }
-      ]
-    }
-  },
-  {
-    "method": "POST",
-    "route": "/api/consultations/{id}/reply",
-    "status": 200,
-    "body": {
-      "id": "<redacted>",
-      "version": 0,
-      "status": "<redacted>",
-      "purpose": "<redacted>",
-      "method": "<redacted>",
-      "preferredDate": "<redacted>",
-      "preferredTime": "<redacted>",
-      "confirmedDate": "<redacted>",
-      "confirmedTime": "<redacted>",
-      "options": []
-    }
-  },
-  {
-    "method": "GET",
-    "route": "/api/size-charts",
-    "status": 200,
-    "body": {
-      "version": "<redacted>",
-      "revision": 0,
-      "charts": [],
-      "products": {},
-      "collections": {}
-    }
-  },
-  {
-    "method": "POST",
-    "route": "/api/consultations/{id}/reply",
-    "status": 409,
-    "body": {
-      "message": "<redacted>",
-      "exception": "<redacted>",
-      "file": "<redacted>",
-      "line": 0,
-      "trace": [
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>"
-        }
-      ]
-    }
-  },
-  {
-    "method": "POST",
-    "route": "/api/consultations",
-    "status": 422,
-    "body": {
-      "message": "<redacted>",
-      "errors": {
-        "preferredDate": [
-          "<redacted>"
-        ]
-      }
-    }
-  },
-  {
-    "method": "GET",
-    "route": "/api/size-charts",
-    "status": 200,
-    "body": {
-      "version": "<redacted>",
-      "revision": 0,
-      "charts": [
-        {
-          "id": "<redacted>",
-          "gender": "<redacted>",
-          "category": "<redacted>",
-          "rows": []
-        }
-      ],
-      "products": {
-        "ember": {
-          "gender": "<redacted>",
-          "category": "<redacted>",
-          "chartId": "<redacted>"
-        }
-      },
-      "collections": {}
-    }
-  },
-  {
-    "method": "GET",
-    "route": "/api/shop/catalogue",
-    "status": 200,
-    "body": {
-      "revision": 0,
-      "currency": "<redacted>",
-      "products": [
-        {
-          "id": "<redacted>",
-          "name": "<redacted>",
-          "description": "<redacted>",
-          "type": "<redacted>",
-          "section": null,
-          "priceMinor": 0,
-          "offerPriceMinor": null,
-          "isNew": false,
-          "sizing": [],
-          "photos": [
-            {
-              "src": "<redacted>",
-              "alt": "<redacted>"
-            }
-          ],
-          "colours": [
-            {
-              "id": "<redacted>",
-              "name": "<redacted>",
-              "fabric": null,
-              "swatch": null,
-              "group": null,
-              "photos": [
-                {
-                  "src": "<redacted>",
-                  "alt": "<redacted>"
-                }
-              ],
-              "sizes": [
-                {
-                  "label": "<redacted>",
-                  "availability": "<redacted>"
+                    "id": "<redacted>",
+                    "title": "<redacted>",
+                    "copy": null,
+                    "cover": {
+                        "src": "<redacted>",
+                        "alt": "<redacted>"
+                    },
+                    "photos": [
+                        {
+                            "src": "<redacted>",
+                            "alt": "<redacted>"
+                        },
+                        {
+                            "src": "<redacted>",
+                            "alt": "<redacted>"
+                        }
+                    ],
+                    "featuredOn": {
+                        "website": true,
+                        "rtw": false,
+                        "app": false
+                    },
+                    "heroVideo": null,
+                    "story": [],
+                    "productIds": [
+                        "<redacted>"
+                    ]
                 },
                 {
-                  "label": "<redacted>",
-                  "availability": "<redacted>"
+                    "id": "<redacted>",
+                    "title": "<redacted>",
+                    "copy": null,
+                    "cover": null,
+                    "photos": [],
+                    "featuredOn": {
+                        "website": false,
+                        "rtw": false,
+                        "app": false
+                    },
+                    "heroVideo": null,
+                    "story": [],
+                    "productIds": []
                 }
-              ]
+            ],
+            "heroes": [],
+            "promotions": []
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/consultations",
+        "status": 200,
+        "body": {
+            "id": "<redacted>",
+            "status": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/consultations/{id}/view",
+        "status": 200,
+        "body": {
+            "id": "<redacted>",
+            "version": 0,
+            "status": "<redacted>",
+            "purpose": "<redacted>",
+            "method": "<redacted>",
+            "preferredDate": "<redacted>",
+            "preferredTime": "<redacted>",
+            "confirmedDate": null,
+            "confirmedTime": null,
+            "options": [
+                {
+                    "date": "<redacted>",
+                    "time": "<redacted>"
+                },
+                {
+                    "date": "<redacted>",
+                    "time": "<redacted>"
+                }
+            ]
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/consultations/{id}/reply",
+        "status": 200,
+        "body": {
+            "id": "<redacted>",
+            "version": 0,
+            "status": "<redacted>",
+            "purpose": "<redacted>",
+            "method": "<redacted>",
+            "preferredDate": "<redacted>",
+            "preferredTime": "<redacted>",
+            "confirmedDate": null,
+            "confirmedTime": null,
+            "options": []
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/consultations/{id}/reply",
+        "status": 409,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/consultations",
+        "status": 201,
+        "body": {
+            "id": "<redacted>",
+            "status": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/consultations/{id}/view",
+        "status": 404,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/consultations",
+        "status": 409,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/shop/catalogue",
+        "status": 200,
+        "body": {
+            "revision": 0,
+            "currency": "<redacted>",
+            "products": [
+                {
+                    "id": "<redacted>",
+                    "name": "<redacted>",
+                    "description": null,
+                    "type": "<redacted>",
+                    "section": null,
+                    "priceMinor": 0,
+                    "offerPriceMinor": null,
+                    "isNew": false,
+                    "sizing": [],
+                    "photos": [
+                        {
+                            "src": "<redacted>",
+                            "alt": "<redacted>"
+                        },
+                        {
+                            "src": "<redacted>",
+                            "alt": "<redacted>"
+                        }
+                    ],
+                    "colours": []
+                }
+            ],
+            "collections": [],
+            "heroes": [],
+            "promotions": []
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/shop/catalogue",
+        "status": 200,
+        "body": {
+            "revision": 0,
+            "currency": "<redacted>",
+            "products": [],
+            "collections": [
+                {
+                    "id": "<redacted>",
+                    "title": "<redacted>",
+                    "copy": null,
+                    "cover": {
+                        "src": "<redacted>",
+                        "alt": "<redacted>"
+                    },
+                    "photos": [
+                        {
+                            "src": "<redacted>",
+                            "alt": "<redacted>"
+                        }
+                    ],
+                    "featuredOn": {
+                        "website": false,
+                        "rtw": false,
+                        "app": false
+                    },
+                    "heroVideo": "<redacted>",
+                    "story": [
+                        {
+                            "title": "<redacted>",
+                            "text": "<redacted>",
+                            "photos": [
+                                {
+                                    "src": "<redacted>",
+                                    "alt": "<redacted>"
+                                },
+                                {
+                                    "src": "<redacted>",
+                                    "alt": "<redacted>"
+                                }
+                            ]
+                        },
+                        {
+                            "title": null,
+                            "text": "<redacted>",
+                            "photos": []
+                        }
+                    ],
+                    "productIds": []
+                },
+                {
+                    "id": "<redacted>",
+                    "title": "<redacted>",
+                    "copy": null,
+                    "cover": null,
+                    "photos": [],
+                    "featuredOn": {
+                        "website": false,
+                        "rtw": false,
+                        "app": false
+                    },
+                    "heroVideo": null,
+                    "story": [],
+                    "productIds": []
+                },
+                {
+                    "id": "<redacted>",
+                    "title": "<redacted>",
+                    "copy": null,
+                    "cover": null,
+                    "photos": [],
+                    "featuredOn": {
+                        "website": false,
+                        "rtw": false,
+                        "app": false
+                    },
+                    "heroVideo": null,
+                    "story": [],
+                    "productIds": []
+                },
+                {
+                    "id": "<redacted>",
+                    "title": "<redacted>",
+                    "copy": null,
+                    "cover": null,
+                    "photos": [],
+                    "featuredOn": {
+                        "website": false,
+                        "rtw": false,
+                        "app": false
+                    },
+                    "heroVideo": null,
+                    "story": [],
+                    "productIds": []
+                }
+            ],
+            "heroes": [],
+            "promotions": []
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/consultations",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "email": [
+                    "<redacted>"
+                ]
             }
-          ]
         }
-      ],
-      "collections": [
-        {
-          "id": "<redacted>",
-          "title": "<redacted>",
-          "copy": "<redacted>",
-          "cover": {
-            "src": "<redacted>",
-            "alt": "<redacted>"
-          },
-          "photos": [
-            {
-              "src": "<redacted>",
-              "alt": "<redacted>"
+    },
+    {
+        "method": "GET",
+        "route": "/api/shop/catalogue",
+        "status": 200,
+        "body": {
+            "revision": 0,
+            "currency": "<redacted>",
+            "products": [],
+            "collections": [
+                {
+                    "id": "<redacted>",
+                    "title": "<redacted>",
+                    "copy": null,
+                    "cover": null,
+                    "photos": [],
+                    "featuredOn": {
+                        "website": false,
+                        "rtw": true,
+                        "app": true
+                    },
+                    "heroVideo": null,
+                    "story": [],
+                    "productIds": []
+                }
+            ],
+            "heroes": [],
+            "promotions": []
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/consultations/{id}/reply",
+        "status": 200,
+        "body": {
+            "id": "<redacted>",
+            "version": 0,
+            "status": "<redacted>",
+            "purpose": "<redacted>",
+            "method": "<redacted>",
+            "preferredDate": "<redacted>",
+            "preferredTime": "<redacted>",
+            "confirmedDate": "<redacted>",
+            "confirmedTime": "<redacted>",
+            "options": []
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/size-charts",
+        "status": 200,
+        "body": {
+            "version": "<redacted>",
+            "revision": 0,
+            "charts": [],
+            "products": {},
+            "collections": {}
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/consultations",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "preferredDate": [
+                    "<redacted>"
+                ]
             }
-          ],
-          "featuredOn": {
-            "website": false,
-            "rtw": false,
-            "app": false
-          },
-          "heroVideo": null,
-          "story": [],
-          "productIds": [
-            "<redacted>"
-          ]
         }
-      ],
-      "heroes": [],
-      "promotions": []
-    }
-  },
-  {
-    "method": "GET",
-    "route": "/api/shop/catalogue",
-    "status": 200,
-    "body": {
-      "revision": 0,
-      "currency": "<redacted>",
-      "products": [],
-      "collections": [],
-      "promotions": []
-    }
-  },
-  {
-    "method": "GET",
-    "route": "/api/shop/catalogue",
-    "status": 200,
-    "body": {
-      "revision": 0,
-      "currency": "<redacted>",
-      "products": [
-        {
-          "id": "<redacted>",
-          "name": "<redacted>",
-          "description": null,
-          "type": "<redacted>",
-          "section": null,
-          "priceMinor": 0,
-          "offerPriceMinor": null,
-          "isNew": true,
-          "sizing": [],
-          "photos": [],
-          "colours": []
-        },
-        {
-          "id": "<redacted>",
-          "name": "<redacted>",
-          "description": null,
-          "type": "<redacted>",
-          "section": null,
-          "priceMinor": 0,
-          "offerPriceMinor": null,
-          "isNew": false,
-          "sizing": [],
-          "photos": [],
-          "colours": []
-        },
-        {
-          "id": "<redacted>",
-          "name": "<redacted>",
-          "description": null,
-          "type": "<redacted>",
-          "section": null,
-          "priceMinor": 0,
-          "offerPriceMinor": null,
-          "isNew": true,
-          "sizing": [],
-          "photos": [],
-          "colours": []
-        },
-        {
-          "id": "<redacted>",
-          "name": "<redacted>",
-          "description": null,
-          "type": "<redacted>",
-          "section": null,
-          "priceMinor": 0,
-          "offerPriceMinor": null,
-          "isNew": false,
-          "sizing": [],
-          "photos": [],
-          "colours": []
+    },
+    {
+        "method": "GET",
+        "route": "/api/size-charts",
+        "status": 200,
+        "body": {
+            "version": "<redacted>",
+            "revision": 0,
+            "charts": [
+                {
+                    "id": "<redacted>",
+                    "gender": "<redacted>",
+                    "category": "<redacted>",
+                    "rows": []
+                }
+            ],
+            "products": {
+                "ember": {
+                    "gender": "<redacted>",
+                    "category": "<redacted>",
+                    "chartId": "<redacted>"
+                }
+            },
+            "collections": {}
         }
-      ],
-      "collections": [],
-      "heroes": [],
-      "promotions": []
-    }
-  },
-  {
-    "method": "POST",
-    "route": "/api/consultations",
-    "status": 201,
-    "body": {
-      "id": "<redacted>",
-      "status": "<redacted>"
-    }
-  },
-  {
-    "method": "POST",
-    "route": "/api/consultations/{id}/view",
-    "status": 404,
-    "body": {
-      "message": "<redacted>",
-      "exception": "<redacted>",
-      "file": "<redacted>",
-      "line": 0,
-      "trace": [
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>",
-          "class": "<redacted>",
-          "type": "<redacted>"
-        },
-        {
-          "file": "<redacted>",
-          "line": 0,
-          "function": "<redacted>"
+    },
+    {
+        "method": "GET",
+        "route": "/api/shop/catalogue",
+        "status": 200,
+        "body": {
+            "revision": 0,
+            "currency": "<redacted>",
+            "products": [
+                {
+                    "id": "<redacted>",
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "type": "<redacted>",
+                    "section": null,
+                    "priceMinor": 0,
+                    "offerPriceMinor": null,
+                    "isNew": false,
+                    "sizing": [],
+                    "photos": [
+                        {
+                            "src": "<redacted>",
+                            "alt": "<redacted>"
+                        }
+                    ],
+                    "colours": [
+                        {
+                            "id": "<redacted>",
+                            "name": "<redacted>",
+                            "fabric": null,
+                            "swatch": null,
+                            "group": null,
+                            "photos": [
+                                {
+                                    "src": "<redacted>",
+                                    "alt": "<redacted>"
+                                }
+                            ],
+                            "sizes": [
+                                {
+                                    "label": "<redacted>",
+                                    "availability": "<redacted>"
+                                },
+                                {
+                                    "label": "<redacted>",
+                                    "availability": "<redacted>"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "collections": [
+                {
+                    "id": "<redacted>",
+                    "title": "<redacted>",
+                    "copy": "<redacted>",
+                    "cover": {
+                        "src": "<redacted>",
+                        "alt": "<redacted>"
+                    },
+                    "photos": [
+                        {
+                            "src": "<redacted>",
+                            "alt": "<redacted>"
+                        }
+                    ],
+                    "featuredOn": {
+                        "website": false,
+                        "rtw": false,
+                        "app": false
+                    },
+                    "heroVideo": null,
+                    "story": [],
+                    "productIds": [
+                        "<redacted>"
+                    ]
+                }
+            ],
+            "heroes": [],
+            "promotions": []
         }
-      ]
+    },
+    {
+        "method": "GET",
+        "route": "/api/shop/catalogue",
+        "status": 200,
+        "body": {
+            "revision": 0,
+            "currency": "<redacted>",
+            "products": [],
+            "collections": [],
+            "promotions": []
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/shop/catalogue",
+        "status": 200,
+        "body": {
+            "revision": 0,
+            "currency": "<redacted>",
+            "products": [
+                {
+                    "id": "<redacted>",
+                    "name": "<redacted>",
+                    "description": null,
+                    "type": "<redacted>",
+                    "section": null,
+                    "priceMinor": 0,
+                    "offerPriceMinor": null,
+                    "isNew": true,
+                    "sizing": [],
+                    "photos": [],
+                    "colours": []
+                },
+                {
+                    "id": "<redacted>",
+                    "name": "<redacted>",
+                    "description": null,
+                    "type": "<redacted>",
+                    "section": null,
+                    "priceMinor": 0,
+                    "offerPriceMinor": null,
+                    "isNew": false,
+                    "sizing": [],
+                    "photos": [],
+                    "colours": []
+                },
+                {
+                    "id": "<redacted>",
+                    "name": "<redacted>",
+                    "description": null,
+                    "type": "<redacted>",
+                    "section": null,
+                    "priceMinor": 0,
+                    "offerPriceMinor": null,
+                    "isNew": true,
+                    "sizing": [],
+                    "photos": [],
+                    "colours": []
+                },
+                {
+                    "id": "<redacted>",
+                    "name": "<redacted>",
+                    "description": null,
+                    "type": "<redacted>",
+                    "section": null,
+                    "priceMinor": 0,
+                    "offerPriceMinor": null,
+                    "isNew": false,
+                    "sizing": [],
+                    "photos": [],
+                    "colours": []
+                }
+            ],
+            "collections": [],
+            "heroes": [],
+            "promotions": []
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/consultations",
+        "status": 201,
+        "body": {
+            "id": "<redacted>",
+            "status": "<redacted>"
+        }
     }
-  }
 ]

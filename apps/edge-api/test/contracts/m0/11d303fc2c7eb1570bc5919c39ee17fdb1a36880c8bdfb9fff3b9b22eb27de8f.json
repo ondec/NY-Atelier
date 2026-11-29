@@ -1,0 +1,17 @@
+{
+    "request": {
+        "method": "PATCH",
+        "route": "/api/demo/staff/orders/{reference}/workflow",
+        "parameters": {
+            "reference": "<redacted>"
+        },
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "<redacted>"
+        }
+    }
+}

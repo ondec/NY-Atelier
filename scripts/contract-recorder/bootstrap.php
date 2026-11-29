@@ -5,6 +5,8 @@ namespace NyAtelier\Contracts {
         throw new \RuntimeException('Contract recording requires explicit testing mode and an isolated in-memory database.');
     }
     $api = dirname(__DIR__, 2).'/apps/api';
+    putenv('APP_DEBUG=false');
+    $_ENV['APP_DEBUG'] = $_SERVER['APP_DEBUG'] = 'false';
     require $api.'/vendor/autoload.php';
     require __DIR__.'/scrub.php';
 
@@ -40,6 +42,8 @@ namespace NyAtelier\Contracts {
             }
             $requestBody = json_decode($request->getContent());
             $responseBody = json_decode($response->getContent());
+            assertProductionBody($requestBody);
+            assertProductionBody($responseBody);
             $pair = [
                 'request' => ['method' => $request->method(), 'route' => '/'.$route->uri(), 'parameters' => scrub((object) $route->parameters()), 'query' => scrub((object) $request->query()), 'body' => scrub($requestBody)],
                 'response' => ['status' => $response->getStatusCode(), 'body' => scrub($responseBody)],
@@ -61,6 +65,7 @@ namespace Tests {
         public function createApplication()
         {
             $app = parent::createApplication();
+            $app['config']->set('app.debug', false);
             if (! $app->environment('testing') || $app['config']->get('database.default') !== 'sqlite' || $app['config']->get('database.connections.sqlite.database') !== ':memory:') {
                 throw new \RuntimeException('Refusing contract recording against a non-test database.');
             }

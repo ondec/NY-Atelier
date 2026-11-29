@@ -1,4 +1,3 @@
-import type { MailMessage } from './mail/types';
 import type { StaffRole } from '../../../packages/shared/permissions';
 
 export type Principal = {
@@ -10,8 +9,11 @@ export type Principal = {
   active: boolean;
 };
 
-export type NotifyMessage = { type: string; id: string; mail?: MailMessage };
+export type AppointmentNotification = { type: 'appointment.email'; id: string; consultationId: string; version: number; kind: 'confirmed' | 'options' };
+export type NotifyMessage = { type: string; id: string } | AppointmentNotification;
 export interface Env {
+  NOTIFY_DEAD_LETTER_QUEUE: string;
+  NOTIFICATION_ALERT_EMAIL?: string;
   APP_KEY?: string;
   NY_STAFF_PORTAL_URL?: string;
   NY_CUSTOMER_WEBSITE_URL?: string;

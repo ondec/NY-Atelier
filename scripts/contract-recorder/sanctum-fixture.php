@@ -5,10 +5,12 @@ if (getenv('APP_ENV') !== 'testing') {
     throw new RuntimeException('Sanctum fixtures are testing-only.');
 }
 $api = dirname(__DIR__, 2).'/apps/api';
+putenv('APP_DEBUG=false');
+$_ENV['APP_DEBUG'] = $_SERVER['APP_DEBUG'] = 'false';
 require $api.'/vendor/autoload.php';
 $app = require $api.'/bootstrap/app.php';
 $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
-config(['app.env' => 'testing', 'database.default' => 'sqlite', 'database.connections.sqlite.database' => ':memory:', 'logging.default' => 'stderr', 'cache.default' => 'array']);
+config(['app.env' => 'testing', 'app.debug' => false, 'database.default' => 'sqlite', 'database.connections.sqlite.database' => ':memory:', 'logging.default' => 'stderr', 'cache.default' => 'array']);
 Illuminate\Support\Facades\DB::purge();
 Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true, '--no-interaction' => true]);
 $user = App\Models\User::factory()->create(['staff_role' => 'owner', 'staff_active' => true]);

@@ -7,13 +7,14 @@ import { bookingSchema,replySchema,UUID_PATTERN } from './validation';
 import { answerAppointment,appointmentWithToken,catalogueSource,sizeChartSource,storeBooking } from './service';
 import { serializeAppointment,serializeCatalogue,serializeSizeCharts } from './serialize';
 import { record } from './data';
+import { publicUrl } from '../../http/public-url';
 
 const uuid:MiddlewareHandler<AppEnv>=async(c,next)=>{if(c.req.param('id')?.length!==36 || !new RegExp(`^${UUID_PATTERN}$`).test(c.req.param('id')??''))return c.notFound();await next();};
 export function registerPublicRoutes(app:Hono<AppEnv>) {
   app.get('/api/shop/catalogue',throttleRoute('GET /api/shop/catalogue'),async c=>{
     const source=await catalogueSource(c.env.DB);
     if(!source)return c.json({revision:0,currency:'GHS',products:[],collections:[],promotions:[]});
-    c.header('Cache-Control','no-cache');return c.json(await serializeCatalogue(source,c.env.NY_STAFF_PORTAL_URL??'http://127.0.0.1:3000'));
+    c.header('Cache-Control','no-cache');return c.json(await serializeCatalogue(source,publicUrl(c.env,'NY_STAFF_PORTAL_URL')));
   });
   app.get('/api/size-charts',async c=>{
     const source=await sizeChartSource(c.env.DB);c.header('Cache-Control','no-store');return c.json(serializeSizeCharts(source.payload,source.collections));

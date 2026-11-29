@@ -472,3 +472,13 @@ export const rateLimitCounters = sqliteTable('rate_limit_counters', {
   hits: integer('hits').notNull(),
   expires_at: text('expires_at').notNull(),
 }, t => [index('rate_limit_counters_expiry_index').on(t.expires_at)]);
+
+// Opaque references only; failures survive appointment deletion for staff investigation.
+export const notificationFailures = sqliteTable('notification_failures', {
+  id: text('id').primaryKey(),
+  consultation_id: text('consultation_id'),
+  version: integer('version'),
+  kind: text('kind', { enum: ['confirmed', 'options'] }),
+  failed_at: text('failed_at').notNull(),
+  alerted_at: text('alerted_at'),
+}, t => [index('notification_failures_alert_index').on(t.alerted_at, t.failed_at)]);
