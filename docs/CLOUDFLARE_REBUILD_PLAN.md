@@ -12,6 +12,16 @@ The goal is to move the whole system from Render (Laravel + Next.js + Postgres) 
 4. **A module is done only when its tests pass in CI.** No "should work". Port the Laravel tests first, then write the code.
 5. **No secrets in this file, the work log or the repo.** Secrets go in `wrangler secret put` or the Cloudflare dashboard.
 
+**Roles (agreed 29 November 2026)**
+
+- **Codex builds.** It takes modules in order, one at a time, each on its own branch `rebuild/mN-name` from `rebuild/main`, and opens a pull request into `rebuild/main` when the module's tests pass in CI.
+- **Claude reviews.** It checks each pull request against this plan, the Laravel source and the compatibility contract (section 5), runs the tests itself, and leaves findings on the PR. Codex fixes them on the same branch. Only after Claude approves, and Benjamin agrees, is the PR merged.
+- Both work in the same folder on this Mac, so **only one edits the checkout at a time**. Codex builds; Claude reviews from a separate worktree (`git worktree add`) or from GitHub, never by editing Codex's branch directly.
+- Hand-over happens through the tracker (section 12) and a `WORK_LOG.md` entry at the end of every session.
+
+**Pinned versions for M0** (all at least two weeks old on 29 November 2026; bump only on purpose):
+`hono 4.13.18`, `zod 4.6.7`, `drizzle-orm 0.45.4`, `drizzle-kit 0.31.11`, `wrangler 4.162.0`, `vitest 4.1.12` (the workers pool needs Vitest 4), `@cloudflare/vitest-pool-workers 0.23.0`, `@cloudflare/workers-types 5.20261115.1`, `typescript 5.9.3` (same major as the portal), `bcryptjs 3.0.3`, `@simplewebauthn/server 14.1.0` (M2). A first `npm install` with these in a fresh `apps/edge-api` failed with npm's `Cannot read properties of null (reading 'edgesOut')`; investigate it (clean npm cache, lockfile, peer ranges) rather than loosening the pins blindly.
+
 ---
 
 ## 1. What we have today (analysed 29 November 2026)
