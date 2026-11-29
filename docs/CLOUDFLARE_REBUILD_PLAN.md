@@ -290,7 +290,7 @@ Each module lists the Laravel sources to port and its tests. Estimates assume on
 | # | Module | Status | Builder | Branch / PR | Ported tests | Notes |
 |---|---|---|---|---|---|---|
 | M0 | Foundation | ✅ merged | Codex | [PR #1](https://github.com/ondec/NY-Atelier/pull/1) → `rebuild/main` (50cbde5) | 0 ported; 93 new | Reviewed by Claude; 10/10 checks green. Carried to the cut-over gate (§8): Postgres schema-dump comparison and real staging-token check. |
-| M1 | Public | 🟨 awaiting checks | Codex | `rebuild/m1-public` | 16 scope-adapted; 60 new; 1 M9 todo | Local implementation ready for Claude’s unrestricted tests/push/PR. Typecheck, lint, Drizzle and supplemental checks pass; no CI result yet. |
+| M1 | Public | 🟨 awaiting checks | Codex | `rebuild/m1-public` | 16 scope-adapted; 90 new; 1 M9 todo | Local implementation ready for Claude’s unrestricted tests/push/PR. Typecheck, lint, Drizzle and supplemental checks pass; no CI result yet. |
 | M2 | Customer accounts | ⬜ | | | | |
 | M3 | Staff accounts & team | ⬜ | | | | |
 | M4 | Customers & fittings | ⬜ | | | | |

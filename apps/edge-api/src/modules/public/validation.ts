@@ -7,26 +7,40 @@ const missing=(value:unknown)=>value===undefined || value===null || value==='' |
 function issue(ctx:z.RefinementCtx,message:string) {ctx.addIssue({code:'custom',message});}
 function email(value:string):boolean {
   if(/[\r\n]/.test(value))return false;
-  // Laravel's RFCValidation accepts quoted strings, comments and obsolete quoted pairs.
-  // Keep CFWS as spacing so comments cannot accidentally join two invalid adjacent atoms.
-  let clean='',depth=0,quoted=false;
+  // Match the installed Egulias RFCValidation, including its obsolete comment syntax.
+  // Domain whitespace is invalid; a domain comment must precede a remaining dot.
+  let clean='',depth=0,quoted=false,inDomain=false,localComment=false;
   for(let i=0;i<value.length;i++) {
     const char=value[i];
     if(char==='\\' && i+1<value.length){if(!depth)clean+=char+value[i+1];i++;continue;}
     if(!depth && char==='"'){quoted=!quoted;clean+=char;continue;}
-    if(!quoted && char==='('){if(depth===0)clean+=' ';depth++;continue;}
-    if(!quoted && char===')'){if(depth===0)return false;depth--;continue;}
+    if(!quoted && char==='('){depth++;if(!inDomain)localComment=true;continue;}
+    if(!quoted && char===')'){
+      if(depth===0)return false;depth--;
+      if(depth===0 && inDomain && !value.slice(i+1).includes('.'))return false;
+      continue;
+    }
+    if(!depth && !quoted && char==='@')inDomain=true;
+    if(!depth && !quoted && /\s/.test(char)){
+      if(inDomain)return false;
+      if(localComment)continue;
+    }
     if(!depth)clean+=char;
   }
   if(depth||quoted)return false;
   const at=clean.lastIndexOf('@');if(at<1)return false;
-  const local=clean.slice(0,at),domain=clean.slice(at+1).trim();
+  const local=clean.slice(0,at),domain=clean.slice(at+1);
   const atom=String.raw`(?:[\p{L}\p{N}\p{M}!#$%&'*+/=?^_\x60{|}~-]|\\[^\r\n])+`;
   const quotedString=String.raw`"(?:[^"\\\r\n]|\\[^\r\n])*"`;
   const unit=`(?:${atom}|${quotedString})`;
   if(!new RegExp(`^\\s*${unit}\\s*(?:\\.\\s*${unit}\\s*)*$`,'u').test(local))return false;
   if(domain.startsWith('[')&&domain.endsWith(']'))return isClientIP(domain.slice(1,-1).replace(/^IPv6:/i,''));
-  return domain.length>0 && domain.split('.').every(part=>/^[\p{L}\p{N}\p{M}](?:[\p{L}\p{N}\p{M}-]*[\p{L}\p{N}\p{M}])?$/u.test(part.trim()));
+  return domain.length>0 && new TextEncoder().encode(domain).length<=253 && domain.split('.').every(part=>{
+    if(!/^[\p{L}\p{N}\p{M}](?:[\p{L}\p{N}\p{M}-]*[\p{L}\p{N}\p{M}])?$/u.test(part))return false;
+    if(/^[\x00-\x7f]+$/.test(part))return part.length<=63;
+    // PHP checks non-ASCII labels after IDNA conversion; URL uses the same ASCII form.
+    try {return new URL('https://'+part).hostname.length<=63;}catch{return false;}
+  });
 }
 function field(name:string, rules:{max?:number;oneOf?:string[];uuid?:boolean;email?:boolean;format?:'Y-m-d'|'H:i';string?:boolean}) {
   return z.unknown().superRefine((value,ctx)=>{

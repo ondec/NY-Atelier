@@ -1,0 +1,666 @@
+[
+    {
+        "name": "email edge 0",
+        "route": "/api/consultations",
+        "input": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "name": "Visitor",
+            "email": "a@foo. bar",
+            "phone": "+233200000000",
+            "method": "virtual",
+            "purpose": "Bespoke tailoring",
+            "preferredDate": "2026-12-25",
+            "preferredTime": "10:00"
+        },
+        "notice": false,
+        "status": 422,
+        "body": {
+            "message": "The email field must be a valid email address.",
+            "errors": {
+                "email": [
+                    "The email field must be a valid email address."
+                ]
+            }
+        }
+    },
+    {
+        "name": "email edge 1",
+        "route": "/api/consultations",
+        "input": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "name": "Visitor",
+            "email": "a@foo .bar",
+            "phone": "+233200000000",
+            "method": "virtual",
+            "purpose": "Bespoke tailoring",
+            "preferredDate": "2026-12-25",
+            "preferredTime": "10:00"
+        },
+        "notice": false,
+        "status": 422,
+        "body": {
+            "message": "The email field must be a valid email address.",
+            "errors": {
+                "email": [
+                    "The email field must be a valid email address."
+                ]
+            }
+        }
+    },
+    {
+        "name": "email edge 2",
+        "route": "/api/consultations",
+        "input": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "name": "Visitor",
+            "email": "a@foo bar.test",
+            "phone": "+233200000000",
+            "method": "virtual",
+            "purpose": "Bespoke tailoring",
+            "preferredDate": "2026-12-25",
+            "preferredTime": "10:00"
+        },
+        "notice": false,
+        "status": 422,
+        "body": {
+            "message": "The email field must be a valid email address.",
+            "errors": {
+                "email": [
+                    "The email field must be a valid email address."
+                ]
+            }
+        }
+    },
+    {
+        "name": "email edge 3",
+        "route": "/api/consultations",
+        "input": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "name": "Visitor",
+            "email": "a@foo(comment).test",
+            "phone": "+233200000000",
+            "method": "virtual",
+            "purpose": "Bespoke tailoring",
+            "preferredDate": "2026-12-25",
+            "preferredTime": "10:00"
+        },
+        "notice": false,
+        "status": 201,
+        "body": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "status": "received"
+        }
+    },
+    {
+        "name": "email edge 4",
+        "route": "/api/consultations",
+        "input": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "name": "Visitor",
+            "email": "a@foo.(comment)test",
+            "phone": "+233200000000",
+            "method": "virtual",
+            "purpose": "Bespoke tailoring",
+            "preferredDate": "2026-12-25",
+            "preferredTime": "10:00"
+        },
+        "notice": false,
+        "status": 422,
+        "body": {
+            "message": "The email field must be a valid email address.",
+            "errors": {
+                "email": [
+                    "The email field must be a valid email address."
+                ]
+            }
+        }
+    },
+    {
+        "name": "email edge 5",
+        "route": "/api/consultations",
+        "input": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "name": "Visitor",
+            "email": "a@example.test (comment)",
+            "phone": "+233200000000",
+            "method": "virtual",
+            "purpose": "Bespoke tailoring",
+            "preferredDate": "2026-12-25",
+            "preferredTime": "10:00"
+        },
+        "notice": false,
+        "status": 422,
+        "body": {
+            "message": "The email field must be a valid email address.",
+            "errors": {
+                "email": [
+                    "The email field must be a valid email address."
+                ]
+            }
+        }
+    },
+    {
+        "name": "email edge 6",
+        "route": "/api/consultations",
+        "input": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "name": "Visitor",
+            "email": "a@[127.0.0.1]",
+            "phone": "+233200000000",
+            "method": "virtual",
+            "purpose": "Bespoke tailoring",
+            "preferredDate": "2026-12-25",
+            "preferredTime": "10:00"
+        },
+        "notice": true,
+        "status": 201,
+        "body": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "status": "received"
+        }
+    },
+    {
+        "name": "email edge 7",
+        "route": "/api/consultations",
+        "input": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "name": "Visitor",
+            "email": "a@[IPv6:2001:db8::1]",
+            "phone": "+233200000000",
+            "method": "virtual",
+            "purpose": "Bespoke tailoring",
+            "preferredDate": "2026-12-25",
+            "preferredTime": "10:00"
+        },
+        "notice": true,
+        "status": 201,
+        "body": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "status": "received"
+        }
+    },
+    {
+        "name": "email edge 8",
+        "route": "/api/consultations",
+        "input": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "name": "Visitor",
+            "email": "a@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.test",
+            "phone": "+233200000000",
+            "method": "virtual",
+            "purpose": "Bespoke tailoring",
+            "preferredDate": "2026-12-25",
+            "preferredTime": "10:00"
+        },
+        "notice": false,
+        "status": 422,
+        "body": {
+            "message": "The email field must be a valid email address.",
+            "errors": {
+                "email": [
+                    "The email field must be a valid email address."
+                ]
+            }
+        }
+    },
+    {
+        "name": "email edge 9",
+        "route": "/api/consultations",
+        "input": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "name": "Visitor",
+            "email": "a..b@example.test",
+            "phone": "+233200000000",
+            "method": "virtual",
+            "purpose": "Bespoke tailoring",
+            "preferredDate": "2026-12-25",
+            "preferredTime": "10:00"
+        },
+        "notice": false,
+        "status": 422,
+        "body": {
+            "message": "The email field must be a valid email address.",
+            "errors": {
+                "email": [
+                    "The email field must be a valid email address."
+                ]
+            }
+        }
+    },
+    {
+        "name": "email edge 10",
+        "route": "/api/consultations",
+        "input": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "name": "Visitor",
+            "email": "\"a b\"@example.test",
+            "phone": "+233200000000",
+            "method": "virtual",
+            "purpose": "Bespoke tailoring",
+            "preferredDate": "2026-12-25",
+            "preferredTime": "10:00"
+        },
+        "notice": false,
+        "status": 201,
+        "body": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "status": "received"
+        }
+    },
+    {
+        "name": "email edge 11",
+        "route": "/api/consultations",
+        "input": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "name": "Visitor",
+            "email": "\"a\\ b\"@example.test",
+            "phone": "+233200000000",
+            "method": "virtual",
+            "purpose": "Bespoke tailoring",
+            "preferredDate": "2026-12-25",
+            "preferredTime": "10:00"
+        },
+        "notice": true,
+        "status": 201,
+        "body": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "status": "received"
+        }
+    },
+    {
+        "name": "email edge 12",
+        "route": "/api/consultations",
+        "input": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "name": "Visitor",
+            "email": "a\\ b@example.test",
+            "phone": "+233200000000",
+            "method": "virtual",
+            "purpose": "Bespoke tailoring",
+            "preferredDate": "2026-12-25",
+            "preferredTime": "10:00"
+        },
+        "notice": false,
+        "status": 201,
+        "body": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "status": "received"
+        }
+    },
+    {
+        "name": "email edge 13",
+        "route": "/api/consultations",
+        "input": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "name": "Visitor",
+            "email": "a@foo_bar.test",
+            "phone": "+233200000000",
+            "method": "virtual",
+            "purpose": "Bespoke tailoring",
+            "preferredDate": "2026-12-25",
+            "preferredTime": "10:00"
+        },
+        "notice": false,
+        "status": 422,
+        "body": {
+            "message": "The email field must be a valid email address.",
+            "errors": {
+                "email": [
+                    "The email field must be a valid email address."
+                ]
+            }
+        }
+    },
+    {
+        "name": "email edge 14",
+        "route": "/api/consultations",
+        "input": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "name": "Visitor",
+            "email": "a@example.123",
+            "phone": "+233200000000",
+            "method": "virtual",
+            "purpose": "Bespoke tailoring",
+            "preferredDate": "2026-12-25",
+            "preferredTime": "10:00"
+        },
+        "notice": false,
+        "status": 201,
+        "body": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "status": "received"
+        }
+    },
+    {
+        "name": "email edge 15",
+        "route": "/api/consultations",
+        "input": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "name": "Visitor",
+            "email": "a@foo-.test",
+            "phone": "+233200000000",
+            "method": "virtual",
+            "purpose": "Bespoke tailoring",
+            "preferredDate": "2026-12-25",
+            "preferredTime": "10:00"
+        },
+        "notice": false,
+        "status": 422,
+        "body": {
+            "message": "The email field must be a valid email address.",
+            "errors": {
+                "email": [
+                    "The email field must be a valid email address."
+                ]
+            }
+        }
+    },
+    {
+        "name": "email edge 16",
+        "route": "/api/consultations",
+        "input": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "name": "Visitor",
+            "email": "a@-foo.test",
+            "phone": "+233200000000",
+            "method": "virtual",
+            "purpose": "Bespoke tailoring",
+            "preferredDate": "2026-12-25",
+            "preferredTime": "10:00"
+        },
+        "notice": false,
+        "status": 422,
+        "body": {
+            "message": "The email field must be a valid email address.",
+            "errors": {
+                "email": [
+                    "The email field must be a valid email address."
+                ]
+            }
+        }
+    },
+    {
+        "name": "email edge 17",
+        "route": "/api/consultations",
+        "input": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "name": "Visitor",
+            "email": "a(comment)b@example.test",
+            "phone": "+233200000000",
+            "method": "virtual",
+            "purpose": "Bespoke tailoring",
+            "preferredDate": "2026-12-25",
+            "preferredTime": "10:00"
+        },
+        "notice": false,
+        "status": 201,
+        "body": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "status": "received"
+        }
+    },
+    {
+        "name": "email edge 18",
+        "route": "/api/consultations",
+        "input": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "name": "Visitor",
+            "email": "a@foo..test",
+            "phone": "+233200000000",
+            "method": "virtual",
+            "purpose": "Bespoke tailoring",
+            "preferredDate": "2026-12-25",
+            "preferredTime": "10:00"
+        },
+        "notice": false,
+        "status": 422,
+        "body": {
+            "message": "The email field must be a valid email address.",
+            "errors": {
+                "email": [
+                    "The email field must be a valid email address."
+                ]
+            }
+        }
+    },
+    {
+        "name": "email edge 19",
+        "route": "/api/consultations",
+        "input": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "name": "Visitor",
+            "email": "a@example.test.",
+            "phone": "+233200000000",
+            "method": "virtual",
+            "purpose": "Bespoke tailoring",
+            "preferredDate": "2026-12-25",
+            "preferredTime": "10:00"
+        },
+        "notice": false,
+        "status": 422,
+        "body": {
+            "message": "The email field must be a valid email address.",
+            "errors": {
+                "email": [
+                    "The email field must be a valid email address."
+                ]
+            }
+        }
+    },
+    {
+        "name": "email edge 20",
+        "route": "/api/consultations",
+        "input": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "name": "Visitor",
+            "email": "a@localhost",
+            "phone": "+233200000000",
+            "method": "virtual",
+            "purpose": "Bespoke tailoring",
+            "preferredDate": "2026-12-25",
+            "preferredTime": "10:00"
+        },
+        "notice": false,
+        "status": 201,
+        "body": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "status": "received"
+        }
+    },
+    {
+        "name": "email edge 21",
+        "route": "/api/consultations",
+        "input": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "name": "Visitor",
+            "email": "a@1.2",
+            "phone": "+233200000000",
+            "method": "virtual",
+            "purpose": "Bespoke tailoring",
+            "preferredDate": "2026-12-25",
+            "preferredTime": "10:00"
+        },
+        "notice": false,
+        "status": 201,
+        "body": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "status": "received"
+        }
+    },
+    {
+        "name": "email edge 22",
+        "route": "/api/consultations",
+        "input": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "name": "Visitor",
+            "email": "a@example.test(comment)",
+            "phone": "+233200000000",
+            "method": "virtual",
+            "purpose": "Bespoke tailoring",
+            "preferredDate": "2026-12-25",
+            "preferredTime": "10:00"
+        },
+        "notice": false,
+        "status": 422,
+        "body": {
+            "message": "The email field must be a valid email address.",
+            "errors": {
+                "email": [
+                    "The email field must be a valid email address."
+                ]
+            }
+        }
+    },
+    {
+        "name": "email edge 23",
+        "route": "/api/consultations",
+        "input": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "name": "Visitor",
+            "email": "a@foo(comment)bar.test",
+            "phone": "+233200000000",
+            "method": "virtual",
+            "purpose": "Bespoke tailoring",
+            "preferredDate": "2026-12-25",
+            "preferredTime": "10:00"
+        },
+        "notice": false,
+        "status": 201,
+        "body": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "status": "received"
+        }
+    },
+    {
+        "name": "email edge 24",
+        "route": "/api/consultations",
+        "input": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "name": "Visitor",
+            "email": "a@(comment)foo.test",
+            "phone": "+233200000000",
+            "method": "virtual",
+            "purpose": "Bespoke tailoring",
+            "preferredDate": "2026-12-25",
+            "preferredTime": "10:00"
+        },
+        "notice": false,
+        "status": 201,
+        "body": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "status": "received"
+        }
+    },
+    {
+        "name": "email edge 25",
+        "route": "/api/consultations",
+        "input": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "name": "Visitor",
+            "email": "a@ (comment)foo.test",
+            "phone": "+233200000000",
+            "method": "virtual",
+            "purpose": "Bespoke tailoring",
+            "preferredDate": "2026-12-25",
+            "preferredTime": "10:00"
+        },
+        "notice": false,
+        "status": 422,
+        "body": {
+            "message": "The email field must be a valid email address.",
+            "errors": {
+                "email": [
+                    "The email field must be a valid email address."
+                ]
+            }
+        }
+    },
+    {
+        "name": "email edge 26",
+        "route": "/api/consultations",
+        "input": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "name": "Visitor",
+            "email": "a@ foo.test",
+            "phone": "+233200000000",
+            "method": "virtual",
+            "purpose": "Bespoke tailoring",
+            "preferredDate": "2026-12-25",
+            "preferredTime": "10:00"
+        },
+        "notice": false,
+        "status": 422,
+        "body": {
+            "message": "The email field must be a valid email address.",
+            "errors": {
+                "email": [
+                    "The email field must be a valid email address."
+                ]
+            }
+        }
+    },
+    {
+        "name": "email edge 27",
+        "route": "/api/consultations",
+        "input": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "name": "Visitor",
+            "email": "a@foo (comment).test",
+            "phone": "+233200000000",
+            "method": "virtual",
+            "purpose": "Bespoke tailoring",
+            "preferredDate": "2026-12-25",
+            "preferredTime": "10:00"
+        },
+        "notice": false,
+        "status": 422,
+        "body": {
+            "message": "The email field must be a valid email address.",
+            "errors": {
+                "email": [
+                    "The email field must be a valid email address."
+                ]
+            }
+        }
+    },
+    {
+        "name": "email edge 28",
+        "route": "/api/consultations",
+        "input": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "name": "Visitor",
+            "email": "a(comment).b@example.test",
+            "phone": "+233200000000",
+            "method": "virtual",
+            "purpose": "Bespoke tailoring",
+            "preferredDate": "2026-12-25",
+            "preferredTime": "10:00"
+        },
+        "notice": false,
+        "status": 201,
+        "body": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "status": "received"
+        }
+    },
+    {
+        "name": "email edge 29",
+        "route": "/api/consultations",
+        "input": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "name": "Visitor",
+            "email": "a(comment) b@example.test",
+            "phone": "+233200000000",
+            "method": "virtual",
+            "purpose": "Bespoke tailoring",
+            "preferredDate": "2026-12-25",
+            "preferredTime": "10:00"
+        },
+        "notice": false,
+        "status": 201,
+        "body": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "status": "received"
+        }
+    }
+]
