@@ -5,8 +5,16 @@ import { describe, expect, it } from 'vitest';
 import type { AppEnv } from '../src/env';
 import { abort, registerErrors, ValidationError } from '../src/http/errors';
 import { validate, validateData } from '../src/http/validate';
+import missingRoutes from './fixtures/laravel-not-found.json';
 
 describe('Laravel error rendering',()=>{
+  it.each(missingRoutes)('matches the recorded Laravel 404 for $method $path', async fixture => {
+    const app = new Hono<AppEnv>(); registerErrors(app);
+    const response = await app.request(fixture.path, { method: fixture.method }, env);
+    expect(response.status).toBe(fixture.status);
+    expect(await response.json()).toEqual(fixture.body);
+  });
+
   it('keeps explicit abort messages and hides unexpected errors',async()=>{
     const app=new Hono<AppEnv>();registerErrors(app);
     app.get('/abort',()=>abort(409,'Prices or stock changed.'));

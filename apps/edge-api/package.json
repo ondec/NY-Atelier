@@ -6,10 +6,12 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json --noEmit",
-    "lint": "eslint src test ../../packages/shared",
+    "lint": "cd ../.. && apps/edge-api/node_modules/.bin/eslint --config eslint.edge-api.config.mjs apps/edge-api/src apps/edge-api/test packages/shared",
     "dev": "wrangler dev --local",
     "db:migrate:local": "wrangler d1 migrations apply DB --local",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "test:interop": "vitest run --config vitest.interop.config.ts",
+    "test:all": "npm test && npm run test:interop"
   },
   "dependencies": {
     "hono": "4.13.18",

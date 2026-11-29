@@ -2,6 +2,8 @@ import type { Context, MiddlewareHandler } from 'hono';
 import type { AppEnv, Env } from '../env';
 import { sha256 } from './auth';
 import { ApiError } from './errors';
+import { isoUtc, parseUtcTimestamp } from '../db/dates';
+import { isClientIP } from '../../../../packages/shared/api-client';
 
 type Counter = { hits: number; expires_at: string };
 export type LimitResult = { success: boolean; remaining: number; retryAfter: number };
@@ -15,8 +17,8 @@ export class ExactLimiter {
   }
   async consume(key: string, max: number, perSeconds: number): Promise<LimitResult> {
     assertLimit(max, perSeconds);
-    const now = this.now(); const nowText = new Date(now).toISOString();
-    const expires = new Date(now + perSeconds*1000).toISOString();
+    const now = this.now(); const nowText = isoUtc(now);
+    const expires = isoUtc(now + perSeconds*1000);
     // One conditional write decides admission; no read-then-write race, transaction or row lock.
     const row = await this.db.prepare(`INSERT INTO rate_limit_counters (key,hits,expires_at) VALUES (?,1,?)
       ON CONFLICT(key) DO UPDATE SET
@@ -24,25 +26,25 @@ export class ExactLimiter {
       expires_at=CASE WHEN expires_at<=? THEN excluded.expires_at ELSE expires_at END
       WHERE expires_at<=? OR hits<? RETURNING hits,expires_at`)
       .bind(await sha256(key), expires, nowText, nowText, nowText, max).first<Counter>();
-    if (row) return { success: true, remaining: Math.max(0,max-row.hits), retryAfter: Math.max(0,Math.ceil((Date.parse(row.expires_at)-now)/1000)) };
+    if (row) return { success: true, remaining: Math.max(0,max-row.hits), retryAfter: Math.max(0,Math.ceil((parseUtcTimestamp(row.expires_at)-now)/1000)) };
     // A concurrent clear/expiry may change this read; denial remains safe and retry is bounded.
     return { success: false, remaining: 0, retryAfter: Math.max(1,await this.availableIn(key)) };
   }
   async hit(key: string, perSeconds: number): Promise<number> {
     assertLimit(1,perSeconds);
-    const now=new Date(this.now()).toISOString();
+    const now=isoUtc(this.now());
     const row=await this.db.prepare(`INSERT INTO rate_limit_counters (key,hits,expires_at) VALUES (?,1,?)
       ON CONFLICT(key) DO UPDATE SET hits=CASE WHEN expires_at<=? THEN 1 ELSE hits+1 END,
       expires_at=CASE WHEN expires_at<=? THEN excluded.expires_at ELSE expires_at END RETURNING hits`)
-      .bind(await sha256(key),new Date(this.now()+perSeconds*1000).toISOString(),now,now).first<{ hits: number }>();
+      .bind(await sha256(key),isoUtc(this.now()+perSeconds*1000),now,now).first<{ hits: number }>();
     if (!row) throw new Error('Counter write failed');
     return row.hits;
   }
   async tooManyAttempts(key: string, max: number): Promise<boolean> {
-    const row=await this.read(key); return Boolean(row && Date.parse(row.expires_at)>this.now() && row.hits>=max);
+    const row=await this.read(key); return Boolean(row && parseUtcTimestamp(row.expires_at)>this.now() && row.hits>=max);
   }
   async availableIn(key: string): Promise<number> {
-    const row=await this.read(key); return row ? Math.max(0,Math.ceil((Date.parse(row.expires_at)-this.now())/1000)) : 0;
+    const row=await this.read(key); return row ? Math.max(0,Math.ceil((parseUtcTimestamp(row.expires_at)-this.now())/1000)) : 0;
   }
   async clear(key: string): Promise<void> {
     await this.db.prepare('DELETE FROM rate_limit_counters WHERE key=?').bind(await sha256(key)).run();
@@ -54,7 +56,10 @@ function assertLimit(max: number, perSeconds: number): void {
 export function routeKey(c: Context<AppEnv>, name: string): string {
   const principal=c.get('principal');
   // CF-Connecting-IP is set by Cloudflare, including for public mobile clients. Never trust XFF.
-  const identity=principal ? `user:${principal.id}` : `ip:${c.req.header('CF-Connecting-IP') ?? 'local'}`;
+  const ip = c.req.header('CF-Connecting-IP') ?? null;
+  const local = c.env.APP_ENV === 'local' || c.env.APP_ENV === 'test';
+  if (!principal && !isClientIP(ip) && !local) throw new ApiError(503, 'Client identity unavailable.');
+  const identity=principal ? `user:${principal.id}` : `ip:${isClientIP(ip) ? ip : 'local'}`;
   // Name is the stable Laravel route URI, not a path containing a customer's ID/reference.
   return `${identity}|${c.req.method==='GET' ? 'GET,HEAD' : c.req.method} ${name}`;
 }

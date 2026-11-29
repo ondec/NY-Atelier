@@ -20,7 +20,7 @@ The goal is to move the whole system from Render (Laravel + Next.js + Postgres) 
 - Hand-over happens through the tracker (section 12) and a `WORK_LOG.md` entry at the end of every session.
 
 **Pinned versions for M0** (all at least two weeks old on 29 November 2026; bump only on purpose):
-`hono 4.13.18`, `zod 4.6.7`, `drizzle-orm 0.45.4`, `drizzle-kit 0.31.11`, `wrangler 4.162.0`, `vitest 4.1.12` (the workers pool needs Vitest 4), `@cloudflare/vitest-pool-workers 0.23.0`, `@cloudflare/workers-types 5.20261115.1`, `typescript 5.9.3` (same major as the portal), `bcryptjs 3.0.3`, `@simplewebauthn/server 14.1.0` (M2). A first `npm install` with these in a fresh `apps/edge-api` failed with npm's `Cannot read properties of null (reading 'edgesOut')`; investigate it (clean npm cache, lockfile, peer ranges) rather than loosening the pins blindly.
+`hono 4.13.18`, `zod 4.6.7`, `drizzle-orm 0.45.4`, `drizzle-kit 0.31.11`, `wrangler 4.162.0`, `vitest 4.1.12` (the workers pool needs Vitest 4), `@cloudflare/vitest-pool-workers 0.23.0`, `@cloudflare/workers-types 5.20261115.1`, `typescript 5.9.3` (same major as the portal), `bcryptjs 3.0.3`, `@simplewebauthn/server 14.1.0` (M2). The M0 Worker compatibility date is pinned to **`2026-08-22`**, the maximum supported by the runtime bundled with `@cloudflare/vitest-pool-workers 0.23.0` (Claude review, 29 November). This pool package has been renamed/deprecated in favour of `@cloudflare/vitest-plugin`; a deliberate upgrade of the plugin and runtime date can follow M0. All package pins above remain unchanged. A first `npm install` with these in a fresh `apps/edge-api` failed with npm's `Cannot read properties of null (reading 'edgesOut')`; investigate it (clean npm cache, lockfile, peer ranges) rather than loosening the pins blindly.
 
 ---
 
@@ -70,7 +70,7 @@ The goal is to move the whole system from Render (Laravel + Next.js + Postgres) 
                                  └─ Cron trigger             (nightly backup, clean-ups)
 ```
 
-- **Service bindings** let the site and portal call the API inside Cloudflare: no public hop, no extra cost.
+- **Service bindings** let the site and portal call the API inside Cloudflare: no public hop, no extra cost. The caller binds to the named `InternalApi` entrypoint and uses `packages/shared/api-client.ts::forwardClientRequest(source, upstream)` to overwrite `X-NY-Client-IP` with the platform client IP. Only this private entrypoint accepts that forwarding header; the public API ignores it. Missing or malformed visitor IPs fail closed in staging/production, never into a shared anonymous bucket. Caller wiring belongs to M12; no front ends are changed in M0.
 - **One subscription:** Workers Paid ($5/month) covers Workers, D1, R2 (10 GB free), Queues, Durable Objects, Cron and rate limiting at our size. No other plan is needed.
 
 ### Libraries (pin exact versions when added)
@@ -104,7 +104,7 @@ D1 differs from Postgres in one important way: **no interactive transactions and
 Other rules:
 
 - **Money** stays in integer minor units (`*_minor`), as today.
-- **Dates** are ISO-8601 text in UTC (`2026-11-29T19:10:00Z`); dates without a time stay `YYYY-MM-DD`.
+- **Dates** are ISO-8601 text in UTC with fixed millisecond precision (`2026-11-29T19:10:00.000Z`); dates without a time stay `YYYY-MM-DD`. All D1 timestamp writes use `src/db/dates.ts::isoUtc`. Legacy Laravel `Y-m-d H:i:s` values are parsed explicitly as UTC by `parseUtcTimestamp`, never in the host timezone.
 - **JSON** columns are `TEXT` with `json()` checks; read with `json_extract` where Laravel used JSON queries.
 - **Booleans** are `INTEGER 0/1`, mapped to `true/false` in the API.
 - **Case-insensitive search** (Postgres `ilike`): `LIKE` with `COLLATE NOCASE`, plus lower-case search columns where needed (customer search).
@@ -243,7 +243,7 @@ Each module lists the Laravel sources to port and its tests. Estimates assume on
 
 ## 9. Hosting the front ends (M12)
 
-- **Staff workspace (`apps/portal`)**: add `@opennextjs/cloudflare` and a `wrangler.jsonc`. Replace `API_BASE_URL` fetches with the `API` service binding (one helper in `lib/public-api.ts` and the staff proxy). Remove the Node-only disk stores, which M8 moves into the API. `src/proxy.ts` site routing moves to the `ny-site` Worker. Check that Next 16 is supported by the adapter version we pin. If it isn't, stop and decide with Benjamin.
+- **Staff workspace (`apps/portal`)**: add `@opennextjs/cloudflare` and a `wrangler.jsonc`. Replace `API_BASE_URL` fetches with the `API` service binding (one helper in `lib/public-api.ts` and the staff proxy), targeting entrypoint `InternalApi` and using `forwardClientRequest` for trusted visitor-IP forwarding. Remove the Node-only disk stores, which M8 moves into the API. `src/proxy.ts` site routing moves to the `ny-site` Worker. Check that Next 16 is supported by the adapter version we pin. If it isn't, stop and decide with Benjamin.
 - **Website + shop (`ny-site`)**: a Worker with static assets: website build at `/`, shop build at `/shop/*`, SPA fallbacks to each `index.html`. `/api/*` goes to the API binding with the same allow-list as `public-sites.ts`. `robots.txt` and `sitemap.xml` move here from the portal.
 - **Domains**: staging on `*.workers.dev` first; at cut-over, `site.`, `workspace.` and a new `api.thenyatelier.com`. Cloudflare already runs the DNS.
 - **Mobile app**: the API base URL changes to `https://api.thenyatelier.com` in the next app build. The old Render address forwards to it for 3 months.
@@ -256,7 +256,7 @@ Each module lists the Laravel sources to port and its tests. Estimates assume on
 
 1. **Freeze notice**: tell staff the time (evening, about 1 hour). Website stays up; staff workspace shows "Updating, back at 9 pm".
 2. Put Laravel in maintenance mode (`php artisan down`), so no new writes.
-3. `scripts/migrate-to-d1/export.ts`: read Postgres table by table, convert types (section 3), split the catalogue JSON, and write SQL batches. With `--production`, it skips test customers (`account_reference` starting `LOADTEST-`) and everything linked to them; staging copies include them.
+3. `scripts/migrate-to-d1/export.ts`: read Postgres table by table, convert types (section 3), split the catalogue JSON, and write SQL batches. Convert every timestamp to the same canonical D1 format via `isoUtc(parseUtcTimestamp(value))`; SQL timestamps without a timezone mean UTC. Date-only columns remain `YYYY-MM-DD`. With `--production`, it skips test customers (`account_reference` starting `LOADTEST-`) and everything linked to them; staging copies include them.
 4. `wrangler d1 execute ny_atelier --remote --file …` for each batch.
 5. `scripts/migrate-to-d1/verify.ts`: row counts per table, sums of money columns, a checksum of IDs and references, and 20 random orders compared field by field through both APIs. **Any mismatch: stop and roll back.**
 6. Copy files from Render disk or R2 into `ny-atelier-media` (same keys).
@@ -284,7 +284,7 @@ Each module lists the Laravel sources to port and its tests. Estimates assume on
 
 | # | Module | Status | Builder | Branch / PR | Ported tests | Notes |
 |---|---|---|---|---|---|---|
-| M0 | Foundation | 🟨 in progress | Codex | `rebuild/m0-foundation` | 0 ported; new suite not run | Local foundation drafted; SQL, recorder, lint and supplemental Sanctum checks pass. Workers suite/typecheck/install/PR blocked by network; not ready for review. See WORK_LOG. |
+| M0 | Foundation | 🟨 in progress | Codex | `rebuild/m0-foundation` | 0 ported; new suite not run | Review fixes drafted; lockfile/clean install, full typecheck, lint and Drizzle checks pass. Workers rerun blocked by sandbox localhost EPERM; GitHub DNS blocks PR. See WORK_LOG. |
 | M1 | Public | ⬜ | | | | |
 | M2 | Customer accounts | ⬜ | | | | |
 | M3 | Staff accounts & team | ⬜ | | | | |

@@ -46,6 +46,16 @@ describe('Sanctum compatibility',()=>{
     expect((await app.request('/staff',{ headers:staff.headers },env)).status).toBe(403);
   });
 
+  it('reads legacy Laravel expiry as UTC and writes canonical ISO last_used_at',async()=>{
+    const staff=await signInStaff('owner');
+    await env.DB.prepare('UPDATE personal_access_tokens SET expires_at=? WHERE id=?').bind('2999-01-01 00:00:00',staff.tokenId).run();
+    expect((await api().request('/staff',{ headers:staff.headers },env)).status).toBe(200);
+    const row=await env.DB.prepare('SELECT last_used_at FROM personal_access_tokens WHERE id=?').bind(staff.tokenId).first<{last_used_at:string}>();
+    expect(row!.last_used_at).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
+    await env.DB.prepare('UPDATE personal_access_tokens SET expires_at=? WHERE id=?').bind('2000-01-01 00:00:00',staff.tokenId).run();
+    expect((await api().request('/staff',{ headers:staff.headers },env)).status).toBe(401);
+  });
+
   it('retains Sanctum legacy unprefixed token support and updates last_used_at',async()=>{
     const staff=await signInStaff('owner');
     const secret=staff.headers.Authorization.split('|')[1];

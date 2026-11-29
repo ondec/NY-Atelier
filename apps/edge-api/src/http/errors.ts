@@ -18,7 +18,7 @@ export function abort(status: ContentfulStatusCode, message: string): never {
   throw new ApiError(status, message);
 }
 export function registerErrors(app: Hono<AppEnv>): void {
-  app.notFound(c => c.json({ message: 'Not Found' }, 404));
+  app.notFound(c => c.json({ message: `The route ${new URL(c.req.url).pathname.replace(/^\/+|\/+$/g, '') || '/'} could not be found.` }, 404));
   app.onError((error, c) => {
     if (error instanceof ApiError) {
       for (const [name, value] of Object.entries(error.headers)) c.header(name, value);

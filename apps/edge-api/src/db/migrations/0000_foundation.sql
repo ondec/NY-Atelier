@@ -1,434 +1,478 @@
--- M0: translated from the Laravel schema in isolated SQLite; Postgres dump awaits local DB access.
-
-PRAGMA foreign_keys = ON;
-
-CREATE TABLE "users" (
-  "id" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-  "name" TEXT NOT NULL,
-  "email" TEXT NOT NULL,
-  "email_verified_at" TEXT,
-  "password" TEXT NOT NULL,
-  "remember_token" TEXT,
-  "created_at" TEXT,
-  "updated_at" TEXT,
-  "staff_role" TEXT,
-  "staff_active" INTEGER NOT NULL DEFAULT 0 CHECK ("staff_active" IN (0, 1)),
-  "staff_deactivated_at" TEXT,
-  "production_seen_at" TEXT,
-  "front_desk_seen_at" TEXT,
-  "staff_location" TEXT
+CREATE TABLE `catalogue_collections` (
+	`id` text PRIMARY KEY NOT NULL,
+	`payload` text NOT NULL,
+	`sort_order` integer DEFAULT 0 NOT NULL,
+	CONSTRAINT "catalogue_collections_payload_json" CHECK(json_valid("catalogue_collections"."payload"))
 );
-
-CREATE UNIQUE INDEX "users_email_unique" ON "users" ("email");
-
-CREATE TABLE "customers" (
-  "id" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-  "name" TEXT NOT NULL,
-  "created_at" TEXT,
-  "updated_at" TEXT,
-  "email" TEXT,
-  "phone" TEXT,
-  "account_reference" TEXT,
-  "phone_e164" TEXT,
-  "email_verified_at" TEXT,
-  "phone_verified_at" TEXT,
-  "first_signed_in_at" TEXT,
-  "last_signed_in_at" TEXT,
-  "password" TEXT,
-  "password_changed_at" TEXT
+--> statement-breakpoint
+CREATE TABLE `catalogue_colours` (
+	`id` text PRIMARY KEY NOT NULL,
+	`product_id` text NOT NULL,
+	`colour` text NOT NULL,
+	`fabric` text DEFAULT '' NOT NULL,
+	`payload` text NOT NULL,
+	FOREIGN KEY (`product_id`) REFERENCES `catalogue_products`(`id`) ON UPDATE no action ON DELETE cascade,
+	CONSTRAINT "catalogue_colours_payload_json" CHECK(json_valid("catalogue_colours"."payload"))
 );
-
-CREATE INDEX "customers_name_id_index" ON "customers" ("name", "id");
-
-CREATE INDEX "customers_phone_e164_index" ON "customers" ("phone_e164");
-
-CREATE UNIQUE INDEX "customers_account_reference_unique" ON "customers" ("account_reference");
-
-CREATE UNIQUE INDEX "customers_email_unique" ON "customers" ("email");
-
-CREATE TABLE "order_items" (
-  "id" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-  "order_id" INTEGER NOT NULL REFERENCES "orders"("id") ON DELETE CASCADE,
-  "garment_name" TEXT NOT NULL,
-  "wearer_name" TEXT,
-  "status" TEXT NOT NULL,
-  "expected_completion_date" TEXT,
-  "completed_at" TEXT,
-  "sort_order" INTEGER NOT NULL DEFAULT 0,
-  "created_at" TEXT,
-  "updated_at" TEXT
+--> statement-breakpoint
+CREATE UNIQUE INDEX `catalogue_colours_product_colour_fabric` ON `catalogue_colours` (`product_id`,`colour`,`fabric`);--> statement-breakpoint
+CREATE TABLE `catalogue_products` (
+	`id` text PRIMARY KEY NOT NULL,
+	`name` text NOT NULL,
+	`price_minor` integer NOT NULL,
+	`payload` text NOT NULL,
+	`sort_order` integer DEFAULT 0 NOT NULL,
+	CONSTRAINT "catalogue_products_payload_json" CHECK(json_valid("catalogue_products"."payload"))
 );
-
-CREATE TABLE "order_events" (
-  "id" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-  "order_id" INTEGER NOT NULL REFERENCES "orders"("id") ON DELETE CASCADE,
-  "order_item_id" INTEGER REFERENCES "order_items"("id") ON DELETE SET NULL,
-  "title" TEXT NOT NULL,
-  "explanation" TEXT,
-  "occurred_at" TEXT NOT NULL,
-  "client_visible" INTEGER NOT NULL DEFAULT 1 CHECK ("client_visible" IN (0, 1)),
-  "created_at" TEXT,
-  "updated_at" TEXT,
-  "stage_key" TEXT,
-  "action_key" TEXT,
-  "action_type" TEXT,
-  "request_hash" TEXT,
-  "notified_at" TEXT,
-  "external_channel" TEXT,
-  "external_status" TEXT
+--> statement-breakpoint
+CREATE TABLE `catalogue_revisions` (
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	`revision` integer NOT NULL,
+	`created_at` text NOT NULL,
+	`created_by` integer,
+	`payload_key` text,
+	FOREIGN KEY (`created_by`) REFERENCES `users`(`id`) ON UPDATE no action ON DELETE set null
 );
-
-CREATE UNIQUE INDEX "order_events_action_key_unique" ON "order_events" ("action_key");
-
-CREATE TABLE "personal_access_tokens" (
-  "id" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-  "tokenable_type" TEXT NOT NULL,
-  "tokenable_id" INTEGER NOT NULL,
-  "name" TEXT NOT NULL,
-  "token" TEXT NOT NULL,
-  "abilities" TEXT CHECK ("abilities" IS NULL OR json_valid("abilities")),
-  "last_used_at" TEXT,
-  "expires_at" TEXT,
-  "created_at" TEXT,
-  "updated_at" TEXT
+--> statement-breakpoint
+CREATE UNIQUE INDEX `catalogue_revisions_revision_unique` ON `catalogue_revisions` (`revision`);--> statement-breakpoint
+CREATE TABLE `catalogue_stock` (
+	`id` text PRIMARY KEY NOT NULL,
+	`product_id` text NOT NULL,
+	`colour_id` text NOT NULL,
+	`size` text NOT NULL,
+	`sku` text NOT NULL,
+	`quantity` integer DEFAULT 0 NOT NULL,
+	`stock_verified` integer DEFAULT true NOT NULL,
+	`reorder_at` integer DEFAULT 0 NOT NULL,
+	`location` text,
+	`version` integer DEFAULT 1 NOT NULL,
+	`sort_order` integer DEFAULT 0 NOT NULL,
+	FOREIGN KEY (`product_id`) REFERENCES `catalogue_products`(`id`) ON UPDATE no action ON DELETE cascade,
+	FOREIGN KEY (`colour_id`) REFERENCES `catalogue_colours`(`id`) ON UPDATE no action ON DELETE cascade,
+	CONSTRAINT "catalogue_stock_quantity_nonnegative" CHECK("catalogue_stock"."quantity" >= 0),
+	CONSTRAINT "catalogue_stock_verified_bool" CHECK("catalogue_stock"."stock_verified" IN (0, 1))
 );
-
-CREATE INDEX "personal_access_tokens_expires_at_index" ON "personal_access_tokens" ("expires_at");
-
-CREATE UNIQUE INDEX "personal_access_tokens_token_unique" ON "personal_access_tokens" ("token");
-
-CREATE INDEX "personal_access_tokens_tokenable_type_tokenable_id_index" ON "personal_access_tokens" ("tokenable_type", "tokenable_id");
-
-CREATE TABLE "customer_measurements" (
-  "id" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-  "request_id" TEXT NOT NULL,
-  "customer_id" INTEGER NOT NULL REFERENCES "customers"("id") ON DELETE CASCADE,
-  "measured_on" TEXT NOT NULL,
-  "values" TEXT NOT NULL CHECK (json_valid("values")),
-  "notes" TEXT,
-  "created_at" TEXT,
-  "updated_at" TEXT,
-  "garment_type" TEXT,
-  "additional_measurements" TEXT CHECK ("additional_measurements" IS NULL OR json_valid("additional_measurements")),
-  "recorded_unit" TEXT NOT NULL DEFAULT 'cm',
-  "pieces" TEXT CHECK ("pieces" IS NULL OR json_valid("pieces"))
+--> statement-breakpoint
+CREATE INDEX `catalogue_stock_product_index` ON `catalogue_stock` (`product_id`);--> statement-breakpoint
+CREATE TABLE `consultations` (
+	`id` text PRIMARY KEY NOT NULL,
+	`method` text NOT NULL,
+	`purpose` text NOT NULL,
+	`preferredDate` text NOT NULL,
+	`preferredTime` text NOT NULL,
+	`notes` text,
+	`status` text NOT NULL,
+	`options` text,
+	`confirmedDate` text,
+	`confirmedTime` text,
+	`version` integer DEFAULT 1 NOT NULL,
+	`created_at` text,
+	`updated_at` text,
+	`customer_id` integer,
+	`source` text,
+	`contact_name` text,
+	`contact_email` text,
+	`contact_phone` text,
+	FOREIGN KEY (`customer_id`) REFERENCES `customers`(`id`) ON UPDATE no action ON DELETE set null,
+	CONSTRAINT "consultations_options_json" CHECK("consultations"."options" IS NULL OR json_valid("consultations"."options"))
 );
-
-CREATE UNIQUE INDEX "customer_measurements_request_id_unique" ON "customer_measurements" ("request_id");
-
-CREATE INDEX "customer_measurements_customer_id_measured_on_id_index" ON "customer_measurements" ("customer_id", "measured_on", "id");
-
-CREATE TABLE "salary_batches" (
-  "id" TEXT PRIMARY KEY NOT NULL,
-  "label" TEXT NOT NULL,
-  "period_start" TEXT NOT NULL,
-  "period_end" TEXT NOT NULL,
-  "prepared_by" TEXT NOT NULL,
-  "status" TEXT NOT NULL DEFAULT 'draft',
-  "version" INTEGER NOT NULL DEFAULT 1,
-  "entries" TEXT NOT NULL CHECK (json_valid("entries")),
-  "approved_by" TEXT,
-  "approved_at" TEXT,
-  "created_at" TEXT,
-  "updated_at" TEXT
+--> statement-breakpoint
+CREATE TABLE `customer_auth_events` (
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	`customer_id` integer,
+	`type` text NOT NULL,
+	`channel` text,
+	`details` text,
+	`ip` text,
+	`created_at` text,
+	`updated_at` text,
+	FOREIGN KEY (`customer_id`) REFERENCES `customers`(`id`) ON UPDATE no action ON DELETE cascade,
+	CONSTRAINT "customer_auth_events_details_json" CHECK("customer_auth_events"."details" IS NULL OR json_valid("customer_auth_events"."details"))
 );
-
-CREATE INDEX "salary_batches_created_at_id_index" ON "salary_batches" ("created_at", "id");
-
-CREATE TABLE "salary_events" (
-  "id" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-  "request_id" TEXT NOT NULL,
-  "batch_id" TEXT NOT NULL REFERENCES "salary_batches"("id") ON DELETE RESTRICT,
-  "action" TEXT NOT NULL,
-  "actor" TEXT NOT NULL,
-  "note" TEXT,
-  "snapshot" TEXT CHECK ("snapshot" IS NULL OR json_valid("snapshot")),
-  "created_at" TEXT NOT NULL
+--> statement-breakpoint
+CREATE INDEX `customer_auth_events_customer_id_created_at_index` ON `customer_auth_events` (`customer_id`,`created_at`);--> statement-breakpoint
+CREATE TABLE `customer_measurements` (
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	`request_id` text NOT NULL,
+	`customer_id` integer NOT NULL,
+	`measured_on` text NOT NULL,
+	`values` text NOT NULL,
+	`notes` text,
+	`created_at` text,
+	`updated_at` text,
+	`garment_type` text,
+	`additional_measurements` text,
+	`recorded_unit` text DEFAULT 'cm' NOT NULL,
+	`pieces` text,
+	FOREIGN KEY (`customer_id`) REFERENCES `customers`(`id`) ON UPDATE no action ON DELETE cascade,
+	CONSTRAINT "customer_measurements_values_json" CHECK(json_valid("customer_measurements"."values")),
+	CONSTRAINT "customer_measurements_additional_measurements_json" CHECK("customer_measurements"."additional_measurements" IS NULL OR json_valid("customer_measurements"."additional_measurements")),
+	CONSTRAINT "customer_measurements_pieces_json" CHECK("customer_measurements"."pieces" IS NULL OR json_valid("customer_measurements"."pieces"))
 );
-
-CREATE UNIQUE INDEX "salary_events_request_id_unique" ON "salary_events" ("request_id");
-
-CREATE TABLE "salary_payments" (
-  "id" TEXT PRIMARY KEY NOT NULL,
-  "batch_id" TEXT NOT NULL REFERENCES "salary_batches"("id") ON DELETE RESTRICT,
-  "entry_id" TEXT NOT NULL,
-  "amount_minor" INTEGER NOT NULL,
-  "paid_on" TEXT NOT NULL,
-  "method" TEXT NOT NULL,
-  "reference" TEXT NOT NULL,
-  "recorded_by" TEXT NOT NULL,
-  "created_at" TEXT NOT NULL
+--> statement-breakpoint
+CREATE UNIQUE INDEX `customer_measurements_request_id_unique` ON `customer_measurements` (`request_id`);--> statement-breakpoint
+CREATE INDEX `customer_measurements_customer_id_measured_on_id_index` ON `customer_measurements` (`customer_id`,`measured_on`,`id`);--> statement-breakpoint
+CREATE TABLE `customer_sign_in_challenges` (
+	`id` text PRIMARY KEY NOT NULL,
+	`channel` text NOT NULL,
+	`destination` text NOT NULL,
+	`code_hash` text NOT NULL,
+	`link_hash` text,
+	`attempts` integer DEFAULT 0 NOT NULL,
+	`expires_at` text NOT NULL,
+	`consumed_at` text,
+	`ip` text,
+	`created_at` text,
+	`updated_at` text,
+	`password_hash` text
 );
-
-CREATE TABLE "staff_members" (
-  "id" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-  "name" TEXT NOT NULL,
-  "job_title" TEXT NOT NULL,
-  "salary_eligible" INTEGER NOT NULL DEFAULT 0 CHECK ("salary_eligible" IN (0, 1)),
-  "sort_order" INTEGER NOT NULL DEFAULT 0,
-  "user_id" INTEGER REFERENCES "users"("id") ON DELETE RESTRICT,
-  "created_at" TEXT,
-  "updated_at" TEXT
+--> statement-breakpoint
+CREATE INDEX `customer_sign_in_challenges_destination_created_at_index` ON `customer_sign_in_challenges` (`destination`,`created_at`);--> statement-breakpoint
+CREATE TABLE `customers` (
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	`name` text NOT NULL,
+	`created_at` text,
+	`updated_at` text,
+	`email` text,
+	`phone` text,
+	`account_reference` text,
+	`phone_e164` text,
+	`email_verified_at` text,
+	`phone_verified_at` text,
+	`first_signed_in_at` text,
+	`last_signed_in_at` text,
+	`password` text,
+	`password_changed_at` text
 );
-
-CREATE UNIQUE INDEX "staff_members_user_id_unique" ON "staff_members" ("user_id");
-
-CREATE UNIQUE INDEX "staff_members_name_unique" ON "staff_members" ("name");
-
-CREATE TABLE "consultations" (
-  "id" TEXT PRIMARY KEY NOT NULL,
-  "method" TEXT NOT NULL,
-  "purpose" TEXT NOT NULL,
-  "preferredDate" TEXT NOT NULL,
-  "preferredTime" TEXT NOT NULL,
-  "notes" TEXT,
-  "status" TEXT NOT NULL,
-  "options" TEXT CHECK ("options" IS NULL OR json_valid("options")),
-  "confirmedDate" TEXT,
-  "confirmedTime" TEXT,
-  "version" INTEGER NOT NULL DEFAULT 1,
-  "created_at" TEXT,
-  "updated_at" TEXT,
-  "customer_id" INTEGER REFERENCES "customers"("id") ON DELETE SET NULL,
-  "source" TEXT,
-  "contact_name" TEXT,
-  "contact_email" TEXT,
-  "contact_phone" TEXT
+--> statement-breakpoint
+CREATE INDEX `customers_name_id_index` ON `customers` (`name`,`id`);--> statement-breakpoint
+CREATE INDEX `customers_phone_e164_index` ON `customers` (`phone_e164`);--> statement-breakpoint
+CREATE UNIQUE INDEX `customers_account_reference_unique` ON `customers` (`account_reference`);--> statement-breakpoint
+CREATE UNIQUE INDEX `customers_email_unique` ON `customers` (`email`);--> statement-breakpoint
+CREATE TABLE `delivery_start_points` (
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	`name` text NOT NULL,
+	`address` text,
+	`latitude` real NOT NULL,
+	`longitude` real NOT NULL,
+	`sort_order` integer DEFAULT 0 NOT NULL,
+	`active` integer DEFAULT true NOT NULL,
+	`created_at` text,
+	`updated_at` text,
+	CONSTRAINT "delivery_start_points_active_bool" CHECK("delivery_start_points"."active" IN (0, 1))
 );
-
-CREATE TABLE "studio_catalogues" (
-  "id" INTEGER PRIMARY KEY NOT NULL,
-  "payload" TEXT NOT NULL CHECK (json_valid("payload")),
-  "revision" INTEGER NOT NULL DEFAULT 1,
-  "created_at" TEXT,
-  "updated_at" TEXT
+--> statement-breakpoint
+CREATE TABLE `delivery_zones` (
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	`name` text NOT NULL,
+	`min_days` integer NOT NULL,
+	`max_days` integer NOT NULL,
+	`sort_order` integer DEFAULT 0 NOT NULL,
+	`active` integer DEFAULT true NOT NULL,
+	`created_at` text,
+	`updated_at` text,
+	CONSTRAINT "delivery_zones_active_bool" CHECK("delivery_zones"."active" IN (0, 1))
 );
-
-CREATE TABLE "studio_sales" (
-  "id" TEXT PRIMARY KEY NOT NULL,
-  "order_id" INTEGER NOT NULL REFERENCES "orders"("id") ON DELETE NO ACTION,
-  "request_hash" TEXT NOT NULL,
-  "payment_method" TEXT NOT NULL,
-  "payment_reference" TEXT,
-  "total_minor" INTEGER NOT NULL,
-  "receipt" TEXT NOT NULL CHECK (json_valid("receipt")),
-  "created_at" TEXT,
-  "updated_at" TEXT,
-  "recorded_by" INTEGER REFERENCES "users"("id") ON DELETE RESTRICT
+--> statement-breakpoint
+CREATE UNIQUE INDEX `delivery_zones_name_unique` ON `delivery_zones` (`name`);--> statement-breakpoint
+CREATE TABLE `fitting_attachments` (
+	`id` text PRIMARY KEY NOT NULL,
+	`measurement_id` integer NOT NULL,
+	`path` text NOT NULL,
+	`name` text NOT NULL,
+	`mime_type` text NOT NULL,
+	`size` integer NOT NULL,
+	`created_at` text,
+	`updated_at` text,
+	FOREIGN KEY (`measurement_id`) REFERENCES `customer_measurements`(`id`) ON UPDATE no action ON DELETE cascade
 );
-
-CREATE UNIQUE INDEX "studio_sales_payment_method_payment_reference_unique" ON "studio_sales" ("payment_method", "payment_reference");
-
-CREATE UNIQUE INDEX "studio_sales_order_id_unique" ON "studio_sales" ("order_id");
-
-CREATE TABLE "staff_activation_tokens" (
-  "hash" TEXT PRIMARY KEY NOT NULL,
-  "user_id" INTEGER NOT NULL REFERENCES "users"("id") ON DELETE CASCADE,
-  "expires_at" TEXT NOT NULL
+--> statement-breakpoint
+CREATE TABLE `order_attachments` (
+	`id` text PRIMARY KEY NOT NULL,
+	`order_id` integer NOT NULL,
+	`path` text NOT NULL,
+	`name` text NOT NULL,
+	`mime_type` text NOT NULL,
+	`size` integer NOT NULL,
+	`created_at` text,
+	`updated_at` text,
+	FOREIGN KEY (`order_id`) REFERENCES `orders`(`id`) ON UPDATE no action ON DELETE cascade
 );
-
-CREATE UNIQUE INDEX "staff_activation_tokens_user_id_unique" ON "staff_activation_tokens" ("user_id");
-
-CREATE TABLE "fitting_attachments" (
-  "id" TEXT PRIMARY KEY NOT NULL,
-  "measurement_id" INTEGER NOT NULL REFERENCES "customer_measurements"("id") ON DELETE CASCADE,
-  "path" TEXT NOT NULL,
-  "name" TEXT NOT NULL,
-  "mime_type" TEXT NOT NULL,
-  "size" INTEGER NOT NULL,
-  "created_at" TEXT,
-  "updated_at" TEXT
+--> statement-breakpoint
+CREATE INDEX `order_attachments_order_id_created_at_index` ON `order_attachments` (`order_id`,`created_at`);--> statement-breakpoint
+CREATE TABLE `order_events` (
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	`order_id` integer NOT NULL,
+	`order_item_id` integer,
+	`title` text NOT NULL,
+	`explanation` text,
+	`occurred_at` text NOT NULL,
+	`client_visible` integer DEFAULT true NOT NULL,
+	`created_at` text,
+	`updated_at` text,
+	`stage_key` text,
+	`action_key` text,
+	`action_type` text,
+	`request_hash` text,
+	`notified_at` text,
+	`external_channel` text,
+	`external_status` text,
+	FOREIGN KEY (`order_id`) REFERENCES `orders`(`id`) ON UPDATE no action ON DELETE cascade,
+	FOREIGN KEY (`order_item_id`) REFERENCES `order_items`(`id`) ON UPDATE no action ON DELETE set null,
+	CONSTRAINT "order_events_client_visible_bool" CHECK("order_events"."client_visible" IN (0, 1))
 );
-
-CREATE TABLE "customer_sign_in_challenges" (
-  "id" TEXT PRIMARY KEY NOT NULL,
-  "channel" TEXT NOT NULL,
-  "destination" TEXT NOT NULL,
-  "code_hash" TEXT NOT NULL,
-  "link_hash" TEXT,
-  "attempts" INTEGER NOT NULL DEFAULT 0,
-  "expires_at" TEXT NOT NULL,
-  "consumed_at" TEXT,
-  "ip" TEXT,
-  "created_at" TEXT,
-  "updated_at" TEXT,
-  "password_hash" TEXT
+--> statement-breakpoint
+CREATE UNIQUE INDEX `order_events_action_key_unique` ON `order_events` (`action_key`);--> statement-breakpoint
+CREATE TABLE `order_items` (
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	`order_id` integer NOT NULL,
+	`garment_name` text NOT NULL,
+	`wearer_name` text,
+	`status` text NOT NULL,
+	`expected_completion_date` text,
+	`completed_at` text,
+	`sort_order` integer DEFAULT 0 NOT NULL,
+	`created_at` text,
+	`updated_at` text,
+	FOREIGN KEY (`order_id`) REFERENCES `orders`(`id`) ON UPDATE no action ON DELETE cascade
 );
-
-CREATE INDEX "customer_sign_in_challenges_destination_created_at_index" ON "customer_sign_in_challenges" ("destination", "created_at");
-
-CREATE TABLE "customer_auth_events" (
-  "id" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-  "customer_id" INTEGER REFERENCES "customers"("id") ON DELETE CASCADE,
-  "type" TEXT NOT NULL,
-  "channel" TEXT,
-  "details" TEXT CHECK ("details" IS NULL OR json_valid("details")),
-  "ip" TEXT,
-  "created_at" TEXT,
-  "updated_at" TEXT
+--> statement-breakpoint
+CREATE TABLE `orders` (
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	`customer_id` integer NOT NULL,
+	`reference` text NOT NULL,
+	`category` text NOT NULL,
+	`status` text NOT NULL,
+	`expected_completion_date` text,
+	`date_change_explanation` text,
+	`fulfilment_method` text,
+	`fulfilment_status` text,
+	`payment_status` text,
+	`client_action` text,
+	`completed_at` text,
+	`created_at` text,
+	`updated_at` text,
+	`service_offering` text,
+	`consultation_id` text,
+	`measurement_id` integer,
+	`workflow_stage` text,
+	`workflow_version` integer DEFAULT 1 NOT NULL,
+	`handover_instructions` text,
+	`courier_name` text,
+	`tracking_reference` text,
+	`source` text,
+	`delivery_recipient_name` text,
+	`delivery_phone` text,
+	`delivery_address` text,
+	`delivery_area` text,
+	`delivery_gps_code` text,
+	`delivery_directions` text,
+	`delivery_latitude` real,
+	`delivery_longitude` real,
+	`specifications` text,
+	`assigned_tailor_id` integer,
+	`assigned_at` text,
+	`created_by_id` integer,
+	`sent_to_production_at` text,
+	`sent_to_production_by_id` integer,
+	`returned_from_production_at` text,
+	`production_return_reason` text,
+	`original_category` text,
+	`assigned_courier_id` integer,
+	`courier_assigned_at` text,
+	`delivery_zone_id` integer,
+	`delivery_due_from` text,
+	`delivery_due_by` text,
+	`handed_to_front_desk_at` text,
+	`store` text,
+	`request_id` text,
+	FOREIGN KEY (`customer_id`) REFERENCES `customers`(`id`) ON UPDATE no action ON DELETE no action,
+	FOREIGN KEY (`consultation_id`) REFERENCES `consultations`(`id`) ON UPDATE no action ON DELETE set null,
+	FOREIGN KEY (`measurement_id`) REFERENCES `customer_measurements`(`id`) ON UPDATE no action ON DELETE restrict,
+	FOREIGN KEY (`assigned_tailor_id`) REFERENCES `users`(`id`) ON UPDATE no action ON DELETE set null,
+	FOREIGN KEY (`created_by_id`) REFERENCES `users`(`id`) ON UPDATE no action ON DELETE set null,
+	FOREIGN KEY (`sent_to_production_by_id`) REFERENCES `users`(`id`) ON UPDATE no action ON DELETE set null,
+	FOREIGN KEY (`assigned_courier_id`) REFERENCES `users`(`id`) ON UPDATE no action ON DELETE set null,
+	FOREIGN KEY (`delivery_zone_id`) REFERENCES `delivery_zones`(`id`) ON UPDATE no action ON DELETE set null
 );
-
-CREATE INDEX "customer_auth_events_customer_id_created_at_index" ON "customer_auth_events" ("customer_id", "created_at");
-
-CREATE TABLE "passkeys" (
-  "id" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-  "user_id" INTEGER NOT NULL REFERENCES "customers"("id") ON DELETE CASCADE,
-  "name" TEXT NOT NULL,
-  "credential_id" TEXT NOT NULL,
-  "credential" TEXT NOT NULL CHECK (json_valid("credential")),
-  "last_used_at" TEXT,
-  "created_at" TEXT,
-  "updated_at" TEXT
+--> statement-breakpoint
+CREATE UNIQUE INDEX `orders_request_id_unique` ON `orders` (`request_id`);--> statement-breakpoint
+CREATE UNIQUE INDEX `orders_reference_unique` ON `orders` (`reference`);--> statement-breakpoint
+CREATE UNIQUE INDEX `orders_consultation_id_unique` ON `orders` (`consultation_id`);--> statement-breakpoint
+CREATE INDEX `orders_category_sent_to_production_at_index` ON `orders` (`category`,`sent_to_production_at`);--> statement-breakpoint
+CREATE TABLE `passkeys` (
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	`user_id` integer NOT NULL,
+	`name` text NOT NULL,
+	`credential_id` text NOT NULL,
+	`credential` text NOT NULL,
+	`last_used_at` text,
+	`created_at` text,
+	`updated_at` text,
+	FOREIGN KEY (`user_id`) REFERENCES `customers`(`id`) ON UPDATE no action ON DELETE cascade,
+	CONSTRAINT "passkeys_credential_json" CHECK(json_valid("passkeys"."credential"))
 );
-
-CREATE UNIQUE INDEX "passkeys_credential_id_unique" ON "passkeys" ("credential_id");
-
-CREATE INDEX "passkeys_user_id_index" ON "passkeys" ("user_id");
-
-CREATE TABLE "studio_catalogue_backups" (
-  "id" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-  "reason" TEXT NOT NULL,
-  "revision_before" INTEGER NOT NULL,
-  "revision_after" INTEGER NOT NULL,
-  "payload_key" TEXT NOT NULL,
-  "summary" TEXT NOT NULL CHECK (json_valid("summary")),
-  "created_by" INTEGER REFERENCES "users"("id") ON DELETE SET NULL,
-  "restored_at" TEXT,
-  "created_at" TEXT,
-  "updated_at" TEXT
+--> statement-breakpoint
+CREATE UNIQUE INDEX `passkeys_credential_id_unique` ON `passkeys` (`credential_id`);--> statement-breakpoint
+CREATE INDEX `passkeys_user_id_index` ON `passkeys` (`user_id`);--> statement-breakpoint
+CREATE TABLE `personal_access_tokens` (
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	`tokenable_type` text NOT NULL,
+	`tokenable_id` integer NOT NULL,
+	`name` text NOT NULL,
+	`token` text NOT NULL,
+	`abilities` text,
+	`last_used_at` text,
+	`expires_at` text,
+	`created_at` text,
+	`updated_at` text,
+	CONSTRAINT "personal_access_tokens_abilities_json" CHECK("personal_access_tokens"."abilities" IS NULL OR json_valid("personal_access_tokens"."abilities"))
 );
-
-CREATE TABLE "size_chart_publications" (
-  "id" INTEGER PRIMARY KEY NOT NULL,
-  "payload" TEXT NOT NULL CHECK (json_valid("payload")),
-  "revision" INTEGER NOT NULL,
-  "created_at" TEXT,
-  "updated_at" TEXT
+--> statement-breakpoint
+CREATE INDEX `personal_access_tokens_expires_at_index` ON `personal_access_tokens` (`expires_at`);--> statement-breakpoint
+CREATE UNIQUE INDEX `personal_access_tokens_token_unique` ON `personal_access_tokens` (`token`);--> statement-breakpoint
+CREATE INDEX `personal_access_tokens_tokenable_type_tokenable_id_index` ON `personal_access_tokens` (`tokenable_type`,`tokenable_id`);--> statement-breakpoint
+CREATE TABLE `rate_limit_counters` (
+	`key` text PRIMARY KEY NOT NULL,
+	`hits` integer NOT NULL,
+	`expires_at` text NOT NULL
 );
-
-CREATE TABLE "order_attachments" (
-  "id" TEXT PRIMARY KEY NOT NULL,
-  "order_id" INTEGER NOT NULL REFERENCES "orders"("id") ON DELETE CASCADE,
-  "path" TEXT NOT NULL,
-  "name" TEXT NOT NULL,
-  "mime_type" TEXT NOT NULL,
-  "size" INTEGER NOT NULL,
-  "created_at" TEXT,
-  "updated_at" TEXT
+--> statement-breakpoint
+CREATE INDEX `rate_limit_counters_expiry_index` ON `rate_limit_counters` (`expires_at`);--> statement-breakpoint
+CREATE TABLE `salary_batches` (
+	`id` text PRIMARY KEY NOT NULL,
+	`label` text NOT NULL,
+	`period_start` text NOT NULL,
+	`period_end` text NOT NULL,
+	`prepared_by` text NOT NULL,
+	`status` text DEFAULT 'draft' NOT NULL,
+	`version` integer DEFAULT 1 NOT NULL,
+	`entries` text NOT NULL,
+	`approved_by` text,
+	`approved_at` text,
+	`created_at` text,
+	`updated_at` text,
+	CONSTRAINT "salary_batches_entries_json" CHECK(json_valid("salary_batches"."entries"))
 );
-
-CREATE INDEX "order_attachments_order_id_created_at_index" ON "order_attachments" ("order_id", "created_at");
-
-CREATE TABLE "delivery_zones" (
-  "id" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-  "name" TEXT NOT NULL,
-  "min_days" INTEGER NOT NULL,
-  "max_days" INTEGER NOT NULL,
-  "sort_order" INTEGER NOT NULL DEFAULT 0,
-  "active" INTEGER NOT NULL DEFAULT 1 CHECK ("active" IN (0, 1)),
-  "created_at" TEXT,
-  "updated_at" TEXT
+--> statement-breakpoint
+CREATE INDEX `salary_batches_created_at_id_index` ON `salary_batches` (`created_at`,`id`);--> statement-breakpoint
+CREATE TABLE `salary_events` (
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	`request_id` text NOT NULL,
+	`batch_id` text NOT NULL,
+	`action` text NOT NULL,
+	`actor` text NOT NULL,
+	`note` text,
+	`snapshot` text,
+	`created_at` text NOT NULL,
+	FOREIGN KEY (`batch_id`) REFERENCES `salary_batches`(`id`) ON UPDATE no action ON DELETE restrict,
+	CONSTRAINT "salary_events_snapshot_json" CHECK("salary_events"."snapshot" IS NULL OR json_valid("salary_events"."snapshot"))
 );
-
-CREATE UNIQUE INDEX "delivery_zones_name_unique" ON "delivery_zones" ("name");
-
-CREATE TABLE "delivery_start_points" (
-  "id" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-  "name" TEXT NOT NULL,
-  "address" TEXT,
-  "latitude" REAL NOT NULL,
-  "longitude" REAL NOT NULL,
-  "sort_order" INTEGER NOT NULL DEFAULT 0,
-  "active" INTEGER NOT NULL DEFAULT 1 CHECK ("active" IN (0, 1)),
-  "created_at" TEXT,
-  "updated_at" TEXT
+--> statement-breakpoint
+CREATE UNIQUE INDEX `salary_events_request_id_unique` ON `salary_events` (`request_id`);--> statement-breakpoint
+CREATE TABLE `salary_payments` (
+	`id` text PRIMARY KEY NOT NULL,
+	`batch_id` text NOT NULL,
+	`entry_id` text NOT NULL,
+	`amount_minor` integer NOT NULL,
+	`paid_on` text NOT NULL,
+	`method` text NOT NULL,
+	`reference` text NOT NULL,
+	`recorded_by` text NOT NULL,
+	`created_at` text NOT NULL,
+	FOREIGN KEY (`batch_id`) REFERENCES `salary_batches`(`id`) ON UPDATE no action ON DELETE restrict
 );
-
-CREATE TABLE "orders" (
-  "id" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-  "customer_id" INTEGER NOT NULL REFERENCES "customers"("id") ON DELETE NO ACTION,
-  "reference" TEXT NOT NULL,
-  "category" TEXT NOT NULL,
-  "status" TEXT NOT NULL,
-  "expected_completion_date" TEXT,
-  "date_change_explanation" TEXT,
-  "fulfilment_method" TEXT,
-  "fulfilment_status" TEXT,
-  "payment_status" TEXT,
-  "client_action" TEXT,
-  "completed_at" TEXT,
-  "created_at" TEXT,
-  "updated_at" TEXT,
-  "service_offering" TEXT,
-  "consultation_id" TEXT REFERENCES "consultations"("id") ON DELETE SET NULL,
-  "measurement_id" INTEGER REFERENCES "customer_measurements"("id") ON DELETE RESTRICT,
-  "workflow_stage" TEXT,
-  "workflow_version" INTEGER NOT NULL DEFAULT 1,
-  "handover_instructions" TEXT,
-  "courier_name" TEXT,
-  "tracking_reference" TEXT,
-  "source" TEXT,
-  "delivery_recipient_name" TEXT,
-  "delivery_phone" TEXT,
-  "delivery_address" TEXT,
-  "delivery_area" TEXT,
-  "delivery_gps_code" TEXT,
-  "delivery_directions" TEXT,
-  "delivery_latitude" REAL,
-  "delivery_longitude" REAL,
-  "specifications" TEXT,
-  "assigned_tailor_id" INTEGER REFERENCES "users"("id") ON DELETE SET NULL,
-  "assigned_at" TEXT,
-  "created_by_id" INTEGER REFERENCES "users"("id") ON DELETE SET NULL,
-  "sent_to_production_at" TEXT,
-  "sent_to_production_by_id" INTEGER REFERENCES "users"("id") ON DELETE SET NULL,
-  "returned_from_production_at" TEXT,
-  "production_return_reason" TEXT,
-  "original_category" TEXT,
-  "assigned_courier_id" INTEGER REFERENCES "users"("id") ON DELETE SET NULL,
-  "courier_assigned_at" TEXT,
-  "delivery_zone_id" INTEGER REFERENCES "delivery_zones"("id") ON DELETE SET NULL,
-  "delivery_due_from" TEXT,
-  "delivery_due_by" TEXT,
-  "handed_to_front_desk_at" TEXT,
-  "store" TEXT,
-  "request_id" TEXT
+--> statement-breakpoint
+CREATE TABLE `size_chart_publications` (
+	`id` integer PRIMARY KEY NOT NULL,
+	`payload` text NOT NULL,
+	`revision` integer NOT NULL,
+	`created_at` text,
+	`updated_at` text,
+	CONSTRAINT "size_chart_publications_payload_json" CHECK(json_valid("size_chart_publications"."payload"))
 );
-
-CREATE UNIQUE INDEX "orders_request_id_unique" ON "orders" ("request_id");
-
-CREATE UNIQUE INDEX "orders_reference_unique" ON "orders" ("reference");
-
-CREATE UNIQUE INDEX "orders_consultation_id_unique" ON "orders" ("consultation_id");
-
-CREATE INDEX "orders_category_sent_to_production_at_index" ON "orders" ("category", "sent_to_production_at");
-
--- Catalogue split and exact global security counters (Benjamin, 29 November 2026).
-CREATE TABLE catalogue_products (
- id TEXT PRIMARY KEY NOT NULL, name TEXT NOT NULL, price_minor INTEGER NOT NULL,
- payload TEXT NOT NULL CHECK(json_valid(payload)), sort_order INTEGER NOT NULL DEFAULT 0
+--> statement-breakpoint
+CREATE TABLE `staff_activation_tokens` (
+	`hash` text PRIMARY KEY NOT NULL,
+	`user_id` integer NOT NULL,
+	`expires_at` text NOT NULL,
+	FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON UPDATE no action ON DELETE cascade
 );
-CREATE TABLE catalogue_colours (
- id TEXT PRIMARY KEY NOT NULL, product_id TEXT NOT NULL REFERENCES catalogue_products(id) ON DELETE CASCADE,
- colour TEXT NOT NULL, fabric TEXT NOT NULL DEFAULT '', payload TEXT NOT NULL CHECK(json_valid(payload))
+--> statement-breakpoint
+CREATE UNIQUE INDEX `staff_activation_tokens_user_id_unique` ON `staff_activation_tokens` (`user_id`);--> statement-breakpoint
+CREATE TABLE `staff_members` (
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	`name` text NOT NULL,
+	`job_title` text NOT NULL,
+	`salary_eligible` integer DEFAULT false NOT NULL,
+	`sort_order` integer DEFAULT 0 NOT NULL,
+	`user_id` integer,
+	`created_at` text,
+	`updated_at` text,
+	FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON UPDATE no action ON DELETE restrict,
+	CONSTRAINT "staff_members_salary_eligible_bool" CHECK("staff_members"."salary_eligible" IN (0, 1))
 );
-CREATE UNIQUE INDEX catalogue_colours_product_colour_fabric ON catalogue_colours(product_id,colour,fabric);
-CREATE TABLE catalogue_stock (
- id TEXT PRIMARY KEY NOT NULL, product_id TEXT NOT NULL REFERENCES catalogue_products(id) ON DELETE CASCADE,
- colour_id TEXT NOT NULL REFERENCES catalogue_colours(id) ON DELETE CASCADE,
- size TEXT NOT NULL, sku TEXT NOT NULL, quantity INTEGER NOT NULL DEFAULT 0 CHECK(quantity>=0),
- stock_verified INTEGER NOT NULL DEFAULT 1 CHECK(stock_verified IN (0,1)),
- reorder_at INTEGER NOT NULL DEFAULT 0, location TEXT, version INTEGER NOT NULL DEFAULT 1,
- sort_order INTEGER NOT NULL DEFAULT 0
+--> statement-breakpoint
+CREATE UNIQUE INDEX `staff_members_user_id_unique` ON `staff_members` (`user_id`);--> statement-breakpoint
+CREATE UNIQUE INDEX `staff_members_name_unique` ON `staff_members` (`name`);--> statement-breakpoint
+CREATE TABLE `studio_catalogue_backups` (
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	`reason` text NOT NULL,
+	`revision_before` integer NOT NULL,
+	`revision_after` integer NOT NULL,
+	`payload_key` text NOT NULL,
+	`summary` text NOT NULL,
+	`created_by` integer,
+	`restored_at` text,
+	`created_at` text,
+	`updated_at` text,
+	FOREIGN KEY (`created_by`) REFERENCES `users`(`id`) ON UPDATE no action ON DELETE set null,
+	CONSTRAINT "studio_catalogue_backups_summary_json" CHECK(json_valid("studio_catalogue_backups"."summary"))
 );
-CREATE INDEX catalogue_stock_product_index ON catalogue_stock(product_id);
-CREATE TABLE catalogue_collections (
- id TEXT PRIMARY KEY NOT NULL, payload TEXT NOT NULL CHECK(json_valid(payload)), sort_order INTEGER NOT NULL DEFAULT 0
+--> statement-breakpoint
+CREATE TABLE `studio_catalogues` (
+	`id` integer PRIMARY KEY NOT NULL,
+	`payload` text NOT NULL,
+	`revision` integer DEFAULT 1 NOT NULL,
+	`created_at` text,
+	`updated_at` text,
+	CONSTRAINT "studio_catalogues_payload_json" CHECK(json_valid("studio_catalogues"."payload"))
 );
-CREATE TABLE catalogue_revisions (
- id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, revision INTEGER NOT NULL,
- created_at TEXT NOT NULL, created_by INTEGER REFERENCES users(id) ON DELETE SET NULL, payload_key TEXT
+--> statement-breakpoint
+CREATE TABLE `studio_sales` (
+	`id` text PRIMARY KEY NOT NULL,
+	`order_id` integer NOT NULL,
+	`request_hash` text NOT NULL,
+	`payment_method` text NOT NULL,
+	`payment_reference` text,
+	`total_minor` integer NOT NULL,
+	`receipt` text NOT NULL,
+	`created_at` text,
+	`updated_at` text,
+	`recorded_by` integer,
+	FOREIGN KEY (`order_id`) REFERENCES `orders`(`id`) ON UPDATE no action ON DELETE no action,
+	FOREIGN KEY (`recorded_by`) REFERENCES `users`(`id`) ON UPDATE no action ON DELETE restrict,
+	CONSTRAINT "studio_sales_receipt_json" CHECK(json_valid("studio_sales"."receipt"))
 );
-CREATE UNIQUE INDEX catalogue_revisions_revision_unique ON catalogue_revisions(revision);
-CREATE TABLE rate_limit_counters (key TEXT PRIMARY KEY NOT NULL,hits INTEGER NOT NULL,expires_at TEXT NOT NULL);
-CREATE INDEX rate_limit_counters_expiry_index ON rate_limit_counters(expires_at);
+--> statement-breakpoint
+CREATE UNIQUE INDEX `studio_sales_payment_method_payment_reference_unique` ON `studio_sales` (`payment_method`,`payment_reference`);--> statement-breakpoint
+CREATE UNIQUE INDEX `studio_sales_order_id_unique` ON `studio_sales` (`order_id`);--> statement-breakpoint
+CREATE TABLE `users` (
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	`name` text NOT NULL,
+	`email` text NOT NULL,
+	`email_verified_at` text,
+	`password` text NOT NULL,
+	`remember_token` text,
+	`created_at` text,
+	`updated_at` text,
+	`staff_role` text,
+	`staff_active` integer DEFAULT false NOT NULL,
+	`staff_deactivated_at` text,
+	`production_seen_at` text,
+	`front_desk_seen_at` text,
+	`staff_location` text,
+	CONSTRAINT "users_staff_active_bool" CHECK("users"."staff_active" IN (0, 1))
+);
+--> statement-breakpoint
+CREATE UNIQUE INDEX `users_email_unique` ON `users` (`email`);
