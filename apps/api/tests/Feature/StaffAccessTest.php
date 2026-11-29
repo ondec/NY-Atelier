@@ -79,7 +79,7 @@ class StaffAccessTest extends TestCase
     }
 
     #[DataProvider('roles')]
-    public function test_permission_gates_match_the_staff_role_and_token_abilities(string $role): void
+    public function test_permission_gates_match_the_staff_role_and_token_abilities(string $role, string $home): void
     {
         $user = $this->signInStaff($role);
         foreach (array_unique(array_merge(...array_values(StaffAccess::PERMISSIONS))) as $permission) {
