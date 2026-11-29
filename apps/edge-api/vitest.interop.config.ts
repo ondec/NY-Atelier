@@ -9,5 +9,5 @@ export default defineConfig(async () => {
     stdio: ['ignore', 'pipe', 'ignore'],
   }).toString());
   const config = await workersConfig({ LARAVEL_SANCTUM_FIXTURE: fixture });
-  return { ...config, test: { ...config.test, include: ['test/sanctum-interop.test.ts'], exclude: [] } };
+  return { ...config, test: { ...config.test, include: ['test/*interop.test.ts'], exclude: [] } };
 });

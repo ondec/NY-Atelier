@@ -8,7 +8,7 @@ beforeEach(async () => {
     'studio_sales', 'order_attachments', 'order_events', 'order_items', 'orders', 'fitting_attachments', 'customer_measurements',
     'consultations', 'salary_payments', 'salary_events', 'salary_batches', 'passkeys', 'personal_access_tokens', 'customer_auth_events',
     'customer_sign_in_challenges', 'staff_activation_tokens', 'staff_members', 'studio_catalogue_backups', 'size_chart_publications',
-    'studio_catalogues', 'rate_limit_counters', 'delivery_zones', 'delivery_start_points', 'users', 'customers'];
+    'studio_catalogues', 'rate_limit_counters', 'notification_failures', 'delivery_zones', 'delivery_start_points', 'users', 'customers'];
   await env.DB.batch(tables.map(table => env.DB.prepare(`DELETE FROM ${table}`)));
   await env.DB.prepare('DELETE FROM sqlite_sequence').run();
 });

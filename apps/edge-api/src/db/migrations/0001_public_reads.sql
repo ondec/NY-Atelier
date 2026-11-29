@@ -1,0 +1,1 @@
+ALTER TABLE `catalogue_products` ADD `offer_price_minor` integer;

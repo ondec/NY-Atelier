@@ -1,0 +1,36 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/shop/catalogue",
+        "parameters": {},
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "revision": 0,
+            "currency": "<redacted>",
+            "products": [],
+            "collections": [
+                {
+                    "id": "<redacted>",
+                    "title": "<redacted>",
+                    "copy": null,
+                    "cover": null,
+                    "photos": [],
+                    "featuredOn": {
+                        "website": false,
+                        "rtw": true,
+                        "app": true
+                    },
+                    "heroVideo": null,
+                    "story": [],
+                    "productIds": []
+                }
+            ],
+            "heroes": [],
+            "promotions": []
+        }
+    }
+}

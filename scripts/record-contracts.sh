@@ -19,13 +19,22 @@ case "$module" in
 esac
 output="$repo/apps/edge-api/test/contracts/$module"
 mkdir -p "$output"
-export APP_ENV=testing DB_CONNECTION=sqlite DB_DATABASE=:memory: DB_URL=''
+recording=$(mktemp -d "$output/.recording.XXXXXX")
+trap 'rm -rf -- "$recording"' EXIT
+export APP_ENV=testing APP_DEBUG=false DB_CONNECTION=sqlite DB_DATABASE=:memory: DB_URL=''
 export CACHE_STORE=array SESSION_DRIVER=array QUEUE_CONNECTION=sync MAIL_MAILER=array LOG_CHANNEL=stderr
-export NY_RECORD_CONTRACTS=1 NY_CONTRACT_OUTPUT="$output"
+export NY_RECORD_CONTRACTS=1 NY_CONTRACT_OUTPUT="$recording"
 cd "$repo/apps/api"
 # Suppress PHPUnit diffs because request assertions can contain generated credentials.
 if ! vendor/bin/phpunit --bootstrap "$repo/scripts/contract-recorder/bootstrap.php" --filter "$filter" > /dev/null 2>&1; then
   echo 'Contract tests failed; raw PHPUnit output was suppressed to protect credentials. Run the tests normally for diagnosis.' >&2
   exit 1
 fi
+# Replace the previous successful recording only after the tests pass; remove stale hashes.
+if ! compgen -G "$recording/*.json" > /dev/null; then
+  echo 'No contracts recorded; the previous recording was preserved.' >&2
+  exit 1
+fi
+find "$output" -maxdepth 1 -type f -name '*.json' -delete
+mv "$recording"/*.json "$output/"
 printf 'Scrubbed %s contracts saved.\n' "$module"

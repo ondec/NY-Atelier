@@ -3,6 +3,7 @@
 require __DIR__.'/scrub.php';
 
 use function NyAtelier\Contracts\scrub;
+use function NyAtelier\Contracts\assertProductionBody;
 
 $input = (object) ['token' => bin2hex(random_bytes(32)), 'customer' => (object) ['email' => 'private@example.test', 'measurements' => [95.7, 80]], 'ok' => true, 'nothing' => null, 'empty' => new stdClass];
 $output = scrub($input);
@@ -14,4 +15,31 @@ $dynamic = scrub((object) ['private@example.test' => 'anything']);
 if (array_keys(get_object_vars($dynamic)) !== ['<redacted-key>']) {
     throw new RuntimeException('Sensitive dynamic key was not removed.');
 }
-echo "Contract scrubber: 2 checks passed.\n";
+$checks = 2;
+foreach (['exception', 'file', 'line', 'trace'] as $key) {
+    foreach ([(object) [$key => 'private'], (object) ['nested' => [(object) [$key => 'private']]]] as $body) {
+        $rejected = false;
+        try {
+            assertProductionBody($body);
+        } catch (LogicException) {
+            $rejected = true;
+        }
+        if (! $rejected) {
+            throw new RuntimeException('A debug response was accepted by the recorder.');
+        }
+        $checks++;
+    }
+}
+assertProductionBody((object) ['message' => 'Conflict', 'errors' => (object) ['name' => ['Required']]]);
+$checks++;
+foreach (glob(dirname(__DIR__, 2).'/apps/edge-api/test/contracts/*/*.json') as $file) {
+    $contract = json_decode(file_get_contents($file), false, 512, JSON_THROW_ON_ERROR);
+    assertProductionBody($contract->request->body);
+    assertProductionBody($contract->response->body);
+}
+$checks++;
+foreach (json_decode(file_get_contents(dirname(__DIR__, 2).'/apps/edge-api/test/fixtures/public-contract-shapes.json'), false, 512, JSON_THROW_ON_ERROR) as $shape) {
+    assertProductionBody($shape->body);
+}
+$checks++;
+echo "Contract scrubber: $checks checks passed.\n";

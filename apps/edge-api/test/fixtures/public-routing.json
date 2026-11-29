@@ -1,0 +1,56 @@
+[
+    {
+        "method": "POST",
+        "path": "/api/shop/catalogue",
+        "status": 405,
+        "body": {
+            "message": "The POST method is not supported for route api/shop/catalogue. Supported methods: GET, HEAD."
+        },
+        "allow": "GET, HEAD"
+    },
+    {
+        "method": "PUT",
+        "path": "/api/size-charts",
+        "status": 405,
+        "body": {
+            "message": "The PUT method is not supported for route api/size-charts. Supported methods: GET, HEAD."
+        },
+        "allow": "GET, HEAD"
+    },
+    {
+        "method": "GET",
+        "path": "/api/consultations",
+        "status": 405,
+        "body": {
+            "message": "The GET method is not supported for route api/consultations. Supported methods: POST."
+        },
+        "allow": "POST"
+    },
+    {
+        "method": "GET",
+        "path": "/api/consultations/12345678-1234-1234-1234-123456789abc/view",
+        "status": 405,
+        "body": {
+            "message": "The GET method is not supported for route api/consultations/12345678-1234-1234-1234-123456789abc/view. Supported methods: POST."
+        },
+        "allow": "POST"
+    },
+    {
+        "method": "PUT",
+        "path": "/api/consultations/12345678-1234-1234-1234-123456789abc/reply",
+        "status": 405,
+        "body": {
+            "message": "The PUT method is not supported for route api/consultations/12345678-1234-1234-1234-123456789abc/reply. Supported methods: POST."
+        },
+        "allow": "POST"
+    },
+    {
+        "method": "GET",
+        "path": "/api/consultations/not-a-uuid/view",
+        "status": 404,
+        "body": {
+            "message": "The route api/consultations/not-a-uuid/view could not be found."
+        },
+        "allow": null
+    }
+]

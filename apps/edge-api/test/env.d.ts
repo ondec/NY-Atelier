@@ -10,6 +10,7 @@ declare global {
     interface Env extends WorkerEnv {
       TEST_MIGRATIONS: D1Migration[];
       LARAVEL_SANCTUM_FIXTURE: {
+        appointment: { id: string; key: string; token: string };
         bearer: string;
         user: { id: number; staff_role: string; staff_active: boolean };
         token: { id: number; tokenable_type: string; tokenable_id: number; token: string; abilities: string[]; expires_at: string };

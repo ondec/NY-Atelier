@@ -1,0 +1,19 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/demo/staff/team/invitations",
+        "parameters": {},
+        "query": {},
+        "body": {
+            "name": "<redacted>",
+            "email": "<redacted>",
+            "role": "<redacted>"
+        }
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "<redacted>"
+        }
+    }
+}

@@ -1,0 +1,1027 @@
+{
+    "base": {
+        "input": {
+            "inventory": {
+                "products": [
+                    {
+                        "id": "piece-1",
+                        "name": "A tailored piece",
+                        "description": "Made in Accra",
+                        "type": "Suits",
+                        "price": 1200,
+                        "photo": "https://example.com/piece.jpg",
+                        "wordpressId": 45,
+                        "sourceUrl": "https://example.com/private"
+                    }
+                ],
+                "variants": [
+                    {
+                        "id": "variant-1",
+                        "productId": "piece-1",
+                        "colour": "Ivory",
+                        "fabric": "",
+                        "size": "M",
+                        "sku": "PRIVATE-1",
+                        "quantity": 9,
+                        "stockVerified": false,
+                        "reorderAt": 3
+                    },
+                    {
+                        "id": "variant-2",
+                        "productId": "piece-1",
+                        "colour": "Ivory",
+                        "fabric": "",
+                        "size": "L",
+                        "sku": "PRIVATE-2",
+                        "quantity": 2,
+                        "stockVerified": true,
+                        "reorderAt": 3
+                    }
+                ],
+                "visuals": {
+                    "[\"piece-1\",\"ivory\",\"\"]": {
+                        "photo": "https://example.com/ivory.jpg"
+                    }
+                },
+                "movements": []
+            },
+            "collections": [
+                {
+                    "id": "collection-1",
+                    "title": "A collection",
+                    "description": "The edit",
+                    "photos": [
+                        "https://example.com/cover.jpg"
+                    ],
+                    "productIds": [
+                        "piece-1"
+                    ]
+                }
+            ]
+        },
+        "expected": {
+            "revision": 12,
+            "currency": "GHS",
+            "products": [
+                {
+                    "id": "piece-1",
+                    "name": "A tailored piece",
+                    "description": "Made in Accra",
+                    "type": "Suits",
+                    "section": null,
+                    "priceMinor": 120000,
+                    "offerPriceMinor": null,
+                    "isNew": false,
+                    "sizing": [],
+                    "photos": [
+                        {
+                            "src": "https://example.com/piece.jpg",
+                            "alt": ""
+                        }
+                    ],
+                    "colours": [
+                        {
+                            "id": "7ebf076a9e10578a",
+                            "name": "Ivory",
+                            "fabric": null,
+                            "swatch": null,
+                            "group": null,
+                            "photos": [
+                                {
+                                    "src": "https://example.com/ivory.jpg",
+                                    "alt": ""
+                                }
+                            ],
+                            "sizes": [
+                                {
+                                    "label": "M",
+                                    "availability": "sold_out"
+                                },
+                                {
+                                    "label": "L",
+                                    "availability": "low"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "collections": [
+                {
+                    "id": "collection-1",
+                    "title": "A collection",
+                    "copy": "The edit",
+                    "cover": {
+                        "src": "https://example.com/cover.jpg",
+                        "alt": ""
+                    },
+                    "photos": [
+                        {
+                            "src": "https://example.com/cover.jpg",
+                            "alt": ""
+                        }
+                    ],
+                    "featuredOn": {
+                        "website": false,
+                        "rtw": false,
+                        "app": false
+                    },
+                    "heroVideo": null,
+                    "story": [],
+                    "productIds": [
+                        "piece-1"
+                    ]
+                }
+            ],
+            "heroes": [],
+            "promotions": []
+        }
+    },
+    "photos": {
+        "input": {
+            "inventory": {
+                "products": [
+                    {
+                        "id": "piece-2",
+                        "name": "Uploaded piece",
+                        "price": 900,
+                        "gallery": [
+                            "/collections/front.jpg",
+                            "//elsewhere.test/x.jpg"
+                        ],
+                        "photo": "https://example.com/back.jpg"
+                    }
+                ],
+                "variants": []
+            },
+            "collections": []
+        },
+        "expected": {
+            "revision": 12,
+            "currency": "GHS",
+            "products": [
+                {
+                    "id": "piece-2",
+                    "name": "Uploaded piece",
+                    "description": null,
+                    "type": "Other",
+                    "section": null,
+                    "priceMinor": 90000,
+                    "offerPriceMinor": null,
+                    "isNew": false,
+                    "sizing": [],
+                    "photos": [
+                        {
+                            "src": "https://studio.example.test/collections/front.jpg",
+                            "alt": ""
+                        },
+                        {
+                            "src": "https://example.com/back.jpg",
+                            "alt": ""
+                        }
+                    ],
+                    "colours": []
+                }
+            ],
+            "collections": [],
+            "heroes": [],
+            "promotions": []
+        }
+    },
+    "featured": {
+        "input": {
+            "inventory": {
+                "products": [
+                    {
+                        "id": "piece-1",
+                        "name": "Piece",
+                        "price": 900
+                    }
+                ],
+                "variants": []
+            },
+            "collections": [
+                {
+                    "id": "second",
+                    "title": "Second",
+                    "order": 2,
+                    "featuredOn": {
+                        "website": true,
+                        "rtw": true,
+                        "app": false
+                    },
+                    "photos": [
+                        "https://example.com/2a.jpg",
+                        "https://example.com/2b.jpg"
+                    ],
+                    "productIds": [
+                        "piece-1"
+                    ]
+                },
+                {
+                    "id": "first",
+                    "title": "First",
+                    "order": 1,
+                    "featuredOn": {
+                        "rtw": true,
+                        "app": true
+                    },
+                    "photos": [
+                        "https://example.com/1.jpg"
+                    ],
+                    "productIds": [
+                        "piece-1"
+                    ]
+                },
+                {
+                    "id": "third",
+                    "title": "Third",
+                    "order": 3,
+                    "photos": [],
+                    "productIds": []
+                }
+            ]
+        },
+        "expected": {
+            "revision": 12,
+            "currency": "GHS",
+            "products": [
+                {
+                    "id": "piece-1",
+                    "name": "Piece",
+                    "description": null,
+                    "type": "Other",
+                    "section": null,
+                    "priceMinor": 90000,
+                    "offerPriceMinor": null,
+                    "isNew": false,
+                    "sizing": [],
+                    "photos": [],
+                    "colours": []
+                }
+            ],
+            "collections": [
+                {
+                    "id": "first",
+                    "title": "First",
+                    "copy": null,
+                    "cover": {
+                        "src": "https://example.com/1.jpg",
+                        "alt": ""
+                    },
+                    "photos": [
+                        {
+                            "src": "https://example.com/1.jpg",
+                            "alt": ""
+                        }
+                    ],
+                    "featuredOn": {
+                        "website": false,
+                        "rtw": true,
+                        "app": true
+                    },
+                    "heroVideo": null,
+                    "story": [],
+                    "productIds": [
+                        "piece-1"
+                    ]
+                },
+                {
+                    "id": "second",
+                    "title": "Second",
+                    "copy": null,
+                    "cover": {
+                        "src": "https://example.com/2a.jpg",
+                        "alt": ""
+                    },
+                    "photos": [
+                        {
+                            "src": "https://example.com/2a.jpg",
+                            "alt": ""
+                        },
+                        {
+                            "src": "https://example.com/2b.jpg",
+                            "alt": ""
+                        }
+                    ],
+                    "featuredOn": {
+                        "website": true,
+                        "rtw": false,
+                        "app": false
+                    },
+                    "heroVideo": null,
+                    "story": [],
+                    "productIds": [
+                        "piece-1"
+                    ]
+                },
+                {
+                    "id": "third",
+                    "title": "Third",
+                    "copy": null,
+                    "cover": null,
+                    "photos": [],
+                    "featuredOn": {
+                        "website": false,
+                        "rtw": false,
+                        "app": false
+                    },
+                    "heroVideo": null,
+                    "story": [],
+                    "productIds": []
+                }
+            ],
+            "heroes": [],
+            "promotions": []
+        }
+    },
+    "story": {
+        "input": {
+            "inventory": {
+                "products": [],
+                "variants": []
+            },
+            "collections": [
+                {
+                    "id": "video",
+                    "title": "Video",
+                    "order": 1,
+                    "photos": [
+                        "https://example.com/1.jpg"
+                    ],
+                    "productIds": [],
+                    "heroMode": "video",
+                    "heroVideo": "https://cdn.example.com/launch.mp4",
+                    "story": [
+                        {
+                            "title": "Cut by hand",
+                            "text": "Why it is unique.",
+                            "photos": [
+                                "https://example.com/close-1.jpg",
+                                "javascript:alert(1)",
+                                "/uploads/close-2.jpg"
+                            ]
+                        },
+                        {
+                            "title": "",
+                            "text": "",
+                            "photos": []
+                        },
+                        {
+                            "title": "  ",
+                            "text": "The cloth.",
+                            "photos": []
+                        }
+                    ]
+                },
+                {
+                    "id": "photos",
+                    "title": "Photos",
+                    "order": 2,
+                    "photos": [],
+                    "productIds": [],
+                    "heroMode": "photos",
+                    "heroVideo": "https://cdn.example.com/kept-for-later.mp4",
+                    "story": {
+                        "title": "Old single chapter",
+                        "text": "",
+                        "photos": []
+                    }
+                },
+                {
+                    "id": "unsafe",
+                    "title": "Unsafe",
+                    "order": 3,
+                    "photos": [],
+                    "productIds": [],
+                    "heroMode": "video",
+                    "heroVideo": "http://example.com/clip.mp4",
+                    "story": {
+                        "text": "  ",
+                        "photos": []
+                    }
+                },
+                {
+                    "id": "page",
+                    "title": "Page",
+                    "order": 4,
+                    "photos": [],
+                    "productIds": [],
+                    "heroMode": "video",
+                    "heroVideo": "https://example.com/watch?v=1"
+                }
+            ]
+        },
+        "expected": {
+            "revision": 12,
+            "currency": "GHS",
+            "products": [],
+            "collections": [
+                {
+                    "id": "video",
+                    "title": "Video",
+                    "copy": null,
+                    "cover": {
+                        "src": "https://example.com/1.jpg",
+                        "alt": ""
+                    },
+                    "photos": [
+                        {
+                            "src": "https://example.com/1.jpg",
+                            "alt": ""
+                        }
+                    ],
+                    "featuredOn": {
+                        "website": false,
+                        "rtw": false,
+                        "app": false
+                    },
+                    "heroVideo": "https://cdn.example.com/launch.mp4",
+                    "story": [
+                        {
+                            "title": "Cut by hand",
+                            "text": "Why it is unique.",
+                            "photos": [
+                                {
+                                    "src": "https://example.com/close-1.jpg",
+                                    "alt": ""
+                                },
+                                {
+                                    "src": "https://studio.example.test/uploads/close-2.jpg",
+                                    "alt": ""
+                                }
+                            ]
+                        },
+                        {
+                            "title": null,
+                            "text": "The cloth.",
+                            "photos": []
+                        }
+                    ],
+                    "productIds": []
+                },
+                {
+                    "id": "photos",
+                    "title": "Photos",
+                    "copy": null,
+                    "cover": null,
+                    "photos": [],
+                    "featuredOn": {
+                        "website": false,
+                        "rtw": false,
+                        "app": false
+                    },
+                    "heroVideo": null,
+                    "story": [],
+                    "productIds": []
+                },
+                {
+                    "id": "unsafe",
+                    "title": "Unsafe",
+                    "copy": null,
+                    "cover": null,
+                    "photos": [],
+                    "featuredOn": {
+                        "website": false,
+                        "rtw": false,
+                        "app": false
+                    },
+                    "heroVideo": null,
+                    "story": [],
+                    "productIds": []
+                },
+                {
+                    "id": "page",
+                    "title": "Page",
+                    "copy": null,
+                    "cover": null,
+                    "photos": [],
+                    "featuredOn": {
+                        "website": false,
+                        "rtw": false,
+                        "app": false
+                    },
+                    "heroVideo": null,
+                    "story": [],
+                    "productIds": []
+                }
+            ],
+            "heroes": [],
+            "promotions": []
+        }
+    },
+    "heroes": {
+        "input": {
+            "inventory": {
+                "products": [],
+                "variants": []
+            },
+            "collections": [],
+            "heroes": {
+                "website": {
+                    "use": "custom",
+                    "style": "photos",
+                    "media": [
+                        "/uploads/heroes/a.jpg",
+                        "javascript:alert(1)",
+                        "https://example.com/b.jpg"
+                    ],
+                    "eyebrow": "NEW",
+                    "title": " Meet the edit ",
+                    "text": "",
+                    "buttonLabel": "SHOP",
+                    "buttonTo": "collection:plum-piping"
+                },
+                "rtw": {
+                    "use": "default",
+                    "style": "photos",
+                    "media": [
+                        "https://example.com/c.jpg"
+                    ]
+                },
+                "services": {
+                    "use": "custom",
+                    "style": "video",
+                    "media": [
+                        "site:/videos/our-story/01.mp4",
+                        "site:/../secret.mp4",
+                        "/uploads/heroes/film.mp4",
+                        "https://example.com/page"
+                    ],
+                    "title": "Services",
+                    "buttonLabel": "GO",
+                    "buttonTo": "https://evil.example"
+                }
+            },
+            "heroDrafts": {
+                "rtw": {
+                    "use": "custom",
+                    "style": "photos",
+                    "media": [
+                        "https://example.com/draft.jpg"
+                    ],
+                    "title": "Not yet"
+                }
+            }
+        },
+        "expected": {
+            "revision": 12,
+            "currency": "GHS",
+            "products": [],
+            "collections": [],
+            "heroes": {
+                "website": {
+                    "style": "photos",
+                    "media": [
+                        "https://studio.example.test/uploads/heroes/a.jpg",
+                        "https://example.com/b.jpg"
+                    ],
+                    "eyebrow": "NEW",
+                    "title": "Meet the edit",
+                    "text": null,
+                    "button": {
+                        "label": "SHOP",
+                        "to": "collection:plum-piping"
+                    }
+                },
+                "services": {
+                    "style": "video",
+                    "media": [
+                        "site:/videos/our-story/01.mp4",
+                        "https://studio.example.test/uploads/heroes/film.mp4"
+                    ],
+                    "eyebrow": null,
+                    "title": "Services",
+                    "text": null,
+                    "button": null
+                }
+            },
+            "promotions": []
+        }
+    },
+    "arrivals": {
+        "input": {
+            "inventory": {
+                "products": [
+                    {
+                        "id": "today",
+                        "name": "today",
+                        "price": 100,
+                        "type": "Shirts",
+                        "isNew": true,
+                        "newUntil": "2026-12-10"
+                    },
+                    {
+                        "id": "ended",
+                        "name": "ended",
+                        "price": 100,
+                        "type": "Shirts",
+                        "isNew": true,
+                        "newUntil": "2026-12-09"
+                    },
+                    {
+                        "id": "no-date",
+                        "name": "no-date",
+                        "price": 100,
+                        "type": "Shirts",
+                        "isNew": true
+                    },
+                    {
+                        "id": "not-new",
+                        "name": "not-new",
+                        "price": 100,
+                        "type": "Shirts",
+                        "newUntil": "2027-01-01"
+                    }
+                ],
+                "variants": []
+            },
+            "collections": []
+        },
+        "expected": {
+            "revision": 12,
+            "currency": "GHS",
+            "products": [
+                {
+                    "id": "today",
+                    "name": "today",
+                    "description": null,
+                    "type": "Shirts",
+                    "section": null,
+                    "priceMinor": 10000,
+                    "offerPriceMinor": null,
+                    "isNew": true,
+                    "sizing": [],
+                    "photos": [],
+                    "colours": []
+                },
+                {
+                    "id": "ended",
+                    "name": "ended",
+                    "description": null,
+                    "type": "Shirts",
+                    "section": null,
+                    "priceMinor": 10000,
+                    "offerPriceMinor": null,
+                    "isNew": false,
+                    "sizing": [],
+                    "photos": [],
+                    "colours": []
+                },
+                {
+                    "id": "no-date",
+                    "name": "no-date",
+                    "description": null,
+                    "type": "Shirts",
+                    "section": null,
+                    "priceMinor": 10000,
+                    "offerPriceMinor": null,
+                    "isNew": true,
+                    "sizing": [],
+                    "photos": [],
+                    "colours": []
+                },
+                {
+                    "id": "not-new",
+                    "name": "not-new",
+                    "description": null,
+                    "type": "Shirts",
+                    "section": null,
+                    "priceMinor": 10000,
+                    "offerPriceMinor": null,
+                    "isNew": false,
+                    "sizing": [],
+                    "photos": [],
+                    "colours": []
+                }
+            ],
+            "collections": [],
+            "heroes": [],
+            "promotions": []
+        }
+    },
+    "legacy": {
+        "input": {
+            "inventory": {
+                "products": [],
+                "variants": []
+            },
+            "collections": [
+                {
+                    "id": "legacy",
+                    "title": "Legacy",
+                    "order": 1,
+                    "featured": true,
+                    "photos": [],
+                    "productIds": []
+                }
+            ]
+        },
+        "expected": {
+            "revision": 12,
+            "currency": "GHS",
+            "products": [],
+            "collections": [
+                {
+                    "id": "legacy",
+                    "title": "Legacy",
+                    "copy": null,
+                    "cover": null,
+                    "photos": [],
+                    "featuredOn": {
+                        "website": false,
+                        "rtw": true,
+                        "app": true
+                    },
+                    "heroVideo": null,
+                    "story": [],
+                    "productIds": []
+                }
+            ],
+            "heroes": [],
+            "promotions": []
+        }
+    },
+    "edge": {
+        "input": {
+            "inventory": {
+                "products": [
+                    {
+                        "id": "é-1",
+                        "name": "Élan",
+                        "price": 0.01,
+                        "offerPrice": 0.005,
+                        "section": "women",
+                        "sizing": [
+                            "trousers",
+                            "invalid",
+                            "shirt",
+                            "shirt"
+                        ],
+                        "isNew": true,
+                        "newUntil": "invalid",
+                        "gallery": [
+                            "/front.jpg",
+                            "/front.jpg",
+                            "http://unsafe",
+                            "https://safe/photo.webp"
+                        ]
+                    },
+                    {
+                        "id": "two",
+                        "name": "Two",
+                        "price": 25,
+                        "offerPrice": 20
+                    },
+                    {
+                        "id": "bad-meta",
+                        "name": "Bad metadata",
+                        "price": 200,
+                        "section": [
+                            "men"
+                        ]
+                    }
+                ],
+                "variants": [
+                    {
+                        "id": "v1",
+                        "productId": "é-1",
+                        "colour": " BLEU ",
+                        "fabric": " LIN ",
+                        "size": "M",
+                        "quantity": 1
+                    },
+                    {
+                        "id": "v2",
+                        "productId": "é-1",
+                        "colour": "bleu",
+                        "fabric": "lin",
+                        "size": "M",
+                        "quantity": 2
+                    },
+                    {
+                        "id": "v3",
+                        "productId": "é-1",
+                        "colour": "0",
+                        "fabric": "",
+                        "size": "S",
+                        "quantity": -1
+                    },
+                    {
+                        "id": "v4",
+                        "productId": "missing",
+                        "size": "M",
+                        "quantity": 8
+                    },
+                    {
+                        "id": "bad-meta-variant",
+                        "productId": "bad-meta",
+                        "colour": "Blue",
+                        "size": "S",
+                        "quantity": 3
+                    }
+                ],
+                "visuals": {
+                    "[\"é-1\",\"bleu\",\"lin\"]": {
+                        "swatch": "#0000FF",
+                        "group": "blue",
+                        "gallery": [
+                            "/a.jpg"
+                        ]
+                    },
+                    "[\"bad-meta\",\"blue\",\"\"]": {
+                        "group": [
+                            "blue"
+                        ]
+                    }
+                }
+            },
+            "collections": [
+                {
+                    "id": "no-order",
+                    "title": "No order",
+                    "featured": true,
+                    "productIds": [
+                        "two",
+                        "missing"
+                    ]
+                },
+                {
+                    "id": "early",
+                    "title": "Early",
+                    "order": 0,
+                    "featuredOn": {
+                        "app": true
+                    },
+                    "heroMode": "video",
+                    "heroVideo": "/videos/launch.MP4?not-allowed"
+                },
+                {
+                    "id": "no-path",
+                    "title": "No path",
+                    "heroMode": "video",
+                    "heroVideo": "https://cdn.example.mp4",
+                    "productIds": []
+                }
+            ]
+        },
+        "expected": {
+            "revision": 12,
+            "currency": "GHS",
+            "products": [
+                {
+                    "id": "é-1",
+                    "name": "Élan",
+                    "description": null,
+                    "type": "Other",
+                    "section": "women",
+                    "priceMinor": 1,
+                    "offerPriceMinor": null,
+                    "isNew": true,
+                    "sizing": [
+                        "trousers",
+                        "shirt",
+                        "shirt"
+                    ],
+                    "photos": [
+                        {
+                            "src": "https://studio.example.test/front.jpg",
+                            "alt": ""
+                        },
+                        {
+                            "src": "https://safe/photo.webp",
+                            "alt": ""
+                        }
+                    ],
+                    "colours": [
+                        {
+                            "id": "84b5fbf786114e5c",
+                            "name": "BLEU · LIN",
+                            "fabric": "LIN",
+                            "swatch": "#0000FF",
+                            "group": "blue",
+                            "photos": [
+                                {
+                                    "src": "https://studio.example.test/a.jpg",
+                                    "alt": ""
+                                }
+                            ],
+                            "sizes": [
+                                {
+                                    "label": "M",
+                                    "availability": "in_stock"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "1177f520ffbbaffb",
+                            "name": "Edition",
+                            "fabric": null,
+                            "swatch": null,
+                            "group": null,
+                            "photos": [],
+                            "sizes": [
+                                {
+                                    "label": "S",
+                                    "availability": "sold_out"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "two",
+                    "name": "Two",
+                    "description": null,
+                    "type": "Other",
+                    "section": null,
+                    "priceMinor": 2500,
+                    "offerPriceMinor": 2000,
+                    "isNew": false,
+                    "sizing": [],
+                    "photos": [],
+                    "colours": []
+                },
+                {
+                    "id": "bad-meta",
+                    "name": "Bad metadata",
+                    "description": null,
+                    "type": "Other",
+                    "section": null,
+                    "priceMinor": 20000,
+                    "offerPriceMinor": null,
+                    "isNew": false,
+                    "sizing": [],
+                    "photos": [],
+                    "colours": [
+                        {
+                            "id": "b2f6b7d45915da23",
+                            "name": "Blue",
+                            "fabric": null,
+                            "swatch": null,
+                            "group": null,
+                            "photos": [],
+                            "sizes": [
+                                {
+                                    "label": "S",
+                                    "availability": "in_stock"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "collections": [
+                {
+                    "id": "early",
+                    "title": "Early",
+                    "copy": null,
+                    "cover": null,
+                    "photos": [],
+                    "featuredOn": {
+                        "website": false,
+                        "rtw": false,
+                        "app": true
+                    },
+                    "heroVideo": null,
+                    "story": [],
+                    "productIds": []
+                },
+                {
+                    "id": "no-order",
+                    "title": "No order",
+                    "copy": null,
+                    "cover": null,
+                    "photos": [],
+                    "featuredOn": {
+                        "website": false,
+                        "rtw": true,
+                        "app": false
+                    },
+                    "heroVideo": null,
+                    "story": [],
+                    "productIds": [
+                        "two"
+                    ]
+                },
+                {
+                    "id": "no-path",
+                    "title": "No path",
+                    "copy": null,
+                    "cover": null,
+                    "photos": [],
+                    "featuredOn": {
+                        "website": false,
+                        "rtw": false,
+                        "app": false
+                    },
+                    "heroVideo": null,
+                    "story": [],
+                    "productIds": []
+                }
+            ],
+            "heroes": [],
+            "promotions": []
+        }
+    }
+}

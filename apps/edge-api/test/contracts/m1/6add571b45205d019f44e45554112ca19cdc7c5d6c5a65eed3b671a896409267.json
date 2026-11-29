@@ -1,0 +1,19 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/consultations/{id}/view",
+        "parameters": {
+            "id": "<redacted>"
+        },
+        "query": {},
+        "body": {
+            "token": "<redacted>"
+        }
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "<redacted>"
+        }
+    }
+}
