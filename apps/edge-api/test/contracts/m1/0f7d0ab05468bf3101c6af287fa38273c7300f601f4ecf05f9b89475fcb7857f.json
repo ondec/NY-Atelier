@@ -1,0 +1,46 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/shop/catalogue",
+        "parameters": {},
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "revision": 0,
+            "currency": "<redacted>",
+            "products": [],
+            "collections": [],
+            "heroes": {
+                "website": {
+                    "style": "<redacted>",
+                    "media": [
+                        "<redacted>",
+                        "<redacted>"
+                    ],
+                    "eyebrow": "<redacted>",
+                    "title": "<redacted>",
+                    "text": null,
+                    "button": {
+                        "label": "<redacted>",
+                        "to": "<redacted>"
+                    }
+                },
+                "services": {
+                    "style": "<redacted>",
+                    "media": [
+                        "<redacted>",
+                        "<redacted>"
+                    ],
+                    "eyebrow": null,
+                    "title": "<redacted>",
+                    "text": null,
+                    "button": null
+                }
+            },
+            "promotions": []
+        }
+    }
+}

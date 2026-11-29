@@ -1,6 +1,6 @@
 # NY Atelier: Cloudflare rebuild plan
 
-Status: **M0 in review; later modules not started** (29 November 2026). Owner: Benjamin. Builders: Claude and Codex, working from this file, `docs/AI_HANDOFF.md` and `docs/WORK_LOG.md`.
+Status: **M0 merged; M1 local implementation ready for checks** (29 November 2026). Owner: Benjamin. Builders: Claude and Codex, working from this file, `docs/AI_HANDOFF.md` and `docs/WORK_LOG.md`.
 
 The goal is to move the whole system from Render (Laravel + Next.js + Postgres) to Cloudflare. The back end is rewritten in **TypeScript** as a **separate API Worker**, the data moves to **Cloudflare D1** (SQLite), files to **R2**, and the staff workspace, website and shop run on Workers too. Laravel and Postgres stay live, untouched, until the cut-over, and then stay available as a rollback for at least four weeks.
 
@@ -197,6 +197,11 @@ Each module lists the Laravel sources to port and its tests. Estimates assume on
 - Create the long-running branch `rebuild/main` from `main`.
 - **Done when:** CI is green; a request with a real Sanctum token copied from staging is accepted.
 
+**M1 Public, implementation contract (29 November 2026):**
+- Public catalogue and size-chart reads use the normalized catalogue tables; `studio_catalogues.payload` holds singleton metadata (heroes), never a fallback monolithic inventory. Products use integer `price_minor` and nullable `offer_price_minor` (M1 migration `0001_public_reads`), other product metadata in `payload`; colour visuals are in `catalogue_colours.payload`; stock and collection ordering use the existing `sort_order`. M8/M13 must write/import this shape.
+- Appointment reply HMAC uses the **literal** existing Laravel `APP_KEY` setting, including any `base64:` prefix. It is a secret and must be reused via environment settings at cut-over, never copied into code/logs. Non-secret URL settings are `NY_STAFF_PORTAL_URL` and `NY_CUSTOMER_WEBSITE_URL`; local defaults match Laravel. Queued appointment mail uses the existing `MICROSOFT_GRAPH_*` settings, snapshots HTML/plain-text content at enqueue time and retries through the notify queue. Provider calls are mocked in tests; no real messages are sent during building.
+- M1 ports public portions of the listed PHPUnit files. Staff chart writes remain M8; staff appointment transitions remain M9 and are seeded as test preconditions. The demo-customer reply guard scenario is explicitly a todo until its real route is ported in M9; an absent-route 404 is not counted as coverage. Core tests remain PHP-free; PHP-produced HMAC interoperability runs in the separate interop suite.
+
 **M2 Customer accounts, special care:**
 - Sign-in codes, magic links and lockouts use `RateLimiter` and cache today. In the Worker, store challenges in D1 (`customer_sign_in_challenges` already exists) and use the rate-limit binding for attempt limits.
 - Old bcrypt password hashes are checked with `bcryptjs`, then re-saved as PBKDF2 on successful sign-in. Never log passwords or codes.
@@ -284,8 +289,8 @@ Each module lists the Laravel sources to port and its tests. Estimates assume on
 
 | # | Module | Status | Builder | Branch / PR | Ported tests | Notes |
 |---|---|---|---|---|---|---|
-| M0 | Foundation | 🟦 in review | Codex | `rebuild/m0-foundation` · [PR #1](https://github.com/ondec/NY-Atelier/pull/1) | 0 ported; 93 new (Claude verified) | GitHub 10/10 checks passing on `3a4e294`; awaiting Claude review and Benjamin merge approval. Postgres comparison and staging-token gate remain noted in WORK_LOG. |
-| M1 | Public | ⬜ | | | | |
+| M0 | Foundation | ✅ merged | Codex | [PR #1](https://github.com/ondec/NY-Atelier/pull/1) → `rebuild/main` (50cbde5) | 0 ported; 93 new | Reviewed by Claude; 10/10 checks green. Carried to the cut-over gate (§8): Postgres schema-dump comparison and real staging-token check. |
+| M1 | Public | 🟨 awaiting checks | Codex | `rebuild/m1-public` | 16 scope-adapted; 60 new; 1 M9 todo | Local implementation ready for Claude’s unrestricted tests/push/PR. Typecheck, lint, Drizzle and supplemental checks pass; no CI result yet. |
 | M2 | Customer accounts | ⬜ | | | | |
 | M3 | Staff accounts & team | ⬜ | | | | |
 | M4 | Customers & fittings | ⬜ | | | | |

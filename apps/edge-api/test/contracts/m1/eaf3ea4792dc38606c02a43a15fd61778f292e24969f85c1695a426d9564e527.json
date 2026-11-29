@@ -1,0 +1,89 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/shop/catalogue",
+        "parameters": {},
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "revision": 0,
+            "currency": "<redacted>",
+            "products": [
+                {
+                    "id": "<redacted>",
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "type": "<redacted>",
+                    "section": null,
+                    "priceMinor": 0,
+                    "offerPriceMinor": null,
+                    "isNew": false,
+                    "sizing": [],
+                    "photos": [
+                        {
+                            "src": "<redacted>",
+                            "alt": "<redacted>"
+                        }
+                    ],
+                    "colours": [
+                        {
+                            "id": "<redacted>",
+                            "name": "<redacted>",
+                            "fabric": null,
+                            "swatch": null,
+                            "group": null,
+                            "photos": [
+                                {
+                                    "src": "<redacted>",
+                                    "alt": "<redacted>"
+                                }
+                            ],
+                            "sizes": [
+                                {
+                                    "label": "<redacted>",
+                                    "availability": "<redacted>"
+                                },
+                                {
+                                    "label": "<redacted>",
+                                    "availability": "<redacted>"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "collections": [
+                {
+                    "id": "<redacted>",
+                    "title": "<redacted>",
+                    "copy": "<redacted>",
+                    "cover": {
+                        "src": "<redacted>",
+                        "alt": "<redacted>"
+                    },
+                    "photos": [
+                        {
+                            "src": "<redacted>",
+                            "alt": "<redacted>"
+                        }
+                    ],
+                    "featuredOn": {
+                        "website": false,
+                        "rtw": false,
+                        "app": false
+                    },
+                    "heroVideo": null,
+                    "story": [],
+                    "productIds": [
+                        "<redacted>"
+                    ]
+                }
+            ],
+            "heroes": [],
+            "promotions": []
+        }
+    }
+}

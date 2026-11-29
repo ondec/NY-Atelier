@@ -1,3 +1,4 @@
+import type { MailMessage } from './mail/types';
 import type { StaffRole } from '../../../packages/shared/permissions';
 
 export type Principal = {
@@ -9,8 +10,15 @@ export type Principal = {
   active: boolean;
 };
 
-export type NotifyMessage = { type: string; id: string };
+export type NotifyMessage = { type: string; id: string; mail?: MailMessage };
 export interface Env {
+  APP_KEY?: string;
+  NY_STAFF_PORTAL_URL?: string;
+  NY_CUSTOMER_WEBSITE_URL?: string;
+  MICROSOFT_GRAPH_TENANT_ID?: string;
+  MICROSOFT_GRAPH_CLIENT_ID?: string;
+  MICROSOFT_GRAPH_CLIENT_SECRET?: string;
+  MICROSOFT_GRAPH_SENDER?: string;
   DB: D1Database;
   MEDIA: R2Bucket;
   NOTIFY: Queue<NotifyMessage>;

@@ -419,6 +419,7 @@ export const catalogueProducts = sqliteTable('catalogue_products', {
   id: text('id').primaryKey(),
   name: text('name').notNull(),
   price_minor: integer('price_minor').notNull(),
+  offer_price_minor: integer('offer_price_minor'),
   payload: text('payload', { mode: 'json' }).notNull(),
   sort_order: integer('sort_order').notNull().default(0),
 }, t => [check('catalogue_products_payload_json', sql`json_valid(${t.payload})`)]);

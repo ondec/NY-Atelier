@@ -1,0 +1,36 @@
+{
+    "request": {
+        "method": "PUT",
+        "route": "/api/demo/staff/size-charts",
+        "parameters": {},
+        "query": {},
+        "body": {
+            "revision": 0,
+            "publication": {
+                "version": "<redacted>",
+                "revision": 0,
+                "charts": [
+                    {
+                        "id": "<redacted>",
+                        "gender": "<redacted>",
+                        "category": "<redacted>",
+                        "rows": []
+                    }
+                ],
+                "products": [],
+                "collections": {}
+            }
+        }
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "publication": [
+                    "<redacted>"
+                ]
+            }
+        }
+    }
+}

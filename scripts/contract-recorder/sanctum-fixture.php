@@ -14,7 +14,11 @@ Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true, '--no-in
 $user = App\Models\User::factory()->create(['staff_role' => 'owner', 'staff_active' => true]);
 $issued = $user->createToken('interop', ['staff'], now()->addHour());
 $token = $issued->accessToken;
+$appointmentKey = 'base64:'.base64_encode(random_bytes(32));
+$appointmentId = (string) Illuminate\Support\Str::uuid();
+config(['app.key' => $appointmentKey]);
 echo json_encode([
+    'appointment' => ['id' => $appointmentId, 'key' => $appointmentKey, 'token' => App\ConsultationNotice::token($appointmentId)],
     'bearer' => $issued->plainTextToken,
     'user' => ['id' => $user->id, 'staff_role' => $user->staff_role, 'staff_active' => $user->staff_active],
     'token' => ['id' => $token->id, 'tokenable_type' => $token->tokenable_type, 'tokenable_id' => $token->tokenable_id, 'token' => $token->token, 'abilities' => $token->abilities, 'expires_at' => $token->expires_at->toISOString()],

@@ -8,6 +8,13 @@
       "when": 1795987355611,
       "tag": "0000_foundation",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1795989195538,
+      "tag": "0001_public_reads",
+      "breakpoints": true
     }
   ]
 }

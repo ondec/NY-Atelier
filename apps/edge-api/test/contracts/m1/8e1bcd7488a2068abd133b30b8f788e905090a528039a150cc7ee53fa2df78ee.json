@@ -1,0 +1,109 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/shop/catalogue",
+        "parameters": {},
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "revision": 0,
+            "currency": "<redacted>",
+            "products": [],
+            "collections": [
+                {
+                    "id": "<redacted>",
+                    "title": "<redacted>",
+                    "copy": null,
+                    "cover": {
+                        "src": "<redacted>",
+                        "alt": "<redacted>"
+                    },
+                    "photos": [
+                        {
+                            "src": "<redacted>",
+                            "alt": "<redacted>"
+                        }
+                    ],
+                    "featuredOn": {
+                        "website": false,
+                        "rtw": false,
+                        "app": false
+                    },
+                    "heroVideo": "<redacted>",
+                    "story": [
+                        {
+                            "title": "<redacted>",
+                            "text": "<redacted>",
+                            "photos": [
+                                {
+                                    "src": "<redacted>",
+                                    "alt": "<redacted>"
+                                },
+                                {
+                                    "src": "<redacted>",
+                                    "alt": "<redacted>"
+                                }
+                            ]
+                        },
+                        {
+                            "title": null,
+                            "text": "<redacted>",
+                            "photos": []
+                        }
+                    ],
+                    "productIds": []
+                },
+                {
+                    "id": "<redacted>",
+                    "title": "<redacted>",
+                    "copy": null,
+                    "cover": null,
+                    "photos": [],
+                    "featuredOn": {
+                        "website": false,
+                        "rtw": false,
+                        "app": false
+                    },
+                    "heroVideo": null,
+                    "story": [],
+                    "productIds": []
+                },
+                {
+                    "id": "<redacted>",
+                    "title": "<redacted>",
+                    "copy": null,
+                    "cover": null,
+                    "photos": [],
+                    "featuredOn": {
+                        "website": false,
+                        "rtw": false,
+                        "app": false
+                    },
+                    "heroVideo": null,
+                    "story": [],
+                    "productIds": []
+                },
+                {
+                    "id": "<redacted>",
+                    "title": "<redacted>",
+                    "copy": null,
+                    "cover": null,
+                    "photos": [],
+                    "featuredOn": {
+                        "website": false,
+                        "rtw": false,
+                        "app": false
+                    },
+                    "heroVideo": null,
+                    "story": [],
+                    "productIds": []
+                }
+            ],
+            "heroes": [],
+            "promotions": []
+        }
+    }
+}

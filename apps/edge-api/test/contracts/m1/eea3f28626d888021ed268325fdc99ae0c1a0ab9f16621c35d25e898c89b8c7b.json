@@ -1,0 +1,73 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/shop/catalogue",
+        "parameters": {},
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "revision": 0,
+            "currency": "<redacted>",
+            "products": [
+                {
+                    "id": "<redacted>",
+                    "name": "<redacted>",
+                    "description": null,
+                    "type": "<redacted>",
+                    "section": null,
+                    "priceMinor": 0,
+                    "offerPriceMinor": null,
+                    "isNew": true,
+                    "sizing": [],
+                    "photos": [],
+                    "colours": []
+                },
+                {
+                    "id": "<redacted>",
+                    "name": "<redacted>",
+                    "description": null,
+                    "type": "<redacted>",
+                    "section": null,
+                    "priceMinor": 0,
+                    "offerPriceMinor": null,
+                    "isNew": false,
+                    "sizing": [],
+                    "photos": [],
+                    "colours": []
+                },
+                {
+                    "id": "<redacted>",
+                    "name": "<redacted>",
+                    "description": null,
+                    "type": "<redacted>",
+                    "section": null,
+                    "priceMinor": 0,
+                    "offerPriceMinor": null,
+                    "isNew": true,
+                    "sizing": [],
+                    "photos": [],
+                    "colours": []
+                },
+                {
+                    "id": "<redacted>",
+                    "name": "<redacted>",
+                    "description": null,
+                    "type": "<redacted>",
+                    "section": null,
+                    "priceMinor": 0,
+                    "offerPriceMinor": null,
+                    "isNew": false,
+                    "sizing": [],
+                    "photos": [],
+                    "colours": []
+                }
+            ],
+            "collections": [],
+            "heroes": [],
+            "promotions": []
+        }
+    }
+}

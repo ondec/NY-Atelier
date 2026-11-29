@@ -1,0 +1,30 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/consultations",
+        "parameters": {},
+        "query": {},
+        "body": {
+            "id": "<redacted>",
+            "name": "<redacted>",
+            "email": "<redacted>",
+            "phone": "<redacted>",
+            "method": "<redacted>",
+            "purpose": "<redacted>",
+            "preferredDate": "<redacted>",
+            "preferredTime": "<redacted>",
+            "notes": "<redacted>"
+        }
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "email": [
+                    "<redacted>"
+                ]
+            }
+        }
+    }
+}

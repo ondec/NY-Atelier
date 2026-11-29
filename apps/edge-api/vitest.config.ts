@@ -9,7 +9,7 @@ export async function workersConfig(bindings: Record<string, unknown> = {}) {
     })],
     test: {
       include: ['test/**/*.test.ts'],
-      exclude: ['test/sanctum-interop.test.ts'],
+      exclude: ['test/*interop.test.ts'],
       setupFiles: ['./test/setup.ts'], fileParallelism: false, sequence: { concurrent: false },
     },
   };
