@@ -1,6 +1,6 @@
 # NY Atelier: Cloudflare rebuild plan
 
-Status: **approved direction, not started** (29 November 2026). Owner: Benjamin. Builders: Claude and Codex, working from this file, `docs/AI_HANDOFF.md` and `docs/WORK_LOG.md`.
+Status: **M0 in review; later modules not started** (29 November 2026). Owner: Benjamin. Builders: Claude and Codex, working from this file, `docs/AI_HANDOFF.md` and `docs/WORK_LOG.md`.
 
 The goal is to move the whole system from Render (Laravel + Next.js + Postgres) to Cloudflare. The back end is rewritten in **TypeScript** as a **separate API Worker**, the data moves to **Cloudflare D1** (SQLite), files to **R2**, and the staff workspace, website and shop run on Workers too. Laravel and Postgres stay live, untouched, until the cut-over, and then stay available as a rollback for at least four weeks.
 
@@ -284,7 +284,7 @@ Each module lists the Laravel sources to port and its tests. Estimates assume on
 
 | # | Module | Status | Builder | Branch / PR | Ported tests | Notes |
 |---|---|---|---|---|---|---|
-| M0 | Foundation | 🟨 in progress | Codex | `rebuild/m0-foundation` | 0 ported; new suite not run | Review fixes drafted; lockfile/clean install, full typecheck, lint and Drizzle checks pass. Workers rerun blocked by sandbox localhost EPERM; GitHub DNS blocks PR. See WORK_LOG. |
+| M0 | Foundation | 🟦 in review | Codex | `rebuild/m0-foundation` · [PR #1](https://github.com/ondec/NY-Atelier/pull/1) | 0 ported; 93 new (Claude verified) | GitHub 10/10 checks passing on `3a4e294`; awaiting Claude review and Benjamin merge approval. Postgres comparison and staging-token gate remain noted in WORK_LOG. |
 | M1 | Public | ⬜ | | | | |
 | M2 | Customer accounts | ⬜ | | | | |
 | M3 | Staff accounts & team | ⬜ | | | | |
