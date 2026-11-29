@@ -36,7 +36,7 @@ jobs:
       - run: composer install --no-interaction --no-progress --prefer-dist
       - run: cp .env.example .env && php artisan key:generate
       - run: vendor/bin/pint --test
-      - run: php artisan test --compact
+      - run: php artisan test --display-warnings --display-deprecations
 
   portal:
     name: Staff workspace (Next.js)
@@ -53,7 +53,8 @@ jobs:
           cache: npm
           cache-dependency-path: apps/portal/package-lock.json
       - run: npm ci --no-audit --no-fund
-      - run: npx tsc --noEmit
+      # Next.js writes the route types (LayoutProps, PageProps) that tsc checks against.
+      - run: npx next typegen && npx tsc --noEmit
       - run: npm run lint
       - run: node --test --experimental-strip-types src/lib/*.test.mjs
       - run: npm run build -- --webpack
