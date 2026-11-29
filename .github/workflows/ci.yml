@@ -82,3 +82,32 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run check
       - run: npm run build
+
+  edge-api:
+    name: API Worker (M0)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/edge-api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/edge-api/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          extensions: pdo_sqlite, intl, mbstring, bcmath, zip, gd
+          coverage: none
+      # Laravel is used read-only to issue a fresh, unmodified Sanctum interoperability fixture.
+      - run: composer install --no-interaction --no-progress --prefer-dist
+        working-directory: apps/api
+      - run: npm run test:interop
+      - run: php ../../scripts/contract-recorder/test.php

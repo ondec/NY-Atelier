@@ -1,0 +1,19 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/staff/auth/activation",
+        "parameters": {},
+        "query": {},
+        "body": {
+            "token": "<redacted>"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "name": "<redacted>",
+            "email": "<redacted>",
+            "role": "<redacted>"
+        }
+    }
+}

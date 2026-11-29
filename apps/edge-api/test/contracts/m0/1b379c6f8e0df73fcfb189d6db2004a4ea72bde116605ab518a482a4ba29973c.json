@@ -1,0 +1,15 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/staff/auth/me",
+        "parameters": {},
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "<redacted>"
+        }
+    }
+}

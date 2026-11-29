@@ -1,0 +1,3759 @@
+{
+    "migrations": {
+        "sql": "CREATE TABLE \"migrations\" (\"id\" integer primary key autoincrement not null, \"migration\" varchar not null, \"batch\" integer not null)",
+        "columns": [
+            {
+                "cid": 0,
+                "name": "id",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 1
+            },
+            {
+                "cid": 1,
+                "name": "migration",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 2,
+                "name": "batch",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            }
+        ],
+        "foreignKeys": [],
+        "indexes": []
+    },
+    "users": {
+        "sql": "CREATE TABLE \"users\" (\"id\" integer primary key autoincrement not null, \"name\" varchar not null, \"email\" varchar not null, \"email_verified_at\" datetime, \"password\" varchar not null, \"remember_token\" varchar, \"created_at\" datetime, \"updated_at\" datetime, \"staff_role\" varchar, \"staff_active\" tinyint(1) not null default '0', \"staff_deactivated_at\" datetime, \"production_seen_at\" datetime, \"front_desk_seen_at\" datetime, \"staff_location\" varchar)",
+        "columns": [
+            {
+                "cid": 0,
+                "name": "id",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 1
+            },
+            {
+                "cid": 1,
+                "name": "name",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 2,
+                "name": "email",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 3,
+                "name": "email_verified_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 4,
+                "name": "password",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 5,
+                "name": "remember_token",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 6,
+                "name": "created_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 7,
+                "name": "updated_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 8,
+                "name": "staff_role",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 9,
+                "name": "staff_active",
+                "type": "tinyint(1)",
+                "notnull": 1,
+                "dflt_value": "'0'",
+                "pk": 0
+            },
+            {
+                "cid": 10,
+                "name": "staff_deactivated_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 11,
+                "name": "production_seen_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 12,
+                "name": "front_desk_seen_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 13,
+                "name": "staff_location",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            }
+        ],
+        "foreignKeys": [],
+        "indexes": [
+            {
+                "seq": 0,
+                "name": "users_email_unique",
+                "unique": 1,
+                "origin": "c",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 2,
+                        "name": "email"
+                    }
+                ]
+            }
+        ]
+    },
+    "password_reset_tokens": {
+        "sql": "CREATE TABLE \"password_reset_tokens\" (\"email\" varchar not null, \"token\" varchar not null, \"created_at\" datetime, primary key (\"email\"))",
+        "columns": [
+            {
+                "cid": 0,
+                "name": "email",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 1
+            },
+            {
+                "cid": 1,
+                "name": "token",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 2,
+                "name": "created_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            }
+        ],
+        "foreignKeys": [],
+        "indexes": [
+            {
+                "seq": 0,
+                "name": "sqlite_autoindex_password_reset_tokens_1",
+                "unique": 1,
+                "origin": "pk",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 0,
+                        "name": "email"
+                    }
+                ]
+            }
+        ]
+    },
+    "sessions": {
+        "sql": "CREATE TABLE \"sessions\" (\"id\" varchar not null, \"user_id\" integer, \"ip_address\" varchar, \"user_agent\" text, \"payload\" text not null, \"last_activity\" integer not null, primary key (\"id\"))",
+        "columns": [
+            {
+                "cid": 0,
+                "name": "id",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 1
+            },
+            {
+                "cid": 1,
+                "name": "user_id",
+                "type": "INTEGER",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 2,
+                "name": "ip_address",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 3,
+                "name": "user_agent",
+                "type": "TEXT",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 4,
+                "name": "payload",
+                "type": "TEXT",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 5,
+                "name": "last_activity",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            }
+        ],
+        "foreignKeys": [],
+        "indexes": [
+            {
+                "seq": 0,
+                "name": "sessions_last_activity_index",
+                "unique": 0,
+                "origin": "c",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 5,
+                        "name": "last_activity"
+                    }
+                ]
+            },
+            {
+                "seq": 1,
+                "name": "sessions_user_id_index",
+                "unique": 0,
+                "origin": "c",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 1,
+                        "name": "user_id"
+                    }
+                ]
+            },
+            {
+                "seq": 2,
+                "name": "sqlite_autoindex_sessions_1",
+                "unique": 1,
+                "origin": "pk",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 0,
+                        "name": "id"
+                    }
+                ]
+            }
+        ]
+    },
+    "cache": {
+        "sql": "CREATE TABLE \"cache\" (\"key\" varchar not null, \"value\" text not null, \"expiration\" integer not null, primary key (\"key\"))",
+        "columns": [
+            {
+                "cid": 0,
+                "name": "key",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 1
+            },
+            {
+                "cid": 1,
+                "name": "value",
+                "type": "TEXT",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 2,
+                "name": "expiration",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            }
+        ],
+        "foreignKeys": [],
+        "indexes": [
+            {
+                "seq": 0,
+                "name": "cache_expiration_index",
+                "unique": 0,
+                "origin": "c",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 2,
+                        "name": "expiration"
+                    }
+                ]
+            },
+            {
+                "seq": 1,
+                "name": "sqlite_autoindex_cache_1",
+                "unique": 1,
+                "origin": "pk",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 0,
+                        "name": "key"
+                    }
+                ]
+            }
+        ]
+    },
+    "cache_locks": {
+        "sql": "CREATE TABLE \"cache_locks\" (\"key\" varchar not null, \"owner\" varchar not null, \"expiration\" integer not null, primary key (\"key\"))",
+        "columns": [
+            {
+                "cid": 0,
+                "name": "key",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 1
+            },
+            {
+                "cid": 1,
+                "name": "owner",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 2,
+                "name": "expiration",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            }
+        ],
+        "foreignKeys": [],
+        "indexes": [
+            {
+                "seq": 0,
+                "name": "cache_locks_expiration_index",
+                "unique": 0,
+                "origin": "c",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 2,
+                        "name": "expiration"
+                    }
+                ]
+            },
+            {
+                "seq": 1,
+                "name": "sqlite_autoindex_cache_locks_1",
+                "unique": 1,
+                "origin": "pk",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 0,
+                        "name": "key"
+                    }
+                ]
+            }
+        ]
+    },
+    "jobs": {
+        "sql": "CREATE TABLE \"jobs\" (\"id\" integer primary key autoincrement not null, \"queue\" varchar not null, \"payload\" text not null, \"attempts\" integer not null, \"reserved_at\" integer, \"available_at\" integer not null, \"created_at\" integer not null)",
+        "columns": [
+            {
+                "cid": 0,
+                "name": "id",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 1
+            },
+            {
+                "cid": 1,
+                "name": "queue",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 2,
+                "name": "payload",
+                "type": "TEXT",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 3,
+                "name": "attempts",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 4,
+                "name": "reserved_at",
+                "type": "INTEGER",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 5,
+                "name": "available_at",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 6,
+                "name": "created_at",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            }
+        ],
+        "foreignKeys": [],
+        "indexes": [
+            {
+                "seq": 0,
+                "name": "jobs_queue_index",
+                "unique": 0,
+                "origin": "c",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 1,
+                        "name": "queue"
+                    }
+                ]
+            }
+        ]
+    },
+    "job_batches": {
+        "sql": "CREATE TABLE \"job_batches\" (\"id\" varchar not null, \"name\" varchar not null, \"total_jobs\" integer not null, \"pending_jobs\" integer not null, \"failed_jobs\" integer not null, \"failed_job_ids\" text not null, \"options\" text, \"cancelled_at\" integer, \"created_at\" integer not null, \"finished_at\" integer, primary key (\"id\"))",
+        "columns": [
+            {
+                "cid": 0,
+                "name": "id",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 1
+            },
+            {
+                "cid": 1,
+                "name": "name",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 2,
+                "name": "total_jobs",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 3,
+                "name": "pending_jobs",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 4,
+                "name": "failed_jobs",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 5,
+                "name": "failed_job_ids",
+                "type": "TEXT",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 6,
+                "name": "options",
+                "type": "TEXT",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 7,
+                "name": "cancelled_at",
+                "type": "INTEGER",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 8,
+                "name": "created_at",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 9,
+                "name": "finished_at",
+                "type": "INTEGER",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            }
+        ],
+        "foreignKeys": [],
+        "indexes": [
+            {
+                "seq": 0,
+                "name": "sqlite_autoindex_job_batches_1",
+                "unique": 1,
+                "origin": "pk",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 0,
+                        "name": "id"
+                    }
+                ]
+            }
+        ]
+    },
+    "failed_jobs": {
+        "sql": "CREATE TABLE \"failed_jobs\" (\"id\" integer primary key autoincrement not null, \"uuid\" varchar not null, \"connection\" varchar not null, \"queue\" varchar not null, \"payload\" text not null, \"exception\" text not null, \"failed_at\" datetime not null default CURRENT_TIMESTAMP)",
+        "columns": [
+            {
+                "cid": 0,
+                "name": "id",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 1
+            },
+            {
+                "cid": 1,
+                "name": "uuid",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 2,
+                "name": "connection",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 3,
+                "name": "queue",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 4,
+                "name": "payload",
+                "type": "TEXT",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 5,
+                "name": "exception",
+                "type": "TEXT",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 6,
+                "name": "failed_at",
+                "type": "datetime",
+                "notnull": 1,
+                "dflt_value": "CURRENT_TIMESTAMP",
+                "pk": 0
+            }
+        ],
+        "foreignKeys": [],
+        "indexes": [
+            {
+                "seq": 0,
+                "name": "failed_jobs_uuid_unique",
+                "unique": 1,
+                "origin": "c",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 1,
+                        "name": "uuid"
+                    }
+                ]
+            },
+            {
+                "seq": 1,
+                "name": "failed_jobs_connection_queue_failed_at_index",
+                "unique": 0,
+                "origin": "c",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 2,
+                        "name": "connection"
+                    },
+                    {
+                        "seqno": 1,
+                        "cid": 3,
+                        "name": "queue"
+                    },
+                    {
+                        "seqno": 2,
+                        "cid": 6,
+                        "name": "failed_at"
+                    }
+                ]
+            }
+        ]
+    },
+    "customers": {
+        "sql": "CREATE TABLE \"customers\" (\"id\" integer primary key autoincrement not null, \"name\" varchar not null, \"created_at\" datetime, \"updated_at\" datetime, \"email\" varchar, \"phone\" varchar, \"account_reference\" varchar, \"phone_e164\" varchar, \"email_verified_at\" datetime, \"phone_verified_at\" datetime, \"first_signed_in_at\" datetime, \"last_signed_in_at\" datetime, \"password\" varchar, \"password_changed_at\" datetime)",
+        "columns": [
+            {
+                "cid": 0,
+                "name": "id",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 1
+            },
+            {
+                "cid": 1,
+                "name": "name",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 2,
+                "name": "created_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 3,
+                "name": "updated_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 4,
+                "name": "email",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 5,
+                "name": "phone",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 6,
+                "name": "account_reference",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 7,
+                "name": "phone_e164",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 8,
+                "name": "email_verified_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 9,
+                "name": "phone_verified_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 10,
+                "name": "first_signed_in_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 11,
+                "name": "last_signed_in_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 12,
+                "name": "password",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 13,
+                "name": "password_changed_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            }
+        ],
+        "foreignKeys": [],
+        "indexes": [
+            {
+                "seq": 0,
+                "name": "customers_name_id_index",
+                "unique": 0,
+                "origin": "c",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 1,
+                        "name": "name"
+                    },
+                    {
+                        "seqno": 1,
+                        "cid": 0,
+                        "name": "id"
+                    }
+                ]
+            },
+            {
+                "seq": 1,
+                "name": "customers_phone_e164_index",
+                "unique": 0,
+                "origin": "c",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 7,
+                        "name": "phone_e164"
+                    }
+                ]
+            },
+            {
+                "seq": 2,
+                "name": "customers_account_reference_unique",
+                "unique": 1,
+                "origin": "c",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 6,
+                        "name": "account_reference"
+                    }
+                ]
+            },
+            {
+                "seq": 3,
+                "name": "customers_email_unique",
+                "unique": 1,
+                "origin": "c",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 4,
+                        "name": "email"
+                    }
+                ]
+            }
+        ]
+    },
+    "order_items": {
+        "sql": "CREATE TABLE \"order_items\" (\"id\" integer primary key autoincrement not null, \"order_id\" integer not null, \"garment_name\" varchar not null, \"wearer_name\" varchar, \"status\" varchar not null, \"expected_completion_date\" date, \"completed_at\" datetime, \"sort_order\" integer not null default '0', \"created_at\" datetime, \"updated_at\" datetime, foreign key(\"order_id\") references \"orders\"(\"id\") on delete cascade)",
+        "columns": [
+            {
+                "cid": 0,
+                "name": "id",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 1
+            },
+            {
+                "cid": 1,
+                "name": "order_id",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 2,
+                "name": "garment_name",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 3,
+                "name": "wearer_name",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 4,
+                "name": "status",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 5,
+                "name": "expected_completion_date",
+                "type": "date",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 6,
+                "name": "completed_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 7,
+                "name": "sort_order",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": "'0'",
+                "pk": 0
+            },
+            {
+                "cid": 8,
+                "name": "created_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 9,
+                "name": "updated_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            }
+        ],
+        "foreignKeys": [
+            {
+                "id": 0,
+                "seq": 0,
+                "table": "orders",
+                "from": "order_id",
+                "to": "id",
+                "on_update": "NO ACTION",
+                "on_delete": "CASCADE",
+                "match": "NONE"
+            }
+        ],
+        "indexes": []
+    },
+    "order_events": {
+        "sql": "CREATE TABLE \"order_events\" (\"id\" integer primary key autoincrement not null, \"order_id\" integer not null, \"order_item_id\" integer, \"title\" varchar not null, \"explanation\" text, \"occurred_at\" datetime not null, \"client_visible\" tinyint(1) not null default '1', \"created_at\" datetime, \"updated_at\" datetime, \"stage_key\" varchar, \"action_key\" varchar, \"action_type\" varchar, \"request_hash\" varchar, \"notified_at\" datetime, \"external_channel\" varchar, \"external_status\" varchar, foreign key(\"order_id\") references \"orders\"(\"id\") on delete cascade, foreign key(\"order_item_id\") references \"order_items\"(\"id\") on delete set null)",
+        "columns": [
+            {
+                "cid": 0,
+                "name": "id",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 1
+            },
+            {
+                "cid": 1,
+                "name": "order_id",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 2,
+                "name": "order_item_id",
+                "type": "INTEGER",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 3,
+                "name": "title",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 4,
+                "name": "explanation",
+                "type": "TEXT",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 5,
+                "name": "occurred_at",
+                "type": "datetime",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 6,
+                "name": "client_visible",
+                "type": "tinyint(1)",
+                "notnull": 1,
+                "dflt_value": "'1'",
+                "pk": 0
+            },
+            {
+                "cid": 7,
+                "name": "created_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 8,
+                "name": "updated_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 9,
+                "name": "stage_key",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 10,
+                "name": "action_key",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 11,
+                "name": "action_type",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 12,
+                "name": "request_hash",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 13,
+                "name": "notified_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 14,
+                "name": "external_channel",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 15,
+                "name": "external_status",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            }
+        ],
+        "foreignKeys": [
+            {
+                "id": 0,
+                "seq": 0,
+                "table": "order_items",
+                "from": "order_item_id",
+                "to": "id",
+                "on_update": "NO ACTION",
+                "on_delete": "SET NULL",
+                "match": "NONE"
+            },
+            {
+                "id": 1,
+                "seq": 0,
+                "table": "orders",
+                "from": "order_id",
+                "to": "id",
+                "on_update": "NO ACTION",
+                "on_delete": "CASCADE",
+                "match": "NONE"
+            }
+        ],
+        "indexes": [
+            {
+                "seq": 0,
+                "name": "order_events_action_key_unique",
+                "unique": 1,
+                "origin": "c",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 10,
+                        "name": "action_key"
+                    }
+                ]
+            }
+        ]
+    },
+    "personal_access_tokens": {
+        "sql": "CREATE TABLE \"personal_access_tokens\" (\"id\" integer primary key autoincrement not null, \"tokenable_type\" varchar not null, \"tokenable_id\" integer not null, \"name\" text not null, \"token\" varchar not null, \"abilities\" text, \"last_used_at\" datetime, \"expires_at\" datetime, \"created_at\" datetime, \"updated_at\" datetime)",
+        "columns": [
+            {
+                "cid": 0,
+                "name": "id",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 1
+            },
+            {
+                "cid": 1,
+                "name": "tokenable_type",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 2,
+                "name": "tokenable_id",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 3,
+                "name": "name",
+                "type": "TEXT",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 4,
+                "name": "token",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 5,
+                "name": "abilities",
+                "type": "TEXT",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 6,
+                "name": "last_used_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 7,
+                "name": "expires_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 8,
+                "name": "created_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 9,
+                "name": "updated_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            }
+        ],
+        "foreignKeys": [],
+        "indexes": [
+            {
+                "seq": 0,
+                "name": "personal_access_tokens_expires_at_index",
+                "unique": 0,
+                "origin": "c",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 7,
+                        "name": "expires_at"
+                    }
+                ]
+            },
+            {
+                "seq": 1,
+                "name": "personal_access_tokens_token_unique",
+                "unique": 1,
+                "origin": "c",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 4,
+                        "name": "token"
+                    }
+                ]
+            },
+            {
+                "seq": 2,
+                "name": "personal_access_tokens_tokenable_type_tokenable_id_index",
+                "unique": 0,
+                "origin": "c",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 1,
+                        "name": "tokenable_type"
+                    },
+                    {
+                        "seqno": 1,
+                        "cid": 2,
+                        "name": "tokenable_id"
+                    }
+                ]
+            }
+        ]
+    },
+    "customer_measurements": {
+        "sql": "CREATE TABLE \"customer_measurements\" (\"id\" integer primary key autoincrement not null, \"request_id\" varchar not null, \"customer_id\" integer not null, \"measured_on\" date not null, \"values\" text not null, \"notes\" text, \"created_at\" datetime, \"updated_at\" datetime, \"garment_type\" varchar, \"additional_measurements\" text, \"recorded_unit\" varchar not null default 'cm', \"pieces\" text, foreign key(\"customer_id\") references \"customers\"(\"id\") on delete cascade)",
+        "columns": [
+            {
+                "cid": 0,
+                "name": "id",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 1
+            },
+            {
+                "cid": 1,
+                "name": "request_id",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 2,
+                "name": "customer_id",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 3,
+                "name": "measured_on",
+                "type": "date",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 4,
+                "name": "values",
+                "type": "TEXT",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 5,
+                "name": "notes",
+                "type": "TEXT",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 6,
+                "name": "created_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 7,
+                "name": "updated_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 8,
+                "name": "garment_type",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 9,
+                "name": "additional_measurements",
+                "type": "TEXT",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 10,
+                "name": "recorded_unit",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": "'cm'",
+                "pk": 0
+            },
+            {
+                "cid": 11,
+                "name": "pieces",
+                "type": "TEXT",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            }
+        ],
+        "foreignKeys": [
+            {
+                "id": 0,
+                "seq": 0,
+                "table": "customers",
+                "from": "customer_id",
+                "to": "id",
+                "on_update": "NO ACTION",
+                "on_delete": "CASCADE",
+                "match": "NONE"
+            }
+        ],
+        "indexes": [
+            {
+                "seq": 0,
+                "name": "customer_measurements_request_id_unique",
+                "unique": 1,
+                "origin": "c",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 1,
+                        "name": "request_id"
+                    }
+                ]
+            },
+            {
+                "seq": 1,
+                "name": "customer_measurements_customer_id_measured_on_id_index",
+                "unique": 0,
+                "origin": "c",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 2,
+                        "name": "customer_id"
+                    },
+                    {
+                        "seqno": 1,
+                        "cid": 3,
+                        "name": "measured_on"
+                    },
+                    {
+                        "seqno": 2,
+                        "cid": 0,
+                        "name": "id"
+                    }
+                ]
+            }
+        ]
+    },
+    "salary_batches": {
+        "sql": "CREATE TABLE \"salary_batches\" (\"id\" varchar not null, \"label\" varchar not null, \"period_start\" date not null, \"period_end\" date not null, \"prepared_by\" varchar not null, \"status\" varchar not null default 'draft', \"version\" integer not null default '1', \"entries\" text not null, \"approved_by\" varchar, \"approved_at\" datetime, \"created_at\" datetime, \"updated_at\" datetime, primary key (\"id\"))",
+        "columns": [
+            {
+                "cid": 0,
+                "name": "id",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 1
+            },
+            {
+                "cid": 1,
+                "name": "label",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 2,
+                "name": "period_start",
+                "type": "date",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 3,
+                "name": "period_end",
+                "type": "date",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 4,
+                "name": "prepared_by",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 5,
+                "name": "status",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": "'draft'",
+                "pk": 0
+            },
+            {
+                "cid": 6,
+                "name": "version",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": "'1'",
+                "pk": 0
+            },
+            {
+                "cid": 7,
+                "name": "entries",
+                "type": "TEXT",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 8,
+                "name": "approved_by",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 9,
+                "name": "approved_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 10,
+                "name": "created_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 11,
+                "name": "updated_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            }
+        ],
+        "foreignKeys": [],
+        "indexes": [
+            {
+                "seq": 0,
+                "name": "salary_batches_created_at_id_index",
+                "unique": 0,
+                "origin": "c",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 10,
+                        "name": "created_at"
+                    },
+                    {
+                        "seqno": 1,
+                        "cid": 0,
+                        "name": "id"
+                    }
+                ]
+            },
+            {
+                "seq": 1,
+                "name": "sqlite_autoindex_salary_batches_1",
+                "unique": 1,
+                "origin": "pk",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 0,
+                        "name": "id"
+                    }
+                ]
+            }
+        ]
+    },
+    "salary_events": {
+        "sql": "CREATE TABLE \"salary_events\" (\"id\" integer primary key autoincrement not null, \"request_id\" varchar not null, \"batch_id\" varchar not null, \"action\" varchar not null, \"actor\" varchar not null, \"note\" text, \"snapshot\" text, \"created_at\" datetime not null, foreign key(\"batch_id\") references \"salary_batches\"(\"id\") on delete restrict)",
+        "columns": [
+            {
+                "cid": 0,
+                "name": "id",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 1
+            },
+            {
+                "cid": 1,
+                "name": "request_id",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 2,
+                "name": "batch_id",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 3,
+                "name": "action",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 4,
+                "name": "actor",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 5,
+                "name": "note",
+                "type": "TEXT",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 6,
+                "name": "snapshot",
+                "type": "TEXT",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 7,
+                "name": "created_at",
+                "type": "datetime",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            }
+        ],
+        "foreignKeys": [
+            {
+                "id": 0,
+                "seq": 0,
+                "table": "salary_batches",
+                "from": "batch_id",
+                "to": "id",
+                "on_update": "NO ACTION",
+                "on_delete": "RESTRICT",
+                "match": "NONE"
+            }
+        ],
+        "indexes": [
+            {
+                "seq": 0,
+                "name": "salary_events_request_id_unique",
+                "unique": 1,
+                "origin": "c",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 1,
+                        "name": "request_id"
+                    }
+                ]
+            }
+        ]
+    },
+    "salary_payments": {
+        "sql": "CREATE TABLE \"salary_payments\" (\"id\" varchar not null, \"batch_id\" varchar not null, \"entry_id\" varchar not null, \"amount_minor\" integer not null, \"paid_on\" date not null, \"method\" varchar not null, \"reference\" varchar not null, \"recorded_by\" varchar not null, \"created_at\" datetime not null, foreign key(\"batch_id\") references \"salary_batches\"(\"id\") on delete restrict, primary key (\"id\"))",
+        "columns": [
+            {
+                "cid": 0,
+                "name": "id",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 1
+            },
+            {
+                "cid": 1,
+                "name": "batch_id",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 2,
+                "name": "entry_id",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 3,
+                "name": "amount_minor",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 4,
+                "name": "paid_on",
+                "type": "date",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 5,
+                "name": "method",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 6,
+                "name": "reference",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 7,
+                "name": "recorded_by",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 8,
+                "name": "created_at",
+                "type": "datetime",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            }
+        ],
+        "foreignKeys": [
+            {
+                "id": 0,
+                "seq": 0,
+                "table": "salary_batches",
+                "from": "batch_id",
+                "to": "id",
+                "on_update": "NO ACTION",
+                "on_delete": "RESTRICT",
+                "match": "NONE"
+            }
+        ],
+        "indexes": [
+            {
+                "seq": 0,
+                "name": "sqlite_autoindex_salary_payments_1",
+                "unique": 1,
+                "origin": "pk",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 0,
+                        "name": "id"
+                    }
+                ]
+            }
+        ]
+    },
+    "staff_members": {
+        "sql": "CREATE TABLE \"staff_members\" (\"id\" integer primary key autoincrement not null, \"name\" varchar not null, \"job_title\" varchar not null, \"salary_eligible\" tinyint(1) not null default '0', \"sort_order\" integer not null default '0', \"user_id\" integer, \"created_at\" datetime, \"updated_at\" datetime, foreign key(\"user_id\") references \"users\"(\"id\") on delete restrict)",
+        "columns": [
+            {
+                "cid": 0,
+                "name": "id",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 1
+            },
+            {
+                "cid": 1,
+                "name": "name",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 2,
+                "name": "job_title",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 3,
+                "name": "salary_eligible",
+                "type": "tinyint(1)",
+                "notnull": 1,
+                "dflt_value": "'0'",
+                "pk": 0
+            },
+            {
+                "cid": 4,
+                "name": "sort_order",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": "'0'",
+                "pk": 0
+            },
+            {
+                "cid": 5,
+                "name": "user_id",
+                "type": "INTEGER",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 6,
+                "name": "created_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 7,
+                "name": "updated_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            }
+        ],
+        "foreignKeys": [
+            {
+                "id": 0,
+                "seq": 0,
+                "table": "users",
+                "from": "user_id",
+                "to": "id",
+                "on_update": "NO ACTION",
+                "on_delete": "RESTRICT",
+                "match": "NONE"
+            }
+        ],
+        "indexes": [
+            {
+                "seq": 0,
+                "name": "staff_members_user_id_unique",
+                "unique": 1,
+                "origin": "c",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 5,
+                        "name": "user_id"
+                    }
+                ]
+            },
+            {
+                "seq": 1,
+                "name": "staff_members_name_unique",
+                "unique": 1,
+                "origin": "c",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 1,
+                        "name": "name"
+                    }
+                ]
+            }
+        ]
+    },
+    "consultations": {
+        "sql": "CREATE TABLE \"consultations\" (\"id\" varchar not null, \"method\" varchar not null, \"purpose\" varchar not null, \"preferredDate\" date not null, \"preferredTime\" varchar not null, \"notes\" text, \"status\" varchar not null, \"options\" text, \"confirmedDate\" date, \"confirmedTime\" varchar, \"version\" integer not null default ('1'), \"created_at\" datetime, \"updated_at\" datetime, \"customer_id\" integer, \"source\" varchar, \"contact_name\" varchar, \"contact_email\" varchar, \"contact_phone\" varchar, foreign key(\"customer_id\") references \"customers\"(\"id\") on delete set null, primary key (\"id\"))",
+        "columns": [
+            {
+                "cid": 0,
+                "name": "id",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 1
+            },
+            {
+                "cid": 1,
+                "name": "method",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 2,
+                "name": "purpose",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 3,
+                "name": "preferredDate",
+                "type": "date",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 4,
+                "name": "preferredTime",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 5,
+                "name": "notes",
+                "type": "TEXT",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 6,
+                "name": "status",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 7,
+                "name": "options",
+                "type": "TEXT",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 8,
+                "name": "confirmedDate",
+                "type": "date",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 9,
+                "name": "confirmedTime",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 10,
+                "name": "version",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": "'1'",
+                "pk": 0
+            },
+            {
+                "cid": 11,
+                "name": "created_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 12,
+                "name": "updated_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 13,
+                "name": "customer_id",
+                "type": "INTEGER",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 14,
+                "name": "source",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 15,
+                "name": "contact_name",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 16,
+                "name": "contact_email",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 17,
+                "name": "contact_phone",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            }
+        ],
+        "foreignKeys": [
+            {
+                "id": 0,
+                "seq": 0,
+                "table": "customers",
+                "from": "customer_id",
+                "to": "id",
+                "on_update": "NO ACTION",
+                "on_delete": "SET NULL",
+                "match": "NONE"
+            }
+        ],
+        "indexes": [
+            {
+                "seq": 0,
+                "name": "sqlite_autoindex_consultations_1",
+                "unique": 1,
+                "origin": "pk",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 0,
+                        "name": "id"
+                    }
+                ]
+            }
+        ]
+    },
+    "studio_catalogues": {
+        "sql": "CREATE TABLE \"studio_catalogues\" (\"id\" integer not null, \"payload\" text not null, \"revision\" integer not null default '1', \"created_at\" datetime, \"updated_at\" datetime, primary key (\"id\"))",
+        "columns": [
+            {
+                "cid": 0,
+                "name": "id",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 1
+            },
+            {
+                "cid": 1,
+                "name": "payload",
+                "type": "TEXT",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 2,
+                "name": "revision",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": "'1'",
+                "pk": 0
+            },
+            {
+                "cid": 3,
+                "name": "created_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 4,
+                "name": "updated_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            }
+        ],
+        "foreignKeys": [],
+        "indexes": []
+    },
+    "studio_sales": {
+        "sql": "CREATE TABLE \"studio_sales\" (\"id\" varchar not null, \"order_id\" integer not null, \"request_hash\" varchar not null, \"payment_method\" varchar not null, \"payment_reference\" varchar, \"total_minor\" integer not null, \"receipt\" text not null, \"created_at\" datetime, \"updated_at\" datetime, \"recorded_by\" integer, foreign key(\"order_id\") references \"orders\"(\"id\") on delete no action on update no action, foreign key(\"recorded_by\") references \"users\"(\"id\") on delete restrict, primary key (\"id\"))",
+        "columns": [
+            {
+                "cid": 0,
+                "name": "id",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 1
+            },
+            {
+                "cid": 1,
+                "name": "order_id",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 2,
+                "name": "request_hash",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 3,
+                "name": "payment_method",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 4,
+                "name": "payment_reference",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 5,
+                "name": "total_minor",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 6,
+                "name": "receipt",
+                "type": "TEXT",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 7,
+                "name": "created_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 8,
+                "name": "updated_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 9,
+                "name": "recorded_by",
+                "type": "INTEGER",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            }
+        ],
+        "foreignKeys": [
+            {
+                "id": 0,
+                "seq": 0,
+                "table": "users",
+                "from": "recorded_by",
+                "to": "id",
+                "on_update": "NO ACTION",
+                "on_delete": "RESTRICT",
+                "match": "NONE"
+            },
+            {
+                "id": 1,
+                "seq": 0,
+                "table": "orders",
+                "from": "order_id",
+                "to": "id",
+                "on_update": "NO ACTION",
+                "on_delete": "NO ACTION",
+                "match": "NONE"
+            }
+        ],
+        "indexes": [
+            {
+                "seq": 0,
+                "name": "studio_sales_payment_method_payment_reference_unique",
+                "unique": 1,
+                "origin": "c",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 3,
+                        "name": "payment_method"
+                    },
+                    {
+                        "seqno": 1,
+                        "cid": 4,
+                        "name": "payment_reference"
+                    }
+                ]
+            },
+            {
+                "seq": 1,
+                "name": "studio_sales_order_id_unique",
+                "unique": 1,
+                "origin": "c",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 1,
+                        "name": "order_id"
+                    }
+                ]
+            },
+            {
+                "seq": 2,
+                "name": "sqlite_autoindex_studio_sales_1",
+                "unique": 1,
+                "origin": "pk",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 0,
+                        "name": "id"
+                    }
+                ]
+            }
+        ]
+    },
+    "staff_activation_tokens": {
+        "sql": "CREATE TABLE \"staff_activation_tokens\" (\"hash\" varchar not null, \"user_id\" integer not null, \"expires_at\" datetime not null, foreign key(\"user_id\") references \"users\"(\"id\") on delete cascade, primary key (\"hash\"))",
+        "columns": [
+            {
+                "cid": 0,
+                "name": "hash",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 1
+            },
+            {
+                "cid": 1,
+                "name": "user_id",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 2,
+                "name": "expires_at",
+                "type": "datetime",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            }
+        ],
+        "foreignKeys": [
+            {
+                "id": 0,
+                "seq": 0,
+                "table": "users",
+                "from": "user_id",
+                "to": "id",
+                "on_update": "NO ACTION",
+                "on_delete": "CASCADE",
+                "match": "NONE"
+            }
+        ],
+        "indexes": [
+            {
+                "seq": 0,
+                "name": "staff_activation_tokens_user_id_unique",
+                "unique": 1,
+                "origin": "c",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 1,
+                        "name": "user_id"
+                    }
+                ]
+            },
+            {
+                "seq": 1,
+                "name": "sqlite_autoindex_staff_activation_tokens_1",
+                "unique": 1,
+                "origin": "pk",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 0,
+                        "name": "hash"
+                    }
+                ]
+            }
+        ]
+    },
+    "fitting_attachments": {
+        "sql": "CREATE TABLE \"fitting_attachments\" (\"id\" varchar not null, \"measurement_id\" integer not null, \"path\" varchar not null, \"name\" varchar not null, \"mime_type\" varchar not null, \"size\" integer not null, \"created_at\" datetime, \"updated_at\" datetime, foreign key(\"measurement_id\") references \"customer_measurements\"(\"id\") on delete cascade, primary key (\"id\"))",
+        "columns": [
+            {
+                "cid": 0,
+                "name": "id",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 1
+            },
+            {
+                "cid": 1,
+                "name": "measurement_id",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 2,
+                "name": "path",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 3,
+                "name": "name",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 4,
+                "name": "mime_type",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 5,
+                "name": "size",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 6,
+                "name": "created_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 7,
+                "name": "updated_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            }
+        ],
+        "foreignKeys": [
+            {
+                "id": 0,
+                "seq": 0,
+                "table": "customer_measurements",
+                "from": "measurement_id",
+                "to": "id",
+                "on_update": "NO ACTION",
+                "on_delete": "CASCADE",
+                "match": "NONE"
+            }
+        ],
+        "indexes": [
+            {
+                "seq": 0,
+                "name": "sqlite_autoindex_fitting_attachments_1",
+                "unique": 1,
+                "origin": "pk",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 0,
+                        "name": "id"
+                    }
+                ]
+            }
+        ]
+    },
+    "customer_sign_in_challenges": {
+        "sql": "CREATE TABLE \"customer_sign_in_challenges\" (\"id\" varchar not null, \"channel\" varchar not null, \"destination\" varchar not null, \"code_hash\" varchar not null, \"link_hash\" varchar, \"attempts\" integer not null default '0', \"expires_at\" datetime not null, \"consumed_at\" datetime, \"ip\" varchar, \"created_at\" datetime, \"updated_at\" datetime, \"password_hash\" varchar, primary key (\"id\"))",
+        "columns": [
+            {
+                "cid": 0,
+                "name": "id",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 1
+            },
+            {
+                "cid": 1,
+                "name": "channel",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 2,
+                "name": "destination",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 3,
+                "name": "code_hash",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 4,
+                "name": "link_hash",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 5,
+                "name": "attempts",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": "'0'",
+                "pk": 0
+            },
+            {
+                "cid": 6,
+                "name": "expires_at",
+                "type": "datetime",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 7,
+                "name": "consumed_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 8,
+                "name": "ip",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 9,
+                "name": "created_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 10,
+                "name": "updated_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 11,
+                "name": "password_hash",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            }
+        ],
+        "foreignKeys": [],
+        "indexes": [
+            {
+                "seq": 0,
+                "name": "customer_sign_in_challenges_destination_created_at_index",
+                "unique": 0,
+                "origin": "c",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 2,
+                        "name": "destination"
+                    },
+                    {
+                        "seqno": 1,
+                        "cid": 9,
+                        "name": "created_at"
+                    }
+                ]
+            },
+            {
+                "seq": 1,
+                "name": "sqlite_autoindex_customer_sign_in_challenges_1",
+                "unique": 1,
+                "origin": "pk",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 0,
+                        "name": "id"
+                    }
+                ]
+            }
+        ]
+    },
+    "customer_auth_events": {
+        "sql": "CREATE TABLE \"customer_auth_events\" (\"id\" integer primary key autoincrement not null, \"customer_id\" integer, \"type\" varchar not null, \"channel\" varchar, \"details\" text, \"ip\" varchar, \"created_at\" datetime, \"updated_at\" datetime, foreign key(\"customer_id\") references \"customers\"(\"id\") on delete cascade)",
+        "columns": [
+            {
+                "cid": 0,
+                "name": "id",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 1
+            },
+            {
+                "cid": 1,
+                "name": "customer_id",
+                "type": "INTEGER",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 2,
+                "name": "type",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 3,
+                "name": "channel",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 4,
+                "name": "details",
+                "type": "TEXT",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 5,
+                "name": "ip",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 6,
+                "name": "created_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 7,
+                "name": "updated_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            }
+        ],
+        "foreignKeys": [
+            {
+                "id": 0,
+                "seq": 0,
+                "table": "customers",
+                "from": "customer_id",
+                "to": "id",
+                "on_update": "NO ACTION",
+                "on_delete": "CASCADE",
+                "match": "NONE"
+            }
+        ],
+        "indexes": [
+            {
+                "seq": 0,
+                "name": "customer_auth_events_customer_id_created_at_index",
+                "unique": 0,
+                "origin": "c",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 1,
+                        "name": "customer_id"
+                    },
+                    {
+                        "seqno": 1,
+                        "cid": 6,
+                        "name": "created_at"
+                    }
+                ]
+            }
+        ]
+    },
+    "passkeys": {
+        "sql": "CREATE TABLE \"passkeys\" (\"id\" integer primary key autoincrement not null, \"user_id\" integer not null, \"name\" varchar not null, \"credential_id\" varchar not null, \"credential\" text not null, \"last_used_at\" datetime, \"created_at\" datetime, \"updated_at\" datetime, foreign key(\"user_id\") references \"customers\"(\"id\") on delete cascade)",
+        "columns": [
+            {
+                "cid": 0,
+                "name": "id",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 1
+            },
+            {
+                "cid": 1,
+                "name": "user_id",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 2,
+                "name": "name",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 3,
+                "name": "credential_id",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 4,
+                "name": "credential",
+                "type": "TEXT",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 5,
+                "name": "last_used_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 6,
+                "name": "created_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 7,
+                "name": "updated_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            }
+        ],
+        "foreignKeys": [
+            {
+                "id": 0,
+                "seq": 0,
+                "table": "customers",
+                "from": "user_id",
+                "to": "id",
+                "on_update": "NO ACTION",
+                "on_delete": "CASCADE",
+                "match": "NONE"
+            }
+        ],
+        "indexes": [
+            {
+                "seq": 0,
+                "name": "passkeys_credential_id_unique",
+                "unique": 1,
+                "origin": "c",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 3,
+                        "name": "credential_id"
+                    }
+                ]
+            },
+            {
+                "seq": 1,
+                "name": "passkeys_user_id_index",
+                "unique": 0,
+                "origin": "c",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 1,
+                        "name": "user_id"
+                    }
+                ]
+            }
+        ]
+    },
+    "studio_catalogue_backups": {
+        "sql": "CREATE TABLE \"studio_catalogue_backups\" (\"id\" integer primary key autoincrement not null, \"reason\" varchar not null, \"revision_before\" integer not null, \"revision_after\" integer not null, \"payload\" text not null, \"summary\" text not null, \"created_by\" integer, \"restored_at\" datetime, \"created_at\" datetime, \"updated_at\" datetime, foreign key(\"created_by\") references \"users\"(\"id\") on delete set null)",
+        "columns": [
+            {
+                "cid": 0,
+                "name": "id",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 1
+            },
+            {
+                "cid": 1,
+                "name": "reason",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 2,
+                "name": "revision_before",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 3,
+                "name": "revision_after",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 4,
+                "name": "payload",
+                "type": "TEXT",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 5,
+                "name": "summary",
+                "type": "TEXT",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 6,
+                "name": "created_by",
+                "type": "INTEGER",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 7,
+                "name": "restored_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 8,
+                "name": "created_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 9,
+                "name": "updated_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            }
+        ],
+        "foreignKeys": [
+            {
+                "id": 0,
+                "seq": 0,
+                "table": "users",
+                "from": "created_by",
+                "to": "id",
+                "on_update": "NO ACTION",
+                "on_delete": "SET NULL",
+                "match": "NONE"
+            }
+        ],
+        "indexes": []
+    },
+    "size_chart_publications": {
+        "sql": "CREATE TABLE \"size_chart_publications\" (\"id\" integer not null, \"payload\" text not null, \"revision\" integer not null, \"created_at\" datetime, \"updated_at\" datetime, primary key (\"id\"))",
+        "columns": [
+            {
+                "cid": 0,
+                "name": "id",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 1
+            },
+            {
+                "cid": 1,
+                "name": "payload",
+                "type": "TEXT",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 2,
+                "name": "revision",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 3,
+                "name": "created_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 4,
+                "name": "updated_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            }
+        ],
+        "foreignKeys": [],
+        "indexes": []
+    },
+    "order_attachments": {
+        "sql": "CREATE TABLE \"order_attachments\" (\"id\" varchar not null, \"order_id\" integer not null, \"path\" varchar not null, \"name\" varchar not null, \"mime_type\" varchar not null, \"size\" integer not null, \"created_at\" datetime, \"updated_at\" datetime, foreign key(\"order_id\") references \"orders\"(\"id\") on delete cascade, primary key (\"id\"))",
+        "columns": [
+            {
+                "cid": 0,
+                "name": "id",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 1
+            },
+            {
+                "cid": 1,
+                "name": "order_id",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 2,
+                "name": "path",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 3,
+                "name": "name",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 4,
+                "name": "mime_type",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 5,
+                "name": "size",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 6,
+                "name": "created_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 7,
+                "name": "updated_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            }
+        ],
+        "foreignKeys": [
+            {
+                "id": 0,
+                "seq": 0,
+                "table": "orders",
+                "from": "order_id",
+                "to": "id",
+                "on_update": "NO ACTION",
+                "on_delete": "CASCADE",
+                "match": "NONE"
+            }
+        ],
+        "indexes": [
+            {
+                "seq": 0,
+                "name": "order_attachments_order_id_created_at_index",
+                "unique": 0,
+                "origin": "c",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 1,
+                        "name": "order_id"
+                    },
+                    {
+                        "seqno": 1,
+                        "cid": 6,
+                        "name": "created_at"
+                    }
+                ]
+            },
+            {
+                "seq": 1,
+                "name": "sqlite_autoindex_order_attachments_1",
+                "unique": 1,
+                "origin": "pk",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 0,
+                        "name": "id"
+                    }
+                ]
+            }
+        ]
+    },
+    "delivery_zones": {
+        "sql": "CREATE TABLE \"delivery_zones\" (\"id\" integer primary key autoincrement not null, \"name\" varchar not null, \"min_days\" integer not null, \"max_days\" integer not null, \"sort_order\" integer not null default '0', \"active\" tinyint(1) not null default '1', \"created_at\" datetime, \"updated_at\" datetime)",
+        "columns": [
+            {
+                "cid": 0,
+                "name": "id",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 1
+            },
+            {
+                "cid": 1,
+                "name": "name",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 2,
+                "name": "min_days",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 3,
+                "name": "max_days",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 4,
+                "name": "sort_order",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": "'0'",
+                "pk": 0
+            },
+            {
+                "cid": 5,
+                "name": "active",
+                "type": "tinyint(1)",
+                "notnull": 1,
+                "dflt_value": "'1'",
+                "pk": 0
+            },
+            {
+                "cid": 6,
+                "name": "created_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 7,
+                "name": "updated_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            }
+        ],
+        "foreignKeys": [],
+        "indexes": [
+            {
+                "seq": 0,
+                "name": "delivery_zones_name_unique",
+                "unique": 1,
+                "origin": "c",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 1,
+                        "name": "name"
+                    }
+                ]
+            }
+        ]
+    },
+    "delivery_start_points": {
+        "sql": "CREATE TABLE \"delivery_start_points\" (\"id\" integer primary key autoincrement not null, \"name\" varchar not null, \"address\" varchar, \"latitude\" numeric not null, \"longitude\" numeric not null, \"sort_order\" integer not null default '0', \"active\" tinyint(1) not null default '1', \"created_at\" datetime, \"updated_at\" datetime)",
+        "columns": [
+            {
+                "cid": 0,
+                "name": "id",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 1
+            },
+            {
+                "cid": 1,
+                "name": "name",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 2,
+                "name": "address",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 3,
+                "name": "latitude",
+                "type": "numeric",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 4,
+                "name": "longitude",
+                "type": "numeric",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 5,
+                "name": "sort_order",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": "'0'",
+                "pk": 0
+            },
+            {
+                "cid": 6,
+                "name": "active",
+                "type": "tinyint(1)",
+                "notnull": 1,
+                "dflt_value": "'1'",
+                "pk": 0
+            },
+            {
+                "cid": 7,
+                "name": "created_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 8,
+                "name": "updated_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            }
+        ],
+        "foreignKeys": [],
+        "indexes": []
+    },
+    "orders": {
+        "sql": "CREATE TABLE \"orders\" (\"id\" integer primary key autoincrement not null, \"customer_id\" integer not null, \"reference\" varchar not null, \"category\" varchar not null, \"status\" varchar not null, \"expected_completion_date\" date, \"date_change_explanation\" text, \"fulfilment_method\" varchar, \"fulfilment_status\" varchar, \"payment_status\" varchar, \"client_action\" varchar, \"completed_at\" datetime, \"created_at\" datetime, \"updated_at\" datetime, \"service_offering\" varchar, \"consultation_id\" varchar, \"measurement_id\" integer, \"workflow_stage\" varchar, \"workflow_version\" integer not null default ('1'), \"handover_instructions\" text, \"courier_name\" varchar, \"tracking_reference\" varchar, \"source\" varchar, \"delivery_recipient_name\" varchar, \"delivery_phone\" varchar, \"delivery_address\" varchar, \"delivery_area\" varchar, \"delivery_gps_code\" varchar, \"delivery_directions\" text, \"delivery_latitude\" numeric, \"delivery_longitude\" numeric, \"specifications\" text, \"assigned_tailor_id\" integer, \"assigned_at\" datetime, \"created_by_id\" integer, \"sent_to_production_at\" datetime, \"sent_to_production_by_id\" integer, \"returned_from_production_at\" datetime, \"production_return_reason\" varchar, \"original_category\" varchar, \"assigned_courier_id\" integer, \"courier_assigned_at\" datetime, \"delivery_zone_id\" integer, \"delivery_due_from\" date, \"delivery_due_by\" date, \"handed_to_front_desk_at\" datetime, \"store\" varchar, \"request_id\" varchar, foreign key(\"assigned_courier_id\") references \"users\"(\"id\") on delete set null on update no action, foreign key(\"assigned_tailor_id\") references \"users\"(\"id\") on delete set null on update no action, foreign key(\"consultation_id\") references \"consultations\"(\"id\") on delete set null on update no action, foreign key(\"customer_id\") references \"customers\"(\"id\") on delete no action on update no action, foreign key(\"measurement_id\") references \"customer_measurements\"(\"id\") on delete restrict on update no action, foreign key(\"created_by_id\") references \"users\"(\"id\") on delete set null on update no action, foreign key(\"sent_to_production_by_id\") references \"users\"(\"id\") on delete set null on update no action, foreign key(\"delivery_zone_id\") references \"delivery_zones\"(\"id\") on delete set null)",
+        "columns": [
+            {
+                "cid": 0,
+                "name": "id",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 1
+            },
+            {
+                "cid": 1,
+                "name": "customer_id",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 2,
+                "name": "reference",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 3,
+                "name": "category",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 4,
+                "name": "status",
+                "type": "varchar",
+                "notnull": 1,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 5,
+                "name": "expected_completion_date",
+                "type": "date",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 6,
+                "name": "date_change_explanation",
+                "type": "TEXT",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 7,
+                "name": "fulfilment_method",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 8,
+                "name": "fulfilment_status",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 9,
+                "name": "payment_status",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 10,
+                "name": "client_action",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 11,
+                "name": "completed_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 12,
+                "name": "created_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 13,
+                "name": "updated_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 14,
+                "name": "service_offering",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 15,
+                "name": "consultation_id",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 16,
+                "name": "measurement_id",
+                "type": "INTEGER",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 17,
+                "name": "workflow_stage",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 18,
+                "name": "workflow_version",
+                "type": "INTEGER",
+                "notnull": 1,
+                "dflt_value": "'1'",
+                "pk": 0
+            },
+            {
+                "cid": 19,
+                "name": "handover_instructions",
+                "type": "TEXT",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 20,
+                "name": "courier_name",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 21,
+                "name": "tracking_reference",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 22,
+                "name": "source",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 23,
+                "name": "delivery_recipient_name",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 24,
+                "name": "delivery_phone",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 25,
+                "name": "delivery_address",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 26,
+                "name": "delivery_area",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 27,
+                "name": "delivery_gps_code",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 28,
+                "name": "delivery_directions",
+                "type": "TEXT",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 29,
+                "name": "delivery_latitude",
+                "type": "numeric",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 30,
+                "name": "delivery_longitude",
+                "type": "numeric",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 31,
+                "name": "specifications",
+                "type": "TEXT",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 32,
+                "name": "assigned_tailor_id",
+                "type": "INTEGER",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 33,
+                "name": "assigned_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 34,
+                "name": "created_by_id",
+                "type": "INTEGER",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 35,
+                "name": "sent_to_production_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 36,
+                "name": "sent_to_production_by_id",
+                "type": "INTEGER",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 37,
+                "name": "returned_from_production_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 38,
+                "name": "production_return_reason",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 39,
+                "name": "original_category",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 40,
+                "name": "assigned_courier_id",
+                "type": "INTEGER",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 41,
+                "name": "courier_assigned_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 42,
+                "name": "delivery_zone_id",
+                "type": "INTEGER",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 43,
+                "name": "delivery_due_from",
+                "type": "date",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 44,
+                "name": "delivery_due_by",
+                "type": "date",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 45,
+                "name": "handed_to_front_desk_at",
+                "type": "datetime",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 46,
+                "name": "store",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            },
+            {
+                "cid": 47,
+                "name": "request_id",
+                "type": "varchar",
+                "notnull": 0,
+                "dflt_value": null,
+                "pk": 0
+            }
+        ],
+        "foreignKeys": [
+            {
+                "id": 0,
+                "seq": 0,
+                "table": "delivery_zones",
+                "from": "delivery_zone_id",
+                "to": "id",
+                "on_update": "NO ACTION",
+                "on_delete": "SET NULL",
+                "match": "NONE"
+            },
+            {
+                "id": 1,
+                "seq": 0,
+                "table": "users",
+                "from": "sent_to_production_by_id",
+                "to": "id",
+                "on_update": "NO ACTION",
+                "on_delete": "SET NULL",
+                "match": "NONE"
+            },
+            {
+                "id": 2,
+                "seq": 0,
+                "table": "users",
+                "from": "created_by_id",
+                "to": "id",
+                "on_update": "NO ACTION",
+                "on_delete": "SET NULL",
+                "match": "NONE"
+            },
+            {
+                "id": 3,
+                "seq": 0,
+                "table": "customer_measurements",
+                "from": "measurement_id",
+                "to": "id",
+                "on_update": "NO ACTION",
+                "on_delete": "RESTRICT",
+                "match": "NONE"
+            },
+            {
+                "id": 4,
+                "seq": 0,
+                "table": "customers",
+                "from": "customer_id",
+                "to": "id",
+                "on_update": "NO ACTION",
+                "on_delete": "NO ACTION",
+                "match": "NONE"
+            },
+            {
+                "id": 5,
+                "seq": 0,
+                "table": "consultations",
+                "from": "consultation_id",
+                "to": "id",
+                "on_update": "NO ACTION",
+                "on_delete": "SET NULL",
+                "match": "NONE"
+            },
+            {
+                "id": 6,
+                "seq": 0,
+                "table": "users",
+                "from": "assigned_tailor_id",
+                "to": "id",
+                "on_update": "NO ACTION",
+                "on_delete": "SET NULL",
+                "match": "NONE"
+            },
+            {
+                "id": 7,
+                "seq": 0,
+                "table": "users",
+                "from": "assigned_courier_id",
+                "to": "id",
+                "on_update": "NO ACTION",
+                "on_delete": "SET NULL",
+                "match": "NONE"
+            }
+        ],
+        "indexes": [
+            {
+                "seq": 0,
+                "name": "orders_request_id_unique",
+                "unique": 1,
+                "origin": "c",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 47,
+                        "name": "request_id"
+                    }
+                ]
+            },
+            {
+                "seq": 1,
+                "name": "orders_reference_unique",
+                "unique": 1,
+                "origin": "c",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 2,
+                        "name": "reference"
+                    }
+                ]
+            },
+            {
+                "seq": 2,
+                "name": "orders_consultation_id_unique",
+                "unique": 1,
+                "origin": "c",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 15,
+                        "name": "consultation_id"
+                    }
+                ]
+            },
+            {
+                "seq": 3,
+                "name": "orders_category_sent_to_production_at_index",
+                "unique": 0,
+                "origin": "c",
+                "partial": 0,
+                "columns": [
+                    {
+                        "seqno": 0,
+                        "cid": 3,
+                        "name": "category"
+                    },
+                    {
+                        "seqno": 1,
+                        "cid": 35,
+                        "name": "sent_to_production_at"
+                    }
+                ]
+            }
+        ]
+    }
+}

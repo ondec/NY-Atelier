@@ -1,0 +1,488 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/staff/auth/activate",
+        "parameters": {},
+        "query": {},
+        "body": {
+            "token": "<redacted>",
+            "password": "<redacted>",
+            "password_confirmation": "<redacted>",
+            "role": "<redacted>"
+        }
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "exception": "<redacted>",
+            "file": "<redacted>",
+            "line": 0,
+            "trace": [
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>",
+                    "class": "<redacted>",
+                    "type": "<redacted>"
+                },
+                {
+                    "file": "<redacted>",
+                    "line": 0,
+                    "function": "<redacted>"
+                }
+            ]
+        }
+    }
+}

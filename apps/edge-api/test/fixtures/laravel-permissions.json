@@ -1,0 +1,75 @@
+{
+    "owner": [
+        "office",
+        "studio",
+        "sales",
+        "customers",
+        "consultations",
+        "orders.read",
+        "orders.manage",
+        "alterations.create",
+        "catalogue.manage",
+        "finances",
+        "team",
+        "production",
+        "production.manage",
+        "deliveries"
+    ],
+    "manager": [
+        "office",
+        "studio",
+        "sales",
+        "customers",
+        "consultations",
+        "orders.read",
+        "orders.manage",
+        "alterations.create",
+        "catalogue.manage",
+        "finances",
+        "team",
+        "production",
+        "production.manage",
+        "deliveries"
+    ],
+    "operations": [
+        "office",
+        "studio",
+        "sales",
+        "customers",
+        "consultations",
+        "orders.read",
+        "orders.manage",
+        "alterations.create",
+        "catalogue.manage",
+        "team",
+        "production",
+        "production.manage",
+        "deliveries"
+    ],
+    "receptionist": [
+        "studio",
+        "sales",
+        "customers",
+        "consultations",
+        "orders.read",
+        "alterations.create"
+    ],
+    "records": [
+        "studio",
+        "customers"
+    ],
+    "production": [
+        "production",
+        "production.manage"
+    ],
+    "tailor": [
+        "production"
+    ],
+    "catalogue": [
+        "office",
+        "catalogue.manage"
+    ],
+    "courier": [
+        "deliveries"
+    ]
+}

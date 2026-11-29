@@ -1,0 +1,26 @@
+[
+    {
+        "method": "GET",
+        "path": "/api/not-a-route",
+        "status": 404,
+        "body": {
+            "message": "The route api/not-a-route could not be found."
+        }
+    },
+    {
+        "method": "POST",
+        "path": "/api/consultations/not-a-uuid/view",
+        "status": 404,
+        "body": {
+            "message": "The route api/consultations/not-a-uuid/view could not be found."
+        }
+    },
+    {
+        "method": "GET",
+        "path": "/api/missing%20path?private=ignored",
+        "status": 404,
+        "body": {
+            "message": "The route api/missing%20path could not be found."
+        }
+    }
+]
