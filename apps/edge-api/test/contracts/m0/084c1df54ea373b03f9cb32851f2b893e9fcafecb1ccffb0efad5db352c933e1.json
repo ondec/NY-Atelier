@@ -1,0 +1,17 @@
+{
+    "request": {
+        "method": "PATCH",
+        "route": "/api/demo/consultations/{id}/staff",
+        "parameters": {
+            "id": "<redacted>"
+        },
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "<redacted>"
+        }
+    }
+}

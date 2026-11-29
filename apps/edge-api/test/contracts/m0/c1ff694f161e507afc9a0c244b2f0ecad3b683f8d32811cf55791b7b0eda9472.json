@@ -1,0 +1,37 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/staff/auth/activate",
+        "parameters": {},
+        "query": {},
+        "body": {
+            "token": "<redacted>",
+            "password": "<redacted>",
+            "password_confirmation": "<redacted>",
+            "role": "<redacted>"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "token": "<redacted>",
+            "staff": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "role": "<redacted>",
+                "permissions": [
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>"
+                ],
+                "location": null,
+                "officeHref": "<redacted>"
+            },
+            "expiresIn": 0
+        }
+    }
+}

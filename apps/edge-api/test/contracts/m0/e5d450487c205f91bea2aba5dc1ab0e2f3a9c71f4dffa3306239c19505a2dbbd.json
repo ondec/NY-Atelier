@@ -1,0 +1,15 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/demo/staff/studio/sales",
+        "parameters": {},
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "<redacted>"
+        }
+    }
+}

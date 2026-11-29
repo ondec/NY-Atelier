@@ -112,6 +112,7 @@ Other rules:
 - **Size**: D1 allows 10 GB per database; we use well under 100 MB.
 - **The studio catalogue** (one 8 MB JSON row today) is split into tables: `catalogue_products`, `catalogue_colours`, `catalogue_stock`, `catalogue_collections`, plus `catalogue_revisions`. D1 rows are capped at 2 MB, so this split is required, not optional.
 - **Backups**: D1 Time Travel (restore any minute in the last 30 days) plus a nightly cron export to R2 (`backups/d1/YYYY-MM-DD.sql.gz`), kept 90 days.
+- **Catalogue snapshots (Benjamin, 29 November 2026):** full catalogue backup payloads go to R2. `studio_catalogue_backups` keeps the original ID, summary and revision metadata, with `payload_key` replacing the oversized `payload`. The live `studio_catalogues.payload` becomes singleton settings only; products, colour visuals, variants and collections are reconstructed from the split tables in M8.
 
 ---
 
@@ -155,7 +156,7 @@ Every ported route must match Laravel on:
    - unauthenticated: `401 {"message": "Unauthenticated."}`;
    - forbidden: `403 {"message": "This action is unauthorized."}`;
    - throttled: `429` with a `Retry-After` header.
-5. **Rate limits**: same numbers per route, counted per route and per user (or per IP when signed out), as `ThrottlePerRoute` does.
+5. **Rate limits**: same numbers per route, counted per route and per user (or per IP when signed out), as `ThrottlePerRoute` does. **Hybrid decision (Benjamin, 29 November 2026):** ordinary per-minute route limits use Cloudflare's approximate per-location binding. Security limits are exact and global: customer start/login/verify/link/passkey login, staff login/activation/activate/forgot-password/reset-password, consultation token view/reply, and identity/challenge lockouts used by CustomerSignIn and staff password reset. M0 uses atomic D1 writes in `rate_limit_counters`; no interactive transaction or read-then-write admission. Both paths use `http/rate-limit.ts` via `limit(c, name, max, perSeconds, { exact })`. Exact counters preserve Laravel's first-hit timer and Retry-After, and support hit/tooManyAttempts/clear; callers needing admission must use the atomic consume path rather than a separate check/hit pair. Lockout numbers and keys are ported with M2/M3.
 6. **JSON shape**: the same keys, types, `null`s and ordering of lists. Each module has a `serialize.ts` that mirrors the PHP serializer, and a **contract test** comparing it with a recorded Laravel response (section 8).
 
 ---
@@ -283,7 +284,7 @@ Each module lists the Laravel sources to port and its tests. Estimates assume on
 
 | # | Module | Status | Builder | Branch / PR | Ported tests | Notes |
 |---|---|---|---|---|---|---|
-| M0 | Foundation | ⬜ not started | | | | |
+| M0 | Foundation | 🟨 in progress | Codex | `rebuild/m0-foundation` | 0 ported; new suite not run | Local foundation drafted; SQL, recorder, lint and supplemental Sanctum checks pass. Workers suite/typecheck/install/PR blocked by network; not ready for review. See WORK_LOG. |
 | M1 | Public | ⬜ | | | | |
 | M2 | Customer accounts | ⬜ | | | | |
 | M3 | Staff accounts & team | ⬜ | | | | |
