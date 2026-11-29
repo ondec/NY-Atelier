@@ -332,6 +332,26 @@
           "task": "Resume durable catalogue media storage only if requested; R2 is paused and current full image links depend on WordPress remaining available."
         }
       ]
+    },
+    {
+      "id": "sms-provider",
+      "area": "SMS for sign-in codes and order updates (later)",
+      "current_status": "deferred_by_owner",
+      "working_now": "Customers sign in with free email codes or passkeys. CUSTOMER_SMS_DRIVER is 'log' (no texts sent) and order-update SMS is off. Deferred by Benjamin on 29 November 2026; not part of the Cloudflare rebuild launch.",
+      "remaining": [
+        {
+          "done": false,
+          "task": "Choose a Ghana SMS provider with pay-as-you-go pricing and no monthly fee (compare Arkesel, mNotify, Hubtel), and register a sender ID."
+        },
+        {
+          "done": false,
+          "task": "Add the provider behind CUSTOMER_SMS_DRIVER in the new API Worker; keep the order-event idempotency key."
+        },
+        {
+          "done": false,
+          "task": "Test with a real phone, then switch on sign-in codes and order-update texts."
+        }
+      ]
     }
   ],
   "suggested_next_milestone": "Run controlled NY team acceptance on the free Render staff preview, including physical phone/tablet/PWA checks. Review/count the locally imported WordPress catalogue, then authorize safe hosted publishing; staff subdomains and password reset are live per Claude/user acceptance. Arrange durable database/media/chart storage and backups before permanent use. Customer app release remains separate.",

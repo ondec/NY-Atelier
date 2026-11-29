@@ -1,0 +1,302 @@
+# NY Atelier: Cloudflare rebuild plan
+
+Status: **approved direction, not started** (29 November 2026). Owner: Benjamin. Builders: Claude and Codex, working from this file, `docs/AI_HANDOFF.md` and `docs/WORK_LOG.md`.
+
+The goal is to move the whole system from Render (Laravel + Next.js + Postgres) to Cloudflare. The back end is rewritten in **TypeScript** as a **separate API Worker**, the data moves to **Cloudflare D1** (SQLite), files to **R2**, and the staff workspace, website and shop run on Workers too. Laravel and Postgres stay live, untouched, until the cut-over, and then stay available as a rollback for at least four weeks.
+
+**Rules that never change during the rebuild**
+
+1. **The live system keeps working.** Nothing in `apps/api` (Laravel) is deleted or changed for the rebuild. Bug fixes there are still allowed and must be copied to the new API in the same change.
+2. **Same API, same answers.** Every route keeps its path, method, permissions, status codes and JSON shape, so the portal, website, shop and mobile app need no changes at cut-over. Renaming routes (for example dropping `demo/`) is a separate task, after cut-over.
+3. **One module at a time, one assistant per module.** Claim a module in the tracker (section 12) before starting, on its own branch, and log it in `WORK_LOG.md` when you stop.
+4. **A module is done only when its tests pass in CI.** No "should work". Port the Laravel tests first, then write the code.
+5. **No secrets in this file, the work log or the repo.** Secrets go in `wrangler secret put` or the Cloudflare dashboard.
+
+---
+
+## 1. What we have today (analysed 29 November 2026)
+
+| Part | Today | Size |
+|---|---|---|
+| Back end | Laravel 13, PHP 8.4, Sanctum tokens, Laravel Passkeys, Apache (4 workers) on Render | ~6,300 lines in `apps/api/app`, 27 controllers, 7 models, 23 domain classes, 8 mails |
+| Routes | `apps/api/routes/api.php` | ~95 routes, nearly all with a rate limit and a permission gate |
+| Database | PostgreSQL 17 (Render free, expires) | 32 tables, ~34 MB locally (most of it 10,000 test customers and an 8 MB catalogue JSON row) |
+| Files | `fittings` disk: local or R2 (S3 API); streamed through `StoredMedia` | fitting photos, order inspiration |
+| Email | Microsoft Graph (`MicrosoftGraphTransport`), sent inside the request | 8 mail types |
+| SMS | HTTP endpoint (`ORDER_UPDATE_SMS_*`), customer codes via `CUSTOMER_SMS_DRIVER` | |
+| Maps | OSRM HTTP (`DeliveryRoutePlanner`) | |
+| Staff workspace | Next.js 16 standalone (Node), proxies `/api/*` to Laravel at `API_BASE_URL`, serves the website and shop from `public/_sites`, stores the studio catalogue and size charts on **disk** (`NY_STUDIO_DATA_DIR`) | 24 API route files |
+| Website, shop | Vite + React static builds | |
+| Mobile app | Expo; calls `/api/customer/auth`, `/api/customer/consultations`, `/api/demo/orders`, `/api/shop/catalogue`, `/api/size-charts` | out of scope except the base URL |
+| Tests | 271 PHPUnit (40 feature files), 97 portal unit tests, 38 Playwright E2E | CI on GitHub Actions |
+
+**Database features the back end relies on** (these decide the design in section 3):
+
+- 36 `DB::transaction` blocks and 29 `lockForUpdate` row locks (orders, stock, sales, salaries, catalogue, sign-in challenges).
+- 97 JSON columns or JSON reads, 14 `selectRaw`, 5 `orderByRaw`.
+- Unique keys used for duplicate-tap protection (`orders.request_id`, `studio_sales.id`, payment references).
+- Rate limits per route (`ThrottlePerRoute`), cache for sign-in throttles and challenges.
+
+**Tables** (Laravel internals marked ✗ are not carried over):
+
+`customers`, `customer_measurements`, `customer_auth_events`, `customer_sign_in_challenges`, `passkeys`, `personal_access_tokens`, `users`, `staff_members`, `staff_activation_tokens`, `consultations`, `orders`, `order_items`, `order_events`, `order_attachments`, `fitting_attachments`, `delivery_zones`, `delivery_start_points`, `studio_catalogues`, `studio_catalogue_backups`, `studio_sales`, `size_chart_publications`, `salary_batches`, `salary_events`, `salary_payments`, and ✗ `cache`, `cache_locks`, `sessions`, `jobs`, `job_batches`, `failed_jobs`, `migrations`, `password_reset_tokens`.
+
+---
+
+## 2. Target architecture
+
+```
+                      Cloudflare (one account, Workers Paid $5/month)
+ site.thenyatelier.com ──► ny-site   (Worker + static assets: website at /, shop at /shop)
+                              │  /api/* ──service binding──►┐
+ workspace.thenyatelier.com ► ny-portal (Next.js 16 via OpenNext)   │
+                              │  /api/* ──service binding──►┤
+ api.thenyatelier.com ──────► ny-api   (Hono, TypeScript) ◄─┘   ◄── mobile app
+                                 ├─ D1  ny_atelier          (all data)
+                                 ├─ R2  ny-atelier-media    (photos, attachments, backups)
+                                 ├─ Durable Object StockLedger (sales and stock, one at a time)
+                                 ├─ Queue ny-notify          (emails and SMS, with retries)
+                                 ├─ Rate limiting binding    (per-route limits)
+                                 └─ Cron trigger             (nightly backup, clean-ups)
+```
+
+- **Service bindings** let the site and portal call the API inside Cloudflare: no public hop, no extra cost.
+- **One subscription:** Workers Paid ($5/month) covers Workers, D1, R2 (10 GB free), Queues, Durable Objects, Cron and rate limiting at our size. No other plan is needed.
+
+### Libraries (pin exact versions when added)
+
+| Need | Library | Replaces |
+|---|---|---|
+| HTTP routing | `hono` | Laravel routes/controllers |
+| Validation | `zod` | Laravel validation |
+| Database | `drizzle-orm` + `drizzle-kit` (D1 driver) | Eloquent + migrations |
+| Passkeys | `@simplewebauthn/server` | `laravel/passkeys` |
+| Passwords | `bcryptjs` to check old hashes; new hashes with PBKDF2-SHA256 (Web Crypto, 600k iterations) | `Hash` |
+| Tests | `vitest` + `@cloudflare/vitest-pool-workers` (real D1/R2 in `workerd`) | PHPUnit |
+| Emails | Plain TypeScript template functions (HTML + text) | Blade mail views |
+
+---
+
+## 3. Database: D1 (SQLite), and how we keep it safe
+
+**Decision: D1.** D1 *is* SQLite, run by Cloudflare. Our tests already run Laravel on SQLite, so the schema fits. Postgres would need an outside provider (Neon) and Hyperdrive, which defeats "everything on Cloudflare".
+
+D1 differs from Postgres in one important way: **no interactive transactions and no row locks**. A request cannot "read, think, then write" inside one locked transaction. All 36 transactions and 29 locks must be rewritten with these patterns:
+
+| Laravel pattern | D1 pattern |
+|---|---|
+| `DB::transaction` with several writes | `db.batch([...])`: all statements succeed or none do |
+| `lockForUpdate` then update | **Conditional write**: `UPDATE … SET …, version = version + 1 WHERE id = ? AND version = ?`; if 0 rows changed, return 409 "changed by someone else, refresh" (the portal already handles 409s) |
+| Insert if not exists (duplicate taps) | `INSERT … ON CONFLICT(request_id) DO NOTHING`, then read the row |
+| Stock decrement and sale (must never oversell) | The **StockLedger Durable Object**: one instance owns stock; it handles one sale at a time with real SQLite transactions, then writes the sale to D1 |
+| Counters, "seen" markers | Single `UPDATE … SET x = x + 1` or `max()` |
+
+Other rules:
+
+- **Money** stays in integer minor units (`*_minor`), as today.
+- **Dates** are ISO-8601 text in UTC (`2026-11-29T19:10:00Z`); dates without a time stay `YYYY-MM-DD`.
+- **JSON** columns are `TEXT` with `json()` checks; read with `json_extract` where Laravel used JSON queries.
+- **Booleans** are `INTEGER 0/1`, mapped to `true/false` in the API.
+- **Case-insensitive search** (Postgres `ilike`): `LIKE` with `COLLATE NOCASE`, plus lower-case search columns where needed (customer search).
+- **IDs**: keep today's integer IDs and UUIDs exactly, so links, emails and tokens keep working after the move.
+- **Size**: D1 allows 10 GB per database; we use well under 100 MB.
+- **The studio catalogue** (one 8 MB JSON row today) is split into tables: `catalogue_products`, `catalogue_colours`, `catalogue_stock`, `catalogue_collections`, plus `catalogue_revisions`. D1 rows are capped at 2 MB, so this split is required, not optional.
+- **Backups**: D1 Time Travel (restore any minute in the last 30 days) plus a nightly cron export to R2 (`backups/d1/YYYY-MM-DD.sql.gz`), kept 90 days.
+
+---
+
+## 4. Repository layout
+
+```
+codebase/
+  apps/api/        Laravel: unchanged until cut-over, then archived
+  apps/edge-api/   NEW: the API Worker
+    src/
+      index.ts            Hono app, route table (mirrors routes/api.php)
+      env.ts              bindings and settings types
+      http/               errors (Laravel-shaped), rate limits, auth, permissions
+      db/schema.ts        Drizzle schema (all tables)
+      db/migrations/      generated SQL, applied with wrangler d1 migrations
+      modules/<name>/     routes.ts, service.ts, serialize.ts per module (section 6)
+      mail/               templates and the Microsoft Graph sender
+      notify/             queue consumer (emails, SMS)
+      stock/              StockLedger Durable Object
+      cron.ts             nightly backup, clean-ups
+    test/                 Vitest, ported from apps/api/tests
+    wrangler.jsonc
+  apps/portal/     Next.js: add the OpenNext Cloudflare adapter, swap disk storage for the API
+  website/, rtw-store/   unchanged code; new ny-site Worker config serves their builds
+  packages/shared/ NEW: types shared by API, portal and sites (order stages, roles, catalogue)
+  scripts/migrate-to-d1/  NEW: Postgres → D1 export and check scripts
+```
+
+---
+
+## 5. Compatibility contract (must match Laravel exactly)
+
+Every ported route must match Laravel on:
+
+1. **Path and method**, including `whereUuid` and `whereNumber` constraints (wrong shape → 404).
+2. **Auth**: `Authorization: Bearer <id>|<token>`, the Sanctum format. Tokens are checked against `personal_access_tokens.token` = SHA-256 of the part after `|`, and must have the right ability (`customer` or staff). **Existing tokens keep working after the move**, so nobody is signed out.
+3. **Permissions**: the `StaffAccess::PERMISSIONS` table is copied verbatim into `packages/shared/permissions.ts`; `can:staff.x` → `requirePermission('x')`.
+4. **Errors**:
+   - validation: `422 {"message": "...", "errors": {"field": ["..."]}}` with the same messages;
+   - `abort(code, msg)`: `{"message": msg}`;
+   - unauthenticated: `401 {"message": "Unauthenticated."}`;
+   - forbidden: `403 {"message": "This action is unauthorized."}`;
+   - throttled: `429` with a `Retry-After` header.
+5. **Rate limits**: same numbers per route, counted per route and per user (or per IP when signed out), as `ThrottlePerRoute` does.
+6. **JSON shape**: the same keys, types, `null`s and ordering of lists. Each module has a `serialize.ts` that mirrors the PHP serializer, and a **contract test** comparing it with a recorded Laravel response (section 8).
+
+---
+
+## 6. Modules, in build order
+
+Each module lists the Laravel sources to port and its tests. Estimates assume one assistant full-time.
+
+| # | Module | Laravel sources | Routes | Tests to port | Est. |
+|---|---|---|---|---|---|
+| **M0** | Foundation | `bootstrap/app.php`, `ThrottlePerRoute`, `StaffAccess`, config/* | n/a | (new) | 3 d |
+| **M1** | Public | `ShopCatalogueController`, `PublicShopCatalogue`, `SizeChartController` (read), `PublicConsultationController`, `ConsultationReplyController`, `ConsultationNotice`, `AppointmentMail` | `GET shop/catalogue`, `GET size-charts`, `POST consultations`, `POST consultations/{id}/view\|reply` | ShopCatalogue*, SizeChart*, PublicConsultation*, AppointmentEmailTest | 2 d |
+| **M2** | Customer accounts | `CustomerSignIn`, `CustomerSms`, `CustomerAuthController`, `CustomerPasskeyController`, `CustomerOrderController`, `CustomerConsultationController`, sign-in mails | `customer/auth/*`, `customer/orders`, `customer/consultations/*` | CustomerAuth*, Passkey*, CustomerOrderTest, CustomerConsultation* | 4 d |
+| **M3** | Staff accounts & team | `StaffAuthController`, `StaffPasswordReset*`, `StaffInvitations`, `StaffTeam`, `DemoTeamController`, staff mails | `staff/auth/*`, `demo/staff/team/*` | StaffAuth*, StaffAccessTest, PasswordReset*, Team* | 3 d |
+| **M4** | Customers & fittings | `DemoCustomerController`, `StoredMedia`, `config/fittings.php` | `demo/staff/customers/*` | Customer*, Fitting*, Measurement* | 3 d |
+| **M5** | Orders core | `OrderWorkflow`, `OrderLocation`, `ShortReference`, `DemoStaffOrderController`, `DemoOrderWorkflowController`, `OrderAttachmentController`, `OrderInspiration`, `OrderCustomerNotice`, `OrderAlerts`, order mails, `config/order_workflows.php` | `demo/orders`, `demo/staff/orders*`, attachments | Order*, Workflow*, OrderSourceTest | 5 d |
+| **M6** | Production & front desk | `ProductionController`, `OrderProduction`, `OrderProductionController`, `ProductionBrief`, `FrontDeskController` | `demo/staff/production/*`, brief, send-to-production, needs-alteration, front-desk/* | ProductionTest, FrontDesk*, Handover* | 3 d |
+| **M7** | Deliveries | `DeliveryController`, `DeliverySettingsController`, `DeliveryRoutePlanner` | `demo/staff/deliveries/*`, couriers, courier, delivery-zone, delivery-settings/* | Delivery* | 3 d |
+| **M8** | Studio sales & catalogue | `StudioSales`, `DemoStudioSaleController`, `CatalogueTransfer`, `CatalogueTransferController`, `SizeChartController` (write), portal `studio-catalogue-store.ts` and `size-chart-store.ts` | `demo/staff/studio/*`, `PUT size-charts` | StudioSale*, Catalogue*, SizeChart* | 5 d |
+| **M9** | Consultations (staff) | `DemoConsultationController` | `demo/consultations/*`, `demo/staff/consultations` | Consultation* | 2 d |
+| **M10** | Overview, finance, salaries | `OwnerOverviewController`, `FinanceOverviewController`, `DemoSalaryController` | overview, finances/overview, salaries/* | Overview*, Finance*, Salary* | 3 d |
+| **M11** | Operations | console commands, `WordPressCatalogueImport`, `CatalogueTransfer` export | (scripts) | Command tests | 2 d |
+| **M12** | Hosting | portal on OpenNext, `ny-site` Worker, domains, CI deploy | n/a | E2E against Cloudflare staging | 4 d |
+| **M13** | Data move & cut-over | `scripts/migrate-to-d1` | n/a | Row counts, checksums, E2E | 2 d |
+
+**Total: about 44 working days for one builder, or roughly 4–6 weeks with Claude and Codex working in parallel** on independent modules. After M0 and M1, the parallel-safe pairs are: M2 + M3, M4 + M7, M6 + M9, M8 + M10. M5 blocks M6, M7 and M8, so M5 is done by one builder before those start.
+
+### Module details
+
+**M0 Foundation** (blocks everything):
+- `apps/edge-api` scaffold, `wrangler.jsonc` with D1, R2, Queue, Durable Object, rate-limit and cron bindings, and `staging` and `production` environments.
+- Drizzle schema for **all** tables (section 1) and the first migration. Generate it from the Postgres schema (`php artisan schema:dump` as a reference), then check every column type against section 3.
+- `http/errors.ts` (Laravel-shaped errors), `http/validate.ts` (zod → 422 with Laravel's messages), `http/auth.ts` (Sanctum-compatible tokens), `http/permissions.ts`, `http/rate-limit.ts`.
+- Test harness: Vitest pool, a seeded test D1, `signInStaff(role)` and `signInCustomer()` helpers matching `tests/TestCase.php`.
+- CI: add an `edge-api` job to `.github/workflows/ci.yml` (typecheck, lint, tests).
+- `GET /healthz`.
+- `scripts/record-contracts.sh` (used in section 7): runs a module's Laravel tests with a recorder middleware enabled only in testing, and writes scrubbed request/response pairs.
+- Create the long-running branch `rebuild/main` from `main`.
+- **Done when:** CI is green; a request with a real Sanctum token copied from staging is accepted.
+
+**M2 Customer accounts, special care:**
+- Sign-in codes, magic links and lockouts use `RateLimiter` and cache today. In the Worker, store challenges in D1 (`customer_sign_in_challenges` already exists) and use the rate-limit binding for attempt limits.
+- Old bcrypt password hashes are checked with `bcryptjs`, then re-saved as PBKDF2 on successful sign-in. Never log passwords or codes.
+- Passkeys: port the stored credential format from `laravel/passkeys` so existing passkeys keep working; prove it with a test fixture.
+
+**M5 Orders core, special care:**
+- `OrderWorkflow` (408 lines) is the heart of the system. Port it to `modules/orders/workflow.ts` line by line, with the same stage keys and labels from `config/order_workflows.php` moved to `packages/shared/order-workflows.ts`.
+- Each order update uses `orders.workflow_version` as the conditional-write guard.
+- Emails and SMS go onto the `ny-notify` queue instead of being sent inside the request. The consumer retries up to 5 times, and the SMS idempotency key (`order-event-{id}`) is kept.
+
+**M8 Studio sales & catalogue, special care:**
+- Stock must never go below zero, even with two tills selling the last item at once. All sales go through the `StockLedger` Durable Object.
+- The portal's disk storage (`NY_STUDIO_DATA_DIR`, `NY_SIZE_CHART_DATA_DIR`) moves into D1 behind the API. Workers have no lasting disk.
+
+---
+
+## 7. Steps for porting one module (the same every time)
+
+1. Claim the module in section 12 (name, date, branch `rebuild/mN-name`) and add a `WORK_LOG.md` line.
+2. Read the Laravel controller, domain classes, config and tests for the module.
+3. **Record contracts**: run `scripts/record-contracts.sh mN` against local Laravel. It replays each test's requests and saves request/response pairs to `apps/edge-api/test/contracts/mN/*.json`. Tokens and personal data are scrubbed.
+4. Port the PHPUnit tests to Vitest **first**, keeping test names (`test_x_y` → `it('x y')`), and watch them fail.
+5. Write `schema` changes (if any), `service.ts`, `serialize.ts` and `routes.ts` until the tests and contract checks pass.
+6. Run the whole edge-api suite and typecheck locally, then push the branch and get CI green.
+7. Open a pull request into `rebuild/main` (the long-running rebuild branch, merged to `main` only at cut-over). The other assistant reviews it when possible.
+8. Update section 12 (✅, test count, PR link) and the work log: what changed, what's not done, anything that differs from Laravel and why.
+
+---
+
+## 8. Testing strategy
+
+| Layer | What | Where |
+|---|---|---|
+| Unit | Workflow rules, permissions, serializers, short codes | Vitest |
+| API | Ported PHPUnit tests (target: all 271, same names) | Vitest + workerd, real D1 |
+| Contract | Recorded Laravel responses vs. the new API (keys, types, status codes) | Vitest |
+| Concurrency | Two sales of the last item at once; duplicate order taps; two staff editing one order | Vitest with parallel requests |
+| End-to-end | The existing 38 Playwright tests, pointed at the Cloudflare staging stack | CI (M12) |
+| Load | 50 simultaneous users browsing the shop and 10 staff working, for 10 minutes | k6 against staging, before cut-over |
+
+**Cut-over gate:** all 271 ported tests, all contracts, all 38 E2E tests and the load test pass on staging.
+
+---
+
+## 9. Hosting the front ends (M12)
+
+- **Staff workspace (`apps/portal`)**: add `@opennextjs/cloudflare` and a `wrangler.jsonc`. Replace `API_BASE_URL` fetches with the `API` service binding (one helper in `lib/public-api.ts` and the staff proxy). Remove the Node-only disk stores, which M8 moves into the API. `src/proxy.ts` site routing moves to the `ny-site` Worker. Check that Next 16 is supported by the adapter version we pin. If it isn't, stop and decide with Benjamin.
+- **Website + shop (`ny-site`)**: a Worker with static assets: website build at `/`, shop build at `/shop/*`, SPA fallbacks to each `index.html`. `/api/*` goes to the API binding with the same allow-list as `public-sites.ts`. `robots.txt` and `sitemap.xml` move here from the portal.
+- **Domains**: staging on `*.workers.dev` first; at cut-over, `site.`, `workspace.` and a new `api.thenyatelier.com`. Cloudflare already runs the DNS.
+- **Mobile app**: the API base URL changes to `https://api.thenyatelier.com` in the next app build. The old Render address forwards to it for 3 months.
+
+---
+
+## 10. Data move and cut-over (M13)
+
+**Rehearse at least twice on staging before the real move.**
+
+1. **Freeze notice**: tell staff the time (evening, about 1 hour). Website stays up; staff workspace shows "Updating, back at 9 pm".
+2. Put Laravel in maintenance mode (`php artisan down`), so no new writes.
+3. `scripts/migrate-to-d1/export.ts`: read Postgres table by table, convert types (section 3), split the catalogue JSON, and write SQL batches. With `--production`, it skips test customers (`account_reference` starting `LOADTEST-`) and everything linked to them; staging copies include them.
+4. `wrangler d1 execute ny_atelier --remote --file …` for each batch.
+5. `scripts/migrate-to-d1/verify.ts`: row counts per table, sums of money columns, a checksum of IDs and references, and 20 random orders compared field by field through both APIs. **Any mismatch: stop and roll back.**
+6. Copy files from Render disk or R2 into `ny-atelier-media` (same keys).
+7. Switch DNS (`site`, `workspace`, `api`) to the Workers. The TTL is already low on Cloudflare.
+8. Smoke test: staff sign-in for each role, create a test order, a test sale (then void it), the website catalogue, a customer sign-in.
+9. Keep Render and Postgres **running but read-only** for 4 weeks as the rollback.
+
+**Rollback** (any time in the first 4 weeks): `scripts/migrate-to-d1/export-back.ts` copies D1 changes made since the cut-over back into Postgres, then DNS is switched back to Render. This is rehearsed once on staging too.
+
+---
+
+## 11. Costs
+
+| | Now (Render, recommended paid) | After the rebuild |
+|---|---|---|
+| Hosting | $25 (Standard) or $7 (Starter) | $5 Workers Paid |
+| Database | $6+ | included (D1) |
+| Files | R2 (free up to 10 GB) | R2 (free up to 10 GB) |
+| Rollback period (4 weeks) | n/a | keep Render as today |
+| **Monthly** | **$13–31** | **~$5–6** |
+
+---
+
+## 12. Tracker (update this table when you start and finish a module)
+
+| # | Module | Status | Builder | Branch / PR | Ported tests | Notes |
+|---|---|---|---|---|---|---|
+| M0 | Foundation | ⬜ not started | | | | |
+| M1 | Public | ⬜ | | | | |
+| M2 | Customer accounts | ⬜ | | | | |
+| M3 | Staff accounts & team | ⬜ | | | | |
+| M4 | Customers & fittings | ⬜ | | | | |
+| M5 | Orders core | ⬜ | | | | |
+| M6 | Production & front desk | ⬜ | | | | |
+| M7 | Deliveries | ⬜ | | | | |
+| M8 | Studio sales & catalogue | ⬜ | | | | |
+| M9 | Consultations (staff) | ⬜ | | | | |
+| M10 | Overview, finance, salaries | ⬜ | | | | |
+| M11 | Operations | ⬜ | | | | |
+| M12 | Hosting | ⬜ | | | | |
+| M13 | Data move & cut-over | ⬜ | | | | |
+
+Status keys: ⬜ not started · 🟨 in progress · 🟦 in review · ✅ done (CI green, merged into `rebuild/main`).
+
+---
+
+## 13. Decisions
+
+Agreed with Benjamin, 29 November 2026:
+
+1. **Cut-over: no time pressure.** Staff are not using the system yet, so the switch happens whenever M0–M12 pass the cut-over gate, with no maintenance window for staff. The freeze and smoke-test steps in section 10 still apply.
+2. **Route names: keep them as they are** (`demo/…` included) through the cut-over, so nothing that calls them breaks. Cleaner names are an optional later task.
+3. **SMS: none at launch.** Customers sign in with free email codes or passkeys, as today. An SMS provider (pay-as-you-go, no monthly fee) is added later behind the existing `CUSTOMER_SMS_DRIVER` switch; order-update SMS stays off until then. Tracked as `sms-provider` in `docs/IMPLEMENTATION_GAPS_CHECKLIST.json`.
+4. **Test customers (`LOADTEST-` account references, about 10,000): copied to local and staging** for building and load testing. **Not copied to production**: the production export skips them, so nothing has to be deleted from the live database afterwards.
