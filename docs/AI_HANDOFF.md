@@ -31,9 +31,9 @@ This is the current implementation guide for continuing work in Claude, Codex or
 
 - **M9 Consultations:** ✅ merged into `rebuild/main` at `eb14ee6`, [PR #10](https://github.com/ondec/NY-Atelier/pull/10), approved by Benjamin. Built by Codex; full native checks run by Claude. The M1 todo is resolved. Nothing deployed.
 
-- **M10 Overview, finance & salaries:** 🟦 [PR #11](https://github.com/ondec/NY-Atelier/pull/11), `rebuild/m10-finance`, green and awaiting review per Benjamin. Claude ran 767 core + 7 interop tests. Do not change that branch. Nothing deployed.
+- **M10 Overview, finance & salaries:** ✅ merged by Benjamin ([PR #11](https://github.com/ondec/NY-Atelier/pull/11), `rebuild/main` 5a75d89). Nothing deployed.
 
-- **M11 Operations:** 🟦 built locally on `rebuild/m11-operations`, stacked on M10 `35bf303`; docs-only first commit `e2ce745`. Six local commands live under `scripts/operations/` with services in `apps/edge-api/src/modules/operations/`; nightly D1 backup/90-day R2 retention is implemented but disabled. Reuses M8 catalogue/transfer and nonce-guarded writes; private setup/export files are exclusive mode-0600, no usable secrets on stdout. Migration `0011_operations` adds operation leases/restore-once marker. Recorded 12 scrubbed records, ten command shapes; added 42 core + 5 Node cases. Typecheck/lint/Drizzle/bcrypt/scrubber, five Node tests, bundle import and 222 supplemental SQLite/R2 tests pass. Native `test:all` cannot start (localhost EPERM); GitHub fetch failed DNS. Claude must run native checks and CLI/R2 validation before push/PR. See plan’s M11 as-built note and Operations README for deliberate differences. No deployment or live-data operation performed. Stop here: M12/M13 need Benjamin.
+- **M11 Operations:** 🟦 in review on `rebuild/m11-operations` (built by Codex, see the plan’s M11 as-built note and `scripts/operations/README.md`). Claude reviewed it, fixed two WordPress import differences (`<` + space kept as text; size/colour "0" skipped) and ran the full native suite: 811 core + 7 interop + 5 Node pass. PR opened by Claude; awaiting "merge M11". Nightly D1 backup stays disabled. Nothing deployed. M12/M13 need Benjamin.
 
 ## 2. Shared working protocol
 
