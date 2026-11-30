@@ -1,0 +1,31 @@
+{
+    "request": {
+        "method": "PUT",
+        "route": "/api/customer/auth/password",
+        "parameters": {},
+        "query": {},
+        "body": {
+            "currentPassword": "<redacted>",
+            "password": "<redacted>"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "customer": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "phone": null,
+                "emailVerified": true,
+                "phoneVerified": false,
+                "hasPassword": true,
+                "firstSignedInAt": null,
+                "passkey": {
+                    "status": "<redacted>",
+                    "requiredFrom": null
+                }
+            }
+        }
+    }
+}

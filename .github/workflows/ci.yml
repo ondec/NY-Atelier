@@ -101,12 +101,13 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test
+      - run: node ../../scripts/benchmark-bcrypt.mjs
       - uses: shivammathur/setup-php@v2
         with:
           php-version: "8.4"
           extensions: pdo_sqlite, intl, mbstring, bcmath, zip, gd
           coverage: none
-      # Laravel is used read-only to issue a fresh, unmodified Sanctum interoperability fixture.
+      # Laravel is read-only reference material for Sanctum, bcrypt and passkey interoperability.
       - run: composer install --no-interaction --no-progress --prefer-dist
         working-directory: apps/api
       - run: npm run test:interop

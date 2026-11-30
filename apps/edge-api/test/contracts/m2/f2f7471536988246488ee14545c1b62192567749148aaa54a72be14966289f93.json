@@ -1,0 +1,23 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/customer/auth/login",
+        "parameters": {},
+        "query": {},
+        "body": {
+            "email": "<redacted>",
+            "password": "<redacted>"
+        }
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "password": [
+                    "<redacted>"
+                ]
+            }
+        }
+    }
+}

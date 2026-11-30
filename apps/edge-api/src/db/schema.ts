@@ -259,6 +259,8 @@ export const customerSignInChallenges = sqliteTable('customer_sign_in_challenges
   created_at: text('created_at'),
   updated_at: text('updated_at'),
   password_hash: text('password_hash'),
+  delivery_payload: text('delivery_payload'), // AES-GCM encrypted, expires with the challenge.
+  verification_nonce: text('verification_nonce'),
 }, (t) => [
   index('customer_sign_in_challenges_destination_created_at_index').on(t.destination, t.created_at),
 ]);
@@ -278,6 +280,7 @@ export const customerAuthEvents = sqliteTable('customer_auth_events', {
 ]);
 
 export const passkeys = sqliteTable('passkeys', {
+  version: integer('version').notNull().default(1),
   id: integer('id').primaryKey({ autoIncrement: true }).notNull(),
   user_id: integer('user_id').notNull().references(() => customers.id, { onDelete: 'cascade' }),
   name: text('name').notNull(),
@@ -475,6 +478,8 @@ export const rateLimitCounters = sqliteTable('rate_limit_counters', {
 
 // Opaque references only; failures survive appointment deletion for staff investigation.
 export const notificationFailures = sqliteTable('notification_failures', {
+  job_type: text('job_type'),
+  reference_id: text('reference_id'),
   id: text('id').primaryKey(),
   consultation_id: text('consultation_id'),
   version: integer('version'),
@@ -482,3 +487,10 @@ export const notificationFailures = sqliteTable('notification_failures', {
   failed_at: text('failed_at').notNull(),
   alerted_at: text('alerted_at'),
 }, t => [index('notification_failures_alert_index').on(t.alerted_at, t.failed_at)]);
+
+export const customerPasskeyCeremonies = sqliteTable('customer_passkey_ceremonies', {
+  id: text('id').primaryKey(),
+  purpose: text('purpose').notNull(),
+  options: text('options', { mode: 'json' }).notNull(),
+  expires_at: text('expires_at').notNull(),
+}, t => [check('customer_ceremonies_options_json', sql`json_valid(${t.options})`), index('customer_ceremonies_expiry').on(t.expires_at)]);

@@ -1,0 +1,30 @@
+{
+    "request": {
+        "method": "DELETE",
+        "route": "/api/customer/auth/passkeys/{id}",
+        "parameters": {
+            "id": "<redacted>"
+        },
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "customer": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "phone": null,
+                "emailVerified": false,
+                "phoneVerified": false,
+                "hasPassword": false,
+                "firstSignedInAt": null,
+                "passkey": {
+                    "status": "<redacted>",
+                    "requiredFrom": null
+                }
+            }
+        }
+    }
+}

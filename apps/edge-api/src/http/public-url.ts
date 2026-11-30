@@ -6,6 +6,10 @@ export function publicUrl(env: Env, setting: 'NY_STAFF_PORTAL_URL' | 'NY_CUSTOME
   if(env.APP_ENV==='local' || env.APP_ENV==='test'){
     return (configured || (setting==='NY_STAFF_PORTAL_URL'?'http://127.0.0.1:3000':'http://localhost:5173')).replace(/\/+$/,'');
   }
+  return requirePublicHttpsUrl(configured);
+}
+
+export function requirePublicHttpsUrl(configured:string|undefined):string {
   const unavailable=()=>new ApiError(503,'Service Unavailable');
   if(!configured)throw unavailable();
   let url:URL;try{url=new URL(configured);}catch{throw unavailable();}

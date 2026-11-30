@@ -14,8 +14,8 @@ describe('Laravel compatibility snapshots',()=>{
   });
   it('uses exact global counters on the security endpoints',()=>{
     const exact=Object.entries(ROUTE_LIMITS).filter(([,policy])=>policy.exact).map(([key])=>key);
-    expect(exact).toHaveLength(13);
-    expect(exact).toEqual(expect.arrayContaining(['POST /api/customer/auth/login','POST /api/staff/auth/reset-password','POST /api/consultations/{id}/reply']));
+    expect(exact).toHaveLength(14);
+    expect(exact).toEqual(expect.arrayContaining(['PUT /api/customer/auth/password','POST /api/customer/auth/login','POST /api/staff/auth/reset-password','POST /api/consultations/{id}/reply']));
     expect(ROUTE_LIMITS['GET /api/shop/catalogue'].exact).toBe(false);
   });
 });

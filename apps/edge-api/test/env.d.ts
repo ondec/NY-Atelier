@@ -9,6 +9,7 @@ declare global {
     }
     interface Env extends WorkerEnv {
       TEST_MIGRATIONS: D1Migration[];
+      LARAVEL_CUSTOMER_FIXTURE: {appKey:string;challengeId:string;code:string;linkToken:string;codeHash:string;linkHash:string;password:string;workerHash:string;nativeHash:string;passwordAccepted:boolean;credential:{publicKeyCredentialId:string;[key:string]:unknown};assertion:Record<string,unknown>;challenge:string;ceremonyId:string};
       LARAVEL_SANCTUM_FIXTURE: {
         appointment: { id: string; key: string; token: string };
         bearer: string;

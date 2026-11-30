@@ -1,19 +1,21 @@
-import type { AppointmentNotification,Env } from '../env';
+import type { AppointmentNotification,CustomerAlertNotification,CustomerCodeNotification,Env } from '../env';
 import { isoUtc } from '../db/dates';
 import { isNoticeRecipient } from '../mail/address';
 import { sendGraphMail } from '../mail/graph';
 
-export async function recordNotificationFailure(env:Env,id:string,job?:AppointmentNotification):Promise<void> {
-  await env.DB.prepare('INSERT INTO notification_failures (id,consultation_id,version,kind,failed_at) VALUES (?,?,?,?,?) ON CONFLICT(id) DO NOTHING')
-    .bind(id,job?.consultationId??null,job?.version??null,job?.kind??null,isoUtc()).run();
+export async function recordNotificationFailure(env:Env,id:string,job?:AppointmentNotification|CustomerCodeNotification|CustomerAlertNotification):Promise<void> {
+  const appointment=job?.type==='appointment.email'?job:null;
+  const reference=job?.type==='customer.sign-in-code'?job.challengeId:job?.type==='customer.sign-in-alert'?String(job.eventId):appointment?.consultationId??null;
+  await env.DB.prepare('INSERT INTO notification_failures (id,consultation_id,version,kind,failed_at,job_type,reference_id) VALUES (?,?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING')
+    .bind(id,appointment?.consultationId??null,appointment?.version??null,appointment?.kind??null,isoUtc(),job?.type??null,reference).run();
 }
 export async function alertNotificationFailure(env:Env,id:string):Promise<boolean> {
-  const row=await env.DB.prepare('SELECT * FROM notification_failures WHERE id=?').bind(id).first<{id:string;consultation_id:string|null;version:number|null;kind:string|null;alerted_at:string|null}>();
+  const row=await env.DB.prepare('SELECT * FROM notification_failures WHERE id=?').bind(id).first<{id:string;consultation_id:string|null;version:number|null;kind:string|null;reference_id:string|null;job_type:string|null;alerted_at:string|null}>();
   if(!row || row.alerted_at)return true;
   try {
     const to=env.NOTIFICATION_ALERT_EMAIL;
     if(!to || !isNoticeRecipient(to))throw new Error('Staff alert mailbox unavailable');
-    const text=`A customer notification could not be delivered. Review the appointment in NY Office.\nFailure reference: ${row.id}\nAppointment: ${row.consultation_id??'unrecognized job'}\nVersion: ${row.version??'unknown'}\nKind: ${row.kind??'unknown'}`;
+    const text=`A customer notification could not be delivered. Contact the operator with the failure reference below.\nFailure reference: ${row.id}\nJob: ${row.job_type??'unrecognized job'}\nReference: ${row.reference_id??row.consultation_id??'unknown'}\nVersion: ${row.version??'unknown'}\nKind: ${row.kind??'unknown'}`;
     const escaped=text.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
     await sendGraphMail(env,{to,subject:'NY Atelier · Notification delivery failed',text,html:'<pre>'+escaped+'</pre>'});
     await env.DB.prepare('UPDATE notification_failures SET alerted_at=? WHERE id=?').bind(isoUtc(),id).run();

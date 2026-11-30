@@ -1,0 +1,33 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/customer/auth/verify",
+        "parameters": {},
+        "query": {},
+        "body": {
+            "challengeId": "<redacted>",
+            "code": "<redacted>"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "token": "<redacted>",
+            "expiresAt": "<redacted>",
+            "customer": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": null,
+                "phone": "<redacted>",
+                "emailVerified": false,
+                "phoneVerified": true,
+                "hasPassword": false,
+                "firstSignedInAt": "<redacted>",
+                "passkey": {
+                    "status": "<redacted>",
+                    "requiredFrom": "<redacted>"
+                }
+            }
+        }
+    }
+}

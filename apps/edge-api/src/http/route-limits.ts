@@ -1,4 +1,5 @@
 // Source: Laravel route:list on 29 November 2026; includes inherited ThrottlePerRoute middleware.
+// M2: password changes also use exact admission before bcrypt, per Benjamin's password decision.
 import { throttle } from './rate-limit';
 
 export const ROUTE_LIMITS = {
@@ -60,7 +61,7 @@ export const ROUTE_LIMITS = {
   "PUT /api/customer/auth/password": {
     "max": 10,
     "perSeconds": 60,
-    "exact": false
+    "exact": true
   },
   "POST /api/customer/auth/start": {
     "max": 10,

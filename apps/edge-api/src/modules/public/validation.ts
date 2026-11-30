@@ -42,7 +42,7 @@ function email(value:string):boolean {
     try {return new URL('https://'+part).hostname.length<=63;}catch{return false;}
   });
 }
-function field(name:string, rules:{max?:number;oneOf?:string[];uuid?:boolean;email?:boolean;format?:'Y-m-d'|'H:i';string?:boolean}) {
+export function field(name:string, rules:{max?:number;oneOf?:string[];uuid?:boolean;email?:boolean;format?:'Y-m-d'|'H:i';string?:boolean}) {
   return z.unknown().superRefine((value,ctx)=>{
     const title=label(name);if(missing(value)){issue(ctx,`The ${title} field is required.`);return;}
     if(rules.string && typeof value!=='string')issue(ctx,`The ${title} field must be a string.`);

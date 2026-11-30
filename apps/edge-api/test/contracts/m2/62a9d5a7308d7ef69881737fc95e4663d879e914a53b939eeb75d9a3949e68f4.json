@@ -1,0 +1,33 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/customer/auth/login",
+        "parameters": {},
+        "query": {},
+        "body": {
+            "email": "<redacted>",
+            "password": "<redacted>"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "token": "<redacted>",
+            "expiresAt": "<redacted>",
+            "customer": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "phone": null,
+                "emailVerified": true,
+                "phoneVerified": false,
+                "hasPassword": true,
+                "firstSignedInAt": "<redacted>",
+                "passkey": {
+                    "status": "<redacted>",
+                    "requiredFrom": "<redacted>"
+                }
+            }
+        }
+    }
+}
