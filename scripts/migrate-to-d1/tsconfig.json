@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "ESNext", "moduleResolution": "Bundler", "lib": ["ES2022"],
+    "strict": true, "noEmit": true, "skipLibCheck": true, "resolveJsonModule": true,
+    "typeRoots": ["../../apps/edge-api/node_modules/@types", "../../apps/edge-api/node_modules"],
+    "types": ["node", "@cloudflare/workers-types"], "verbatimModuleSyntax": true
+  },
+  "include": ["*.ts"]
+}

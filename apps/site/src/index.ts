@@ -1,6 +1,7 @@
 // ny-site: the public website at / and the ready-to-wear shop at /shop, as static assets, plus the few public API
 // calls they make, sent to the API Worker through the API service binding (entrypoint InternalApi).
 // On Render the portal did this job (src/proxy.render.ts and its /api/public routes); see docs/CLOUDFLARE_REBUILD_PLAN.md §9.
+import { serveHero, type HeroBucket } from '../../../packages/shared/hero-media.ts';
 import { forwardClientRequest } from '../../../packages/shared/api-client.ts';
 import { accountRoute, customerCookie, encodeToken, fromBase64Url, readCookie, startBody } from './account.ts';
 import { cacheControl, route, type Site } from './routes.ts';
@@ -8,6 +9,7 @@ import { cacheControl, route, type Site } from './routes.ts';
 export interface Env {
   ASSETS: Fetcher;
   API: Fetcher;
+  MEDIA?: HeroBucket;
   /** The website's own address, for example https://site.thenyatelier.com. Needed for the sitemap. */
   NY_WEBSITE_ORIGIN?: string;
   /** "1" keeps search engines out (staging and previews). */
@@ -132,6 +134,8 @@ const pageFile = (site: Site) => (site === 'store' ? '/shop/index.html' : '/inde
 
 export async function handle(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
+  if (url.pathname.startsWith('/uploads/heroes/')) return env.MEDIA
+    ? serveHero(request, env.MEDIA) : new Response(null, { status: 503, headers: { 'Cache-Control': 'no-store' } });
   const target = route(url.pathname, request.method);
   switch (target.kind) {
     case 'block': return json({ message: target.status === 404 ? 'Not found.' : 'Method not allowed.' }, target.status);

@@ -136,3 +136,11 @@ test('robots.txt and sitemap.xml follow the listing setting', async () => {
   assert.match(xml, /<loc>https:\/\/site\.example\.com\/shop\/product\/aegis<\/loc>/);
   assert.match(xml, /<loc>https:\/\/site\.example\.com\/shop\/collections\/red%20clover<\/loc>/);
 });
+
+test('public hero media is read from only the hero prefix, with ranges and without API authentication',async()=>{
+ const name=crypto.randomUUID()+'.mp4',data=new Uint8Array([1,2,3,4]),keys:string[]=[];
+ const {env,calls}=environment(undefined,{MEDIA:{head:async key=>{keys.push(key);return {size:data.length,httpEtag:'"synthetic"'};},get:async(_key,options)=>({body:new Response(options?.range?data.slice(options.range.offset,options.range.offset+options.range.length):data).body!}),put:async()=>{throw new Error('Read-only test');},delete:async()=>{throw new Error('Read-only test');}}});
+ let response=await send(env,'/uploads/heroes/'+name,{headers:{Range:'bytes=1-2'}});assert.equal(response.status,206);assert.deepEqual(new Uint8Array(await response.arrayBuffer()),data.slice(1,3));assert.deepEqual(keys,['heroes/'+name]);assert.equal(calls.length,0);
+ response=await send(env,'/uploads/heroes/private/../../fittings/data.png');assert.equal(response.status,404);assert.equal(keys.length,1);
+ response=await send(env,'/uploads/heroes/'+name,{method:'POST'});assert.equal(response.status,405);
+});

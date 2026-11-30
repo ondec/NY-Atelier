@@ -6,13 +6,15 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json --noEmit",
-    "lint": "cd ../.. && apps/edge-api/node_modules/.bin/eslint --config eslint.edge-api.config.mjs apps/edge-api/src apps/edge-api/test packages/shared",
+    "lint": "cd ../.. && apps/edge-api/node_modules/.bin/eslint --config eslint.edge-api.config.mjs apps/edge-api/src apps/edge-api/test packages/shared scripts/migrate-to-d1",
     "dev": "wrangler dev --local",
     "db:migrate:local": "wrangler d1 migrations apply DB --local",
     "db:generate": "drizzle-kit generate",
     "test:interop": "vitest run --config vitest.interop.config.ts",
-    "test:all": "npm test && npm run test:interop && npm run test:operations",
-    "test:operations": "node --test ../../scripts/operations/io.test.mjs"
+    "test:all": "npm test && npm run test:interop && npm run test:operations && npm run test:migration",
+    "test:operations": "node --test ../../scripts/operations/io.test.mjs",
+    "typecheck:migration": "tsc -p ../../scripts/migrate-to-d1/tsconfig.json --noEmit",
+    "test:migration": "node --test ../../scripts/migrate-to-d1/*.test.mjs"
   },
   "dependencies": {
     "@simplewebauthn/server": "14.1.0",

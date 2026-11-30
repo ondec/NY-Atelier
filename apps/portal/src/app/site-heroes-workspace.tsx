@@ -115,8 +115,7 @@ export default function SiteHeroesWorkspace({ websiteBase }: { websiteBase: stri
     try {
       const added: string[] = [];
       for (const file of files) {
-        const body = new FormData(); body.set("file", file);
-        const response = await fetch("/api/studio/media", { method: "POST", body });
+        const response = await fetch("/api/studio/media", { method: "POST", headers: { "Content-Type": file.type }, body: file });
         const result = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(result.message ?? "Couldn’t upload the file.");
         added.push(result.path);
