@@ -63,7 +63,7 @@ const sizeKey = (productId: string, variant: Obj) => JSON.stringify([productId, 
 const iso8601 = (value: string) => value.replace(/\.\d{3}Z$/, '+00:00');
 
 type Summary = { added_products: number; added_sizes: number; added_photo_sets: number; kept_products: string[]; skipped_sizes: number };
-async function merge(catalogue: Catalogue, input: unknown): Promise<{ catalogue: Catalogue; summary: Summary }> {
+export async function merge(catalogue: Catalogue, input: unknown): Promise<{ catalogue: Catalogue; summary: Summary }> {
   const transfer = (isObj(input) ? input : {}) as Obj;
   await validateOrThrow(RULES, { data: transfer });
   const incoming = { products: list(transfer.products), variants: list(transfer.variants), visuals: list(transfer.visuals) };

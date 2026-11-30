@@ -2,6 +2,10 @@
 import { sql } from 'drizzle-orm';
 import { check, index, integer, real, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
 
+export const operationRuns=sqliteTable('operation_runs',{
+ key:text('key').primaryKey().notNull(),nonce:text('nonce').notNull(),state:text('state',{enum:['running','complete','failed']}).notNull(),expires_at:text('expires_at').notNull(),created_at:text('created_at').notNull(),completed_at:text('completed_at'),
+});
+
 export const users = sqliteTable('users', {
   id: integer('id').primaryKey({ autoIncrement: true }).notNull(),
   name: text('name').notNull(),

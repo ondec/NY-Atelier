@@ -1,0 +1,18 @@
+{
+    "kind": "command",
+    "command": "staff:bootstrap-preview",
+    "arguments": {
+        "command": "<redacted>"
+    },
+    "options": {
+        "help": false,
+        "silent": false,
+        "quiet": false,
+        "verbose": false,
+        "version": false,
+        "ansi": null,
+        "no-interaction": false,
+        "env": null
+    },
+    "exitCode": 1
+}

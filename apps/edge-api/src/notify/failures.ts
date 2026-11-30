@@ -15,7 +15,7 @@ export async function alertNotificationFailure(env:Env,id:string):Promise<boolea
   try {
     const to=env.NOTIFICATION_ALERT_EMAIL;
     if(!to || !isNoticeRecipient(to))throw new Error('Staff alert mailbox unavailable');
-    const text=`An NY Atelier notification could not be delivered. Contact the operator with the failure reference below.\nFailure reference: ${row.id}\nJob: ${row.job_type??'unrecognized job'}\nReference: ${row.reference_id??row.consultation_id??'unknown'}\nVersion: ${row.version??'unknown'}\nKind: ${row.kind??'unknown'}`;
+    const text=`${row.job_type==='operations.backup'?'A scheduled D1 backup failed.':'An NY Atelier notification could not be delivered.'} Contact the operator with the failure reference below.\nFailure reference: ${row.id}\nJob: ${row.job_type??'unrecognized job'}\nReference: ${row.reference_id??row.consultation_id??'unknown'}\nVersion: ${row.version??'unknown'}\nKind: ${row.kind??'unknown'}`;
     const escaped=text.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
     await sendGraphMail(env,{to,subject:'NY Atelier · Notification delivery failed',text,html:'<pre>'+escaped+'</pre>'});
     await env.DB.prepare('UPDATE notification_failures SET alerted_at=? WHERE id=?').bind(isoUtc(),id).run();

@@ -1,0 +1,25 @@
+{
+    "kind": "command",
+    "command": "catalogue:import-wordpress",
+    "arguments": {
+        "command": "<redacted>",
+        "csv": "<redacted>",
+        "snapshot": "<redacted>",
+        "0": "<redacted>"
+    },
+    "options": {
+        "apply": true,
+        "revision": 0,
+        "backup": null,
+        "report": null,
+        "help": false,
+        "silent": false,
+        "quiet": false,
+        "verbose": false,
+        "version": false,
+        "ansi": null,
+        "no-interaction": false,
+        "env": null
+    },
+    "exitCode": 0
+}

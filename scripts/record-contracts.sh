@@ -3,6 +3,7 @@
 set -euo pipefail
 repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 module=${1:-}
+export NY_RECORD_COMMANDS=0
 case "$module" in
   m0) filter='StaffAccessTest' ;;
   m1) filter='ShopCatalogue|SizeChart|PublicConsultation|AppointmentEmail' ;;
@@ -15,7 +16,8 @@ case "$module" in
   m8) filter='DemoStudioSaleTest|CatalogueTransferTest|SizeChartPublicationTest' ;;
   m9) filter='DemoConsultationTest' ;;
   m10) filter='OwnerOverviewTest|FinanceOverviewTest|DemoSalaryTest' ;;
-  *) echo 'Usage: scripts/record-contracts.sh m0|m1|...|m10' >&2; exit 2 ;;
+  m11) filter='BootstrapPreviewStaffTest|RestorePreviewCustomersTest|WordPressCatalogueImportTest|CatalogueTransferTest::test_export_command'; export NY_RECORD_COMMANDS=1 ;;
+  *) echo 'Usage: scripts/record-contracts.sh m0|m1|...|m11' >&2; exit 2 ;;
 esac
 output="$repo/apps/edge-api/test/contracts/$module"
 mkdir -p "$output"
