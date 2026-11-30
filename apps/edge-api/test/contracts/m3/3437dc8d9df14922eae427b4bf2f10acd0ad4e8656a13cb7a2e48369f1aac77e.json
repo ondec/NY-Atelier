@@ -1,0 +1,30 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/consultations/{id}/reply",
+        "parameters": {
+            "id": "<redacted>"
+        },
+        "query": {},
+        "body": {
+            "token": "<redacted>",
+            "action": "<redacted>",
+            "version": 0
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "id": "<redacted>",
+            "version": 0,
+            "status": "<redacted>",
+            "purpose": "<redacted>",
+            "method": "<redacted>",
+            "preferredDate": "<redacted>",
+            "preferredTime": "<redacted>",
+            "confirmedDate": null,
+            "confirmedTime": null,
+            "options": []
+        }
+    }
+}

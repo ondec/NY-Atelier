@@ -17,6 +17,8 @@ export const users = sqliteTable('users', {
   production_seen_at: text('production_seen_at'),
   front_desk_seen_at: text('front_desk_seen_at'),
   staff_location: text('staff_location'),
+  staff_auth_version: integer('staff_auth_version').notNull().default(0),
+  staff_mutation_nonce: text('staff_mutation_nonce'),
 }, (t) => [
   check('users_staff_active_bool', sql`${t.staff_active} IN (0, 1)`),
   uniqueIndex('users_email_unique').on(t.email),
@@ -245,6 +247,23 @@ export const fittingAttachments = sqliteTable('fitting_attachments', {
   created_at: text('created_at'),
   updated_at: text('updated_at'),
 });
+
+// Worker replacement for the excluded Laravel password broker infrastructure.
+export const staffPasswordResets = sqliteTable('staff_password_resets', {
+  user_id: integer('user_id').primaryKey().references(()=>users.id,{onDelete:'cascade'}),
+  hash: text('hash').notNull(),
+  created_at: text('created_at').notNull(),
+  expires_at: text('expires_at').notNull(),
+});
+export const staffMailDeliveries = sqliteTable('staff_mail_deliveries', {
+  id: text('id').primaryKey().notNull(),
+  user_id: integer('user_id').notNull().references(()=>users.id,{onDelete:'cascade'}),
+  kind: text('kind',{enum:['invitation','password-reset']}).notNull(),
+  token_hash: text('token_hash').notNull(),
+  payload: text('payload').notNull(),
+  destination: text('destination',{enum:['office','studio']}).notNull().default('office'),
+  expires_at: text('expires_at').notNull(),
+},t=>[index('staff_mail_deliveries_expires_at_index').on(t.expires_at)]);
 
 export const customerSignInChallenges = sqliteTable('customer_sign_in_challenges', {
   id: text('id').primaryKey().notNull(),

@@ -1,0 +1,558 @@
+[
+    {
+        "name": "Staff validation 0",
+        "route": "/staff/auth/login",
+        "method": "POST",
+        "input": {},
+        "body": {
+            "message": "The email field is required. (and 1 more error)",
+            "errors": {
+                "email": [
+                    "The email field is required."
+                ],
+                "password": [
+                    "The password field is required."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Staff validation 1",
+        "route": "/staff/auth/activation",
+        "method": "POST",
+        "input": {},
+        "body": {
+            "message": "The token field is required.",
+            "errors": {
+                "token": [
+                    "The token field is required."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Staff validation 2",
+        "route": "/staff/auth/activate",
+        "method": "POST",
+        "input": {},
+        "body": {
+            "message": "The token field is required. (and 1 more error)",
+            "errors": {
+                "token": [
+                    "The token field is required."
+                ],
+                "password": [
+                    "The password field is required."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Staff validation 3",
+        "route": "/staff/auth/forgot-password",
+        "method": "POST",
+        "input": {},
+        "body": {
+            "message": "The email field is required.",
+            "errors": {
+                "email": [
+                    "The email field is required."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Staff validation 4",
+        "route": "/staff/auth/reset-password",
+        "method": "POST",
+        "input": {},
+        "body": {
+            "message": "The email field is required. (and 2 more errors)",
+            "errors": {
+                "email": [
+                    "The email field is required."
+                ],
+                "token": [
+                    "The token field is required."
+                ],
+                "password": [
+                    "The password field is required."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Staff validation 5",
+        "route": "/staff/auth/login",
+        "method": "POST",
+        "input": {
+            "email": "bad",
+            "password": 12
+        },
+        "body": {
+            "message": "The email field must be a valid email address. (and 1 more error)",
+            "errors": {
+                "email": [
+                    "The email field must be a valid email address."
+                ],
+                "password": [
+                    "The password field must be a string."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Staff validation 6",
+        "route": "/staff/auth/login",
+        "method": "POST",
+        "input": {
+            "email": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@test",
+            "password": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "body": {
+            "message": "The email field must not be greater than 255 characters. (and 1 more error)",
+            "errors": {
+                "email": [
+                    "The email field must not be greater than 255 characters."
+                ],
+                "password": [
+                    "The password field must not be greater than 255 characters."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Staff validation 7",
+        "route": "/staff/auth/activation",
+        "method": "POST",
+        "input": {
+            "token": 123
+        },
+        "body": {
+            "message": "The token field must be a string. (and 1 more error)",
+            "errors": {
+                "token": [
+                    "The token field must be a string.",
+                    "The token field format is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Staff validation 8",
+        "route": "/staff/auth/activation",
+        "method": "POST",
+        "input": {
+            "token": "BAD"
+        },
+        "body": {
+            "message": "The token field format is invalid.",
+            "errors": {
+                "token": [
+                    "The token field format is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Staff validation 9",
+        "route": "/staff/auth/forgot-password",
+        "method": "POST",
+        "input": {
+            "email": "bad",
+            "next": null
+        },
+        "body": {
+            "message": "The email field must be a valid email address. (and 2 more errors)",
+            "errors": {
+                "email": [
+                    "The email field must be a valid email address."
+                ],
+                "next": [
+                    "The next field must be a string.",
+                    "The selected next is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Staff validation 10",
+        "route": "/staff/auth/forgot-password",
+        "method": "POST",
+        "input": {
+            "email": "bad",
+            "next": "https://untrusted.test"
+        },
+        "body": {
+            "message": "The email field must be a valid email address. (and 1 more error)",
+            "errors": {
+                "email": [
+                    "The email field must be a valid email address."
+                ],
+                "next": [
+                    "The selected next is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Staff validation 11",
+        "route": "/staff/auth/reset-password",
+        "method": "POST",
+        "input": {
+            "email": "test@example.test",
+            "token": "@generated-token",
+            "password": null,
+            "password_confirmation": null
+        },
+        "body": {
+            "message": "The password field is required.",
+            "errors": {
+                "password": [
+                    "The password field is required."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Staff validation 12",
+        "route": "/staff/auth/reset-password",
+        "method": "POST",
+        "input": {
+            "email": "test@example.test",
+            "token": "@generated-token",
+            "password": [],
+            "password_confirmation": []
+        },
+        "body": {
+            "message": "The password field is required.",
+            "errors": {
+                "password": [
+                    "The password field is required."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Staff validation 13",
+        "route": "/staff/auth/reset-password",
+        "method": "POST",
+        "input": {
+            "email": "test@example.test",
+            "token": "@generated-token",
+            "password": [
+                "x"
+            ],
+            "password_confirmation": [
+                "x"
+            ]
+        },
+        "body": {
+            "message": "The password field must be a string. (and 1 more error)",
+            "errors": {
+                "password": [
+                    "The password field must be a string.",
+                    "The password field must be at least 12 characters."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Staff validation 14",
+        "route": "/staff/auth/reset-password",
+        "method": "POST",
+        "input": {
+            "email": "test@example.test",
+            "token": "@generated-token",
+            "password": {
+                "x": "y"
+            },
+            "password_confirmation": {
+                "x": "y"
+            }
+        },
+        "body": {
+            "message": "The password field must be a string. (and 1 more error)",
+            "errors": {
+                "password": [
+                    "The password field must be a string.",
+                    "The password field must be at least 12 characters."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Staff validation 15",
+        "route": "/staff/auth/reset-password",
+        "method": "POST",
+        "input": {
+            "email": "test@example.test",
+            "token": "@generated-token",
+            "password": false,
+            "password_confirmation": false
+        },
+        "body": {
+            "message": "The password field must be a string. (and 1 more error)",
+            "errors": {
+                "password": [
+                    "The password field must be a string.",
+                    "The password field must be at least 12 characters."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Staff validation 16",
+        "route": "/staff/auth/reset-password",
+        "method": "POST",
+        "input": {
+            "email": "test@example.test",
+            "token": "@generated-token",
+            "password": true,
+            "password_confirmation": true
+        },
+        "body": {
+            "message": "The password field must be a string. (and 1 more error)",
+            "errors": {
+                "password": [
+                    "The password field must be a string.",
+                    "The password field must be at least 12 characters."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Staff validation 17",
+        "route": "/staff/auth/reset-password",
+        "method": "POST",
+        "input": {
+            "email": "test@example.test",
+            "token": "@generated-token",
+            "password": 123,
+            "password_confirmation": 123
+        },
+        "body": {
+            "message": "The password field must be a string. (and 1 more error)",
+            "errors": {
+                "password": [
+                    "The password field must be a string.",
+                    "The password field must be at least 12 characters."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Staff validation 18",
+        "route": "/staff/auth/reset-password",
+        "method": "POST",
+        "input": {
+            "email": "test@example.test",
+            "token": "@generated-token",
+            "password": "short1",
+            "password_confirmation": "short1"
+        },
+        "body": {
+            "message": "The password field must be at least 12 characters.",
+            "errors": {
+                "password": [
+                    "The password field must be at least 12 characters."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Staff validation 19",
+        "route": "/staff/auth/reset-password",
+        "method": "POST",
+        "input": {
+            "email": "test@example.test",
+            "token": "@generated-token",
+            "password": "onlyletterslong",
+            "password_confirmation": "onlyletterslong"
+        },
+        "body": {
+            "message": "The password field must contain at least one number.",
+            "errors": {
+                "password": [
+                    "The password field must contain at least one number."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Staff validation 20",
+        "route": "/staff/auth/reset-password",
+        "method": "POST",
+        "input": {
+            "email": "test@example.test",
+            "token": "@generated-token",
+            "password": "12345678901234",
+            "password_confirmation": "12345678901234"
+        },
+        "body": {
+            "message": "The password field must contain at least one letter.",
+            "errors": {
+                "password": [
+                    "The password field must contain at least one letter."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Staff validation 21",
+        "route": "/staff/auth/reset-password",
+        "method": "POST",
+        "input": {
+            "email": "test@example.test",
+            "token": "@generated-token",
+            "password": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1",
+            "password_confirmation": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1"
+        },
+        "body": {
+            "message": "The password field must not be greater than 255 characters.",
+            "errors": {
+                "password": [
+                    "The password field must not be greater than 255 characters."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Staff validation 22",
+        "route": "/staff/auth/reset-password",
+        "method": "POST",
+        "input": {
+            "email": "test@example.test",
+            "token": "@generated-token",
+            "password": "十二三四五六七八九十十二",
+            "password_confirmation": "十二三四五六七八九十十二"
+        },
+        "body": {
+            "message": "The password field must contain at least one number.",
+            "errors": {
+                "password": [
+                    "The password field must contain at least one number."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Staff validation 23",
+        "route": "/staff/auth/activate",
+        "method": "POST",
+        "input": {
+            "token": "@generated-token",
+            "password": "@generated-password",
+            "password_confirmation": "different"
+        },
+        "body": {
+            "message": "The password field confirmation does not match.",
+            "errors": {
+                "password": [
+                    "The password field confirmation does not match."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Staff validation 24",
+        "route": "/demo/staff/team/invitations",
+        "method": "POST",
+        "input": {
+            "name": "X",
+            "email": "bad",
+            "role": "owner",
+            "location": "bad"
+        },
+        "body": {
+            "message": "The name field must be at least 2 characters. (and 3 more errors)",
+            "errors": {
+                "name": [
+                    "The name field must be at least 2 characters."
+                ],
+                "email": [
+                    "The email field must be a valid email address."
+                ],
+                "role": [
+                    "The selected role is invalid."
+                ],
+                "location": [
+                    "The selected location is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Staff validation 25",
+        "route": "/demo/staff/team/invitations",
+        "method": "POST",
+        "input": {},
+        "body": {
+            "message": "The name field is required. (and 2 more errors)",
+            "errors": {
+                "name": [
+                    "The name field is required."
+                ],
+                "email": [
+                    "The email field is required."
+                ],
+                "role": [
+                    "The role field is required."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Staff validation 26",
+        "route": "/demo/staff/team/invitations",
+        "method": "POST",
+        "input": {
+            "name": [
+                "a"
+            ],
+            "email": [],
+            "role": [
+                "records"
+            ],
+            "location": 1
+        },
+        "body": {
+            "message": "The name field must be a string. (and 4 more errors)",
+            "errors": {
+                "name": [
+                    "The name field must be a string.",
+                    "The name field must be at least 2 characters."
+                ],
+                "email": [
+                    "The email field is required."
+                ],
+                "role": [
+                    "The selected role is invalid."
+                ],
+                "location": [
+                    "The selected location is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Staff validation 27",
+        "route": "/demo/staff/team/1/role",
+        "method": "PATCH",
+        "input": {
+            "role": "owner",
+            "location": []
+        },
+        "body": {
+            "message": "The selected role is invalid. (and 1 more error)",
+            "errors": {
+                "role": [
+                    "The selected role is invalid."
+                ],
+                "location": [
+                    "The selected location is invalid."
+                ]
+            }
+        }
+    }
+]

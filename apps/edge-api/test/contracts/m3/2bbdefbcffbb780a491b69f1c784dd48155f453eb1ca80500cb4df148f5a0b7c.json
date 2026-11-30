@@ -1,0 +1,13 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/demo/staff/consultations",
+        "parameters": {},
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 200,
+        "body": []
+    }
+}

@@ -1,0 +1,17 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/demo/staff/team/{member}/deactivate",
+        "parameters": {
+            "member": "<redacted>"
+        },
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 409,
+        "body": {
+            "message": "<redacted>"
+        }
+    }
+}

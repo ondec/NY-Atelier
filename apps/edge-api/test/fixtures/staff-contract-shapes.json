@@ -1,0 +1,1419 @@
+[
+    {
+        "method": "POST",
+        "route": "/api/staff/auth/reset-password",
+        "status": 422,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/team/invitations",
+        "status": 403,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "PATCH",
+        "route": "/api/demo/staff/team/{member}/role",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "role": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/staff/auth/login",
+        "status": 200,
+        "body": {
+            "token": "<redacted>",
+            "staff": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "role": "<redacted>",
+                "permissions": [
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>"
+                ],
+                "location": null,
+                "officeHref": "<redacted>"
+            },
+            "expiresIn": 0
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/staff/auth/login",
+        "status": 200,
+        "body": {
+            "token": "<redacted>",
+            "staff": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "role": "<redacted>",
+                "permissions": [
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>"
+                ],
+                "location": null,
+                "officeHref": "<redacted>"
+            },
+            "expiresIn": 0
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/team/{member}/invitation",
+        "status": 200,
+        "body": {
+            "member": {
+                "id": 0,
+                "name": "<redacted>",
+                "job_title": "<redacted>",
+                "salary_eligible": false,
+                "has_account": true,
+                "user_id": 0,
+                "email": "<redacted>",
+                "role": "<redacted>",
+                "role_label": "<redacted>",
+                "location": "<redacted>",
+                "status": "<redacted>",
+                "invitation_expires_at": "<redacted>",
+                "is_self": false,
+                "manageable": true,
+                "can_reinvite": true
+            },
+            "delivery": "<redacted>",
+            "setupUrl": "<redacted>",
+            "expiresAt": "<redacted>"
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/staff/auth/me",
+        "status": 401,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/staff/auth/reset-password",
+        "status": 429,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/staff/auth/forgot-password",
+        "status": 200,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/team",
+        "status": 401,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/team/{member}/deactivate",
+        "status": 404,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "PATCH",
+        "route": "/api/demo/staff/team/{member}/role",
+        "status": 403,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/team",
+        "status": 200,
+        "body": {
+            "members": [],
+            "emailDelivery": false,
+            "invitableRoles": [
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                }
+            ]
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/team/{member}/invitation",
+        "status": 403,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/staff/auth/logout",
+        "status": 200,
+        "body": {
+            "signedOut": true
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/staff/auth/login",
+        "status": 200,
+        "body": {
+            "token": "<redacted>",
+            "staff": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "role": "<redacted>",
+                "permissions": [
+                    "<redacted>",
+                    "<redacted>"
+                ],
+                "location": null,
+                "officeHref": "<redacted>"
+            },
+            "expiresIn": 0
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/staff/auth/login",
+        "status": 429,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/staff/auth/activation",
+        "status": 200,
+        "body": {
+            "name": "<redacted>",
+            "email": "<redacted>",
+            "role": "<redacted>"
+        }
+    },
+    {
+        "method": "PATCH",
+        "route": "/api/demo/staff/team/{member}/role",
+        "status": 409,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/team/invitations",
+        "status": 201,
+        "body": {
+            "member": {
+                "id": 0,
+                "name": "<redacted>",
+                "job_title": "<redacted>",
+                "salary_eligible": false,
+                "has_account": true,
+                "user_id": 0,
+                "email": "<redacted>",
+                "role": "<redacted>",
+                "role_label": "<redacted>",
+                "location": null,
+                "status": "<redacted>",
+                "invitation_expires_at": "<redacted>",
+                "is_self": false,
+                "manageable": true,
+                "can_reinvite": true
+            },
+            "delivery": "<redacted>",
+            "setupUrl": "<redacted>",
+            "expiresAt": "<redacted>"
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/staff/auth/me",
+        "status": 200,
+        "body": {
+            "staff": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "role": "<redacted>",
+                "permissions": [
+                    "<redacted>",
+                    "<redacted>"
+                ],
+                "location": null,
+                "officeHref": "<redacted>"
+            }
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/team",
+        "status": 200,
+        "body": {
+            "members": [
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "job_title": "<redacted>",
+                    "salary_eligible": true,
+                    "has_account": false,
+                    "user_id": null,
+                    "email": null,
+                    "role": null,
+                    "role_label": null,
+                    "location": null,
+                    "status": "<redacted>",
+                    "invitation_expires_at": null,
+                    "is_self": false,
+                    "manageable": false,
+                    "can_reinvite": false
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "job_title": "<redacted>",
+                    "salary_eligible": true,
+                    "has_account": false,
+                    "user_id": null,
+                    "email": null,
+                    "role": null,
+                    "role_label": null,
+                    "location": null,
+                    "status": "<redacted>",
+                    "invitation_expires_at": null,
+                    "is_self": false,
+                    "manageable": false,
+                    "can_reinvite": false
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "job_title": "<redacted>",
+                    "salary_eligible": true,
+                    "has_account": false,
+                    "user_id": null,
+                    "email": null,
+                    "role": null,
+                    "role_label": null,
+                    "location": null,
+                    "status": "<redacted>",
+                    "invitation_expires_at": null,
+                    "is_self": false,
+                    "manageable": false,
+                    "can_reinvite": false
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "job_title": "<redacted>",
+                    "salary_eligible": true,
+                    "has_account": false,
+                    "user_id": null,
+                    "email": null,
+                    "role": null,
+                    "role_label": null,
+                    "location": null,
+                    "status": "<redacted>",
+                    "invitation_expires_at": null,
+                    "is_self": false,
+                    "manageable": false,
+                    "can_reinvite": false
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "job_title": "<redacted>",
+                    "salary_eligible": true,
+                    "has_account": false,
+                    "user_id": null,
+                    "email": null,
+                    "role": null,
+                    "role_label": null,
+                    "location": null,
+                    "status": "<redacted>",
+                    "invitation_expires_at": null,
+                    "is_self": false,
+                    "manageable": false,
+                    "can_reinvite": false
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "job_title": "<redacted>",
+                    "salary_eligible": true,
+                    "has_account": false,
+                    "user_id": null,
+                    "email": null,
+                    "role": null,
+                    "role_label": null,
+                    "location": null,
+                    "status": "<redacted>",
+                    "invitation_expires_at": null,
+                    "is_self": false,
+                    "manageable": false,
+                    "can_reinvite": false
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "job_title": "<redacted>",
+                    "salary_eligible": true,
+                    "has_account": false,
+                    "user_id": null,
+                    "email": null,
+                    "role": null,
+                    "role_label": null,
+                    "location": null,
+                    "status": "<redacted>",
+                    "invitation_expires_at": null,
+                    "is_self": false,
+                    "manageable": false,
+                    "can_reinvite": false
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "job_title": "<redacted>",
+                    "salary_eligible": true,
+                    "has_account": false,
+                    "user_id": null,
+                    "email": null,
+                    "role": null,
+                    "role_label": null,
+                    "location": null,
+                    "status": "<redacted>",
+                    "invitation_expires_at": null,
+                    "is_self": false,
+                    "manageable": false,
+                    "can_reinvite": false
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "job_title": "<redacted>",
+                    "salary_eligible": true,
+                    "has_account": false,
+                    "user_id": null,
+                    "email": null,
+                    "role": null,
+                    "role_label": null,
+                    "location": null,
+                    "status": "<redacted>",
+                    "invitation_expires_at": null,
+                    "is_self": false,
+                    "manageable": false,
+                    "can_reinvite": false
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "job_title": "<redacted>",
+                    "salary_eligible": true,
+                    "has_account": false,
+                    "user_id": null,
+                    "email": null,
+                    "role": null,
+                    "role_label": null,
+                    "location": null,
+                    "status": "<redacted>",
+                    "invitation_expires_at": null,
+                    "is_self": false,
+                    "manageable": false,
+                    "can_reinvite": false
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "job_title": "<redacted>",
+                    "salary_eligible": true,
+                    "has_account": false,
+                    "user_id": null,
+                    "email": null,
+                    "role": null,
+                    "role_label": null,
+                    "location": null,
+                    "status": "<redacted>",
+                    "invitation_expires_at": null,
+                    "is_self": false,
+                    "manageable": false,
+                    "can_reinvite": false
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "job_title": "<redacted>",
+                    "salary_eligible": true,
+                    "has_account": false,
+                    "user_id": null,
+                    "email": null,
+                    "role": null,
+                    "role_label": null,
+                    "location": null,
+                    "status": "<redacted>",
+                    "invitation_expires_at": null,
+                    "is_self": false,
+                    "manageable": false,
+                    "can_reinvite": false
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "job_title": "<redacted>",
+                    "salary_eligible": true,
+                    "has_account": false,
+                    "user_id": null,
+                    "email": null,
+                    "role": null,
+                    "role_label": null,
+                    "location": null,
+                    "status": "<redacted>",
+                    "invitation_expires_at": null,
+                    "is_self": false,
+                    "manageable": false,
+                    "can_reinvite": false
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "job_title": "<redacted>",
+                    "salary_eligible": true,
+                    "has_account": false,
+                    "user_id": null,
+                    "email": null,
+                    "role": null,
+                    "role_label": null,
+                    "location": null,
+                    "status": "<redacted>",
+                    "invitation_expires_at": null,
+                    "is_self": false,
+                    "manageable": false,
+                    "can_reinvite": false
+                }
+            ],
+            "emailDelivery": false,
+            "invitableRoles": [
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                }
+            ]
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/staff/auth/me",
+        "status": 200,
+        "body": {
+            "staff": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "role": "<redacted>",
+                "permissions": [
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>"
+                ],
+                "location": null,
+                "officeHref": "<redacted>"
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/staff/auth/reset-password",
+        "status": 200,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/team/{member}/reactivate",
+        "status": 403,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/staff/auth/forgot-password",
+        "status": 429,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/team/{member}/reactivate",
+        "status": 200,
+        "body": {
+            "member": {
+                "id": 0,
+                "name": "<redacted>",
+                "job_title": "<redacted>",
+                "salary_eligible": false,
+                "has_account": true,
+                "user_id": 0,
+                "email": "<redacted>",
+                "role": "<redacted>",
+                "role_label": "<redacted>",
+                "location": null,
+                "status": "<redacted>",
+                "invitation_expires_at": null,
+                "is_self": false,
+                "manageable": true,
+                "can_reinvite": true
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/staff/auth/reset-password",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "token": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/staff/auth/me",
+        "status": 200,
+        "body": {
+            "staff": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "role": "<redacted>",
+                "permissions": [
+                    "<redacted>"
+                ],
+                "location": null,
+                "officeHref": "<redacted>"
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/team/{member}/deactivate",
+        "status": 403,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/staff/auth/me",
+        "status": 200,
+        "body": {
+            "staff": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "role": "<redacted>",
+                "permissions": [
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>"
+                ],
+                "location": null,
+                "officeHref": "<redacted>"
+            }
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/team",
+        "status": 403,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/staff/auth/login",
+        "status": 200,
+        "body": {
+            "token": "<redacted>",
+            "staff": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "role": "<redacted>",
+                "permissions": [
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>"
+                ],
+                "location": null,
+                "officeHref": "<redacted>"
+            },
+            "expiresIn": 0
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/team/{member}/invitation",
+        "status": 200,
+        "body": {
+            "member": {
+                "id": 0,
+                "name": "<redacted>",
+                "job_title": "<redacted>",
+                "salary_eligible": false,
+                "has_account": true,
+                "user_id": 0,
+                "email": "<redacted>",
+                "role": "<redacted>",
+                "role_label": "<redacted>",
+                "location": null,
+                "status": "<redacted>",
+                "invitation_expires_at": "<redacted>",
+                "is_self": false,
+                "manageable": true,
+                "can_reinvite": true
+            },
+            "delivery": "<redacted>",
+            "setupUrl": "<redacted>",
+            "expiresAt": "<redacted>"
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/team",
+        "status": 200,
+        "body": {
+            "members": [],
+            "emailDelivery": false,
+            "invitableRoles": [
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                }
+            ]
+        }
+    },
+    {
+        "method": "PATCH",
+        "route": "/api/demo/staff/team/{member}/role",
+        "status": 200,
+        "body": {
+            "member": {
+                "id": 0,
+                "name": "<redacted>",
+                "job_title": "<redacted>",
+                "salary_eligible": false,
+                "has_account": true,
+                "user_id": 0,
+                "email": "<redacted>",
+                "role": "<redacted>",
+                "role_label": "<redacted>",
+                "location": null,
+                "status": "<redacted>",
+                "invitation_expires_at": null,
+                "is_self": false,
+                "manageable": true,
+                "can_reinvite": false
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/staff/auth/activate",
+        "status": 200,
+        "body": {
+            "token": "<redacted>",
+            "staff": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "role": "<redacted>",
+                "permissions": [
+                    "<redacted>",
+                    "<redacted>"
+                ],
+                "location": null,
+                "officeHref": "<redacted>"
+            },
+            "expiresIn": 0
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/staff/auth/forgot-password",
+        "status": 200,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/staff/auth/login",
+        "status": 401,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/team/invitations",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "name": [
+                    "<redacted>"
+                ],
+                "email": [
+                    "<redacted>"
+                ],
+                "role": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/staff/auth/login",
+        "status": 200,
+        "body": {
+            "token": "<redacted>",
+            "staff": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "role": "<redacted>",
+                "permissions": [
+                    "<redacted>"
+                ],
+                "location": null,
+                "officeHref": "<redacted>"
+            },
+            "expiresIn": 0
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/team/invitations",
+        "status": 409,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/team/{member}/reactivate",
+        "status": 404,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/team",
+        "status": 200,
+        "body": {
+            "members": [
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "job_title": "<redacted>",
+                    "salary_eligible": false,
+                    "has_account": true,
+                    "user_id": 0,
+                    "email": "<redacted>",
+                    "role": "<redacted>",
+                    "role_label": "<redacted>",
+                    "location": null,
+                    "status": "<redacted>",
+                    "invitation_expires_at": null,
+                    "is_self": true,
+                    "manageable": false,
+                    "can_reinvite": false
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "job_title": "<redacted>",
+                    "salary_eligible": false,
+                    "has_account": true,
+                    "user_id": 0,
+                    "email": "<redacted>",
+                    "role": "<redacted>",
+                    "role_label": "<redacted>",
+                    "location": null,
+                    "status": "<redacted>",
+                    "invitation_expires_at": null,
+                    "is_self": false,
+                    "manageable": false,
+                    "can_reinvite": false
+                }
+            ],
+            "emailDelivery": false,
+            "invitableRoles": [
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                }
+            ]
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/staff/auth/activate",
+        "status": 200,
+        "body": {
+            "token": "<redacted>",
+            "staff": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "role": "<redacted>",
+                "permissions": [
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>"
+                ],
+                "location": null,
+                "officeHref": "<redacted>"
+            },
+            "expiresIn": 0
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/staff/auth/login",
+        "status": 200,
+        "body": {
+            "token": "<redacted>",
+            "staff": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "role": "<redacted>",
+                "permissions": [
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>"
+                ],
+                "location": null,
+                "officeHref": "<redacted>"
+            },
+            "expiresIn": 0
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/staff/auth/me",
+        "status": 403,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/staff/auth/activate",
+        "status": 422,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/staff/auth/reset-password",
+        "status": 422,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/staff/auth/reset-password",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "email": [
+                    "<redacted>"
+                ],
+                "token": [
+                    "<redacted>"
+                ],
+                "password": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/staff/auth/forgot-password",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "email": [
+                    "<redacted>"
+                ],
+                "next": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/staff/auth/activate",
+        "status": 422,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/team/{member}/reactivate",
+        "status": 200,
+        "body": {
+            "member": {
+                "id": 0,
+                "name": "<redacted>",
+                "job_title": "<redacted>",
+                "salary_eligible": false,
+                "has_account": true,
+                "user_id": 0,
+                "email": "<redacted>",
+                "role": "<redacted>",
+                "role_label": "<redacted>",
+                "location": null,
+                "status": "<redacted>",
+                "invitation_expires_at": null,
+                "is_self": false,
+                "manageable": true,
+                "can_reinvite": false
+            }
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/team",
+        "status": 200,
+        "body": {
+            "members": [
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "job_title": "<redacted>",
+                    "salary_eligible": false,
+                    "has_account": true,
+                    "user_id": 0,
+                    "email": "<redacted>",
+                    "role": "<redacted>",
+                    "role_label": "<redacted>",
+                    "location": null,
+                    "status": "<redacted>",
+                    "invitation_expires_at": "<redacted>",
+                    "is_self": false,
+                    "manageable": true,
+                    "can_reinvite": true
+                }
+            ],
+            "emailDelivery": false,
+            "invitableRoles": [
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                }
+            ]
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/team/invitations",
+        "status": 201,
+        "body": {
+            "member": {
+                "id": 0,
+                "name": "<redacted>",
+                "job_title": "<redacted>",
+                "salary_eligible": false,
+                "has_account": true,
+                "user_id": 0,
+                "email": "<redacted>",
+                "role": "<redacted>",
+                "role_label": "<redacted>",
+                "location": null,
+                "status": "<redacted>",
+                "invitation_expires_at": "<redacted>",
+                "is_self": false,
+                "manageable": true,
+                "can_reinvite": true
+            },
+            "delivery": "<redacted>",
+            "setupUrl": null,
+            "expiresAt": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/staff/auth/activation",
+        "status": 422,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/team/{member}/deactivate",
+        "status": 200,
+        "body": {
+            "member": {
+                "id": 0,
+                "name": "<redacted>",
+                "job_title": "<redacted>",
+                "salary_eligible": false,
+                "has_account": true,
+                "user_id": 0,
+                "email": "<redacted>",
+                "role": "<redacted>",
+                "role_label": "<redacted>",
+                "location": null,
+                "status": "<redacted>",
+                "invitation_expires_at": null,
+                "is_self": false,
+                "manageable": true,
+                "can_reinvite": false
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/staff/auth/reset-password",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "password": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/team/{member}/invitation",
+        "status": 409,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/staff/auth/login",
+        "status": 200,
+        "body": {
+            "token": "<redacted>",
+            "staff": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "role": "<redacted>",
+                "permissions": [
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>"
+                ],
+                "location": null,
+                "officeHref": "<redacted>"
+            },
+            "expiresIn": 0
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/staff/auth/me",
+        "status": 200,
+        "body": {
+            "staff": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "role": "<redacted>",
+                "permissions": [
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>"
+                ],
+                "location": null,
+                "officeHref": "<redacted>"
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/team/{member}/deactivate",
+        "status": 409,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/team/invitations",
+        "status": 201,
+        "body": {
+            "member": {
+                "id": 0,
+                "name": "<redacted>",
+                "job_title": "<redacted>",
+                "salary_eligible": false,
+                "has_account": true,
+                "user_id": 0,
+                "email": "<redacted>",
+                "role": "<redacted>",
+                "role_label": "<redacted>",
+                "location": "<redacted>",
+                "status": "<redacted>",
+                "invitation_expires_at": "<redacted>",
+                "is_self": false,
+                "manageable": true,
+                "can_reinvite": true
+            },
+            "delivery": "<redacted>",
+            "setupUrl": "<redacted>",
+            "expiresAt": "<redacted>"
+        }
+    }
+]

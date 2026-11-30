@@ -1,0 +1,26 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/staff/auth/me",
+        "parameters": {},
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "staff": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "role": "<redacted>",
+                "permissions": [
+                    "<redacted>",
+                    "<redacted>"
+                ],
+                "location": null,
+                "officeHref": "<redacted>"
+            }
+        }
+    }
+}

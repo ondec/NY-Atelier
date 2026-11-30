@@ -1,0 +1,15 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/demo/orders",
+        "parameters": {},
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "<redacted>"
+        }
+    }
+}

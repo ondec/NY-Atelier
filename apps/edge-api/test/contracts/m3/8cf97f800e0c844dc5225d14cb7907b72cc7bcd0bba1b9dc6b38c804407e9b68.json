@@ -1,0 +1,35 @@
+{
+    "request": {
+        "method": "PATCH",
+        "route": "/api/demo/staff/team/{member}/role",
+        "parameters": {
+            "member": "<redacted>"
+        },
+        "query": {},
+        "body": {
+            "role": "<redacted>"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "member": {
+                "id": 0,
+                "name": "<redacted>",
+                "job_title": "<redacted>",
+                "salary_eligible": false,
+                "has_account": true,
+                "user_id": 0,
+                "email": "<redacted>",
+                "role": "<redacted>",
+                "role_label": "<redacted>",
+                "location": null,
+                "status": "<redacted>",
+                "invitation_expires_at": null,
+                "is_self": false,
+                "manageable": true,
+                "can_reinvite": false
+            }
+        }
+    }
+}

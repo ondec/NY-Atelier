@@ -12,11 +12,14 @@ export type Principal = {
 export type AppointmentNotification = { type: 'appointment.email'; id: string; consultationId: string; version: number; kind: 'confirmed' | 'options' };
 export type CustomerCodeNotification = { type: 'customer.sign-in-code'; id: string; challengeId: string };
 export type CustomerAlertNotification = { type: 'customer.sign-in-alert'; id: string; eventId: number };
-export type NotifyMessage = { type: string; id: string } | AppointmentNotification | CustomerCodeNotification | CustomerAlertNotification;
+export type StaffNotification = { type: 'staff.invitation' | 'staff.password-reset'; id: string; deliveryId: string };
+export type NotifyMessage = { type: string; id: string } | AppointmentNotification | CustomerCodeNotification | CustomerAlertNotification | StaffNotification;
 export interface Env {
   NOTIFY_DEAD_LETTER_QUEUE: string;
   NOTIFICATION_ALERT_EMAIL?: string;
   APP_KEY?: string;
+  MAIL_MAILER?: string;
+  NY_STAFF_INVITATION_HOURS?: string;
   CUSTOMER_SMS_DRIVER?: string;
   CUSTOMER_SIGN_IN_PAGE?: string;
   CUSTOMER_SIGN_IN_LINK_BASE?: string;

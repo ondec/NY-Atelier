@@ -1,0 +1,15 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/staff/auth/reset-password",
+        "parameters": {},
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 429,
+        "body": {
+            "message": "<redacted>"
+        }
+    }
+}

@@ -1,0 +1,18 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/staff/auth/login",
+        "parameters": {},
+        "query": {},
+        "body": {
+            "email": "<redacted>",
+            "password": "<redacted>"
+        }
+    },
+    "response": {
+        "status": 429,
+        "body": {
+            "message": "<redacted>"
+        }
+    }
+}

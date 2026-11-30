@@ -1,0 +1,26 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/staff/auth/forgot-password",
+        "parameters": {},
+        "query": {},
+        "body": {
+            "email": "<redacted>",
+            "next": "<redacted>"
+        }
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "email": [
+                    "<redacted>"
+                ],
+                "next": [
+                    "<redacted>"
+                ]
+            }
+        }
+    }
+}

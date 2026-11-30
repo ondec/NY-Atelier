@@ -24,6 +24,21 @@ export const PERMISSIONS = {
 export type StaffRole = keyof typeof PERMISSIONS;
 export type Permission = (typeof PERMISSIONS)[StaffRole][number];
 
+// StaffAccess::INVITABLE_ROLES and ROLE_LABELS; owners cannot be created from Team.
+export const INVITABLE_ROLES = ['manager', 'operations', 'receptionist', 'records', 'production', 'tailor', 'courier', 'catalogue'] as const;
+export const ROLE_LABELS: Record<StaffRole,string> = {owner:'Owner',manager:'General manager',operations:'Operations manager',receptionist:'Receptionist',records:'Customer records',production:'Production manager',tailor:'Tailor',courier:'Delivery courier',catalogue:'Catalogue manager'};
+export function canAssign(actorRole:string|null,role:string|null):boolean {
+  return INVITABLE_ROLES.includes(role as typeof INVITABLE_ROLES[number]) && permissionsFor(role).every(p=>permissionsFor(actorRole).includes(p));
+}
+export function homeHref(role:string|null):string {
+  const p=permissionsFor(role);
+  if(p.includes('catalogue.manage')&&!p.includes('orders.read'))return '/ready-to-wear';
+  if(p.includes('office'))return '/office/'+role;
+  if(p.includes('production'))return '/production';
+  if(p.includes('deliveries'))return '/deliveries';
+  return p.includes('sales')?'/showroom':'/showroom?view=fittings';
+}
+
 export function permissionsFor(role: string | null): readonly Permission[] {
   return role && Object.hasOwn(PERMISSIONS, role) ? PERMISSIONS[role as StaffRole] : [];
 }

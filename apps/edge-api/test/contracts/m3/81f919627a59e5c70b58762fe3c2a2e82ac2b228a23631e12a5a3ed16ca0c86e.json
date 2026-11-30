@@ -1,0 +1,17 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/sales/quote",
+        "parameters": {},
+        "query": {},
+        "body": {
+            "lines": []
+        }
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "<redacted>"
+        }
+    }
+}
