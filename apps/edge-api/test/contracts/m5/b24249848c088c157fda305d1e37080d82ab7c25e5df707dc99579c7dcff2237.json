@@ -1,0 +1,15 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/demo/staff/front-desk/seen",
+        "parameters": {},
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "seen_at": "<redacted>"
+        }
+    }
+}

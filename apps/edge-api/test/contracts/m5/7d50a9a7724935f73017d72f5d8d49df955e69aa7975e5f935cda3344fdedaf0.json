@@ -1,0 +1,700 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/demo/orders",
+        "parameters": {},
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "demo": true,
+            "orders": [
+                {
+                    "reception": null,
+                    "store": {
+                        "key": "<redacted>",
+                        "name": "<redacted>",
+                        "address": "<redacted>",
+                        "plus_code": "<redacted>",
+                        "map": "<redacted>",
+                        "email": null
+                    },
+                    "delivery_status": null,
+                    "delivery_promise": null,
+                    "reference": "<redacted>",
+                    "category": "<redacted>",
+                    "original_category": null,
+                    "customer_name": "<redacted>",
+                    "source": null,
+                    "status": "<redacted>",
+                    "service_offering": null,
+                    "consultation_id": null,
+                    "expected_completion_date": "<redacted>",
+                    "date_change_explanation": null,
+                    "fulfilment_method": "<redacted>",
+                    "fulfilment_status": "<redacted>",
+                    "handover_instructions": null,
+                    "courier_name": null,
+                    "tracking_reference": null,
+                    "payment_status": null,
+                    "client_action": null,
+                    "completed_at": null,
+                    "is_complete": false,
+                    "item_count": 0,
+                    "completed_item_count": 0,
+                    "items": [
+                        {
+                            "id": 0,
+                            "garment_name": "<redacted>",
+                            "wearer_name": null,
+                            "status": "<redacted>",
+                            "is_ready": false,
+                            "expected_completion_date": null
+                        }
+                    ],
+                    "workflow": {
+                        "version": 0,
+                        "current": "<redacted>",
+                        "closed": false,
+                        "legacy": true,
+                        "steps": [
+                            {
+                                "key": "<redacted>",
+                                "label": "<redacted>",
+                                "action": "<redacted>",
+                                "help": "<redacted>",
+                                "auto": true,
+                                "phase": "<redacted>",
+                                "in_production": false,
+                                "notify": true,
+                                "is_current": false,
+                                "recorded_at": null,
+                                "state": "<redacted>",
+                                "note": null
+                            },
+                            {
+                                "key": "<redacted>",
+                                "label": "<redacted>",
+                                "action": "<redacted>",
+                                "help": "<redacted>",
+                                "auto": true,
+                                "phase": "<redacted>",
+                                "in_production": false,
+                                "notify": false,
+                                "is_current": false,
+                                "recorded_at": null,
+                                "state": "<redacted>",
+                                "note": null
+                            },
+                            {
+                                "key": "<redacted>",
+                                "label": "<redacted>",
+                                "help": "<redacted>",
+                                "action": null,
+                                "phase": "<redacted>",
+                                "in_production": true,
+                                "is_current": true,
+                                "recorded_at": null,
+                                "state": "<redacted>"
+                            },
+                            {
+                                "key": "<redacted>",
+                                "label": "<redacted>",
+                                "action": "<redacted>",
+                                "help": "<redacted>",
+                                "phase": "<redacted>",
+                                "in_production": true,
+                                "notify": false,
+                                "is_current": false,
+                                "recorded_at": null,
+                                "state": "<redacted>",
+                                "note": null
+                            },
+                            {
+                                "key": "<redacted>",
+                                "label": "<redacted>",
+                                "action": "<redacted>",
+                                "help": "<redacted>",
+                                "phase": "<redacted>",
+                                "in_production": false,
+                                "notify": true,
+                                "is_current": false,
+                                "recorded_at": null,
+                                "state": "<redacted>",
+                                "note": null
+                            },
+                            {
+                                "key": "<redacted>",
+                                "label": "<redacted>",
+                                "action": "<redacted>",
+                                "help": "<redacted>",
+                                "terminal": true,
+                                "note_required": true,
+                                "phase": "<redacted>",
+                                "in_production": false,
+                                "notify": true,
+                                "is_current": false,
+                                "recorded_at": null,
+                                "state": "<redacted>",
+                                "note": null
+                            }
+                        ],
+                        "next": {
+                            "key": "<redacted>",
+                            "label": "<redacted>",
+                            "action": "<redacted>",
+                            "help": "<redacted>",
+                            "phase": "<redacted>",
+                            "in_production": true,
+                            "notify": false,
+                            "is_current": false,
+                            "recorded_at": null,
+                            "state": "<redacted>",
+                            "note": null
+                        },
+                        "can_manage": false,
+                        "can_advance": false,
+                        "advance_blocked": null,
+                        "can_cancel": false,
+                        "can_edit_handover": false,
+                        "can_change_method": false,
+                        "can_mark_items": false
+                    },
+                    "timeline": [
+                        {
+                            "id": 0,
+                            "title": "<redacted>",
+                            "explanation": null,
+                            "occurred_at": "<redacted>",
+                            "stage_key": null,
+                            "action_type": null,
+                            "notified_at": null
+                        },
+                        {
+                            "id": 0,
+                            "title": "<redacted>",
+                            "explanation": null,
+                            "occurred_at": "<redacted>",
+                            "stage_key": null,
+                            "action_type": null,
+                            "notified_at": null
+                        }
+                    ]
+                },
+                {
+                    "reception": null,
+                    "store": {
+                        "key": "<redacted>",
+                        "name": "<redacted>",
+                        "address": "<redacted>",
+                        "plus_code": "<redacted>",
+                        "map": "<redacted>",
+                        "email": null
+                    },
+                    "delivery_status": null,
+                    "delivery_promise": null,
+                    "reference": "<redacted>",
+                    "category": "<redacted>",
+                    "original_category": null,
+                    "customer_name": "<redacted>",
+                    "source": null,
+                    "status": "<redacted>",
+                    "service_offering": null,
+                    "consultation_id": null,
+                    "expected_completion_date": "<redacted>",
+                    "date_change_explanation": null,
+                    "fulfilment_method": "<redacted>",
+                    "fulfilment_status": "<redacted>",
+                    "handover_instructions": null,
+                    "courier_name": null,
+                    "tracking_reference": null,
+                    "payment_status": "<redacted>",
+                    "client_action": null,
+                    "completed_at": null,
+                    "is_complete": false,
+                    "item_count": 0,
+                    "completed_item_count": 0,
+                    "items": [
+                        {
+                            "id": 0,
+                            "garment_name": "<redacted>",
+                            "wearer_name": "<redacted>",
+                            "status": "<redacted>",
+                            "is_ready": true,
+                            "expected_completion_date": null
+                        },
+                        {
+                            "id": 0,
+                            "garment_name": "<redacted>",
+                            "wearer_name": "<redacted>",
+                            "status": "<redacted>",
+                            "is_ready": false,
+                            "expected_completion_date": null
+                        },
+                        {
+                            "id": 0,
+                            "garment_name": "<redacted>",
+                            "wearer_name": "<redacted>",
+                            "status": "<redacted>",
+                            "is_ready": false,
+                            "expected_completion_date": null
+                        }
+                    ],
+                    "workflow": {
+                        "version": 0,
+                        "current": "<redacted>",
+                        "closed": false,
+                        "legacy": true,
+                        "steps": [
+                            {
+                                "key": "<redacted>",
+                                "label": "<redacted>",
+                                "action": "<redacted>",
+                                "help": "<redacted>",
+                                "auto": true,
+                                "phase": "<redacted>",
+                                "in_production": false,
+                                "notify": true,
+                                "is_current": false,
+                                "recorded_at": null,
+                                "state": "<redacted>",
+                                "note": null
+                            },
+                            {
+                                "key": "<redacted>",
+                                "label": "<redacted>",
+                                "action": "<redacted>",
+                                "help": "<redacted>",
+                                "auto": true,
+                                "phase": "<redacted>",
+                                "in_production": false,
+                                "notify": false,
+                                "is_current": false,
+                                "recorded_at": null,
+                                "state": "<redacted>",
+                                "note": null
+                            },
+                            {
+                                "key": "<redacted>",
+                                "label": "<redacted>",
+                                "action": "<redacted>",
+                                "help": "<redacted>",
+                                "auto": true,
+                                "phase": "<redacted>",
+                                "in_production": false,
+                                "notify": false,
+                                "is_current": false,
+                                "recorded_at": null,
+                                "state": "<redacted>",
+                                "note": null
+                            },
+                            {
+                                "key": "<redacted>",
+                                "label": "<redacted>",
+                                "help": "<redacted>",
+                                "action": null,
+                                "phase": "<redacted>",
+                                "in_production": true,
+                                "is_current": true,
+                                "recorded_at": null,
+                                "state": "<redacted>"
+                            },
+                            {
+                                "key": "<redacted>",
+                                "label": "<redacted>",
+                                "action": "<redacted>",
+                                "help": "<redacted>",
+                                "phase": "<redacted>",
+                                "in_production": true,
+                                "notify": false,
+                                "is_current": false,
+                                "recorded_at": null,
+                                "state": "<redacted>",
+                                "note": null
+                            },
+                            {
+                                "key": "<redacted>",
+                                "label": "<redacted>",
+                                "action": "<redacted>",
+                                "help": "<redacted>",
+                                "phase": "<redacted>",
+                                "in_production": false,
+                                "notify": true,
+                                "is_current": false,
+                                "recorded_at": null,
+                                "state": "<redacted>",
+                                "note": null
+                            },
+                            {
+                                "key": "<redacted>",
+                                "label": "<redacted>",
+                                "action": "<redacted>",
+                                "help": "<redacted>",
+                                "terminal": true,
+                                "note_required": true,
+                                "phase": "<redacted>",
+                                "in_production": false,
+                                "notify": true,
+                                "is_current": false,
+                                "recorded_at": null,
+                                "state": "<redacted>",
+                                "note": null
+                            }
+                        ],
+                        "next": {
+                            "key": "<redacted>",
+                            "label": "<redacted>",
+                            "action": "<redacted>",
+                            "help": "<redacted>",
+                            "phase": "<redacted>",
+                            "in_production": true,
+                            "notify": false,
+                            "is_current": false,
+                            "recorded_at": null,
+                            "state": "<redacted>",
+                            "note": null
+                        },
+                        "can_manage": false,
+                        "can_advance": false,
+                        "advance_blocked": null,
+                        "can_cancel": false,
+                        "can_edit_handover": false,
+                        "can_change_method": false,
+                        "can_mark_items": false
+                    },
+                    "timeline": [
+                        {
+                            "id": 0,
+                            "title": "<redacted>",
+                            "explanation": "<redacted>",
+                            "occurred_at": "<redacted>",
+                            "stage_key": null,
+                            "action_type": null,
+                            "notified_at": null
+                        },
+                        {
+                            "id": 0,
+                            "title": "<redacted>",
+                            "explanation": null,
+                            "occurred_at": "<redacted>",
+                            "stage_key": null,
+                            "action_type": null,
+                            "notified_at": null
+                        },
+                        {
+                            "id": 0,
+                            "title": "<redacted>",
+                            "explanation": null,
+                            "occurred_at": "<redacted>",
+                            "stage_key": null,
+                            "action_type": null,
+                            "notified_at": null
+                        },
+                        {
+                            "id": 0,
+                            "title": "<redacted>",
+                            "explanation": "<redacted>",
+                            "occurred_at": "<redacted>",
+                            "stage_key": null,
+                            "action_type": null,
+                            "notified_at": null
+                        }
+                    ]
+                },
+                {
+                    "reception": null,
+                    "store": {
+                        "key": "<redacted>",
+                        "name": "<redacted>",
+                        "address": "<redacted>",
+                        "plus_code": "<redacted>",
+                        "map": "<redacted>",
+                        "email": null
+                    },
+                    "delivery_status": null,
+                    "delivery_promise": null,
+                    "reference": "<redacted>",
+                    "category": "<redacted>",
+                    "original_category": null,
+                    "customer_name": "<redacted>",
+                    "source": null,
+                    "status": "<redacted>",
+                    "service_offering": null,
+                    "consultation_id": null,
+                    "expected_completion_date": "<redacted>",
+                    "date_change_explanation": null,
+                    "fulfilment_method": "<redacted>",
+                    "fulfilment_status": "<redacted>",
+                    "handover_instructions": null,
+                    "courier_name": null,
+                    "tracking_reference": null,
+                    "payment_status": "<redacted>",
+                    "client_action": null,
+                    "completed_at": null,
+                    "is_complete": false,
+                    "item_count": 0,
+                    "completed_item_count": 0,
+                    "items": [
+                        {
+                            "id": 0,
+                            "garment_name": "<redacted>",
+                            "wearer_name": null,
+                            "status": "<redacted>",
+                            "is_ready": false,
+                            "expected_completion_date": null
+                        }
+                    ],
+                    "workflow": {
+                        "version": 0,
+                        "current": "<redacted>",
+                        "closed": false,
+                        "legacy": true,
+                        "steps": [
+                            {
+                                "key": "<redacted>",
+                                "label": "<redacted>",
+                                "action": "<redacted>",
+                                "help": "<redacted>",
+                                "auto": true,
+                                "phase": "<redacted>",
+                                "in_production": false,
+                                "notify": true,
+                                "is_current": true,
+                                "recorded_at": null,
+                                "state": "<redacted>",
+                                "note": null
+                            },
+                            {
+                                "key": "<redacted>",
+                                "label": "<redacted>",
+                                "action": "<redacted>",
+                                "help": "<redacted>",
+                                "phase": "<redacted>",
+                                "in_production": false,
+                                "notify": false,
+                                "is_current": false,
+                                "recorded_at": null,
+                                "state": "<redacted>",
+                                "note": null
+                            },
+                            {
+                                "key": "<redacted>",
+                                "label": "<redacted>",
+                                "action": "<redacted>",
+                                "help": "<redacted>",
+                                "phase": "<redacted>",
+                                "in_production": false,
+                                "notify": true,
+                                "is_current": false,
+                                "recorded_at": null,
+                                "state": "<redacted>",
+                                "note": null
+                            },
+                            {
+                                "key": "<redacted>",
+                                "label": "<redacted>",
+                                "action": "<redacted>",
+                                "help": "<redacted>",
+                                "terminal": true,
+                                "note_required": true,
+                                "phase": "<redacted>",
+                                "in_production": false,
+                                "notify": true,
+                                "is_current": false,
+                                "recorded_at": null,
+                                "state": "<redacted>",
+                                "note": null
+                            }
+                        ],
+                        "next": {
+                            "key": "<redacted>",
+                            "label": "<redacted>",
+                            "action": "<redacted>",
+                            "help": "<redacted>",
+                            "phase": "<redacted>",
+                            "in_production": false,
+                            "notify": false,
+                            "is_current": false,
+                            "recorded_at": null,
+                            "state": "<redacted>",
+                            "note": null
+                        },
+                        "can_manage": false,
+                        "can_advance": false,
+                        "advance_blocked": null,
+                        "can_cancel": false,
+                        "can_edit_handover": false,
+                        "can_change_method": false,
+                        "can_mark_items": false
+                    },
+                    "timeline": [
+                        {
+                            "id": 0,
+                            "title": "<redacted>",
+                            "explanation": null,
+                            "occurred_at": "<redacted>",
+                            "stage_key": null,
+                            "action_type": null,
+                            "notified_at": null
+                        },
+                        {
+                            "id": 0,
+                            "title": "<redacted>",
+                            "explanation": null,
+                            "occurred_at": "<redacted>",
+                            "stage_key": null,
+                            "action_type": null,
+                            "notified_at": null
+                        }
+                    ]
+                },
+                {
+                    "reception": null,
+                    "store": {
+                        "key": "<redacted>",
+                        "name": "<redacted>",
+                        "address": "<redacted>",
+                        "plus_code": "<redacted>",
+                        "map": "<redacted>",
+                        "email": null
+                    },
+                    "delivery_status": null,
+                    "delivery_promise": null,
+                    "reference": "<redacted>",
+                    "category": "<redacted>",
+                    "original_category": null,
+                    "customer_name": "<redacted>",
+                    "source": null,
+                    "status": "<redacted>",
+                    "service_offering": null,
+                    "consultation_id": null,
+                    "expected_completion_date": "<redacted>",
+                    "date_change_explanation": null,
+                    "fulfilment_method": "<redacted>",
+                    "fulfilment_status": "<redacted>",
+                    "handover_instructions": null,
+                    "courier_name": null,
+                    "tracking_reference": null,
+                    "payment_status": "<redacted>",
+                    "client_action": null,
+                    "completed_at": "<redacted>",
+                    "is_complete": true,
+                    "item_count": 0,
+                    "completed_item_count": 0,
+                    "items": [
+                        {
+                            "id": 0,
+                            "garment_name": "<redacted>",
+                            "wearer_name": null,
+                            "status": "<redacted>",
+                            "is_ready": true,
+                            "expected_completion_date": null
+                        }
+                    ],
+                    "workflow": {
+                        "version": 0,
+                        "current": "<redacted>",
+                        "closed": true,
+                        "legacy": true,
+                        "steps": [
+                            {
+                                "key": "<redacted>",
+                                "label": "<redacted>",
+                                "action": "<redacted>",
+                                "help": "<redacted>",
+                                "auto": true,
+                                "phase": "<redacted>",
+                                "in_production": false,
+                                "notify": true,
+                                "is_current": false,
+                                "recorded_at": null,
+                                "state": "<redacted>",
+                                "note": null
+                            },
+                            {
+                                "key": "<redacted>",
+                                "label": "<redacted>",
+                                "action": "<redacted>",
+                                "help": "<redacted>",
+                                "phase": "<redacted>",
+                                "in_production": false,
+                                "notify": false,
+                                "is_current": false,
+                                "recorded_at": null,
+                                "state": "<redacted>",
+                                "note": null
+                            },
+                            {
+                                "key": "<redacted>",
+                                "label": "<redacted>",
+                                "action": "<redacted>",
+                                "help": "<redacted>",
+                                "phase": "<redacted>",
+                                "in_production": false,
+                                "notify": true,
+                                "is_current": false,
+                                "recorded_at": "<redacted>",
+                                "state": "<redacted>",
+                                "note": null
+                            },
+                            {
+                                "key": "<redacted>",
+                                "label": "<redacted>",
+                                "action": "<redacted>",
+                                "help": "<redacted>",
+                                "terminal": true,
+                                "note_required": true,
+                                "phase": "<redacted>",
+                                "in_production": false,
+                                "notify": true,
+                                "is_current": true,
+                                "recorded_at": "<redacted>",
+                                "state": "<redacted>",
+                                "note": null
+                            }
+                        ],
+                        "next": null,
+                        "can_manage": false,
+                        "can_advance": false,
+                        "advance_blocked": null,
+                        "can_cancel": false,
+                        "can_edit_handover": false,
+                        "can_change_method": false,
+                        "can_mark_items": false
+                    },
+                    "timeline": [
+                        {
+                            "id": 0,
+                            "title": "<redacted>",
+                            "explanation": null,
+                            "occurred_at": "<redacted>",
+                            "stage_key": null,
+                            "action_type": null,
+                            "notified_at": null
+                        },
+                        {
+                            "id": 0,
+                            "title": "<redacted>",
+                            "explanation": null,
+                            "occurred_at": "<redacted>",
+                            "stage_key": null,
+                            "action_type": null,
+                            "notified_at": null
+                        },
+                        {
+                            "id": 0,
+                            "title": "<redacted>",
+                            "explanation": null,
+                            "occurred_at": "<redacted>",
+                            "stage_key": null,
+                            "action_type": null,
+                            "notified_at": null
+                        }
+                    ]
+                }
+            ]
+        }
+    }
+}

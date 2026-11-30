@@ -1,6 +1,6 @@
 # NY Atelier: Cloudflare rebuild plan
 
-Status: **M0–M3 merged; M4 in review (PR #5)** (30 November 2026). Owner: Benjamin. Builders: Claude and Codex, working from this file, `docs/AI_HANDOFF.md` and `docs/WORK_LOG.md`.
+Status: **M0–M4 merged; M5 in review** (30 November 2026). Owner: Benjamin. Builders: Claude and Codex, working from this file, `docs/AI_HANDOFF.md` and `docs/WORK_LOG.md`.
 
 The goal is to move the whole system from Render (Laravel + Next.js + Postgres) to Cloudflare. The back end is rewritten in **TypeScript** as a **separate API Worker**, the data moves to **Cloudflare D1** (SQLite), files to **R2**, and the staff workspace, website and shop run on Workers too. Laravel and Postgres stay live, untouched, until the cut-over, and then stay available as a rollback for at least four weeks.
 
@@ -228,6 +228,7 @@ Each module lists the Laravel sources to port and its tests. Estimates assume on
 - `OrderWorkflow` (408 lines) is the heart of the system. Port it to `modules/orders/workflow.ts` line by line, with the same stage keys and labels from `config/order_workflows.php` moved to `packages/shared/order-workflows.ts`.
 - Each order update uses `orders.workflow_version` as the conditional-write guard.
 - Emails and SMS go onto the `ny-notify` queue instead of being sent inside the request. The consumer retries up to 5 times, and the SMS idempotency key (`order-event-{id}`) is kept.
+- **As built (M5):** 104 scrubbed pairs recorded, 83 shapes extracted (`scripts/contract-recorder/orders-shapes.php`) and 54 exact validation goldens (`orders-validation.php`). The workflow is a pure port in `src/modules/orders/workflow.ts`; each update is one D1 batch guarded by `workflow_version` and a Worker-only `orders.update_nonce`, so a race records one change and the loser gets 409; the same action key replays the first reply. Creation retries a clashing reference and returns the existing order for a repeated `request_id`. **Deliberate differences from Laravel:** (a) customer notices are queued, so `submitted` means the queue accepted them; enqueue or dead-letter failure sets `failed`, and a Worker-only `order_events.external_delivered_at` stops double sends; (b) courier pick-up alerts are one queued email per active courier, not one email to all; (c) a reference clash retries with a new code (Laravel returned 500); (d) events sort by `julianday(occurred_at)`; (e) the production-desk view flag stays off until M6 adds the production routes.
 
 **M8 Studio sales & catalogue, special care:**
 - Stock must never go below zero, even with two tills selling the last item at once. All sales go through the `StockLedger` Durable Object.
@@ -310,8 +311,8 @@ Each module lists the Laravel sources to port and its tests. Estimates assume on
 | M1 | Public | ✅ merged | Codex | [PR #2](https://github.com/ondec/NY-Atelier/pull/2) → `rebuild/main` (27ff3f5) | 16 scope-adapted; 97 new; 1 M9 todo | Reviewed by Claude; 204 tests + 2 interop pass; 10/10 checks green. Demo-customer reply guard stays todo until M9. |
 | M2 | Customer accounts | ✅ merged | Codex | [PR #3](https://github.com/ondec/NY-Atelier/pull/3) → `rebuild/main` (2478b1d) | 36 scope-adapted; 41 new | Reviewed by Claude; 277 tests + 6 interop pass; 10/10 checks green. bcrypt cost 12 ≈ 190 ms CPU per hash/verify. RP/origin fail-closed carry-over addressed in M3. |
 | M3 | Staff accounts & team | ✅ merged | Codex, Claude | [PR #4](https://github.com/ondec/NY-Atelier/pull/4) → `rebuild/main` (59579e7) | 112 core + 1 interop (Codex) + 7 core (Claude) | Reviewed by Claude; 396 tests + 7 interop pass; 10/10 checks green. Includes the staff sign-in protections in §5. Laravel reset links must be re-sent at cut-over. |
-| M4 | Customers & fittings | 🟦 in review | Claude | [PR #5](https://github.com/ondec/NY-Atelier/pull/5) → `rebuild/main` (`rebuild/m4-customers`) | 4 Laravel files ported (21 cases) + 53 validation goldens + 20 new | 490 tests + 7 interop pass locally. Built by Claude (Codex out of credits); needs Benjamin's merge approval. |
-| M5 | Orders core | ⬜ | | | | |
+| M4 | Customers & fittings | ✅ merged | Claude | [PR #5](https://github.com/ondec/NY-Atelier/pull/5) → `rebuild/main` (2a0384f) | 4 Laravel files ported (21 cases) + 53 validation goldens + 20 new | Built by Claude (Codex out of credits); 490 tests + 7 interop pass; 10/10 checks green. Deliberate differences in §8. |
+| M5 | Orders core | 🟦 in review | Claude | `rebuild/m5-orders` → `rebuild/main` | 104 recorded pairs, 83 shapes, 54 validation goldens + 40 new | Built unattended by Claude; awaiting "merge M5". Deliberate differences in §8. |
 | M6 | Production & front desk | ⬜ | | | | |
 | M7 | Deliveries | ⬜ | | | | |
 | M8 | Studio sales & catalogue | ⬜ | | | | |

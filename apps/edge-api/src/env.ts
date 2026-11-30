@@ -13,7 +13,9 @@ export type AppointmentNotification = { type: 'appointment.email'; id: string; c
 export type CustomerCodeNotification = { type: 'customer.sign-in-code'; id: string; challengeId: string };
 export type CustomerAlertNotification = { type: 'customer.sign-in-alert'; id: string; eventId: number };
 export type StaffNotification = { type: 'staff.invitation' | 'staff.password-reset'; id: string; deliveryId: string };
-export type NotifyMessage = { type: string; id: string } | AppointmentNotification | CustomerCodeNotification | CustomerAlertNotification | StaffNotification;
+export type OrderUpdateNotification = { type: 'order.update'; id: string; eventId: number };
+export type CourierReadyNotification = { type: 'order.courier-ready'; id: string; eventId: number; userId: number };
+export type NotifyMessage = { type: string; id: string } | AppointmentNotification | CustomerCodeNotification | CustomerAlertNotification | StaffNotification | OrderUpdateNotification | CourierReadyNotification;
 export interface Env {
   NOTIFY_DEAD_LETTER_QUEUE: string;
   NOTIFICATION_ALERT_EMAIL?: string;
@@ -29,6 +31,10 @@ export interface Env {
   NY_ATELIER_FRONT_DESK_EMAIL?: string;
   NY_RTW_FRONT_DESK_EMAIL?: string;
   NY_STAFF_PORTAL_URL?: string;
+  NY_DEMO_API_ENABLED?: string;
+  ORDER_UPDATE_EMAIL_ENABLED?: string;
+  ORDER_UPDATE_SMS_ENDPOINT?: string;
+  ORDER_UPDATE_SMS_TOKEN?: string;
   NY_CUSTOMER_WEBSITE_URL?: string;
   MICROSOFT_GRAPH_TENANT_ID?: string;
   MICROSOFT_GRAPH_CLIENT_ID?: string;

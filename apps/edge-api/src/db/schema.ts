@@ -76,6 +76,8 @@ export const orderEvents = sqliteTable('order_events', {
   notified_at: text('notified_at'),
   external_channel: text('external_channel'),
   external_status: text('external_status'),
+  // Worker only: set once the queue consumer has handed the customer update to email or SMS.
+  external_delivered_at: text('external_delivered_at'),
 }, (t) => [
   check('order_events_client_visible_bool', sql`${t.client_visible} IN (0, 1)`),
   uniqueIndex('order_events_action_key_unique').on(t.action_key),
@@ -431,6 +433,8 @@ export const orders = sqliteTable('orders', {
   handed_to_front_desk_at: text('handed_to_front_desk_at'),
   store: text('store'),
   request_id: text('request_id'),
+  // Worker only: ties the statements of one D1 batch to the order row that batch created or updated.
+  update_nonce: text('update_nonce'),
 }, (t) => [
   uniqueIndex('orders_request_id_unique').on(t.request_id),
   uniqueIndex('orders_reference_unique').on(t.reference),

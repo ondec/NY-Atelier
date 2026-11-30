@@ -1,0 +1,24 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/demo/staff/orders/{reference}/needs-alteration",
+        "parameters": {
+            "reference": "<redacted>"
+        },
+        "query": {},
+        "body": {
+            "specifications": "<redacted>"
+        }
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "specifications": [
+                    "<redacted>"
+                ]
+            }
+        }
+    }
+}

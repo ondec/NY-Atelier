@@ -50,6 +50,13 @@
       "when": 1796003106801,
       "tag": "0006_fitting_create_nonce",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1796006041687,
+      "tag": "0007_order_workflow_nonce",
+      "breakpoints": true
     }
   ]
 }

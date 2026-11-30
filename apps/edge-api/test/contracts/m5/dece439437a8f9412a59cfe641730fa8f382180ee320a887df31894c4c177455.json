@@ -1,0 +1,29 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/demo/staff/front-desk/alerts",
+        "parameters": {},
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "alerts": [
+                {
+                    "reference": "<redacted>",
+                    "kind": "<redacted>",
+                    "category": "<redacted>",
+                    "store": "<redacted>",
+                    "customer_id": 0,
+                    "customer_name": "<redacted>",
+                    "garments": [],
+                    "fulfilment_method": null,
+                    "reason": "<redacted>",
+                    "arrived_at": "<redacted>"
+                }
+            ],
+            "seen_at": null
+        }
+    }
+}
