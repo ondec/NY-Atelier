@@ -13,7 +13,7 @@ case "$module" in
   m6) filter='ProductionTest|ReceptionPackagingTest|OrderFlowNotificationsTest' ;;
   m7) filter='DeliveryTest|ReceptionPackagingTest' ;;
   m8) filter='DemoStudioSaleTest|CatalogueTransferTest|SizeChartPublicationTest' ;;
-  m9) filter='ConsultationTest' ;;
+  m9) filter='DemoConsultationTest' ;;
   m10) filter='Overview|Finance|Salary' ;;
   *) echo 'Usage: scripts/record-contracts.sh m0|m1|...|m10' >&2; exit 2 ;;
 esac

@@ -1,0 +1,1 @@
+ALTER TABLE `consultations` ADD `update_nonce` text;

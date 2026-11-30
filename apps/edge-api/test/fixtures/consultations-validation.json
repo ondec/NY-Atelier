@@ -1,0 +1,465 @@
+[
+    {
+        "name": "Consultation validation 0",
+        "method": "POST",
+        "route": "/demo/consultations",
+        "input": {},
+        "body": {
+            "message": "The id field is required. (and 4 more errors)",
+            "errors": {
+                "id": [
+                    "The id field is required."
+                ],
+                "method": [
+                    "The method field is required."
+                ],
+                "purpose": [
+                    "The purpose field is required."
+                ],
+                "preferredDate": [
+                    "The preferred date field is required."
+                ],
+                "preferredTime": [
+                    "The preferred time field is required."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Consultation validation 1",
+        "method": "PATCH",
+        "route": "/demo/consultations/22222222-2222-4222-8222-222222222222/staff",
+        "input": {},
+        "body": {
+            "message": "The action field is required. (and 1 more error)",
+            "errors": {
+                "action": [
+                    "The action field is required."
+                ],
+                "version": [
+                    "The version field is required."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Consultation validation 2",
+        "method": "PATCH",
+        "route": "/demo/consultations/22222222-2222-4222-8222-222222222222/customer",
+        "input": {},
+        "body": {
+            "message": "The action field is required. (and 1 more error)",
+            "errors": {
+                "action": [
+                    "The action field is required."
+                ],
+                "version": [
+                    "The version field is required."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Consultation validation 3",
+        "method": "POST",
+        "route": "/demo/consultations",
+        "input": {
+            "id": "33333333-3333-4333-8333-333333333333",
+            "method": "virtual",
+            "purpose": "Custom clothing",
+            "preferredDate": "2026-12-10",
+            "preferredTime": "1:00"
+        },
+        "body": {
+            "message": "The preferred time field must match the format H:i.",
+            "errors": {
+                "preferredTime": [
+                    "The preferred time field must match the format H:i."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Consultation validation 4",
+        "method": "POST",
+        "route": "/demo/consultations",
+        "input": {
+            "id": "33333333-3333-4333-8333-333333333333",
+            "method": "virtual",
+            "purpose": "Custom clothing",
+            "preferredDate": "2026-12-10",
+            "preferredTime": "24:00"
+        },
+        "body": {
+            "message": "The preferred time field must match the format H:i.",
+            "errors": {
+                "preferredTime": [
+                    "The preferred time field must match the format H:i."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Consultation validation 5",
+        "method": "POST",
+        "route": "/demo/consultations",
+        "input": {
+            "id": "33333333-3333-4333-8333-333333333333",
+            "method": "virtual",
+            "purpose": "Custom clothing",
+            "preferredDate": "2026-12-10",
+            "preferredTime": "10:00:00"
+        },
+        "body": {
+            "message": "The preferred time field must match the format H:i.",
+            "errors": {
+                "preferredTime": [
+                    "The preferred time field must match the format H:i."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Consultation validation 6",
+        "method": "POST",
+        "route": "/demo/consultations",
+        "input": {
+            "id": "33333333-3333-4333-8333-333333333333",
+            "method": "virtual",
+            "purpose": "Custom clothing",
+            "preferredDate": "2026-12-10",
+            "preferredTime": 123
+        },
+        "body": {
+            "message": "The preferred time field must match the format H:i.",
+            "errors": {
+                "preferredTime": [
+                    "The preferred time field must match the format H:i."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Consultation validation 7",
+        "method": "POST",
+        "route": "/demo/consultations",
+        "input": {
+            "id": "33333333-3333-4333-8333-333333333333",
+            "method": "virtual",
+            "purpose": "Custom clothing",
+            "preferredDate": "2026-12-10",
+            "preferredTime": null
+        },
+        "body": {
+            "message": "The preferred time field is required.",
+            "errors": {
+                "preferredTime": [
+                    "The preferred time field is required."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Consultation validation 8",
+        "method": "PATCH",
+        "route": "/demo/consultations/22222222-2222-4222-8222-222222222222/staff",
+        "input": {
+            "action": "propose",
+            "version": 1,
+            "options": null
+        },
+        "body": {
+            "message": "The options field is required when action is propose.",
+            "errors": {
+                "options": [
+                    "The options field is required when action is propose."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Consultation validation 9",
+        "method": "PATCH",
+        "route": "/demo/consultations/22222222-2222-4222-8222-222222222222/staff",
+        "input": {
+            "action": "propose",
+            "version": 1,
+            "options": []
+        },
+        "body": {
+            "message": "The options field is required when action is propose.",
+            "errors": {
+                "options": [
+                    "The options field is required when action is propose."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Consultation validation 10",
+        "method": "PATCH",
+        "route": "/demo/consultations/22222222-2222-4222-8222-222222222222/staff",
+        "input": {
+            "action": "propose",
+            "version": 1,
+            "options": [
+                {
+                    "date": "2026-12-10",
+                    "time": "12:00"
+                }
+            ]
+        },
+        "body": {
+            "message": "The options field must have at least 2 items.",
+            "errors": {
+                "options": [
+                    "The options field must have at least 2 items."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Consultation validation 11",
+        "method": "PATCH",
+        "route": "/demo/consultations/22222222-2222-4222-8222-222222222222/staff",
+        "input": {
+            "action": "propose",
+            "version": 1,
+            "options": [
+                {
+                    "date": "2026-12-10",
+                    "time": "12:00"
+                },
+                {
+                    "date": "2026-12-10",
+                    "time": "12:00"
+                },
+                {
+                    "date": "2026-12-10",
+                    "time": "12:00"
+                },
+                {
+                    "date": "2026-12-10",
+                    "time": "12:00"
+                }
+            ]
+        },
+        "body": {
+            "message": "The options field must not have more than 3 items.",
+            "errors": {
+                "options": [
+                    "The options field must not have more than 3 items."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Consultation validation 12",
+        "method": "PATCH",
+        "route": "/demo/consultations/22222222-2222-4222-8222-222222222222/staff",
+        "input": {
+            "action": "propose",
+            "version": 1,
+            "options": "bad"
+        },
+        "body": {
+            "message": "The options field must be an array.",
+            "errors": {
+                "options": [
+                    "The options field must be an array."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Consultation validation 13",
+        "method": "PATCH",
+        "route": "/demo/consultations/22222222-2222-4222-8222-222222222222/staff",
+        "input": {
+            "action": "propose",
+            "version": 1,
+            "options": [
+                {
+                    "date": "bad",
+                    "time": "25:00"
+                },
+                {
+                    "date": "2026-12-10",
+                    "time": "12:00",
+                    "extra": "bad"
+                }
+            ]
+        },
+        "body": {
+            "message": "The options.1 field must be an array. (and 2 more errors)",
+            "errors": {
+                "options.1": [
+                    "The options.1 field must be an array."
+                ],
+                "options.0.date": [
+                    "The options.0.date field must match the format Y-m-d."
+                ],
+                "options.0.time": [
+                    "The options.0.time field must match the format H:i."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Consultation validation 14",
+        "method": "PATCH",
+        "route": "/demo/consultations/22222222-2222-4222-8222-222222222222/staff",
+        "input": {
+            "action": "propose",
+            "version": true,
+            "options": []
+        },
+        "body": {
+            "message": "The options field is required when action is propose.",
+            "errors": {
+                "options": [
+                    "The options field is required when action is propose."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Consultation validation 15",
+        "method": "PATCH",
+        "route": "/demo/consultations/22222222-2222-4222-8222-222222222222/staff",
+        "input": {
+            "action": "bad",
+            "version": "01"
+        },
+        "body": {
+            "message": "The selected action is invalid. (and 1 more error)",
+            "errors": {
+                "action": [
+                    "The selected action is invalid."
+                ],
+                "version": [
+                    "The version field must be an integer."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Consultation validation 16",
+        "method": "PATCH",
+        "route": "/demo/consultations/22222222-2222-4222-8222-222222222222/staff",
+        "input": {
+            "action": "propose",
+            "version": 1,
+            "options": [
+                {
+                    "date": "2026-12-10",
+                    "time": "12:00"
+                },
+                {
+                    "date": "2026-12-10",
+                    "time": "12:00"
+                }
+            ]
+        },
+        "body": {
+            "message": "Choose different dates or times for each option.",
+            "errors": {
+                "options": [
+                    "Choose different dates or times for each option."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Consultation validation 17",
+        "method": "PATCH",
+        "route": "/demo/consultations/22222222-2222-4222-8222-222222222222/staff",
+        "input": {
+            "action": "propose",
+            "version": 1,
+            "options": [
+                {
+                    "date": "2000-01-01",
+                    "time": "12:00"
+                },
+                {
+                    "date": "2026-12-10",
+                    "time": "14:00"
+                }
+            ]
+        },
+        "body": {
+            "message": "Choose a future time in Accra.",
+            "errors": {
+                "time": [
+                    "Choose a future time in Accra."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Consultation validation 18",
+        "method": "PATCH",
+        "route": "/demo/consultations/22222222-2222-4222-8222-222222222222/customer",
+        "input": {
+            "action": "accept",
+            "version": 0,
+            "option": -1
+        },
+        "body": {
+            "message": "The version field must be at least 1. (and 1 more error)",
+            "errors": {
+                "version": [
+                    "The version field must be at least 1."
+                ],
+                "option": [
+                    "The option field must be at least 0."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Consultation validation 19",
+        "method": "POST",
+        "route": "/demo/consultations",
+        "input": {
+            "id": "33333333-3333-4333-8333-333333333333",
+            "method": "virtual",
+            "purpose": "Custom clothing",
+            "preferredDate": "2000-01-01",
+            "preferredTime": "10:00"
+        },
+        "body": {
+            "message": "Choose a future time in Accra.",
+            "errors": {
+                "time": [
+                    "Choose a future time in Accra."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Consultation validation 20",
+        "method": "POST",
+        "route": "/demo/consultations",
+        "input": {
+            "id": "33333333-3333-4333-8333-333333333333",
+            "method": "virtual",
+            "purpose": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "preferredDate": "2026-12-10",
+            "preferredTime": "10:00",
+            "notes": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "body": {
+            "message": "The purpose field must not be greater than 150 characters. (and 1 more error)",
+            "errors": {
+                "purpose": [
+                    "The purpose field must not be greater than 150 characters."
+                ],
+                "notes": [
+                    "The notes field must not be greater than 1000 characters."
+                ]
+            }
+        }
+    }
+]

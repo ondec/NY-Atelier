@@ -29,6 +29,8 @@ This is the current implementation guide for continuing work in Claude, Codex or
 - **M7 Deliveries:** ✅ merged into `rebuild/main` at `3945867`, [PR #8](https://github.com/ondec/NY-Atelier/pull/8), built by Claude and approved by Benjamin. Deliberate differences are in the plan’s as-built notes. Nothing deployed.
 - **M8 Studio sales & catalogue:** ✅ merged into `rebuild/main` at `72e3587`, [PR #9](https://github.com/ondec/NY-Atelier/pull/9), built by Claude and approved by Benjamin. Deliberate differences are in the plan’s as-built notes. Nothing deployed. Stock uses one guarded D1 batch; StockLedger stays unused. Catalogue saves still rewrite all rows; a 50,000-variant save has not been timed on the Worker.
 
+- **M9 Consultations (Codex):** built locally on `rebuild/m9-consultations` from `72e3587`; native tests/push/PR pending sandbox network/localhost access. Staff/demo workflows, guarded D1 transitions, privacy-safe queue reuse, and the M1 todo are implemented. 44 tests plus the resolved todo; 348 supplemental cases and static/benchmark/scrubber checks pass. M10 follows on a stacked branch; no merge or deployment.
+
 ## 2. Shared working protocol
 
 The shared files are the handoff mechanism. This document does not automatically transfer either assistant's chat transcript.

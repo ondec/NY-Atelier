@@ -2,6 +2,7 @@ import { Hono } from 'hono';
 import { WorkerEntrypoint } from 'cloudflare:workers';
 import type { Env, AppEnv } from './env';
 import { registerCustomerRoutes } from './modules/customers/routes';
+import { registerConsultationRoutes } from './modules/consultations/routes';
 import { registerPublicRoutes } from './modules/public/routes';
 import { registerStaffRoutes } from './modules/staff/routes';
 import { registerRecordRoutes } from './modules/records/routes';
@@ -26,6 +27,7 @@ registerOrderRoutes(app);
 registerProductionRoutes(app);
 registerDeliveryRoutes(app);
 registerStudioRoutes(app);
+registerConsultationRoutes(app);
 export default Object.assign(app, { scheduled, queue: consumeNotifications });
 export { StockLedger } from './stock/StockLedger';
 
