@@ -38,3 +38,8 @@
 - Code: `src/modules/studio/` (catalogue on the split tables, sales, transfer with R2 backups and undo, size charts, routes); migration `0008_studio_catalogue`; validator rules `required_unless`, `required_if_accepted`, `accepted`, `gt`, `starts_with`, `url`, `distinct:ignore_case`; `shortReference` exported from orders.
 - Stock: one guarded D1 batch per sale (`quantity>=?`), rolled back whole if any line's stock was not taken. StockLedger binding unused.
 - Checks: typecheck, lint, drizzle-kit check clean; 648 tests + 7 interop pass; bcrypt benchmark and contract scrubber pass. PR opened; not merged. Next: M9 Consultations.
+
+## 2026-11-30 — Handed to Codex after M8 (Claude)
+- PRs #6 M5, #7 M6, #8 M7, #9 M8 are open, stacked in that order, all 10/10 checks green; none merged. Merges need Benjamin's "merge Mx".
+- Claude's review of M8 found nothing blocking. Known limits to keep in mind: every catalogue save rewrites all catalogue rows (fine for now, a diff-based save could cut D1 writes later); validation of a full 50,000-variant save has not been timed on the Worker.
+- M9 Consultations not started. Claude has stopped editing this checkout.
