@@ -1,0 +1,24 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/demo/staff/couriers",
+        "parameters": {},
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "couriers": [
+                {
+                    "id": 0,
+                    "name": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>"
+                }
+            ]
+        }
+    }
+}

@@ -113,8 +113,18 @@ function timestamp(value: unknown): number | null {
   const text = String(value).trim();
   if (validDate(text)) return Date.parse(text + 'T00:00:00Z');
   if (/^\d{4}-\d{2}-\d{2}$/.test(text)) return null;
+  // The relative dates rules use: "today" is midnight UTC, "+N days" is now plus N days.
+  if (text === 'today') return Date.parse(new Date().toISOString().slice(0, 10) + 'T00:00:00Z');
+  const relative = /^\+(\d+) days?$/.exec(text);
+  if (relative) return Date.now() + Number(relative[1]) * 86_400_000;
   const parsed = Date.parse(text);
   return Number.isFinite(parsed) ? parsed : null;
+}
+/** The other values in the same array, for distinct ("a.*" compares a.0 with a.1, …). */
+function siblings(data: Input, attribute: string): unknown[] {
+  const path = attribute.split('.'), key = path.pop()!;
+  const parent = path.length ? get(data, path) : data;
+  return isObject(parent) ? Object.entries(parent).filter(([k]) => k !== key).map(([, v]) => v) : [];
 }
 
 export type Sniffer = (file: File) => Promise<string | null>;
@@ -150,6 +160,10 @@ async function passes(rule: Parsed, value: unknown, attribute: string, all: Pars
     case 'uuid': return typeof value === 'string' && /^[\da-fA-F]{8}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{12}$/.test(value);
     case 'date_format': return typeof value === 'string' && rule.params[0] === 'Y-m-d' && validDate(value);
     case 'before_or_equal': { const at = timestamp(value), limit = timestamp(rule.params[0]); return at !== null && limit !== null && at <= limit; }
+    case 'after': { const at = timestamp(value), limit = timestamp(rule.params[0]); return at !== null && limit !== null && at > limit; }
+    case 'before': { const at = timestamp(value), limit = timestamp(rule.params[0]); return at !== null && limit !== null && at < limit; }
+    case 'distinct': return !siblings(ctx.data, attribute).some(other => (isObject(other) || isObject(value)) ? JSON.stringify(other) === JSON.stringify(value) : phpString(other) === phpString(value));
+    case 'gte': { const other = get(ctx.data, rule.params[0].split('.')); return isNumeric(value) && isNumeric(other) && Number(value) >= Number(other); }
     case 'regex': {
       if (typeof value !== 'string' && !isNumeric(value)) return false;
       const raw = rule.params[0], end = raw.lastIndexOf('/');
@@ -190,6 +204,14 @@ function message(rule: Parsed, attribute: string, value: unknown, all: Parsed[],
     case 'uuid': return `The ${label} field must be a valid UUID.`;
     case 'date_format': return `The ${label} field must match the format ${rule.params[0]}.`;
     case 'before_or_equal': return `The ${label} field must be a date before or equal to ${rule.params[0]}.`;
+    case 'after': return `The ${label} field must be a date after ${rule.params[0]}.`;
+    case 'before': return `The ${label} field must be a date before ${rule.params[0]}.`;
+    case 'distinct': return `The ${label} field has a duplicate value.`;
+    case 'gte': {
+      const other = get(data, rule.params[0].split('.'));
+      const shown = other === null || other === undefined ? display(rule.params[0], false) : String(size(other, all.some(r => NUMERIC.has(r.name))));
+      return { numeric: `The ${label} field must be greater than or equal to ${shown}.`, array: `The ${label} field must have ${shown} items or more.`, file: `The ${label} field must be greater than or equal to ${shown} kilobytes.`, string: `The ${label} field must be greater than or equal to ${shown} characters.` }[type];
+    }
     case 'regex': return `The ${label} field format is invalid.`;
     case 'file': return `The ${label} field must be a file.`;
     case 'mimetypes': return `The ${label} field must be a file of type: ${rule.params.join(', ')}.`;

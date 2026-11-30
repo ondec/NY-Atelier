@@ -1,0 +1,24 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/demo/staff/delivery-settings/zones",
+        "parameters": {},
+        "query": {},
+        "body": {
+            "name": "<redacted>",
+            "min_days": 0,
+            "max_days": 0
+        }
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "name": [
+                    "<redacted>"
+                ]
+            }
+        }
+    }
+}

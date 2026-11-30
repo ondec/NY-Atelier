@@ -1,0 +1,1789 @@
+[
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/couriers",
+        "status": 200,
+        "body": {
+            "couriers": [
+                {
+                    "id": 0,
+                    "name": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>"
+                }
+            ]
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/deliveries",
+        "status": 200,
+        "body": {
+            "board": false,
+            "start_points": [],
+            "deliveries": []
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/deliveries",
+        "status": 200,
+        "body": {
+            "board": false,
+            "start_points": [],
+            "deliveries": [
+                {
+                    "reference": "<redacted>",
+                    "category": "<redacted>",
+                    "stage": "<redacted>",
+                    "status": "<redacted>",
+                    "can_deliver": false,
+                    "ready": true,
+                    "claimable": false,
+                    "zone": null,
+                    "due_from": "<redacted>",
+                    "due_by": "<redacted>",
+                    "courier": {
+                        "id": 0,
+                        "name": "<redacted>"
+                    },
+                    "delivered_at": null,
+                    "customer": {
+                        "name": "<redacted>",
+                        "phone": "<redacted>"
+                    },
+                    "recipient_name": null,
+                    "phone": "<redacted>",
+                    "address": "<redacted>",
+                    "area": null,
+                    "gps_code": null,
+                    "directions": null,
+                    "latitude": null,
+                    "longitude": null,
+                    "instructions": null,
+                    "pickup_from": {
+                        "key": "<redacted>",
+                        "name": "<redacted>",
+                        "address": "<redacted>",
+                        "plus_code": "<redacted>",
+                        "map": "<redacted>",
+                        "email": null
+                    },
+                    "garments": [
+                        "<redacted>"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/deliveries",
+        "status": 200,
+        "body": {
+            "board": false,
+            "start_points": [],
+            "deliveries": [
+                {
+                    "reference": "<redacted>",
+                    "category": "<redacted>",
+                    "stage": "<redacted>",
+                    "status": "<redacted>",
+                    "can_deliver": false,
+                    "ready": true,
+                    "claimable": false,
+                    "zone": null,
+                    "due_from": null,
+                    "due_by": null,
+                    "courier": {
+                        "id": 0,
+                        "name": "<redacted>"
+                    },
+                    "delivered_at": null,
+                    "customer": {
+                        "name": "<redacted>",
+                        "phone": "<redacted>"
+                    },
+                    "recipient_name": null,
+                    "phone": "<redacted>",
+                    "address": "<redacted>",
+                    "area": null,
+                    "gps_code": null,
+                    "directions": null,
+                    "latitude": 0,
+                    "longitude": 0,
+                    "instructions": null,
+                    "pickup_from": {
+                        "key": "<redacted>",
+                        "name": "<redacted>",
+                        "address": "<redacted>",
+                        "plus_code": "<redacted>",
+                        "map": "<redacted>",
+                        "email": null
+                    },
+                    "garments": [
+                        "<redacted>"
+                    ]
+                },
+                {
+                    "reference": "<redacted>",
+                    "category": "<redacted>",
+                    "stage": "<redacted>",
+                    "status": "<redacted>",
+                    "can_deliver": false,
+                    "ready": true,
+                    "claimable": false,
+                    "zone": null,
+                    "due_from": null,
+                    "due_by": null,
+                    "courier": {
+                        "id": 0,
+                        "name": "<redacted>"
+                    },
+                    "delivered_at": null,
+                    "customer": {
+                        "name": "<redacted>",
+                        "phone": "<redacted>"
+                    },
+                    "recipient_name": null,
+                    "phone": "<redacted>",
+                    "address": "<redacted>",
+                    "area": null,
+                    "gps_code": null,
+                    "directions": null,
+                    "latitude": 0,
+                    "longitude": 0,
+                    "instructions": null,
+                    "pickup_from": {
+                        "key": "<redacted>",
+                        "name": "<redacted>",
+                        "address": "<redacted>",
+                        "plus_code": "<redacted>",
+                        "map": "<redacted>",
+                        "email": null
+                    },
+                    "garments": [
+                        "<redacted>"
+                    ]
+                },
+                {
+                    "reference": "<redacted>",
+                    "category": "<redacted>",
+                    "stage": "<redacted>",
+                    "status": "<redacted>",
+                    "can_deliver": false,
+                    "ready": true,
+                    "claimable": false,
+                    "zone": null,
+                    "due_from": null,
+                    "due_by": null,
+                    "courier": {
+                        "id": 0,
+                        "name": "<redacted>"
+                    },
+                    "delivered_at": null,
+                    "customer": {
+                        "name": "<redacted>",
+                        "phone": "<redacted>"
+                    },
+                    "recipient_name": null,
+                    "phone": "<redacted>",
+                    "address": "<redacted>",
+                    "area": null,
+                    "gps_code": null,
+                    "directions": null,
+                    "latitude": null,
+                    "longitude": null,
+                    "instructions": null,
+                    "pickup_from": {
+                        "key": "<redacted>",
+                        "name": "<redacted>",
+                        "address": "<redacted>",
+                        "plus_code": "<redacted>",
+                        "map": "<redacted>",
+                        "email": null
+                    },
+                    "garments": [
+                        "<redacted>"
+                    ]
+                },
+                {
+                    "reference": "<redacted>",
+                    "category": "<redacted>",
+                    "stage": "<redacted>",
+                    "status": "<redacted>",
+                    "can_deliver": false,
+                    "ready": true,
+                    "claimable": true,
+                    "zone": null,
+                    "due_from": null,
+                    "due_by": null,
+                    "courier": null,
+                    "delivered_at": null,
+                    "customer": {
+                        "name": "<redacted>",
+                        "phone": "<redacted>"
+                    },
+                    "recipient_name": null,
+                    "phone": "<redacted>",
+                    "address": "<redacted>",
+                    "area": null,
+                    "gps_code": null,
+                    "directions": null,
+                    "latitude": null,
+                    "longitude": null,
+                    "instructions": null,
+                    "pickup_from": {
+                        "key": "<redacted>",
+                        "name": "<redacted>",
+                        "address": "<redacted>",
+                        "plus_code": "<redacted>",
+                        "map": "<redacted>",
+                        "email": null
+                    },
+                    "garments": [
+                        "<redacted>"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/deliveries",
+        "status": 200,
+        "body": {
+            "board": false,
+            "start_points": [],
+            "deliveries": [
+                {
+                    "reference": "<redacted>",
+                    "category": "<redacted>",
+                    "stage": "<redacted>",
+                    "status": "<redacted>",
+                    "can_deliver": false,
+                    "ready": true,
+                    "claimable": false,
+                    "zone": null,
+                    "due_from": null,
+                    "due_by": null,
+                    "courier": {
+                        "id": 0,
+                        "name": "<redacted>"
+                    },
+                    "delivered_at": null,
+                    "customer": {
+                        "name": "<redacted>",
+                        "phone": "<redacted>"
+                    },
+                    "recipient_name": null,
+                    "phone": "<redacted>",
+                    "address": "<redacted>",
+                    "area": null,
+                    "gps_code": null,
+                    "directions": null,
+                    "latitude": null,
+                    "longitude": null,
+                    "instructions": null,
+                    "pickup_from": {
+                        "key": "<redacted>",
+                        "name": "<redacted>",
+                        "address": "<redacted>",
+                        "plus_code": "<redacted>",
+                        "map": "<redacted>",
+                        "email": null
+                    },
+                    "garments": [
+                        "<redacted>"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/deliveries",
+        "status": 200,
+        "body": {
+            "board": false,
+            "start_points": [],
+            "deliveries": [
+                {
+                    "reference": "<redacted>",
+                    "category": "<redacted>",
+                    "stage": "<redacted>",
+                    "status": "<redacted>",
+                    "can_deliver": false,
+                    "ready": true,
+                    "claimable": true,
+                    "zone": null,
+                    "due_from": null,
+                    "due_by": null,
+                    "courier": null,
+                    "delivered_at": null,
+                    "customer": {
+                        "name": "<redacted>",
+                        "phone": null
+                    },
+                    "recipient_name": null,
+                    "phone": null,
+                    "address": null,
+                    "area": null,
+                    "gps_code": null,
+                    "directions": null,
+                    "latitude": null,
+                    "longitude": null,
+                    "instructions": null,
+                    "pickup_from": {
+                        "key": "<redacted>",
+                        "name": "<redacted>",
+                        "address": "<redacted>",
+                        "plus_code": "<redacted>",
+                        "map": "<redacted>",
+                        "email": null
+                    },
+                    "garments": []
+                }
+            ]
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/deliveries",
+        "status": 200,
+        "body": {
+            "board": false,
+            "start_points": [],
+            "deliveries": [
+                {
+                    "reference": "<redacted>",
+                    "category": "<redacted>",
+                    "stage": "<redacted>",
+                    "status": "<redacted>",
+                    "can_deliver": true,
+                    "ready": false,
+                    "claimable": false,
+                    "zone": null,
+                    "due_from": null,
+                    "due_by": null,
+                    "courier": {
+                        "id": 0,
+                        "name": "<redacted>"
+                    },
+                    "delivered_at": null,
+                    "customer": {
+                        "name": "<redacted>",
+                        "phone": "<redacted>"
+                    },
+                    "recipient_name": null,
+                    "phone": "<redacted>",
+                    "address": "<redacted>",
+                    "area": null,
+                    "gps_code": null,
+                    "directions": null,
+                    "latitude": null,
+                    "longitude": null,
+                    "instructions": null,
+                    "pickup_from": {
+                        "key": "<redacted>",
+                        "name": "<redacted>",
+                        "address": "<redacted>",
+                        "plus_code": "<redacted>",
+                        "map": "<redacted>",
+                        "email": null
+                    },
+                    "garments": [
+                        "<redacted>"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/deliveries",
+        "status": 200,
+        "body": {
+            "board": true,
+            "start_points": [],
+            "deliveries": [
+                {
+                    "reference": "<redacted>",
+                    "category": "<redacted>",
+                    "stage": "<redacted>",
+                    "status": "<redacted>",
+                    "can_deliver": false,
+                    "ready": false,
+                    "claimable": false,
+                    "zone": null,
+                    "due_from": null,
+                    "due_by": null,
+                    "courier": {
+                        "id": 0,
+                        "name": "<redacted>"
+                    },
+                    "delivered_at": null,
+                    "customer": {
+                        "name": "<redacted>",
+                        "phone": "<redacted>"
+                    },
+                    "recipient_name": null,
+                    "phone": "<redacted>",
+                    "address": "<redacted>",
+                    "area": null,
+                    "gps_code": null,
+                    "directions": null,
+                    "latitude": null,
+                    "longitude": null,
+                    "instructions": null,
+                    "pickup_from": {
+                        "key": "<redacted>",
+                        "name": "<redacted>",
+                        "address": "<redacted>",
+                        "plus_code": "<redacted>",
+                        "map": "<redacted>",
+                        "email": null
+                    },
+                    "garments": [
+                        "<redacted>"
+                    ]
+                },
+                {
+                    "reference": "<redacted>",
+                    "category": "<redacted>",
+                    "stage": "<redacted>",
+                    "status": "<redacted>",
+                    "can_deliver": false,
+                    "ready": false,
+                    "claimable": false,
+                    "zone": null,
+                    "due_from": null,
+                    "due_by": null,
+                    "courier": {
+                        "id": 0,
+                        "name": "<redacted>"
+                    },
+                    "delivered_at": null,
+                    "customer": {
+                        "name": "<redacted>",
+                        "phone": "<redacted>"
+                    },
+                    "recipient_name": null,
+                    "phone": "<redacted>",
+                    "address": "<redacted>",
+                    "area": null,
+                    "gps_code": null,
+                    "directions": null,
+                    "latitude": null,
+                    "longitude": null,
+                    "instructions": null,
+                    "pickup_from": {
+                        "key": "<redacted>",
+                        "name": "<redacted>",
+                        "address": "<redacted>",
+                        "plus_code": "<redacted>",
+                        "map": "<redacted>",
+                        "email": null
+                    },
+                    "garments": [
+                        "<redacted>"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/deliveries/route",
+        "status": 200,
+        "body": {
+            "route": {
+                "order": [
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>"
+                ],
+                "legs": [
+                    {
+                        "distance_m": 0,
+                        "duration_s": 0
+                    },
+                    {
+                        "distance_m": 0,
+                        "duration_s": 0
+                    },
+                    {
+                        "distance_m": 0,
+                        "duration_s": 0
+                    },
+                    {
+                        "distance_m": 0,
+                        "duration_s": 0
+                    }
+                ],
+                "distance_m": null,
+                "duration_s": null,
+                "path": [
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        0,
+                        0
+                    ]
+                ],
+                "estimated": true,
+                "unmapped": [],
+                "pickup": {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "address": null,
+                    "latitude": 0,
+                    "longitude": 0,
+                    "active": true
+                },
+                "finish": {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "address": null,
+                    "latitude": 0,
+                    "longitude": 0,
+                    "active": true
+                }
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/deliveries/route",
+        "status": 200,
+        "body": {
+            "route": {
+                "order": [
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>"
+                ],
+                "legs": [
+                    {
+                        "distance_m": 0,
+                        "duration_s": 0
+                    },
+                    {
+                        "distance_m": 0,
+                        "duration_s": 0
+                    },
+                    {
+                        "distance_m": 0,
+                        "duration_s": 0
+                    }
+                ],
+                "distance_m": null,
+                "duration_s": null,
+                "path": [
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        0,
+                        0
+                    ]
+                ],
+                "estimated": true,
+                "unmapped": [],
+                "pickup": {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "address": null,
+                    "latitude": 0,
+                    "longitude": 0,
+                    "active": true
+                },
+                "finish": null
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/deliveries/route",
+        "status": 200,
+        "body": {
+            "route": {
+                "order": [
+                    "<redacted>",
+                    "<redacted>"
+                ],
+                "legs": [
+                    {
+                        "distance_m": 0,
+                        "duration_s": 0
+                    },
+                    {
+                        "distance_m": 0,
+                        "duration_s": 0
+                    }
+                ],
+                "distance_m": 0,
+                "duration_s": 0,
+                "path": [
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        0,
+                        0
+                    ]
+                ],
+                "estimated": false,
+                "unmapped": [
+                    "<redacted>"
+                ],
+                "pickup": null,
+                "finish": null
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/deliveries/route",
+        "status": 200,
+        "body": {
+            "route": {
+                "order": [
+                    "<redacted>",
+                    "<redacted>"
+                ],
+                "legs": [
+                    {
+                        "distance_m": 0,
+                        "duration_s": 0
+                    },
+                    {
+                        "distance_m": 0,
+                        "duration_s": 0
+                    }
+                ],
+                "distance_m": null,
+                "duration_s": null,
+                "path": [
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        0,
+                        0
+                    ]
+                ],
+                "estimated": true,
+                "unmapped": [],
+                "pickup": null,
+                "finish": null
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/deliveries/route",
+        "status": 404,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/deliveries/route",
+        "status": 422,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/deliveries/start",
+        "status": 200,
+        "body": {
+            "started": [
+                "<redacted>",
+                "<redacted>"
+            ]
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/deliveries/start",
+        "status": 200,
+        "body": {
+            "started": [
+                "<redacted>"
+            ]
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/deliveries/start",
+        "status": 200,
+        "body": {
+            "started": []
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/deliveries/{reference}/claim",
+        "status": 200,
+        "body": {
+            "delivery": {
+                "reference": "<redacted>",
+                "category": "<redacted>",
+                "stage": "<redacted>",
+                "status": "<redacted>",
+                "can_deliver": false,
+                "ready": true,
+                "claimable": false,
+                "zone": null,
+                "due_from": null,
+                "due_by": null,
+                "courier": {
+                    "id": 0,
+                    "name": "<redacted>"
+                },
+                "delivered_at": null,
+                "customer": {
+                    "name": "<redacted>",
+                    "phone": null
+                },
+                "recipient_name": null,
+                "phone": null,
+                "address": null,
+                "area": null,
+                "gps_code": null,
+                "directions": null,
+                "latitude": null,
+                "longitude": null,
+                "instructions": null,
+                "pickup_from": {
+                    "key": "<redacted>",
+                    "name": "<redacted>",
+                    "address": "<redacted>",
+                    "plus_code": "<redacted>",
+                    "map": "<redacted>",
+                    "email": null
+                },
+                "garments": []
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/deliveries/{reference}/claim",
+        "status": 409,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/deliveries/{reference}/delivered",
+        "status": 200,
+        "body": {
+            "delivery": {
+                "reference": "<redacted>",
+                "category": "<redacted>",
+                "stage": "<redacted>",
+                "status": "<redacted>",
+                "can_deliver": false,
+                "ready": false,
+                "claimable": false,
+                "zone": null,
+                "due_from": null,
+                "due_by": null,
+                "courier": {
+                    "id": 0,
+                    "name": "<redacted>"
+                },
+                "delivered_at": "<redacted>",
+                "customer": {
+                    "name": "<redacted>",
+                    "phone": "<redacted>"
+                },
+                "recipient_name": null,
+                "phone": "<redacted>",
+                "address": "<redacted>",
+                "area": null,
+                "gps_code": null,
+                "directions": null,
+                "latitude": null,
+                "longitude": null,
+                "instructions": null,
+                "pickup_from": {
+                    "key": "<redacted>",
+                    "name": "<redacted>",
+                    "address": "<redacted>",
+                    "plus_code": "<redacted>",
+                    "map": "<redacted>",
+                    "email": null
+                },
+                "garments": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/deliveries/{reference}/delivered",
+        "status": 404,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/deliveries/{reference}/delivered",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "note": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/deliveries/{reference}/delivered",
+        "status": 422,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/deliveries/{reference}/postpone",
+        "status": 200,
+        "body": {
+            "postponed": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/deliveries/{reference}/postpone",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "new_date": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/deliveries/{reference}/postpone",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "reason": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/deliveries/{reference}/postpone",
+        "status": 422,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/delivery-settings",
+        "status": 200,
+        "body": {
+            "zones": [
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "min_days": 0,
+                    "max_days": 0,
+                    "active": true,
+                    "label": "<redacted>"
+                }
+            ],
+            "start_points": [
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "address": null,
+                    "latitude": 0,
+                    "longitude": 0,
+                    "active": true
+                }
+            ]
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/delivery-settings",
+        "status": 403,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/delivery-settings/start-points",
+        "status": 201,
+        "body": {
+            "start_point": {
+                "id": 0,
+                "name": "<redacted>",
+                "address": null,
+                "latitude": 0,
+                "longitude": 0,
+                "active": true
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/delivery-settings/zones",
+        "status": 201,
+        "body": {
+            "zone": {
+                "id": 0,
+                "name": "<redacted>",
+                "min_days": 0,
+                "max_days": 0,
+                "active": true,
+                "label": "<redacted>"
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/delivery-settings/zones",
+        "status": 403,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/delivery-settings/zones",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "max_days": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/delivery-settings/zones",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "name": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "PATCH",
+        "route": "/api/demo/staff/orders/{reference}/courier",
+        "status": 200,
+        "body": {
+            "order": {
+                "measurement_id": null,
+                "customer_id": 0,
+                "delivery": null,
+                "specifications": null,
+                "assigned_tailor": null,
+                "assigned_at": null,
+                "assigned_courier": {
+                    "id": 0,
+                    "name": "<redacted>"
+                },
+                "production": null,
+                "can_dispatch": true,
+                "attachments": [],
+                "reception": "<redacted>",
+                "store": {
+                    "key": "<redacted>",
+                    "name": "<redacted>",
+                    "address": "<redacted>",
+                    "plus_code": "<redacted>",
+                    "map": "<redacted>",
+                    "email": null
+                },
+                "delivery_status": {
+                    "key": "<redacted>",
+                    "label": "<redacted>",
+                    "courier": "<redacted>",
+                    "at": null
+                },
+                "delivery_promise": null,
+                "reference": "<redacted>",
+                "category": "<redacted>",
+                "original_category": null,
+                "customer_name": "<redacted>",
+                "source": null,
+                "status": "<redacted>",
+                "service_offering": null,
+                "consultation_id": null,
+                "expected_completion_date": null,
+                "date_change_explanation": null,
+                "fulfilment_method": "<redacted>",
+                "fulfilment_status": null,
+                "handover_instructions": null,
+                "courier_name": "<redacted>",
+                "tracking_reference": null,
+                "payment_status": null,
+                "client_action": null,
+                "completed_at": null,
+                "is_complete": false,
+                "item_count": 0,
+                "completed_item_count": 0,
+                "items": [],
+                "workflow": {
+                    "version": 0,
+                    "current": "<redacted>",
+                    "closed": false,
+                    "legacy": false,
+                    "steps": [
+                        {
+                            "key": "<redacted>",
+                            "label": "<redacted>",
+                            "action": "<redacted>",
+                            "help": "<redacted>",
+                            "auto": true,
+                            "phase": "<redacted>",
+                            "in_production": false,
+                            "notify": true,
+                            "is_current": false,
+                            "recorded_at": null,
+                            "state": "<redacted>",
+                            "note": null
+                        },
+                        {
+                            "key": "<redacted>",
+                            "label": "<redacted>",
+                            "action": "<redacted>",
+                            "help": "<redacted>",
+                            "phase": "<redacted>",
+                            "in_production": false,
+                            "notify": false,
+                            "is_current": true,
+                            "recorded_at": null,
+                            "state": "<redacted>",
+                            "note": null
+                        },
+                        {
+                            "key": "<redacted>",
+                            "label": "<redacted>",
+                            "action": "<redacted>",
+                            "help": "<redacted>",
+                            "phase": "<redacted>",
+                            "in_production": false,
+                            "notify": true,
+                            "is_current": false,
+                            "recorded_at": null,
+                            "state": "<redacted>",
+                            "note": null
+                        },
+                        {
+                            "key": "<redacted>",
+                            "label": "<redacted>",
+                            "action": "<redacted>",
+                            "help": "<redacted>",
+                            "terminal": true,
+                            "note_required": true,
+                            "phase": "<redacted>",
+                            "in_production": false,
+                            "notify": true,
+                            "is_current": false,
+                            "recorded_at": null,
+                            "state": "<redacted>",
+                            "note": null
+                        }
+                    ],
+                    "next": {
+                        "key": "<redacted>",
+                        "label": "<redacted>",
+                        "action": "<redacted>",
+                        "help": "<redacted>",
+                        "phase": "<redacted>",
+                        "in_production": false,
+                        "notify": true
+                    },
+                    "can_manage": false,
+                    "can_advance": false,
+                    "advance_blocked": null,
+                    "can_cancel": false,
+                    "can_edit_handover": false,
+                    "can_change_method": false,
+                    "can_mark_items": false,
+                    "notification_route": "<redacted>",
+                    "latest_notification": null,
+                    "current_notification": null
+                },
+                "timeline": [
+                    {
+                        "id": 0,
+                        "title": "<redacted>",
+                        "explanation": "<redacted>",
+                        "occurred_at": "<redacted>",
+                        "stage_key": null,
+                        "action_type": "<redacted>",
+                        "notified_at": null,
+                        "client_visible": false,
+                        "notification": null
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "method": "PATCH",
+        "route": "/api/demo/staff/orders/{reference}/courier",
+        "status": 200,
+        "body": {
+            "order": {
+                "measurement_id": null,
+                "customer_id": 0,
+                "delivery": null,
+                "specifications": null,
+                "assigned_tailor": null,
+                "assigned_at": null,
+                "assigned_courier": {
+                    "id": 0,
+                    "name": "<redacted>"
+                },
+                "production": {
+                    "sent_at": null,
+                    "sent_by": null,
+                    "returned_at": null,
+                    "return_reason": null,
+                    "finished": false,
+                    "missing": [
+                        "<redacted>",
+                        "<redacted>"
+                    ],
+                    "can_prepare": true,
+                    "can_send": false
+                },
+                "can_dispatch": true,
+                "attachments": [],
+                "reception": "<redacted>",
+                "store": {
+                    "key": "<redacted>",
+                    "name": "<redacted>",
+                    "address": "<redacted>",
+                    "plus_code": "<redacted>",
+                    "map": "<redacted>",
+                    "email": null
+                },
+                "delivery_status": {
+                    "key": "<redacted>",
+                    "label": "<redacted>",
+                    "courier": "<redacted>",
+                    "at": null
+                },
+                "delivery_promise": null,
+                "reference": "<redacted>",
+                "category": "<redacted>",
+                "original_category": null,
+                "customer_name": "<redacted>",
+                "source": null,
+                "status": "<redacted>",
+                "service_offering": null,
+                "consultation_id": null,
+                "expected_completion_date": null,
+                "date_change_explanation": null,
+                "fulfilment_method": "<redacted>",
+                "fulfilment_status": null,
+                "handover_instructions": null,
+                "courier_name": "<redacted>",
+                "tracking_reference": null,
+                "payment_status": null,
+                "client_action": null,
+                "completed_at": null,
+                "is_complete": false,
+                "item_count": 0,
+                "completed_item_count": 0,
+                "items": [],
+                "workflow": {
+                    "version": 0,
+                    "current": "<redacted>",
+                    "closed": false,
+                    "legacy": false,
+                    "steps": [
+                        {
+                            "key": "<redacted>",
+                            "label": "<redacted>",
+                            "action": "<redacted>",
+                            "help": "<redacted>",
+                            "auto": true,
+                            "phase": "<redacted>",
+                            "in_production": false,
+                            "notify": true,
+                            "is_current": false,
+                            "recorded_at": null,
+                            "state": "<redacted>",
+                            "note": null
+                        },
+                        {
+                            "key": "<redacted>",
+                            "label": "<redacted>",
+                            "action": "<redacted>",
+                            "help": "<redacted>",
+                            "auto": true,
+                            "phase": "<redacted>",
+                            "in_production": false,
+                            "notify": false,
+                            "is_current": false,
+                            "recorded_at": null,
+                            "state": "<redacted>",
+                            "note": null
+                        },
+                        {
+                            "key": "<redacted>",
+                            "label": "<redacted>",
+                            "action": "<redacted>",
+                            "help": "<redacted>",
+                            "auto": true,
+                            "phase": "<redacted>",
+                            "in_production": false,
+                            "notify": false,
+                            "is_current": false,
+                            "recorded_at": null,
+                            "state": "<redacted>",
+                            "note": null
+                        },
+                        {
+                            "key": "<redacted>",
+                            "label": "<redacted>",
+                            "action": "<redacted>",
+                            "help": "<redacted>",
+                            "auto": true,
+                            "phase": "<redacted>",
+                            "in_production": true,
+                            "notify": true,
+                            "is_current": false,
+                            "recorded_at": null,
+                            "state": "<redacted>",
+                            "note": null
+                        },
+                        {
+                            "key": "<redacted>",
+                            "label": "<redacted>",
+                            "action": "<redacted>",
+                            "help": "<redacted>",
+                            "phase": "<redacted>",
+                            "in_production": true,
+                            "notify": false,
+                            "is_current": false,
+                            "recorded_at": null,
+                            "state": "<redacted>",
+                            "note": null
+                        },
+                        {
+                            "key": "<redacted>",
+                            "label": "<redacted>",
+                            "action": "<redacted>",
+                            "help": "<redacted>",
+                            "phase": "<redacted>",
+                            "in_production": true,
+                            "notify": false,
+                            "is_current": true,
+                            "recorded_at": null,
+                            "state": "<redacted>",
+                            "note": null
+                        },
+                        {
+                            "key": "<redacted>",
+                            "label": "<redacted>",
+                            "action": "<redacted>",
+                            "help": "<redacted>",
+                            "phase": "<redacted>",
+                            "in_production": false,
+                            "notify": true,
+                            "is_current": false,
+                            "recorded_at": null,
+                            "state": "<redacted>",
+                            "note": null
+                        },
+                        {
+                            "key": "<redacted>",
+                            "label": "<redacted>",
+                            "action": "<redacted>",
+                            "help": "<redacted>",
+                            "terminal": true,
+                            "note_required": true,
+                            "phase": "<redacted>",
+                            "in_production": false,
+                            "notify": true,
+                            "is_current": false,
+                            "recorded_at": null,
+                            "state": "<redacted>",
+                            "note": null
+                        }
+                    ],
+                    "next": {
+                        "key": "<redacted>",
+                        "label": "<redacted>",
+                        "action": "<redacted>",
+                        "help": "<redacted>",
+                        "phase": "<redacted>",
+                        "in_production": false,
+                        "notify": true
+                    },
+                    "can_manage": true,
+                    "can_advance": true,
+                    "advance_blocked": null,
+                    "can_cancel": true,
+                    "can_edit_handover": true,
+                    "can_change_method": true,
+                    "can_mark_items": false,
+                    "notification_route": "<redacted>",
+                    "latest_notification": null,
+                    "current_notification": null
+                },
+                "timeline": [
+                    {
+                        "id": 0,
+                        "title": "<redacted>",
+                        "explanation": "<redacted>",
+                        "occurred_at": "<redacted>",
+                        "stage_key": null,
+                        "action_type": "<redacted>",
+                        "notified_at": null,
+                        "client_visible": false,
+                        "notification": null
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "method": "PATCH",
+        "route": "/api/demo/staff/orders/{reference}/courier",
+        "status": 200,
+        "body": {
+            "order": {
+                "measurement_id": null,
+                "customer_id": 0,
+                "delivery": {
+                    "recipient_name": null,
+                    "phone": "<redacted>",
+                    "address": "<redacted>",
+                    "area": null,
+                    "gps_code": null,
+                    "directions": null,
+                    "latitude": null,
+                    "longitude": null
+                },
+                "specifications": null,
+                "assigned_tailor": null,
+                "assigned_at": null,
+                "assigned_courier": {
+                    "id": 0,
+                    "name": "<redacted>"
+                },
+                "production": null,
+                "can_dispatch": true,
+                "attachments": [],
+                "reception": "<redacted>",
+                "store": {
+                    "key": "<redacted>",
+                    "name": "<redacted>",
+                    "address": "<redacted>",
+                    "plus_code": "<redacted>",
+                    "map": "<redacted>",
+                    "email": null
+                },
+                "delivery_status": {
+                    "key": "<redacted>",
+                    "label": "<redacted>",
+                    "courier": "<redacted>",
+                    "at": null
+                },
+                "delivery_promise": null,
+                "reference": "<redacted>",
+                "category": "<redacted>",
+                "original_category": null,
+                "customer_name": "<redacted>",
+                "source": "<redacted>",
+                "status": "<redacted>",
+                "service_offering": null,
+                "consultation_id": null,
+                "expected_completion_date": null,
+                "date_change_explanation": null,
+                "fulfilment_method": "<redacted>",
+                "fulfilment_status": "<redacted>",
+                "handover_instructions": null,
+                "courier_name": "<redacted>",
+                "tracking_reference": null,
+                "payment_status": "<redacted>",
+                "client_action": null,
+                "completed_at": null,
+                "is_complete": false,
+                "item_count": 0,
+                "completed_item_count": 0,
+                "items": [
+                    {
+                        "id": 0,
+                        "garment_name": "<redacted>",
+                        "wearer_name": null,
+                        "status": "<redacted>",
+                        "is_ready": true,
+                        "expected_completion_date": null
+                    }
+                ],
+                "workflow": {
+                    "version": 0,
+                    "current": "<redacted>",
+                    "closed": false,
+                    "legacy": false,
+                    "steps": [
+                        {
+                            "key": "<redacted>",
+                            "label": "<redacted>",
+                            "action": "<redacted>",
+                            "help": "<redacted>",
+                            "auto": true,
+                            "phase": "<redacted>",
+                            "in_production": false,
+                            "notify": true,
+                            "is_current": false,
+                            "recorded_at": null,
+                            "state": "<redacted>",
+                            "note": null
+                        },
+                        {
+                            "key": "<redacted>",
+                            "label": "<redacted>",
+                            "action": "<redacted>",
+                            "help": "<redacted>",
+                            "phase": "<redacted>",
+                            "in_production": false,
+                            "notify": false,
+                            "is_current": true,
+                            "recorded_at": null,
+                            "state": "<redacted>",
+                            "note": null
+                        },
+                        {
+                            "key": "<redacted>",
+                            "label": "<redacted>",
+                            "action": "<redacted>",
+                            "help": "<redacted>",
+                            "phase": "<redacted>",
+                            "in_production": false,
+                            "notify": true,
+                            "is_current": false,
+                            "recorded_at": null,
+                            "state": "<redacted>",
+                            "note": null
+                        },
+                        {
+                            "key": "<redacted>",
+                            "label": "<redacted>",
+                            "action": "<redacted>",
+                            "help": "<redacted>",
+                            "terminal": true,
+                            "note_required": true,
+                            "phase": "<redacted>",
+                            "in_production": false,
+                            "notify": true,
+                            "is_current": false,
+                            "recorded_at": null,
+                            "state": "<redacted>",
+                            "note": null
+                        }
+                    ],
+                    "next": {
+                        "key": "<redacted>",
+                        "label": "<redacted>",
+                        "action": "<redacted>",
+                        "help": "<redacted>",
+                        "phase": "<redacted>",
+                        "in_production": false,
+                        "notify": true
+                    },
+                    "can_manage": true,
+                    "can_advance": true,
+                    "advance_blocked": null,
+                    "can_cancel": true,
+                    "can_edit_handover": true,
+                    "can_change_method": true,
+                    "can_mark_items": false,
+                    "notification_route": "<redacted>",
+                    "latest_notification": null,
+                    "current_notification": null
+                },
+                "timeline": [
+                    {
+                        "id": 0,
+                        "title": "<redacted>",
+                        "explanation": "<redacted>",
+                        "occurred_at": "<redacted>",
+                        "stage_key": null,
+                        "action_type": "<redacted>",
+                        "notified_at": null,
+                        "client_visible": false,
+                        "notification": null
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "method": "PATCH",
+        "route": "/api/demo/staff/orders/{reference}/courier",
+        "status": 200,
+        "body": {
+            "order": {
+                "measurement_id": null,
+                "customer_id": 0,
+                "delivery": {
+                    "recipient_name": null,
+                    "phone": "<redacted>",
+                    "address": "<redacted>",
+                    "area": null,
+                    "gps_code": null,
+                    "directions": null,
+                    "latitude": null,
+                    "longitude": null
+                },
+                "specifications": null,
+                "assigned_tailor": null,
+                "assigned_at": null,
+                "assigned_courier": {
+                    "id": 0,
+                    "name": "<redacted>"
+                },
+                "production": null,
+                "can_dispatch": true,
+                "attachments": [],
+                "reception": null,
+                "store": {
+                    "key": "<redacted>",
+                    "name": "<redacted>",
+                    "address": "<redacted>",
+                    "plus_code": "<redacted>",
+                    "map": "<redacted>",
+                    "email": null
+                },
+                "delivery_status": {
+                    "key": "<redacted>",
+                    "label": "<redacted>",
+                    "courier": "<redacted>",
+                    "at": null
+                },
+                "delivery_promise": null,
+                "reference": "<redacted>",
+                "category": "<redacted>",
+                "original_category": null,
+                "customer_name": "<redacted>",
+                "source": "<redacted>",
+                "status": "<redacted>",
+                "service_offering": null,
+                "consultation_id": null,
+                "expected_completion_date": null,
+                "date_change_explanation": null,
+                "fulfilment_method": "<redacted>",
+                "fulfilment_status": "<redacted>",
+                "handover_instructions": null,
+                "courier_name": "<redacted>",
+                "tracking_reference": null,
+                "payment_status": "<redacted>",
+                "client_action": null,
+                "completed_at": null,
+                "is_complete": false,
+                "item_count": 0,
+                "completed_item_count": 0,
+                "items": [
+                    {
+                        "id": 0,
+                        "garment_name": "<redacted>",
+                        "wearer_name": null,
+                        "status": "<redacted>",
+                        "is_ready": true,
+                        "expected_completion_date": null
+                    }
+                ],
+                "workflow": {
+                    "version": 0,
+                    "current": "<redacted>",
+                    "closed": false,
+                    "legacy": false,
+                    "steps": [
+                        {
+                            "key": "<redacted>",
+                            "label": "<redacted>",
+                            "action": "<redacted>",
+                            "help": "<redacted>",
+                            "auto": true,
+                            "phase": "<redacted>",
+                            "in_production": false,
+                            "notify": true,
+                            "is_current": false,
+                            "recorded_at": null,
+                            "state": "<redacted>",
+                            "note": null
+                        },
+                        {
+                            "key": "<redacted>",
+                            "label": "<redacted>",
+                            "action": "<redacted>",
+                            "help": "<redacted>",
+                            "phase": "<redacted>",
+                            "in_production": false,
+                            "notify": false,
+                            "is_current": false,
+                            "recorded_at": null,
+                            "state": "<redacted>",
+                            "note": null
+                        },
+                        {
+                            "key": "<redacted>",
+                            "label": "<redacted>",
+                            "action": "<redacted>",
+                            "help": "<redacted>",
+                            "phase": "<redacted>",
+                            "in_production": false,
+                            "notify": true,
+                            "is_current": true,
+                            "recorded_at": null,
+                            "state": "<redacted>",
+                            "note": null
+                        },
+                        {
+                            "key": "<redacted>",
+                            "label": "<redacted>",
+                            "action": "<redacted>",
+                            "help": "<redacted>",
+                            "terminal": true,
+                            "note_required": true,
+                            "phase": "<redacted>",
+                            "in_production": false,
+                            "notify": true,
+                            "is_current": false,
+                            "recorded_at": null,
+                            "state": "<redacted>",
+                            "note": null
+                        }
+                    ],
+                    "next": {
+                        "key": "<redacted>",
+                        "label": "<redacted>",
+                        "action": "<redacted>",
+                        "help": "<redacted>",
+                        "terminal": true,
+                        "note_required": true,
+                        "phase": "<redacted>",
+                        "in_production": false,
+                        "notify": true
+                    },
+                    "can_manage": true,
+                    "can_advance": true,
+                    "advance_blocked": null,
+                    "can_cancel": false,
+                    "can_edit_handover": true,
+                    "can_change_method": false,
+                    "can_mark_items": false,
+                    "notification_route": "<redacted>",
+                    "latest_notification": null,
+                    "current_notification": null
+                },
+                "timeline": [
+                    {
+                        "id": 0,
+                        "title": "<redacted>",
+                        "explanation": "<redacted>",
+                        "occurred_at": "<redacted>",
+                        "stage_key": null,
+                        "action_type": "<redacted>",
+                        "notified_at": null,
+                        "client_visible": false,
+                        "notification": null
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "method": "PATCH",
+        "route": "/api/demo/staff/orders/{reference}/courier",
+        "status": 403,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "PATCH",
+        "route": "/api/demo/staff/orders/{reference}/courier",
+        "status": 422,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "PATCH",
+        "route": "/api/demo/staff/orders/{reference}/delivery-zone",
+        "status": 200,
+        "body": {
+            "delivery_promise": {
+                "zone_id": 0,
+                "area": "<redacted>",
+                "from": "<redacted>",
+                "by": "<redacted>"
+            }
+        }
+    }
+]

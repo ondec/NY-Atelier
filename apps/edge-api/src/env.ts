@@ -36,6 +36,7 @@ export interface Env {
   NY_STAFF_PORTAL_URL?: string;
   NY_OFFICE_ORIGIN?: string;
   NY_FRONT_DESK_EMAIL?: string;
+  OSRM_URL?: string;
   NY_DEMO_API_ENABLED?: string;
   ORDER_UPDATE_EMAIL_ENABLED?: string;
   ORDER_UPDATE_SMS_ENDPOINT?: string;

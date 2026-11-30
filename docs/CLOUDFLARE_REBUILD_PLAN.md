@@ -1,6 +1,6 @@
 # NY Atelier: Cloudflare rebuild plan
 
-Status: **M0–M4 merged; M5 and M6 in review** (30 November 2026). Owner: Benjamin. Builders: Claude and Codex, working from this file, `docs/AI_HANDOFF.md` and `docs/WORK_LOG.md`.
+Status: **M0–M4 merged; M5–M7 in review** (30 November 2026). Owner: Benjamin. Builders: Claude and Codex, working from this file, `docs/AI_HANDOFF.md` and `docs/WORK_LOG.md`.
 
 The goal is to move the whole system from Render (Laravel + Next.js + Postgres) to Cloudflare. The back end is rewritten in **TypeScript** as a **separate API Worker**, the data moves to **Cloudflare D1** (SQLite), files to **R2**, and the staff workspace, website and shop run on Workers too. Laravel and Postgres stay live, untouched, until the cut-over, and then stay available as a rollback for at least four weeks.
 
@@ -232,6 +232,8 @@ Each module lists the Laravel sources to port and its tests. Estimates assume on
 
 **M6 Production & front desk, as built:** 76 scrubbed pairs recorded (ProductionTest, ReceptionPackagingTest, OrderFlowNotificationsTest); 48 shapes extracted (`scripts/contract-recorder/production-shapes.php`). NY Production (`src/modules/production/`), the brief, send-to-production, needs-alteration and the front-desk bell (`src/modules/orders/production.ts`). Each change is one D1 batch guarded by the version (and state) the request read, with history and garment statuses written together; production routes use the production-desk view. **Deliberate differences from Laravel:** (a) staff hand-off emails (new in production, back from production, to package, sent back) are queued, one job per recipient, instead of one email to all production managers; (b) a "sent back" email is skipped if the order was sent to production again before it went out; (c) where Laravel waited on a row lock, a concurrent change gets 409 "This order has changed"; (d) the back-from-production email is sent only when the packing step is newly recorded, not on a replayed request; (e) the consultations-desk check in ProductionTest waits for M9.
 
+**M7 Deliveries, as built:** 52 scrubbed pairs recorded (DeliveryTest, ReceptionPackagingTest); 41 shapes extracted (`scripts/contract-recorder/delivery-shapes.php`). Couriers, the order's courier and delivery area, delivery settings, and the courier's board, route, start, delivered, claim and postpone (`src/modules/deliveries/`). Route planning calls OSRM (`OSRM_URL`, default the public server) with a 12-second limit and falls back to nearest-first. Validator gains `after`, `before`, `distinct` and `gte`. **Deliberate differences from Laravel:** (a) where Laravel waited on a row lock, a concurrent change gets 409 "This order has changed" (a race to claim gets Laravel's own 409); (b) a duplicate zone name that slips past validation in a race gets the same 422 instead of a 500; (c) "today" and "+90 days" are measured in UTC (Accra); (d) whole-number coordinates are returned as `5`, not PHP's `5.0`.
+
 **M8 Studio sales & catalogue, special care:**
 - Stock must never go below zero, even with two tills selling the last item at once. All sales go through the `StockLedger` Durable Object.
 - The portal's disk storage (`NY_STUDIO_DATA_DIR`, `NY_SIZE_CHART_DATA_DIR`) moves into D1 behind the API. Workers have no lasting disk.
@@ -316,7 +318,7 @@ Each module lists the Laravel sources to port and its tests. Estimates assume on
 | M4 | Customers & fittings | ✅ merged | Claude | [PR #5](https://github.com/ondec/NY-Atelier/pull/5) → `rebuild/main` (2a0384f) | 4 Laravel files ported (21 cases) + 53 validation goldens + 20 new | Built by Claude (Codex out of credits); 490 tests + 7 interop pass; 10/10 checks green. Deliberate differences in §8. |
 | M5 | Orders core | 🟦 in review | Claude | `rebuild/m5-orders` → `rebuild/main` | 104 recorded pairs, 83 shapes, 54 validation goldens + 40 new | Built unattended by Claude; awaiting "merge M5". Deliberate differences in §8. |
 | M6 | Production & front desk | 🟦 in review | Claude | `rebuild/m6-production` (stacked on M5) → `rebuild/main` | 76 recorded pairs, 48 shapes + 15 new | Built unattended by Claude; awaiting "merge M6" after M5. Deliberate differences in §8. |
-| M7 | Deliveries | ⬜ | | | | |
+| M7 | Deliveries | 🟦 in review | Claude | `rebuild/m7-deliveries` (stacked on M6) → `rebuild/main` | 52 recorded pairs, 41 shapes + 10 new | Built unattended by Claude; awaiting "merge M7" after M5 and M6. Deliberate differences in §8. |
 | M8 | Studio sales & catalogue | ⬜ | | | | |
 | M9 | Consultations (staff) | ⬜ | | | | |
 | M10 | Overview, finance, salaries | ⬜ | | | | |

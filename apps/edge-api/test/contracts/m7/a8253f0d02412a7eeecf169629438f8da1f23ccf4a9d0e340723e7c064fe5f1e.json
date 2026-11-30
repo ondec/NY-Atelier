@@ -1,0 +1,17 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/demo/staff/deliveries",
+        "parameters": {},
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "board": false,
+            "start_points": [],
+            "deliveries": []
+        }
+    }
+}

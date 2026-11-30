@@ -1,0 +1,34 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/demo/staff/delivery-settings",
+        "parameters": {},
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "zones": [
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "min_days": 0,
+                    "max_days": 0,
+                    "active": true,
+                    "label": "<redacted>"
+                }
+            ],
+            "start_points": [
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "address": null,
+                    "latitude": 0,
+                    "longitude": 0,
+                    "active": true
+                }
+            ]
+        }
+    }
+}
