@@ -1,0 +1,24 @@
+{
+    "request": {
+        "method": "PATCH",
+        "route": "/api/demo/staff/orders/{reference}/delivery-zone",
+        "parameters": {
+            "reference": "<redacted>"
+        },
+        "query": {},
+        "body": {
+            "zone_id": 0
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "delivery_promise": {
+                "zone_id": 0,
+                "area": "<redacted>",
+                "from": "<redacted>",
+                "by": "<redacted>"
+            }
+        }
+    }
+}

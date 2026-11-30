@@ -1,0 +1,95 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/demo/staff/deliveries/route",
+        "parameters": {},
+        "query": {},
+        "body": {
+            "start": {
+                "latitude": 0,
+                "longitude": 0
+            },
+            "references": [
+                "<redacted>",
+                "<redacted>"
+            ],
+            "pickup_point_id": 0,
+            "pickup_references": [
+                "<redacted>"
+            ],
+            "finish_point_id": 0
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "route": {
+                "order": [
+                    "<redacted>",
+                    "<redacted>",
+                    "<redacted>"
+                ],
+                "legs": [
+                    {
+                        "distance_m": 0,
+                        "duration_s": 0
+                    },
+                    {
+                        "distance_m": 0,
+                        "duration_s": 0
+                    },
+                    {
+                        "distance_m": 0,
+                        "duration_s": 0
+                    },
+                    {
+                        "distance_m": 0,
+                        "duration_s": 0
+                    }
+                ],
+                "distance_m": null,
+                "duration_s": null,
+                "path": [
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        0,
+                        0
+                    ]
+                ],
+                "estimated": true,
+                "unmapped": [],
+                "pickup": {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "address": null,
+                    "latitude": 0,
+                    "longitude": 0,
+                    "active": true
+                },
+                "finish": {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "address": null,
+                    "latitude": 0,
+                    "longitude": 0,
+                    "active": true
+                }
+            }
+        }
+    }
+}

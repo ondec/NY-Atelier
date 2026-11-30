@@ -1,0 +1,55 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/demo/staff/deliveries/{reference}/claim",
+        "parameters": {
+            "reference": "<redacted>"
+        },
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "delivery": {
+                "reference": "<redacted>",
+                "category": "<redacted>",
+                "stage": "<redacted>",
+                "status": "<redacted>",
+                "can_deliver": false,
+                "ready": true,
+                "claimable": false,
+                "zone": null,
+                "due_from": null,
+                "due_by": null,
+                "courier": {
+                    "id": 0,
+                    "name": "<redacted>"
+                },
+                "delivered_at": null,
+                "customer": {
+                    "name": "<redacted>",
+                    "phone": null
+                },
+                "recipient_name": null,
+                "phone": null,
+                "address": null,
+                "area": null,
+                "gps_code": null,
+                "directions": null,
+                "latitude": null,
+                "longitude": null,
+                "instructions": null,
+                "pickup_from": {
+                    "key": "<redacted>",
+                    "name": "<redacted>",
+                    "address": "<redacted>",
+                    "plus_code": "<redacted>",
+                    "map": "<redacted>",
+                    "email": null
+                },
+                "garments": []
+            }
+        }
+    }
+}

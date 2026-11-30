@@ -1,0 +1,27 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/demo/staff/deliveries/route",
+        "parameters": {},
+        "query": {},
+        "body": {
+            "start": {
+                "latitude": 0,
+                "longitude": 0
+            },
+            "references": [
+                "<redacted>"
+            ],
+            "pickup_point_id": 0,
+            "pickup_references": [
+                "<redacted>"
+            ]
+        }
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "<redacted>"
+        }
+    }
+}

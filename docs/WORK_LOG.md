@@ -18,3 +18,11 @@
 - Branch `rebuild/m6-production`, stacked on M5. Recorded 76 Laravel contracts (`test/contracts/m6`), 48 shapes (`production-shapes.php`); `record-contracts.sh` m6 filter now names ProductionTest, ReceptionPackagingTest and OrderFlowNotificationsTest.
 - Code: `src/modules/production/` (list, detail, tailor, workflow, return, to-reception, seen), `src/modules/orders/production.ts` (brief, send-to-production, needs-alteration, front-desk alerts/seen, autoAdvance and the guarded save), `src/mail/staff-alert.ts` (hand-off emails and the production brief), queue job `order.staff-alert`, env `NY_OFFICE_ORIGIN`, `NY_FRONT_DESK_EMAIL`.
 - Checks: typecheck, lint, drizzle-kit check clean; 599 tests + 7 interop pass; bcrypt benchmark and contract scrubber pass. PR opened; not merged. Next: M7 Deliveries.
+
+## 2026-11-30 — M7 Deliveries started (Claude, unattended)
+- PR #6 (M5): 10/10 checks green. PR #7 (M6) open. Branch `rebuild/m7-deliveries` created from M6; nothing written yet. Next: port DeliveryController, DeliverySettingsController, DeliveryRoutePlanner and DeliveryTest; record m7 contracts.
+
+## 2026-11-30 — M7 Deliveries ready for review (Claude, unattended)
+- Branch `rebuild/m7-deliveries`, stacked on M6. Recorded 52 Laravel contracts (`test/contracts/m7`), 41 shapes (`delivery-shapes.php`); m7 recorder filter is DeliveryTest and ReceptionPackagingTest.
+- Code: `src/modules/deliveries/` (service, OSRM planner, routes); validator rules `after`, `before`, `distinct`, `gte`; env `OSRM_URL`.
+- Checks: typecheck, lint, drizzle-kit check clean; 609 tests + 7 interop pass; bcrypt benchmark and contract scrubber pass. PR opened; not merged. Next: M8 Studio sales & catalogue.

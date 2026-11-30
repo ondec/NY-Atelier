@@ -11,7 +11,7 @@ case "$module" in
   m4) filter='DemoCustomersTest|CustomerSearchTest|FittingDetailsTest|FittingStorageTest' ;;
   m5) filter='DemoOrdersTest|DemoStaffOrderTest|DemoOrderWorkflowTest|OrderSourceTest|OrderFlowNotificationsTest|CustomerOrderTest' ;;
   m6) filter='ProductionTest|ReceptionPackagingTest|OrderFlowNotificationsTest' ;;
-  m7) filter='Delivery' ;;
+  m7) filter='DeliveryTest|ReceptionPackagingTest' ;;
   m8) filter='StudioSale|Catalogue|SizeChart' ;;
   m9) filter='ConsultationTest' ;;
   m10) filter='Overview|Finance|Salary' ;;

@@ -1,0 +1,100 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/demo/staff/deliveries",
+        "parameters": {},
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "board": true,
+            "start_points": [],
+            "deliveries": [
+                {
+                    "reference": "<redacted>",
+                    "category": "<redacted>",
+                    "stage": "<redacted>",
+                    "status": "<redacted>",
+                    "can_deliver": false,
+                    "ready": false,
+                    "claimable": false,
+                    "zone": null,
+                    "due_from": null,
+                    "due_by": null,
+                    "courier": {
+                        "id": 0,
+                        "name": "<redacted>"
+                    },
+                    "delivered_at": null,
+                    "customer": {
+                        "name": "<redacted>",
+                        "phone": "<redacted>"
+                    },
+                    "recipient_name": null,
+                    "phone": "<redacted>",
+                    "address": "<redacted>",
+                    "area": null,
+                    "gps_code": null,
+                    "directions": null,
+                    "latitude": null,
+                    "longitude": null,
+                    "instructions": null,
+                    "pickup_from": {
+                        "key": "<redacted>",
+                        "name": "<redacted>",
+                        "address": "<redacted>",
+                        "plus_code": "<redacted>",
+                        "map": "<redacted>",
+                        "email": null
+                    },
+                    "garments": [
+                        "<redacted>"
+                    ]
+                },
+                {
+                    "reference": "<redacted>",
+                    "category": "<redacted>",
+                    "stage": "<redacted>",
+                    "status": "<redacted>",
+                    "can_deliver": false,
+                    "ready": false,
+                    "claimable": false,
+                    "zone": null,
+                    "due_from": null,
+                    "due_by": null,
+                    "courier": {
+                        "id": 0,
+                        "name": "<redacted>"
+                    },
+                    "delivered_at": null,
+                    "customer": {
+                        "name": "<redacted>",
+                        "phone": "<redacted>"
+                    },
+                    "recipient_name": null,
+                    "phone": "<redacted>",
+                    "address": "<redacted>",
+                    "area": null,
+                    "gps_code": null,
+                    "directions": null,
+                    "latitude": null,
+                    "longitude": null,
+                    "instructions": null,
+                    "pickup_from": {
+                        "key": "<redacted>",
+                        "name": "<redacted>",
+                        "address": "<redacted>",
+                        "plus_code": "<redacted>",
+                        "map": "<redacted>",
+                        "email": null
+                    },
+                    "garments": [
+                        "<redacted>"
+                    ]
+                }
+            ]
+        }
+    }
+}

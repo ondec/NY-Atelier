@@ -7,6 +7,7 @@ import { registerStaffRoutes } from './modules/staff/routes';
 import { registerRecordRoutes } from './modules/records/routes';
 import { registerOrderRoutes } from './modules/orders/routes';
 import { registerProductionRoutes } from './modules/production/routes';
+import { registerDeliveryRoutes } from './modules/deliveries/routes';
 import { trustedBindingRequest } from './http/client-ip';
 import { registerErrors } from './http/errors';
 import { scheduled } from './cron';
@@ -22,6 +23,7 @@ registerStaffRoutes(app);
 registerRecordRoutes(app);
 registerOrderRoutes(app);
 registerProductionRoutes(app);
+registerDeliveryRoutes(app);
 export default Object.assign(app, { scheduled, queue: consumeNotifications });
 export { StockLedger } from './stock/StockLedger';
 

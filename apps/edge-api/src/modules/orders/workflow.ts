@@ -50,12 +50,13 @@ const filledText = (value: unknown) => value !== null && value !== undefined && 
 const blank = (value: unknown) => value === null || value === undefined || (typeof value === 'string' && value.trim() === '');
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const FULL_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 /** PHP date() for the few patterns orders use ("D j M", "j M", "D j", "j F Y", "j F Y, H:i"), in UTC (Accra). */
 export function phpFormat(value: string | number, pattern: string): string {
   const at = new Date(typeof value === 'number' ? value : (/^\d{4}-\d{2}-\d{2}$/.test(value) ? value + 'T00:00:00Z' : value.replace(' ', 'T') + (/[zZ]|[+-]\d{2}:\d{2}$/.test(value) ? '' : 'Z')));
-  return pattern.replace(/[DjMFYHi]/g, token => ({
-    D: DAYS[at.getUTCDay()], j: String(at.getUTCDate()), M: MONTHS[at.getUTCMonth()].slice(0, 3), F: MONTHS[at.getUTCMonth()], Y: String(at.getUTCFullYear()),
+  return pattern.replace(/[DljMFYHi]/g, token => ({
+    D: DAYS[at.getUTCDay()], l: FULL_DAYS[at.getUTCDay()], j: String(at.getUTCDate()), M: MONTHS[at.getUTCMonth()].slice(0, 3), F: MONTHS[at.getUTCMonth()], Y: String(at.getUTCFullYear()),
     H: String(at.getUTCHours()).padStart(2, '0'), i: String(at.getUTCMinutes()).padStart(2, '0'),
   })[token]!);
 }

@@ -1,0 +1,19 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/demo/staff/deliveries/start",
+        "parameters": {},
+        "query": {},
+        "body": {
+            "references": [
+                "<redacted>"
+            ]
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "started": []
+        }
+    }
+}

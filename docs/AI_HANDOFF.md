@@ -25,7 +25,8 @@ This is the current implementation guide for continuing work in Claude, Codex or
 - **M3 Staff accounts & team:** ✅ merged into `rebuild/main` at `59579e7`, [PR #4](https://github.com/ondec/NY-Atelier/pull/4), built by Codex, reviewed by Claude, with Claude's two staff sign-in protections (plan §5).
 - **M4 Customers & fittings:** ✅ merged into `rebuild/main` at `2a0384f` ([PR #5](https://github.com/ondec/NY-Atelier/pull/5)), built by Claude, approved by Benjamin; 10/10 checks green. Deliberate differences are in the plan's §8 M4 notes. Codex is out of credits; Claude builds and reviews until Benjamin says otherwise. Nothing deployed.
 - **M5 Orders core:** 🟦 built by Claude unattended on `rebuild/m5-orders`; PR into `rebuild/main` awaiting Benjamin's "merge M5". Deliberate differences are in the plan's §8 M5 notes. Nothing deployed.
-- **M6 Production & front desk:** 🟦 built by Claude unattended on `rebuild/m6-production`, stacked on M5; PR into `rebuild/main` awaiting "merge M6" (merge M5 first). Deliberate differences are in the plan's §8 M6 notes. Next: M7 Deliveries on `rebuild/m7-deliveries`. Nothing deployed.
+- **M6 Production & front desk:** 🟦 built by Claude unattended on `rebuild/m6-production`, stacked on M5; PR into `rebuild/main` awaiting "merge M6" (merge M5 first). Deliberate differences are in the plan's §8 M6 notes. Nothing deployed.
+- **M7 Deliveries:** 🟦 built by Claude unattended on `rebuild/m7-deliveries`, stacked on M6; PR into `rebuild/main` awaiting "merge M7" (merge M5 and M6 first). Deliberate differences are in the plan's §8 M7 notes. Next: M8 Studio sales & catalogue. Nothing deployed.
 
 ## 2. Shared working protocol
 
