@@ -3,6 +3,7 @@ import { WorkerEntrypoint } from 'cloudflare:workers';
 import type { Env, AppEnv } from './env';
 import { registerCustomerRoutes } from './modules/customers/routes';
 import { registerConsultationRoutes } from './modules/consultations/routes';
+import { registerFinanceRoutes } from './modules/finance/routes';
 import { registerPublicRoutes } from './modules/public/routes';
 import { registerStaffRoutes } from './modules/staff/routes';
 import { registerRecordRoutes } from './modules/records/routes';
@@ -28,6 +29,7 @@ registerProductionRoutes(app);
 registerDeliveryRoutes(app);
 registerStudioRoutes(app);
 registerConsultationRoutes(app);
+registerFinanceRoutes(app);
 export default Object.assign(app, { scheduled, queue: consumeNotifications });
 export { StockLedger } from './stock/StockLedger';
 

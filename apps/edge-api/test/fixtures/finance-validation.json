@@ -1,0 +1,1079 @@
+[
+    {
+        "name": "Finance validation 0",
+        "method": "POST",
+        "route": "/demo/staff/salaries",
+        "input": {},
+        "body": {
+            "message": "The label field is required. (and 4 more errors)",
+            "errors": {
+                "label": [
+                    "The label field is required."
+                ],
+                "period_start": [
+                    "The period start field is required."
+                ],
+                "period_end": [
+                    "The period end field is required."
+                ],
+                "prepared_by": [
+                    "The prepared by field is required."
+                ],
+                "entries": [
+                    "The entries field is required."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 1",
+        "method": "PATCH",
+        "route": "/demo/staff/salaries/22222222-2222-4222-8222-222222222222",
+        "input": {},
+        "body": {
+            "message": "The request id field is required. (and 3 more errors)",
+            "errors": {
+                "request_id": [
+                    "The request id field is required."
+                ],
+                "version": [
+                    "The version field is required."
+                ],
+                "action": [
+                    "The action field is required."
+                ],
+                "actor": [
+                    "The actor field is required."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 2",
+        "method": "GET",
+        "route": "/demo/staff/overview",
+        "input": {
+            "period": null
+        },
+        "body": {
+            "message": "The selected period is invalid.",
+            "errors": {
+                "period": [
+                    "The selected period is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 3",
+        "method": "GET",
+        "route": "/demo/staff/overview",
+        "input": {
+            "period": "all"
+        },
+        "body": {
+            "message": "The selected period is invalid.",
+            "errors": {
+                "period": [
+                    "The selected period is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 4",
+        "method": "GET",
+        "route": "/demo/staff/overview",
+        "input": {
+            "period": [
+                "year"
+            ]
+        },
+        "body": {
+            "message": "The selected period is invalid.",
+            "errors": {
+                "period": [
+                    "The selected period is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 5",
+        "method": "GET",
+        "route": "/demo/staff/finances/overview",
+        "input": {
+            "period": null
+        },
+        "body": {
+            "message": "The period field must be a string. (and 1 more error)",
+            "errors": {
+                "period": [
+                    "The period field must be a string.",
+                    "The selected period is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 6",
+        "method": "GET",
+        "route": "/demo/staff/finances/overview",
+        "input": {
+            "period": "all"
+        },
+        "body": {
+            "message": "The selected period is invalid.",
+            "errors": {
+                "period": [
+                    "The selected period is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 7",
+        "method": "GET",
+        "route": "/demo/staff/finances/overview",
+        "input": {
+            "period": [
+                "year"
+            ]
+        },
+        "body": {
+            "message": "The period field must be a string. (and 1 more error)",
+            "errors": {
+                "period": [
+                    "The period field must be a string.",
+                    "The selected period is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 8",
+        "method": "POST",
+        "route": "/demo/staff/salaries",
+        "input": {
+            "request_id": "bad",
+            "label": "Test week",
+            "period_start": "2026-11-02",
+            "period_end": "2026-11-06",
+            "prepared_by": "Test preparer",
+            "entries": [
+                {
+                    "id": "33333333-3333-4333-8333-333333333333",
+                    "name": "Test tailor",
+                    "lines": [
+                        {
+                            "description": "Shirts",
+                            "quantity": 4,
+                            "amount_minor": 50000,
+                            "order_reference": null
+                        }
+                    ],
+                    "adjustment_minor": -5000,
+                    "adjustment_reason": "Agreed advance"
+                }
+            ]
+        },
+        "body": {
+            "message": "The request id field must be a valid UUID.",
+            "errors": {
+                "request_id": [
+                    "The request id field must be a valid UUID."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 9",
+        "method": "POST",
+        "route": "/demo/staff/salaries",
+        "input": {
+            "request_id": "22222222-2222-4222-8222-222222222222",
+            "label": null,
+            "period_start": "2026-11-02",
+            "period_end": "2026-11-06",
+            "prepared_by": "Test preparer",
+            "entries": [
+                {
+                    "id": "33333333-3333-4333-8333-333333333333",
+                    "name": "Test tailor",
+                    "lines": [
+                        {
+                            "description": "Shirts",
+                            "quantity": 4,
+                            "amount_minor": 50000,
+                            "order_reference": null
+                        }
+                    ],
+                    "adjustment_minor": -5000,
+                    "adjustment_reason": "Agreed advance"
+                }
+            ]
+        },
+        "body": {
+            "message": "The label field is required.",
+            "errors": {
+                "label": [
+                    "The label field is required."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 10",
+        "method": "POST",
+        "route": "/demo/staff/salaries",
+        "input": {
+            "request_id": "22222222-2222-4222-8222-222222222222",
+            "label": "Test week",
+            "period_start": "bad",
+            "period_end": "2026-11-06",
+            "prepared_by": "Test preparer",
+            "entries": [
+                {
+                    "id": "33333333-3333-4333-8333-333333333333",
+                    "name": "Test tailor",
+                    "lines": [
+                        {
+                            "description": "Shirts",
+                            "quantity": 4,
+                            "amount_minor": 50000,
+                            "order_reference": null
+                        }
+                    ],
+                    "adjustment_minor": -5000,
+                    "adjustment_reason": "Agreed advance"
+                }
+            ]
+        },
+        "body": {
+            "message": "The period start field must match the format Y-m-d. (and 1 more error)",
+            "errors": {
+                "period_start": [
+                    "The period start field must match the format Y-m-d."
+                ],
+                "period_end": [
+                    "The period end field must be a date after or equal to period start."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 11",
+        "method": "POST",
+        "route": "/demo/staff/salaries",
+        "input": {
+            "request_id": "22222222-2222-4222-8222-222222222222",
+            "label": "Test week",
+            "period_start": "2026-11-02",
+            "period_end": "2026-01-01",
+            "prepared_by": "Test preparer",
+            "entries": [
+                {
+                    "id": "33333333-3333-4333-8333-333333333333",
+                    "name": "Test tailor",
+                    "lines": [
+                        {
+                            "description": "Shirts",
+                            "quantity": 4,
+                            "amount_minor": 50000,
+                            "order_reference": null
+                        }
+                    ],
+                    "adjustment_minor": -5000,
+                    "adjustment_reason": "Agreed advance"
+                }
+            ]
+        },
+        "body": {
+            "message": "The period end field must be a date after or equal to period start.",
+            "errors": {
+                "period_end": [
+                    "The period end field must be a date after or equal to period start."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 12",
+        "method": "POST",
+        "route": "/demo/staff/salaries",
+        "input": {
+            "request_id": "22222222-2222-4222-8222-222222222222",
+            "label": "Test week",
+            "period_start": "2026-11-02",
+            "period_end": "2026-11-06",
+            "prepared_by": 1,
+            "entries": [
+                {
+                    "id": "33333333-3333-4333-8333-333333333333",
+                    "name": "Test tailor",
+                    "lines": [
+                        {
+                            "description": "Shirts",
+                            "quantity": 4,
+                            "amount_minor": 50000,
+                            "order_reference": null
+                        }
+                    ],
+                    "adjustment_minor": -5000,
+                    "adjustment_reason": "Agreed advance"
+                }
+            ]
+        },
+        "body": {
+            "message": "The prepared by field must be a string.",
+            "errors": {
+                "prepared_by": [
+                    "The prepared by field must be a string."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 13",
+        "method": "POST",
+        "route": "/demo/staff/salaries",
+        "input": {
+            "request_id": "22222222-2222-4222-8222-222222222222",
+            "label": "Test week",
+            "period_start": "2026-11-02",
+            "period_end": "2026-11-06",
+            "prepared_by": "Test preparer",
+            "entries": []
+        },
+        "body": {
+            "message": "The entries field is required.",
+            "errors": {
+                "entries": [
+                    "The entries field is required."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 14",
+        "method": "POST",
+        "route": "/demo/staff/salaries",
+        "input": {
+            "request_id": "22222222-2222-4222-8222-222222222222",
+            "label": "Test week",
+            "period_start": "2026-11-02",
+            "period_end": "2026-11-06",
+            "prepared_by": "Test preparer",
+            "entries": [
+                {
+                    "id": "bad",
+                    "name": "Test tailor",
+                    "lines": [
+                        {
+                            "description": "Shirts",
+                            "quantity": 4,
+                            "amount_minor": 50000,
+                            "order_reference": null
+                        }
+                    ],
+                    "adjustment_minor": -5000,
+                    "adjustment_reason": "Agreed advance"
+                }
+            ]
+        },
+        "body": {
+            "message": "The entries.0.id field must be a valid UUID.",
+            "errors": {
+                "entries.0.id": [
+                    "The entries.0.id field must be a valid UUID."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 15",
+        "method": "POST",
+        "route": "/demo/staff/salaries",
+        "input": {
+            "request_id": "22222222-2222-4222-8222-222222222222",
+            "label": "Test week",
+            "period_start": "2026-11-02",
+            "period_end": "2026-11-06",
+            "prepared_by": "Test preparer",
+            "entries": [
+                {
+                    "id": "33333333-3333-4333-8333-333333333333",
+                    "name": null,
+                    "lines": [
+                        {
+                            "description": "Shirts",
+                            "quantity": 4,
+                            "amount_minor": 50000,
+                            "order_reference": null
+                        }
+                    ],
+                    "adjustment_minor": -5000,
+                    "adjustment_reason": "Agreed advance"
+                }
+            ]
+        },
+        "body": {
+            "message": "The entries.0.name field is required.",
+            "errors": {
+                "entries.0.name": [
+                    "The entries.0.name field is required."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 16",
+        "method": "POST",
+        "route": "/demo/staff/salaries",
+        "input": {
+            "request_id": "22222222-2222-4222-8222-222222222222",
+            "label": "Test week",
+            "period_start": "2026-11-02",
+            "period_end": "2026-11-06",
+            "prepared_by": "Test preparer",
+            "entries": [
+                {
+                    "id": "33333333-3333-4333-8333-333333333333",
+                    "name": "Test tailor",
+                    "lines": [],
+                    "adjustment_minor": -5000,
+                    "adjustment_reason": "Agreed advance"
+                }
+            ]
+        },
+        "body": {
+            "message": "The entries.0.lines field is required.",
+            "errors": {
+                "entries.0.lines": [
+                    "The entries.0.lines field is required."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 17",
+        "method": "POST",
+        "route": "/demo/staff/salaries",
+        "input": {
+            "request_id": "22222222-2222-4222-8222-222222222222",
+            "label": "Test week",
+            "period_start": "2026-11-02",
+            "period_end": "2026-11-06",
+            "prepared_by": "Test preparer",
+            "entries": [
+                {
+                    "id": "33333333-3333-4333-8333-333333333333",
+                    "name": "Test tailor",
+                    "lines": [
+                        {
+                            "description": "Shirts",
+                            "quantity": 4,
+                            "amount_minor": 50000,
+                            "order_reference": null
+                        }
+                    ],
+                    "adjustment_minor": "1.5",
+                    "adjustment_reason": "Agreed advance"
+                }
+            ]
+        },
+        "body": {
+            "message": "The entries.0.adjustment_minor field must be an integer.",
+            "errors": {
+                "entries.0.adjustment_minor": [
+                    "The entries.0.adjustment_minor field must be an integer."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 18",
+        "method": "POST",
+        "route": "/demo/staff/salaries",
+        "input": {
+            "request_id": "22222222-2222-4222-8222-222222222222",
+            "label": "Test week",
+            "period_start": "2026-11-02",
+            "period_end": "2026-11-06",
+            "prepared_by": "Test preparer",
+            "entries": [
+                {
+                    "id": "33333333-3333-4333-8333-333333333333",
+                    "name": "Test tailor",
+                    "lines": [
+                        {
+                            "description": "Shirts",
+                            "quantity": 4,
+                            "amount_minor": 50000,
+                            "order_reference": null
+                        }
+                    ],
+                    "adjustment_minor": -5000,
+                    "adjustment_reason": null
+                }
+            ]
+        },
+        "body": {
+            "message": "Each tailor needs a positive payable amount and a reason for any adjustment.",
+            "errors": {
+                "entries.0.adjustment_minor": [
+                    "Each tailor needs a positive payable amount and a reason for any adjustment."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 19",
+        "method": "POST",
+        "route": "/demo/staff/salaries",
+        "input": {
+            "request_id": "22222222-2222-4222-8222-222222222222",
+            "label": "Test week",
+            "period_start": "2026-11-02",
+            "period_end": "2026-11-06",
+            "prepared_by": "Test preparer",
+            "entries": [
+                {
+                    "id": "33333333-3333-4333-8333-333333333333",
+                    "name": "Test tailor",
+                    "lines": [
+                        {
+                            "description": null,
+                            "quantity": 4,
+                            "amount_minor": 50000,
+                            "order_reference": null
+                        }
+                    ],
+                    "adjustment_minor": -5000,
+                    "adjustment_reason": "Agreed advance"
+                }
+            ]
+        },
+        "body": {
+            "message": "The entries.0.lines.0.description field is required.",
+            "errors": {
+                "entries.0.lines.0.description": [
+                    "The entries.0.lines.0.description field is required."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 20",
+        "method": "POST",
+        "route": "/demo/staff/salaries",
+        "input": {
+            "request_id": "22222222-2222-4222-8222-222222222222",
+            "label": "Test week",
+            "period_start": "2026-11-02",
+            "period_end": "2026-11-06",
+            "prepared_by": "Test preparer",
+            "entries": [
+                {
+                    "id": "33333333-3333-4333-8333-333333333333",
+                    "name": "Test tailor",
+                    "lines": [
+                        {
+                            "description": "Shirts",
+                            "quantity": 10001,
+                            "amount_minor": 50000,
+                            "order_reference": null
+                        }
+                    ],
+                    "adjustment_minor": -5000,
+                    "adjustment_reason": "Agreed advance"
+                }
+            ]
+        },
+        "body": {
+            "message": "The entries.0.lines.0.quantity field must not be greater than 10000.",
+            "errors": {
+                "entries.0.lines.0.quantity": [
+                    "The entries.0.lines.0.quantity field must not be greater than 10000."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 21",
+        "method": "POST",
+        "route": "/demo/staff/salaries",
+        "input": {
+            "request_id": "22222222-2222-4222-8222-222222222222",
+            "label": "Test week",
+            "period_start": "2026-11-02",
+            "period_end": "2026-11-06",
+            "prepared_by": "Test preparer",
+            "entries": [
+                {
+                    "id": "33333333-3333-4333-8333-333333333333",
+                    "name": "Test tailor",
+                    "lines": [
+                        {
+                            "description": "Shirts",
+                            "quantity": 4,
+                            "amount_minor": -1,
+                            "order_reference": null
+                        }
+                    ],
+                    "adjustment_minor": -5000,
+                    "adjustment_reason": "Agreed advance"
+                }
+            ]
+        },
+        "body": {
+            "message": "The entries.0.lines.0.amount_minor field must be at least 0.",
+            "errors": {
+                "entries.0.lines.0.amount_minor": [
+                    "The entries.0.lines.0.amount_minor field must be at least 0."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 22",
+        "method": "POST",
+        "route": "/demo/staff/salaries",
+        "input": {
+            "request_id": "22222222-2222-4222-8222-222222222222",
+            "label": "Test week",
+            "period_start": "2026-11-02",
+            "period_end": "2026-11-06",
+            "prepared_by": "Test preparer",
+            "entries": [
+                {
+                    "id": "33333333-3333-4333-8333-333333333333",
+                    "name": "Test tailor",
+                    "lines": [
+                        {
+                            "description": "Shirts",
+                            "quantity": 4,
+                            "amount_minor": 50000,
+                            "order_reference": "NO-SUCH-ORDER"
+                        }
+                    ],
+                    "adjustment_minor": -5000,
+                    "adjustment_reason": "Agreed advance"
+                }
+            ]
+        },
+        "body": {
+            "message": "The selected entries.0.lines.0.order_reference is invalid.",
+            "errors": {
+                "entries.0.lines.0.order_reference": [
+                    "The selected entries.0.lines.0.order_reference is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 23",
+        "method": "POST",
+        "route": "/demo/staff/salaries",
+        "input": {
+            "request_id": "22222222-2222-4222-8222-222222222222",
+            "label": "Test week",
+            "period_start": "2026-11-02",
+            "period_end": "2026-11-06",
+            "prepared_by": "Test preparer",
+            "entries": [
+                {
+                    "id": "33333333-3333-4333-8333-333333333333",
+                    "name": "Test tailor",
+                    "lines": [
+                        {
+                            "description": "Shirts",
+                            "quantity": 4,
+                            "amount_minor": 50000,
+                            "order_reference": null
+                        }
+                    ],
+                    "adjustment_minor": -5000,
+                    "adjustment_reason": "Agreed advance"
+                },
+                {
+                    "id": "33333333-3333-4333-8333-333333333333",
+                    "name": "Test tailor",
+                    "lines": [
+                        {
+                            "description": "Shirts",
+                            "quantity": 4,
+                            "amount_minor": 50000,
+                            "order_reference": null
+                        }
+                    ],
+                    "adjustment_minor": -5000,
+                    "adjustment_reason": "Agreed advance"
+                }
+            ]
+        },
+        "body": {
+            "message": "The entries.0.id field has a duplicate value. (and 1 more error)",
+            "errors": {
+                "entries.0.id": [
+                    "The entries.0.id field has a duplicate value."
+                ],
+                "entries.1.id": [
+                    "The entries.1.id field has a duplicate value."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 24",
+        "method": "POST",
+        "route": "/demo/staff/salaries",
+        "input": {
+            "request_id": "22222222-2222-4222-8222-222222222222",
+            "label": "Test week",
+            "period_start": "2026-11-02",
+            "period_end": "2026-11-06",
+            "prepared_by": "Test preparer",
+            "entries": [
+                {
+                    "id": "33333333-3333-4333-8333-333333333333",
+                    "name": "Test tailor",
+                    "lines": [
+                        {
+                            "description": "Shirts",
+                            "quantity": 4,
+                            "amount_minor": 50000,
+                            "order_reference": null
+                        }
+                    ],
+                    "adjustment_minor": -5000,
+                    "adjustment_reason": "Agreed advance"
+                },
+                {
+                    "id": "55555555-5555-4555-8555-555555555555",
+                    "name": "TEST TAILOR",
+                    "lines": [
+                        {
+                            "description": "Shirts",
+                            "quantity": 4,
+                            "amount_minor": 50000,
+                            "order_reference": null
+                        }
+                    ],
+                    "adjustment_minor": -5000,
+                    "adjustment_reason": "Agreed advance"
+                }
+            ]
+        },
+        "body": {
+            "message": "Use one row per tailor and add work lines to their breakdown.",
+            "errors": {
+                "entries.1.name": [
+                    "Use one row per tailor and add work lines to their breakdown."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 25",
+        "method": "POST",
+        "route": "/demo/staff/salaries",
+        "input": {
+            "request_id": "22222222-2222-4222-8222-222222222222",
+            "label": "Test week",
+            "period_start": "2026-11-02",
+            "period_end": "2026-11-06",
+            "prepared_by": "Test preparer",
+            "entries": [
+                {
+                    "id": "33333333-3333-4333-8333-333333333333",
+                    "name": "Test tailor",
+                    "lines": [
+                        {
+                            "description": "Shirts",
+                            "quantity": 4,
+                            "amount_minor": 50000,
+                            "order_reference": null,
+                            "extra": "bad"
+                        }
+                    ],
+                    "adjustment_minor": -5000,
+                    "adjustment_reason": "Agreed advance"
+                }
+            ]
+        },
+        "body": {
+            "message": "The entries.0.lines.0 field must be an array.",
+            "errors": {
+                "entries.0.lines.0": [
+                    "The entries.0.lines.0 field must be an array."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 26",
+        "method": "PATCH",
+        "route": "/demo/staff/salaries/22222222-2222-4222-8222-222222222222",
+        "input": {
+            "request_id": "bad",
+            "version": 1,
+            "action": "payment",
+            "actor": "Test manager"
+        },
+        "body": {
+            "message": "The request id field must be a valid UUID.",
+            "errors": {
+                "request_id": [
+                    "The request id field must be a valid UUID."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 27",
+        "method": "PATCH",
+        "route": "/demo/staff/salaries/22222222-2222-4222-8222-222222222222",
+        "input": {
+            "request_id": "44444444-4444-4444-8444-444444444444",
+            "version": "01",
+            "action": "payment",
+            "actor": "Test manager"
+        },
+        "body": {
+            "message": "The version field must be an integer.",
+            "errors": {
+                "version": [
+                    "The version field must be an integer."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 28",
+        "method": "PATCH",
+        "route": "/demo/staff/salaries/22222222-2222-4222-8222-222222222222",
+        "input": {
+            "request_id": "44444444-4444-4444-8444-444444444444",
+            "version": 1,
+            "action": "bad",
+            "actor": "Test manager"
+        },
+        "body": {
+            "message": "The selected action is invalid.",
+            "errors": {
+                "action": [
+                    "The selected action is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 29",
+        "method": "PATCH",
+        "route": "/demo/staff/salaries/22222222-2222-4222-8222-222222222222",
+        "input": {
+            "request_id": "44444444-4444-4444-8444-444444444444",
+            "version": 1,
+            "action": "payment",
+            "actor": null
+        },
+        "body": {
+            "message": "The actor field is required.",
+            "errors": {
+                "actor": [
+                    "The actor field is required."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 30",
+        "method": "PATCH",
+        "route": "/demo/staff/salaries/22222222-2222-4222-8222-222222222222",
+        "input": {
+            "request_id": "44444444-4444-4444-8444-444444444444",
+            "version": 1,
+            "action": "return",
+            "actor": "Test manager"
+        },
+        "body": {
+            "message": "The note field is required when action is return.",
+            "errors": {
+                "note": [
+                    "The note field is required when action is return."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 31",
+        "method": "PATCH",
+        "route": "/demo/staff/salaries/22222222-2222-4222-8222-222222222222",
+        "input": {
+            "request_id": "44444444-4444-4444-8444-444444444444",
+            "version": 1,
+            "action": "reopen",
+            "actor": "Test manager"
+        },
+        "body": {
+            "message": "The note field is required when action is reopen.",
+            "errors": {
+                "note": [
+                    "The note field is required when action is reopen."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 32",
+        "method": "PATCH",
+        "route": "/demo/staff/salaries/22222222-2222-4222-8222-222222222222",
+        "input": {
+            "request_id": "44444444-4444-4444-8444-444444444444",
+            "version": 1,
+            "action": "payment",
+            "actor": "Test manager"
+        },
+        "body": {
+            "message": "The entry id field is required. (and 4 more errors)",
+            "errors": {
+                "entry_id": [
+                    "The entry id field is required."
+                ],
+                "amount_minor": [
+                    "The amount minor field is required."
+                ],
+                "paid_on": [
+                    "The paid on field is required."
+                ],
+                "method": [
+                    "The method field is required."
+                ],
+                "reference": [
+                    "The reference field is required."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 33",
+        "method": "PATCH",
+        "route": "/demo/staff/salaries/22222222-2222-4222-8222-222222222222",
+        "input": {
+            "request_id": "44444444-4444-4444-8444-444444444444",
+            "version": 1,
+            "action": "payment",
+            "actor": "Test manager",
+            "entry_id": "bad",
+            "amount_minor": 1,
+            "paid_on": "2026-11-30",
+            "method": "Cash",
+            "reference": "TEST"
+        },
+        "body": {
+            "message": "The entry id field must be a valid UUID.",
+            "errors": {
+                "entry_id": [
+                    "The entry id field must be a valid UUID."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 34",
+        "method": "PATCH",
+        "route": "/demo/staff/salaries/22222222-2222-4222-8222-222222222222",
+        "input": {
+            "request_id": "44444444-4444-4444-8444-444444444444",
+            "version": 1,
+            "action": "payment",
+            "actor": "Test manager",
+            "entry_id": "33333333-3333-4333-8333-333333333333",
+            "amount_minor": 0,
+            "paid_on": "2026-11-30",
+            "method": "Cash",
+            "reference": "TEST"
+        },
+        "body": {
+            "message": "The amount minor field must be at least 1.",
+            "errors": {
+                "amount_minor": [
+                    "The amount minor field must be at least 1."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 35",
+        "method": "PATCH",
+        "route": "/demo/staff/salaries/22222222-2222-4222-8222-222222222222",
+        "input": {
+            "request_id": "44444444-4444-4444-8444-444444444444",
+            "version": 1,
+            "action": "payment",
+            "actor": "Test manager",
+            "entry_id": "33333333-3333-4333-8333-333333333333",
+            "amount_minor": 1,
+            "paid_on": "2026-12-01",
+            "method": "Cash",
+            "reference": "TEST"
+        },
+        "body": {
+            "message": "The paid on field must be a date before or equal to 2026-11-30.",
+            "errors": {
+                "paid_on": [
+                    "The paid on field must be a date before or equal to 2026-11-30."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 36",
+        "method": "PATCH",
+        "route": "/demo/staff/salaries/22222222-2222-4222-8222-222222222222",
+        "input": {
+            "request_id": "44444444-4444-4444-8444-444444444444",
+            "version": 1,
+            "action": "payment",
+            "actor": "Test manager",
+            "entry_id": "33333333-3333-4333-8333-333333333333",
+            "amount_minor": 1,
+            "paid_on": "2026-11-30",
+            "method": "Card",
+            "reference": "TEST"
+        },
+        "body": {
+            "message": "The selected method is invalid.",
+            "errors": {
+                "method": [
+                    "The selected method is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Finance validation 37",
+        "method": "PATCH",
+        "route": "/demo/staff/salaries/22222222-2222-4222-8222-222222222222",
+        "input": {
+            "request_id": "44444444-4444-4444-8444-444444444444",
+            "version": 1,
+            "action": "payment",
+            "actor": "Test manager",
+            "entry_id": "33333333-3333-4333-8333-333333333333",
+            "amount_minor": 1,
+            "paid_on": "2026-11-30",
+            "method": "Cash",
+            "reference": null
+        },
+        "body": {
+            "message": "The reference field is required.",
+            "errors": {
+                "reference": [
+                    "The reference field is required."
+                ]
+            }
+        }
+    }
+]

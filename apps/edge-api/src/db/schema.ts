@@ -126,6 +126,7 @@ export const customerMeasurements = sqliteTable('customer_measurements', {
 
 export const salaryBatches = sqliteTable('salary_batches', {
   id: text('id').primaryKey().notNull(),
+  update_nonce: text('update_nonce'),
   label: text('label').notNull(),
   period_start: text('period_start').notNull(),
   period_end: text('period_end').notNull(),

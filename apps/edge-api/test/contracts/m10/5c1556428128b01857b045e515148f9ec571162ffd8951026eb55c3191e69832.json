@@ -1,0 +1,200 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/demo/staff/finances/overview",
+        "parameters": {},
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "period": "<redacted>",
+            "from": "<redacted>",
+            "to": "<redacted>",
+            "currency": "<redacted>",
+            "received_minor": 0,
+            "spent_minor": 0,
+            "net_minor": 0,
+            "received_count": 0,
+            "spent_count": 0,
+            "series": [
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                }
+            ],
+            "income_sources": [
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>",
+                    "total_minor": 0,
+                    "connected": true
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>",
+                    "total_minor": null,
+                    "connected": false
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>",
+                    "total_minor": null,
+                    "connected": false
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>",
+                    "total_minor": null,
+                    "connected": false
+                }
+            ],
+            "expense_categories": [
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>",
+                    "total_minor": 0,
+                    "connected": true
+                }
+            ],
+            "payment_methods": [
+                {
+                    "id": "<redacted>",
+                    "total_minor": 0
+                }
+            ],
+            "recent_activity": [
+                {
+                    "id": "<redacted>",
+                    "date": "<redacted>",
+                    "label": "<redacted>",
+                    "category": "<redacted>",
+                    "direction": "<redacted>",
+                    "amount_minor": 0,
+                    "register": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "date": "<redacted>",
+                    "label": "<redacted>",
+                    "category": "<redacted>",
+                    "direction": "<redacted>",
+                    "amount_minor": 0,
+                    "register": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "date": "<redacted>",
+                    "label": "<redacted>",
+                    "category": "<redacted>",
+                    "direction": "<redacted>",
+                    "amount_minor": 0,
+                    "register": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "date": "<redacted>",
+                    "label": "<redacted>",
+                    "category": "<redacted>",
+                    "direction": "<redacted>",
+                    "amount_minor": 0,
+                    "register": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "date": "<redacted>",
+                    "label": "<redacted>",
+                    "category": "<redacted>",
+                    "direction": "<redacted>",
+                    "amount_minor": 0,
+                    "register": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "date": "<redacted>",
+                    "label": "<redacted>",
+                    "category": "<redacted>",
+                    "direction": "<redacted>",
+                    "amount_minor": 0,
+                    "register": "<redacted>"
+                }
+            ],
+            "scope": "<redacted>",
+            "updated_at": "<redacted>"
+        }
+    }
+}
