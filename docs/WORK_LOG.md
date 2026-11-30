@@ -43,3 +43,9 @@
 - PRs #6 M5, #7 M6, #8 M7, #9 M8 are open, stacked in that order, all 10/10 checks green; none merged. Merges need Benjamin's "merge Mx".
 - Claude's review of M8 found nothing blocking. Known limits to keep in mind: every catalogue save rewrites all catalogue rows (fine for now, a diff-based save could cut D1 writes later); validation of a full 50,000-variant save has not been timed on the Worker.
 - M9 Consultations not started. Claude has stopped editing this checkout.
+
+
+## 2026-11-30 — M5–M8 merged; M9 claimed (Codex)
+- Benjamin confirms M5 #6 → 69e1187, M6 #7 → bb6a402, M7 #8 → 3945867 and M8 #9 → 72e3587 merged into rebuild/main; no open PRs and nothing deployed. Updated the plan and both handoffs. Claude has stopped editing; Codex takes over.
+- Attempted git fetch origin; sandbox DNS cannot resolve github.com. The reported merge object and origin/rebuild/main already exist locally at 72e3587. Fast-forwarded local rebuild/main to that exact merge and created rebuild/m9-consultations; this docs-only checkpoint is its first commit. M9 is claimed before contracts/tests. Network will be retried before push/PR; no remote check is claimed.
+- Preserve M8’s chosen guarded D1 stock batch and unused StockLedger. Catalogue rewrite costs and 50,000-variant timing remain known limits outside M9. M10 is authorized next, stacked on M9 until merge; Benjamin alone merges PRs.

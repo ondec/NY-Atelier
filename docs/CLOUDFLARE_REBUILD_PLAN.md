@@ -1,6 +1,6 @@
 # NY Atelier: Cloudflare rebuild plan
 
-Status: **M0–M4 merged; M5–M8 in review** (30 November 2026). Owner: Benjamin. Builders: Claude and Codex, working from this file, `docs/AI_HANDOFF.md` and `docs/WORK_LOG.md`.
+Status: **M0–M8 merged** (30 November 2026). Owner: Benjamin. Builders: Claude and Codex, working from this file, `docs/AI_HANDOFF.md` and `docs/WORK_LOG.md`.
 
 The goal is to move the whole system from Render (Laravel + Next.js + Postgres) to Cloudflare. The back end is rewritten in **TypeScript** as a **separate API Worker**, the data moves to **Cloudflare D1** (SQLite), files to **R2**, and the staff workspace, website and shop run on Workers too. Laravel and Postgres stay live, untouched, until the cut-over, and then stay available as a rollback for at least four weeks.
 
@@ -318,11 +318,11 @@ Each module lists the Laravel sources to port and its tests. Estimates assume on
 | M2 | Customer accounts | ✅ merged | Codex | [PR #3](https://github.com/ondec/NY-Atelier/pull/3) → `rebuild/main` (2478b1d) | 36 scope-adapted; 41 new | Reviewed by Claude; 277 tests + 6 interop pass; 10/10 checks green. bcrypt cost 12 ≈ 190 ms CPU per hash/verify. RP/origin fail-closed carry-over addressed in M3. |
 | M3 | Staff accounts & team | ✅ merged | Codex, Claude | [PR #4](https://github.com/ondec/NY-Atelier/pull/4) → `rebuild/main` (59579e7) | 112 core + 1 interop (Codex) + 7 core (Claude) | Reviewed by Claude; 396 tests + 7 interop pass; 10/10 checks green. Includes the staff sign-in protections in §5. Laravel reset links must be re-sent at cut-over. |
 | M4 | Customers & fittings | ✅ merged | Claude | [PR #5](https://github.com/ondec/NY-Atelier/pull/5) → `rebuild/main` (2a0384f) | 4 Laravel files ported (21 cases) + 53 validation goldens + 20 new | Built by Claude (Codex out of credits); 490 tests + 7 interop pass; 10/10 checks green. Deliberate differences in §8. |
-| M5 | Orders core | 🟦 in review | Claude | `rebuild/m5-orders` → `rebuild/main` | 104 recorded pairs, 83 shapes, 54 validation goldens + 40 new | Built unattended by Claude; awaiting "merge M5". Deliberate differences in §8. |
-| M6 | Production & front desk | 🟦 in review | Claude | `rebuild/m6-production` (stacked on M5) → `rebuild/main` | 76 recorded pairs, 48 shapes + 15 new | Built unattended by Claude; awaiting "merge M6" after M5. Deliberate differences in §8. |
-| M7 | Deliveries | 🟦 in review | Claude | `rebuild/m7-deliveries` (stacked on M6) → `rebuild/main` | 52 recorded pairs, 41 shapes + 10 new | Built unattended by Claude; awaiting "merge M7" after M5 and M6. Deliberate differences in §8. |
-| M8 | Studio sales & catalogue | 🟦 in review | Claude | `rebuild/m8-studio` (stacked on M7) → `rebuild/main` | 62 recorded pairs, 51 shapes; 3 Laravel files ported (39 tests incl. new race and storage checks) | Built unattended by Claude; stock by one guarded D1 batch (Benjamin's choice). Awaiting "merge M8" after M5–M7. Deliberate differences in §8. |
-| M9 | Consultations (staff) | ⬜ | | | | |
+| M5 | Orders core | ✅ merged | Claude | [PR #6](https://github.com/ondec/NY-Atelier/pull/6) → `rebuild/main` (69e1187) | 104 recorded pairs, 83 shapes, 54 validation goldens + 40 new | Approved and merged by Benjamin. Deliberate differences in the as-built notes; nothing deployed. |
+| M6 | Production & front desk | ✅ merged | Claude | [PR #7](https://github.com/ondec/NY-Atelier/pull/7) → `rebuild/main` (bb6a402) | 76 recorded pairs, 48 shapes + 15 new | Approved and merged by Benjamin. Deliberate differences in the as-built notes; nothing deployed. |
+| M7 | Deliveries | ✅ merged | Claude | [PR #8](https://github.com/ondec/NY-Atelier/pull/8) → `rebuild/main` (3945867) | 52 recorded pairs, 41 shapes + 10 new | Approved and merged by Benjamin. Deliberate differences in the as-built notes; nothing deployed. |
+| M8 | Studio sales & catalogue | ✅ merged | Claude | [PR #9](https://github.com/ondec/NY-Atelier/pull/9) → `rebuild/main` (72e3587) | 62 recorded pairs, 51 shapes; 3 Laravel files ported (39 tests incl. new race and storage checks) | Approved and merged by Benjamin. Deliberate differences in the as-built notes; nothing deployed. |
+| M9 | Consultations (staff) | 🟨 in progress | Codex | `rebuild/m9-consultations` | | Claimed 30 November 2026 from 72e3587. |
 | M10 | Overview, finance, salaries | ⬜ | | | | |
 | M11 | Operations | ⬜ | | | | |
 | M12 | Hosting | ⬜ | | | | |
