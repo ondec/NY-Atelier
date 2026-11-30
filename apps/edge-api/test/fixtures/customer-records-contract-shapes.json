@@ -1,0 +1,5078 @@
+[
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/customers",
+        "status": 200,
+        "body": {
+            "customers": [
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                }
+            ],
+            "total": 0,
+            "page": 0,
+            "per_page": 0,
+            "has_more": true,
+            "fields": {
+                "height": "<redacted>",
+                "weight": "<redacted>",
+                "neck": "<redacted>",
+                "shoulder": "<redacted>",
+                "chest": "<redacted>",
+                "waist": "<redacted>",
+                "hips": "<redacted>",
+                "sleeve": "<redacted>",
+                "arm": "<redacted>",
+                "wrist": "<redacted>",
+                "top_length": "<redacted>",
+                "inseam": "<redacted>",
+                "outseam": "<redacted>",
+                "thigh": "<redacted>",
+                "trouser_waist": "<redacted>",
+                "rise": "<redacted>",
+                "knee": "<redacted>",
+                "hem": "<redacted>",
+                "agbada_length": "<redacted>",
+                "agbada_span": "<redacted>",
+                "jacket_length": "<redacted>",
+                "short_sleeve": "<redacted>",
+                "sleeve_opening": "<redacted>"
+            },
+            "templates": {
+                "kaftan": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "agbada": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "suit": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "shirt-long": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "shirt-short": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "trousers-fitted": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                }
+            },
+            "pieces": {
+                "shirt-long": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "shirt-short": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "waistcoat": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "jacket": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "trousers": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "kaftan-top": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "outer-robe": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "custom": {
+                    "title": null,
+                    "fields": []
+                }
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/customers/{customer}/measurements",
+        "status": 201,
+        "body": {
+            "id": 0
+        }
+    },
+    {
+        "method": "PATCH",
+        "route": "/api/demo/staff/customers/{customer}",
+        "status": 409,
+        "body": {
+            "message": "<redacted>",
+            "duplicate": {
+                "id": 0,
+                "name": "<redacted>",
+                "phone": null,
+                "email": "<redacted>"
+            },
+            "field": "<redacted>",
+            "can_save_anyway": false
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/customers/{customer}/measurements",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "values": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "PATCH",
+        "route": "/api/demo/staff/customers/{customer}",
+        "status": 200,
+        "body": {
+            "id": 0
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/customers/{customer}/measurements",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "unit": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/customers/{customer}/measurements",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "additional_measurements.1.label": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/customers",
+        "status": 201,
+        "body": {
+            "id": 0
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/customers",
+        "status": 200,
+        "body": {
+            "customers": [],
+            "total": 0,
+            "page": 0,
+            "per_page": 0,
+            "has_more": false,
+            "fields": {
+                "height": "<redacted>",
+                "weight": "<redacted>",
+                "neck": "<redacted>",
+                "shoulder": "<redacted>",
+                "chest": "<redacted>",
+                "waist": "<redacted>",
+                "hips": "<redacted>",
+                "sleeve": "<redacted>",
+                "arm": "<redacted>",
+                "wrist": "<redacted>",
+                "top_length": "<redacted>",
+                "inseam": "<redacted>",
+                "outseam": "<redacted>",
+                "thigh": "<redacted>",
+                "trouser_waist": "<redacted>",
+                "rise": "<redacted>",
+                "knee": "<redacted>",
+                "hem": "<redacted>",
+                "agbada_length": "<redacted>",
+                "agbada_span": "<redacted>",
+                "jacket_length": "<redacted>",
+                "short_sleeve": "<redacted>",
+                "sleeve_opening": "<redacted>"
+            },
+            "templates": {
+                "kaftan": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "agbada": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "suit": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "shirt-long": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "shirt-short": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "trousers-fitted": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                }
+            },
+            "pieces": {
+                "shirt-long": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "shirt-short": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "waistcoat": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "jacket": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "trousers": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "kaftan-top": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "outer-robe": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "custom": {
+                    "title": null,
+                    "fields": []
+                }
+            }
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/customers",
+        "status": 200,
+        "body": {
+            "customers": [
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": null,
+                    "account_reference": null
+                }
+            ],
+            "total": 0,
+            "page": 0,
+            "per_page": 0,
+            "has_more": false,
+            "fields": {
+                "height": "<redacted>",
+                "weight": "<redacted>",
+                "neck": "<redacted>",
+                "shoulder": "<redacted>",
+                "chest": "<redacted>",
+                "waist": "<redacted>",
+                "hips": "<redacted>",
+                "sleeve": "<redacted>",
+                "arm": "<redacted>",
+                "wrist": "<redacted>",
+                "top_length": "<redacted>",
+                "inseam": "<redacted>",
+                "outseam": "<redacted>",
+                "thigh": "<redacted>",
+                "trouser_waist": "<redacted>",
+                "rise": "<redacted>",
+                "knee": "<redacted>",
+                "hem": "<redacted>",
+                "agbada_length": "<redacted>",
+                "agbada_span": "<redacted>",
+                "jacket_length": "<redacted>",
+                "short_sleeve": "<redacted>",
+                "sleeve_opening": "<redacted>"
+            },
+            "templates": {
+                "kaftan": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "agbada": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "suit": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "shirt-long": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "shirt-short": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "trousers-fitted": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                }
+            },
+            "pieces": {
+                "shirt-long": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "shirt-short": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "waistcoat": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "jacket": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "trousers": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "kaftan-top": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "outer-robe": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "custom": {
+                    "title": null,
+                    "fields": []
+                }
+            }
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/customers",
+        "status": 200,
+        "body": {
+            "customers": [
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": "<redacted>"
+                }
+            ],
+            "total": 0,
+            "page": 0,
+            "per_page": 0,
+            "has_more": false,
+            "fields": {
+                "height": "<redacted>",
+                "weight": "<redacted>",
+                "neck": "<redacted>",
+                "shoulder": "<redacted>",
+                "chest": "<redacted>",
+                "waist": "<redacted>",
+                "hips": "<redacted>",
+                "sleeve": "<redacted>",
+                "arm": "<redacted>",
+                "wrist": "<redacted>",
+                "top_length": "<redacted>",
+                "inseam": "<redacted>",
+                "outseam": "<redacted>",
+                "thigh": "<redacted>",
+                "trouser_waist": "<redacted>",
+                "rise": "<redacted>",
+                "knee": "<redacted>",
+                "hem": "<redacted>",
+                "agbada_length": "<redacted>",
+                "agbada_span": "<redacted>",
+                "jacket_length": "<redacted>",
+                "short_sleeve": "<redacted>",
+                "sleeve_opening": "<redacted>"
+            },
+            "templates": {
+                "kaftan": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "agbada": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "suit": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "shirt-long": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "shirt-short": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "trousers-fitted": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                }
+            },
+            "pieces": {
+                "shirt-long": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "shirt-short": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "waistcoat": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "jacket": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "trousers": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "kaftan-top": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "outer-robe": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "custom": {
+                    "title": null,
+                    "fields": []
+                }
+            }
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/customers",
+        "status": 200,
+        "body": {
+            "customers": [
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": "<redacted>"
+                }
+            ],
+            "total": 0,
+            "page": 0,
+            "per_page": 0,
+            "has_more": false,
+            "fields": {
+                "height": "<redacted>",
+                "weight": "<redacted>",
+                "neck": "<redacted>",
+                "shoulder": "<redacted>",
+                "chest": "<redacted>",
+                "waist": "<redacted>",
+                "hips": "<redacted>",
+                "sleeve": "<redacted>",
+                "arm": "<redacted>",
+                "wrist": "<redacted>",
+                "top_length": "<redacted>",
+                "inseam": "<redacted>",
+                "outseam": "<redacted>",
+                "thigh": "<redacted>",
+                "trouser_waist": "<redacted>",
+                "rise": "<redacted>",
+                "knee": "<redacted>",
+                "hem": "<redacted>",
+                "agbada_length": "<redacted>",
+                "agbada_span": "<redacted>",
+                "jacket_length": "<redacted>",
+                "short_sleeve": "<redacted>",
+                "sleeve_opening": "<redacted>"
+            },
+            "templates": {
+                "kaftan": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "agbada": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "suit": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "shirt-long": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "shirt-short": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "trousers-fitted": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                }
+            },
+            "pieces": {
+                "shirt-long": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "shirt-short": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "waistcoat": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "jacket": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "trousers": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "kaftan-top": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "outer-robe": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "custom": {
+                    "title": null,
+                    "fields": []
+                }
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/customers/{customer}/measurements",
+        "status": 201,
+        "body": {
+            "id": 0
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/customers",
+        "status": 201,
+        "body": {
+            "id": 0
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/customers/{customer}/measurements",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "pieces.0.values": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/customers/{customer}/measurements",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "pieces.1.title": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/customers",
+        "status": 409,
+        "body": {
+            "message": "<redacted>",
+            "duplicate": {
+                "id": 0,
+                "name": "<redacted>",
+                "phone": "<redacted>",
+                "email": null
+            },
+            "field": "<redacted>",
+            "can_save_anyway": true
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/customers",
+        "status": 200,
+        "body": {
+            "customers": [
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": null,
+                    "account_reference": null
+                }
+            ],
+            "total": 0,
+            "page": 0,
+            "per_page": 0,
+            "has_more": false,
+            "fields": {
+                "height": "<redacted>",
+                "weight": "<redacted>",
+                "neck": "<redacted>",
+                "shoulder": "<redacted>",
+                "chest": "<redacted>",
+                "waist": "<redacted>",
+                "hips": "<redacted>",
+                "sleeve": "<redacted>",
+                "arm": "<redacted>",
+                "wrist": "<redacted>",
+                "top_length": "<redacted>",
+                "inseam": "<redacted>",
+                "outseam": "<redacted>",
+                "thigh": "<redacted>",
+                "trouser_waist": "<redacted>",
+                "rise": "<redacted>",
+                "knee": "<redacted>",
+                "hem": "<redacted>",
+                "agbada_length": "<redacted>",
+                "agbada_span": "<redacted>",
+                "jacket_length": "<redacted>",
+                "short_sleeve": "<redacted>",
+                "sleeve_opening": "<redacted>"
+            },
+            "templates": {
+                "kaftan": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "agbada": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "suit": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "shirt-long": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "shirt-short": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "trousers-fitted": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                }
+            },
+            "pieces": {
+                "shirt-long": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "shirt-short": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "waistcoat": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "jacket": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "trousers": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "kaftan-top": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "outer-robe": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "custom": {
+                    "title": null,
+                    "fields": []
+                }
+            }
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/customers",
+        "status": 200,
+        "body": {
+            "customers": [
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                }
+            ],
+            "total": 0,
+            "page": 0,
+            "per_page": 0,
+            "has_more": false,
+            "fields": {
+                "height": "<redacted>",
+                "weight": "<redacted>",
+                "neck": "<redacted>",
+                "shoulder": "<redacted>",
+                "chest": "<redacted>",
+                "waist": "<redacted>",
+                "hips": "<redacted>",
+                "sleeve": "<redacted>",
+                "arm": "<redacted>",
+                "wrist": "<redacted>",
+                "top_length": "<redacted>",
+                "inseam": "<redacted>",
+                "outseam": "<redacted>",
+                "thigh": "<redacted>",
+                "trouser_waist": "<redacted>",
+                "rise": "<redacted>",
+                "knee": "<redacted>",
+                "hem": "<redacted>",
+                "agbada_length": "<redacted>",
+                "agbada_span": "<redacted>",
+                "jacket_length": "<redacted>",
+                "short_sleeve": "<redacted>",
+                "sleeve_opening": "<redacted>"
+            },
+            "templates": {
+                "kaftan": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "agbada": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "suit": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "shirt-long": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "shirt-short": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "trousers-fitted": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                }
+            },
+            "pieces": {
+                "shirt-long": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "shirt-short": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "waistcoat": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "jacket": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "trousers": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "kaftan-top": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "outer-robe": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "custom": {
+                    "title": null,
+                    "fields": []
+                }
+            }
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/customers/{customer}",
+        "status": 200,
+        "body": {
+            "customer": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "phone": null,
+                "account_reference": null
+            },
+            "measurements": [
+                {
+                    "id": 0,
+                    "measured_on": "<redacted>",
+                    "notes": null,
+                    "garment_type": "<redacted>",
+                    "unit": "<redacted>",
+                    "recorded_unit": "<redacted>",
+                    "values": {
+                        "agbada_length": 0,
+                        "agbada_span": 0,
+                        "rise": 0
+                    },
+                    "additional_measurements": [],
+                    "pieces": [],
+                    "attachments": []
+                },
+                {
+                    "id": 0,
+                    "measured_on": "<redacted>",
+                    "notes": null,
+                    "garment_type": null,
+                    "unit": "<redacted>",
+                    "recorded_unit": "<redacted>",
+                    "values": {
+                        "chest": 0
+                    },
+                    "additional_measurements": [],
+                    "pieces": [],
+                    "attachments": []
+                }
+            ],
+            "orders": []
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/customers",
+        "status": 409,
+        "body": {
+            "message": "<redacted>",
+            "duplicate": {
+                "id": 0,
+                "name": "<redacted>",
+                "phone": null,
+                "email": "<redacted>"
+            },
+            "field": "<redacted>",
+            "can_save_anyway": false
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/customers/{customer}/measurements",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "garment_type": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/customers/{customer}/measurements",
+        "status": 201,
+        "body": {
+            "id": 0
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/customers",
+        "status": 409,
+        "body": {
+            "message": "<redacted>",
+            "duplicate": {
+                "id": 0,
+                "name": "<redacted>",
+                "phone": null,
+                "email": "<redacted>"
+            },
+            "field": "<redacted>",
+            "can_save_anyway": false
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/customers/{customer}/measurements",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "additional_measurements.0.label": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/customers",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "q": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/customers",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "per_page": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/customers/{customer}/measurements",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "values": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/customers/{customer}",
+        "status": 200,
+        "body": {
+            "customer": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": null,
+                "phone": "<redacted>",
+                "account_reference": null
+            },
+            "measurements": [
+                {
+                    "id": 0,
+                    "measured_on": "<redacted>",
+                    "notes": null,
+                    "garment_type": "<redacted>",
+                    "unit": "<redacted>",
+                    "recorded_unit": "<redacted>",
+                    "values": [],
+                    "additional_measurements": [
+                        {
+                            "label": "<redacted>",
+                            "value": 0
+                        }
+                    ],
+                    "pieces": [],
+                    "attachments": []
+                }
+            ],
+            "orders": []
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/customers/{customer}",
+        "status": 200,
+        "body": {
+            "customer": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": null,
+                "phone": "<redacted>",
+                "account_reference": null
+            },
+            "measurements": [
+                {
+                    "id": 0,
+                    "measured_on": "<redacted>",
+                    "notes": null,
+                    "garment_type": "<redacted>",
+                    "unit": "<redacted>",
+                    "recorded_unit": "<redacted>",
+                    "values": {
+                        "chest": 0,
+                        "weight": 0
+                    },
+                    "additional_measurements": [
+                        {
+                            "label": "<redacted>",
+                            "value": 0,
+                            "group": "<redacted>"
+                        }
+                    ],
+                    "pieces": [],
+                    "attachments": []
+                },
+                {
+                    "id": 0,
+                    "measured_on": "<redacted>",
+                    "notes": null,
+                    "garment_type": "<redacted>",
+                    "unit": "<redacted>",
+                    "recorded_unit": "<redacted>",
+                    "values": {
+                        "chest": 0
+                    },
+                    "additional_measurements": [],
+                    "pieces": [],
+                    "attachments": []
+                }
+            ],
+            "orders": []
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/customers",
+        "status": 200,
+        "body": {
+            "customers": [
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": null,
+                    "account_reference": null
+                }
+            ],
+            "total": 0,
+            "page": 0,
+            "per_page": 0,
+            "has_more": false,
+            "fields": {
+                "height": "<redacted>",
+                "weight": "<redacted>",
+                "neck": "<redacted>",
+                "shoulder": "<redacted>",
+                "chest": "<redacted>",
+                "waist": "<redacted>",
+                "hips": "<redacted>",
+                "sleeve": "<redacted>",
+                "arm": "<redacted>",
+                "wrist": "<redacted>",
+                "top_length": "<redacted>",
+                "inseam": "<redacted>",
+                "outseam": "<redacted>",
+                "thigh": "<redacted>",
+                "trouser_waist": "<redacted>",
+                "rise": "<redacted>",
+                "knee": "<redacted>",
+                "hem": "<redacted>",
+                "agbada_length": "<redacted>",
+                "agbada_span": "<redacted>",
+                "jacket_length": "<redacted>",
+                "short_sleeve": "<redacted>",
+                "sleeve_opening": "<redacted>"
+            },
+            "templates": {
+                "kaftan": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "agbada": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "suit": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "shirt-long": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "shirt-short": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "trousers-fitted": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                }
+            },
+            "pieces": {
+                "shirt-long": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "shirt-short": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "waistcoat": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "jacket": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "trousers": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "kaftan-top": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "outer-robe": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "custom": {
+                    "title": null,
+                    "fields": []
+                }
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/customers/{customer}/measurements",
+        "status": 201,
+        "body": {
+            "id": 0
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/customers",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "name": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/customers/{customer}",
+        "status": 200,
+        "body": {
+            "customer": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "phone": null,
+                "account_reference": null
+            },
+            "measurements": [
+                {
+                    "id": 0,
+                    "measured_on": "<redacted>",
+                    "notes": null,
+                    "garment_type": null,
+                    "unit": "<redacted>",
+                    "recorded_unit": "<redacted>",
+                    "values": {
+                        "waist": 0
+                    },
+                    "additional_measurements": [],
+                    "pieces": [],
+                    "attachments": []
+                },
+                {
+                    "id": 0,
+                    "measured_on": "<redacted>",
+                    "notes": null,
+                    "garment_type": null,
+                    "unit": "<redacted>",
+                    "recorded_unit": "<redacted>",
+                    "values": {
+                        "waist": 0,
+                        "height": 0
+                    },
+                    "additional_measurements": [],
+                    "pieces": [],
+                    "attachments": []
+                }
+            ],
+            "orders": [
+                {
+                    "reference": "<redacted>",
+                    "category": "<redacted>",
+                    "status": "<redacted>",
+                    "measurement_id": 0
+                }
+            ]
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/customers/{customer}/measurements",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "pieces.0.values": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/customers/{customer}/measurements",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "additional_measurements.0.label": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/customers/{customer}/measurements",
+        "status": 201,
+        "body": {
+            "id": 0
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/customers",
+        "status": 200,
+        "body": {
+            "customers": [],
+            "total": 0,
+            "page": 0,
+            "per_page": 0,
+            "has_more": false,
+            "fields": {
+                "height": "<redacted>",
+                "weight": "<redacted>",
+                "neck": "<redacted>",
+                "shoulder": "<redacted>",
+                "chest": "<redacted>",
+                "waist": "<redacted>",
+                "hips": "<redacted>",
+                "sleeve": "<redacted>",
+                "arm": "<redacted>",
+                "wrist": "<redacted>",
+                "top_length": "<redacted>",
+                "inseam": "<redacted>",
+                "outseam": "<redacted>",
+                "thigh": "<redacted>",
+                "trouser_waist": "<redacted>",
+                "rise": "<redacted>",
+                "knee": "<redacted>",
+                "hem": "<redacted>",
+                "agbada_length": "<redacted>",
+                "agbada_span": "<redacted>",
+                "jacket_length": "<redacted>",
+                "short_sleeve": "<redacted>",
+                "sleeve_opening": "<redacted>"
+            },
+            "templates": {
+                "kaftan": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "agbada": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "suit": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "shirt-long": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "shirt-short": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "trousers-fitted": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                }
+            },
+            "pieces": {
+                "shirt-long": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "shirt-short": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "waistcoat": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "jacket": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "trousers": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "kaftan-top": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "outer-robe": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "custom": {
+                    "title": null,
+                    "fields": []
+                }
+            }
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/customers",
+        "status": 200,
+        "body": {
+            "customers": [
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "email": "<redacted>",
+                    "phone": "<redacted>",
+                    "account_reference": null
+                }
+            ],
+            "total": 0,
+            "page": 0,
+            "per_page": 0,
+            "has_more": true,
+            "fields": {
+                "height": "<redacted>",
+                "weight": "<redacted>",
+                "neck": "<redacted>",
+                "shoulder": "<redacted>",
+                "chest": "<redacted>",
+                "waist": "<redacted>",
+                "hips": "<redacted>",
+                "sleeve": "<redacted>",
+                "arm": "<redacted>",
+                "wrist": "<redacted>",
+                "top_length": "<redacted>",
+                "inseam": "<redacted>",
+                "outseam": "<redacted>",
+                "thigh": "<redacted>",
+                "trouser_waist": "<redacted>",
+                "rise": "<redacted>",
+                "knee": "<redacted>",
+                "hem": "<redacted>",
+                "agbada_length": "<redacted>",
+                "agbada_span": "<redacted>",
+                "jacket_length": "<redacted>",
+                "short_sleeve": "<redacted>",
+                "sleeve_opening": "<redacted>"
+            },
+            "templates": {
+                "kaftan": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "agbada": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "suit": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "shirt-long": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "shirt-short": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "trousers-fitted": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                }
+            },
+            "pieces": {
+                "shirt-long": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "shirt-short": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "waistcoat": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "jacket": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "trousers": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "kaftan-top": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "outer-robe": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "custom": {
+                    "title": null,
+                    "fields": []
+                }
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/customers/{customer}/measurements",
+        "status": 201,
+        "body": {
+            "id": 0
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/customers/{customer}/measurements",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "pieces.0.title": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/customers",
+        "status": 200,
+        "body": {
+            "customers": [],
+            "total": 0,
+            "page": 0,
+            "per_page": 0,
+            "has_more": false,
+            "fields": {
+                "height": "<redacted>",
+                "weight": "<redacted>",
+                "neck": "<redacted>",
+                "shoulder": "<redacted>",
+                "chest": "<redacted>",
+                "waist": "<redacted>",
+                "hips": "<redacted>",
+                "sleeve": "<redacted>",
+                "arm": "<redacted>",
+                "wrist": "<redacted>",
+                "top_length": "<redacted>",
+                "inseam": "<redacted>",
+                "outseam": "<redacted>",
+                "thigh": "<redacted>",
+                "trouser_waist": "<redacted>",
+                "rise": "<redacted>",
+                "knee": "<redacted>",
+                "hem": "<redacted>",
+                "agbada_length": "<redacted>",
+                "agbada_span": "<redacted>",
+                "jacket_length": "<redacted>",
+                "short_sleeve": "<redacted>",
+                "sleeve_opening": "<redacted>"
+            },
+            "templates": {
+                "kaftan": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "agbada": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "suit": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "shirt-long": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "shirt-short": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                },
+                "trousers-fitted": {
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "groups": [
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        },
+                        {
+                            "title": "<redacted>",
+                            "fields": [
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>",
+                                "<redacted>"
+                            ]
+                        }
+                    ]
+                }
+            },
+            "pieces": {
+                "shirt-long": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "shirt-short": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "waistcoat": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "jacket": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "trousers": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "kaftan-top": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "outer-robe": {
+                    "title": "<redacted>",
+                    "fields": [
+                        "<redacted>",
+                        "<redacted>"
+                    ]
+                },
+                "custom": {
+                    "title": null,
+                    "fields": []
+                }
+            }
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/customers/{customer}",
+        "status": 200,
+        "body": {
+            "customer": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": null,
+                "phone": "<redacted>",
+                "account_reference": null
+            },
+            "measurements": [
+                {
+                    "id": 0,
+                    "measured_on": "<redacted>",
+                    "notes": null,
+                    "garment_type": "<redacted>",
+                    "unit": "<redacted>",
+                    "recorded_unit": "<redacted>",
+                    "values": {
+                        "chest": 0
+                    },
+                    "additional_measurements": [],
+                    "pieces": [],
+                    "attachments": [
+                        {
+                            "id": "<redacted>",
+                            "name": "<redacted>",
+                            "mime_type": "<redacted>",
+                            "size": 0
+                        },
+                        {
+                            "id": "<redacted>",
+                            "name": "<redacted>",
+                            "mime_type": "<redacted>",
+                            "size": 0
+                        }
+                    ]
+                }
+            ],
+            "orders": []
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/customers/{customer}",
+        "status": 200,
+        "body": {
+            "customer": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "phone": null,
+                "account_reference": null
+            },
+            "measurements": [
+                {
+                    "id": 0,
+                    "measured_on": "<redacted>",
+                    "notes": null,
+                    "garment_type": null,
+                    "unit": "<redacted>",
+                    "recorded_unit": "<redacted>",
+                    "values": {
+                        "waist": 0
+                    },
+                    "additional_measurements": [],
+                    "pieces": [],
+                    "attachments": []
+                },
+                {
+                    "id": 0,
+                    "measured_on": "<redacted>",
+                    "notes": null,
+                    "garment_type": null,
+                    "unit": "<redacted>",
+                    "recorded_unit": "<redacted>",
+                    "values": {
+                        "waist": 0,
+                        "height": 0
+                    },
+                    "additional_measurements": [],
+                    "pieces": [],
+                    "attachments": []
+                }
+            ],
+            "orders": []
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/customers/{customer}",
+        "status": 200,
+        "body": {
+            "customer": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": null,
+                "phone": "<redacted>",
+                "account_reference": null
+            },
+            "measurements": [
+                {
+                    "id": 0,
+                    "measured_on": "<redacted>",
+                    "notes": null,
+                    "garment_type": "<redacted>",
+                    "unit": "<redacted>",
+                    "recorded_unit": "<redacted>",
+                    "values": {
+                        "neck": 0,
+                        "chest": 0
+                    },
+                    "additional_measurements": [
+                        {
+                            "label": "<redacted>",
+                            "value": 0,
+                            "group": "<redacted>"
+                        },
+                        {
+                            "label": "<redacted>",
+                            "value": 0,
+                            "group": "<redacted>"
+                        }
+                    ],
+                    "pieces": [
+                        {
+                            "key": "<redacted>",
+                            "title": "<redacted>",
+                            "values": {
+                                "neck": 0,
+                                "sleeve": 0
+                            }
+                        },
+                        {
+                            "key": "<redacted>",
+                            "title": "<redacted>",
+                            "values": []
+                        }
+                    ],
+                    "attachments": []
+                }
+            ],
+            "orders": []
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/customers/{customer}/measurements",
+        "status": 201,
+        "body": {
+            "id": 0
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/customers/{customer}/measurements",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "attachments.0": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/customers",
+        "status": 201,
+        "body": {
+            "id": 0
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/customers/{customer}/measurements",
+        "status": 201,
+        "body": {
+            "id": 0
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/customers/{customer}/measurements",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "values.chest": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/customers/{customer}/measurements/{measurement}/attachments/{attachment}",
+        "status": 401,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/customers/{customer}/measurements",
+        "status": 409,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/customers/{customer}/measurements/{measurement}/attachments/{attachment}",
+        "status": 404,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/customers",
+        "status": 401,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/customers/{customer}/measurements",
+        "status": 201,
+        "body": {
+            "id": 0
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/customers",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "page": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "PATCH",
+        "route": "/api/demo/staff/customers/{customer}",
+        "status": 200,
+        "body": {
+            "id": 0
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/customers/{customer}/measurements",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "pieces.0.title": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/customers",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "email": [
+                    "<redacted>"
+                ],
+                "phone": [
+                    "<redacted>"
+                ]
+            }
+        }
+    }
+]

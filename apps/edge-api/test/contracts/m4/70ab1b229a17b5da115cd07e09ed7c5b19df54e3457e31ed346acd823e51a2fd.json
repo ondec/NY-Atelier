@@ -1,0 +1,68 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/demo/staff/customers/{customer}",
+        "parameters": {
+            "customer": {
+                "incrementing": true,
+                "preventsLazyLoading": false,
+                "exists": true,
+                "wasRecentlyCreated": false,
+                "timestamps": true,
+                "usesUniqueIds": false
+            }
+        },
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "customer": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": null,
+                "phone": "<redacted>",
+                "account_reference": null
+            },
+            "measurements": [
+                {
+                    "id": 0,
+                    "measured_on": "<redacted>",
+                    "notes": null,
+                    "garment_type": "<redacted>",
+                    "unit": "<redacted>",
+                    "recorded_unit": "<redacted>",
+                    "values": {
+                        "chest": 0,
+                        "weight": 0
+                    },
+                    "additional_measurements": [
+                        {
+                            "label": "<redacted>",
+                            "value": 0,
+                            "group": "<redacted>"
+                        }
+                    ],
+                    "pieces": [],
+                    "attachments": []
+                },
+                {
+                    "id": 0,
+                    "measured_on": "<redacted>",
+                    "notes": null,
+                    "garment_type": "<redacted>",
+                    "unit": "<redacted>",
+                    "recorded_unit": "<redacted>",
+                    "values": {
+                        "chest": 0
+                    },
+                    "additional_measurements": [],
+                    "pieces": [],
+                    "attachments": []
+                }
+            ],
+            "orders": []
+        }
+    }
+}

@@ -1,0 +1,36 @@
+{
+    "request": {
+        "method": "PATCH",
+        "route": "/api/demo/staff/customers/{customer}",
+        "parameters": {
+            "customer": {
+                "incrementing": true,
+                "preventsLazyLoading": false,
+                "exists": true,
+                "wasRecentlyCreated": false,
+                "timestamps": true,
+                "usesUniqueIds": false
+            }
+        },
+        "query": {},
+        "body": {
+            "name": "<redacted>",
+            "email": "<redacted>",
+            "phone": "<redacted>"
+        }
+    },
+    "response": {
+        "status": 409,
+        "body": {
+            "message": "<redacted>",
+            "duplicate": {
+                "id": 0,
+                "name": "<redacted>",
+                "phone": null,
+                "email": "<redacted>"
+            },
+            "field": "<redacted>",
+            "can_save_anyway": false
+        }
+    }
+}

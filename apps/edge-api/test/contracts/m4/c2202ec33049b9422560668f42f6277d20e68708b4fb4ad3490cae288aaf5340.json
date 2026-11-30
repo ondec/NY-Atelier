@@ -1,0 +1,60 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/demo/staff/customers/{customer}",
+        "parameters": {
+            "customer": {
+                "incrementing": true,
+                "preventsLazyLoading": false,
+                "exists": true,
+                "wasRecentlyCreated": false,
+                "timestamps": true,
+                "usesUniqueIds": false
+            }
+        },
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "customer": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": null,
+                "phone": "<redacted>",
+                "account_reference": null
+            },
+            "measurements": [
+                {
+                    "id": 0,
+                    "measured_on": "<redacted>",
+                    "notes": null,
+                    "garment_type": "<redacted>",
+                    "unit": "<redacted>",
+                    "recorded_unit": "<redacted>",
+                    "values": {
+                        "chest": 0
+                    },
+                    "additional_measurements": [],
+                    "pieces": [],
+                    "attachments": [
+                        {
+                            "id": "<redacted>",
+                            "name": "<redacted>",
+                            "mime_type": "<redacted>",
+                            "size": 0
+                        },
+                        {
+                            "id": "<redacted>",
+                            "name": "<redacted>",
+                            "mime_type": "<redacted>",
+                            "size": 0
+                        }
+                    ]
+                }
+            ],
+            "orders": []
+        }
+    }
+}

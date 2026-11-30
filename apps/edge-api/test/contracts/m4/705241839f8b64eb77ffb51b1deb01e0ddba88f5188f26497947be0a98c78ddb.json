@@ -1,0 +1,24 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/demo/staff/customers/{customer}/measurements/{measurement}/attachments/{attachment}",
+        "parameters": {
+            "customer": {
+                "incrementing": true,
+                "preventsLazyLoading": false,
+                "exists": true,
+                "wasRecentlyCreated": false,
+                "timestamps": true,
+                "usesUniqueIds": false
+            },
+            "measurement": "<redacted>",
+            "attachment": "<redacted>"
+        },
+        "query": {},
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": null
+    }
+}

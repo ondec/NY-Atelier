@@ -1549,3 +1549,14 @@ Do not mark an implementation complete just because the previous assistant plann
 - Benjamin approved two staff sign-in protections beyond Laravel (plan §5). Added in `src/modules/staff/service.ts`: unknown/inactive/invited emails run one bcrypt check against a cached real-cost dummy hash (`dummyHash` in `customers/crypto.ts`, now shared with customer login); exact global limit of 10 attempts per normalized email per 15 minutes before bcrypt, cleared on successful sign-in or reset, 429 with Retry-After. Laravel's 5/minute per email+IP limit is unchanged and runs first.
 - `passwordMatches` now calls `bcryptChecks.compare` so tests can count bcrypt work (Vitest module mocks do not reach app code in the Workers pool). New `test/staff/login-protection.test.ts` (7 cases).
 - Checks: typecheck, lint, drizzle-kit check, 396 tests + 7 interop, scrubber 13, whitespace all pass. Pushed to PR #4; awaiting GitHub checks and Benjamin's merge approval.
+
+## 2026-11-30 — M3 merged into rebuild/main (Claude)
+- PR #4 (head 487c24d): all 10 GitHub checks green. Benjamin approved; merged: `rebuild/main` is now 59579e7. Nothing deployed.
+- Tracker set to ✅ merged (uncommitted docs edits on `rebuild/main`; included in the first M4 commit). Next: M4, built by Claude while Codex is out of credits.
+
+## 2026-11-30 — M4 Customers & fittings built; PR opened (Claude)
+- Branch `rebuild/m4-customers`. New `src/modules/records/` (fittings config, search, save, fittings, R2 media), `src/http/laravel-validator.ts` (Laravel rule engine for M4's rules), `src/http/laravel-input.ts` (bracket form names, TrimStrings/ConvertEmptyStringsToNull, PHP JSON lists). Migration 0006 adds Worker-only `customer_measurements.create_nonce`. M1's RFC email check is now exported.
+- Routes: `GET|POST demo/staff/customers`, `GET|PATCH …/{customer}`, `POST …/{customer}/measurements`, `GET …/measurements/{m}/attachments/{uuid}` with Laravel's order (Sanctum, throttle 30/min, 404 model binding, gate), 404/405 replies and Allow headers.
+- Fittings: files go to R2 first (`fittings/{customer}/{request_id}/{uuid}.{ext}`), then one D1 batch writes the fitting and its files; retries and races keep one fitting and remove losing uploads. Attachments stream with single byte ranges (206/416).
+- Deliberate differences recorded in plan §8 (file path folder, byte sniffing for allowed types only, 61 MB pre-parse limit, single ranges, NOCASE sort and ASCII-only LOWER, no-store header, 40 vs 40.0).
+- Tests: 53 Laravel validation goldens, contract shapes (59 extracted from 66 recordings), ports of the four Laravel files, concurrency, range, access and limit cases. Checks: npm ci, typecheck, lint, drizzle-kit check, 490 tests + 7 interop, bcrypt benchmark, scrubber 13 all pass. Not deployed.
