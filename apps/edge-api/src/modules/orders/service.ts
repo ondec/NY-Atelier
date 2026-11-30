@@ -279,7 +279,7 @@ export function randomCode(length: number): string {
   return out.join('');
 }
 /** ShortReference::forOrder: CUS-4K7P, growing to 5 characters after a run of clashes. */
-async function shortReference(env: Env, category: string): Promise<string> {
+export async function shortReference(env: Env, category: string): Promise<string> {
   const prefix = PREFIXES[category] ?? 'ORD';
   for (let attempt = 0; attempt < 40; attempt++) {
     const code = prefix + '-' + randomCode(attempt < 20 ? 4 : 5);

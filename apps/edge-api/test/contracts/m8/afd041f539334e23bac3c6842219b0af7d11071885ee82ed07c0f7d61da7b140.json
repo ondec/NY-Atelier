@@ -1,0 +1,17 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/catalogue/transfer/{backup}/undo",
+        "parameters": {
+            "backup": "<redacted>"
+        },
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "revision": 0
+        }
+    }
+}

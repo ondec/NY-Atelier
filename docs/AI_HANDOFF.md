@@ -26,7 +26,8 @@ This is the current implementation guide for continuing work in Claude, Codex or
 - **M4 Customers & fittings:** ✅ merged into `rebuild/main` at `2a0384f` ([PR #5](https://github.com/ondec/NY-Atelier/pull/5)), built by Claude, approved by Benjamin; 10/10 checks green. Deliberate differences are in the plan's §8 M4 notes. Codex is out of credits; Claude builds and reviews until Benjamin says otherwise. Nothing deployed.
 - **M5 Orders core:** 🟦 built by Claude unattended on `rebuild/m5-orders`; PR into `rebuild/main` awaiting Benjamin's "merge M5". Deliberate differences are in the plan's §8 M5 notes. Nothing deployed.
 - **M6 Production & front desk:** 🟦 built by Claude unattended on `rebuild/m6-production`, stacked on M5; PR into `rebuild/main` awaiting "merge M6" (merge M5 first). Deliberate differences are in the plan's §8 M6 notes. Nothing deployed.
-- **M7 Deliveries:** 🟦 built by Claude unattended on `rebuild/m7-deliveries`, stacked on M6; PR into `rebuild/main` awaiting "merge M7" (merge M5 and M6 first). Deliberate differences are in the plan's §8 M7 notes. Next: M8 Studio sales & catalogue. Nothing deployed.
+- **M7 Deliveries:** 🟦 built by Claude unattended on `rebuild/m7-deliveries`, stacked on M6; PR into `rebuild/main` awaiting "merge M7" (merge M5 and M6 first). Deliberate differences are in the plan's §8 M7 notes.
+- **M8 Studio sales & catalogue:** 🟦 built by Claude unattended on `rebuild/m8-studio`, stacked on M7; PR into `rebuild/main` awaiting "merge M8" (merge M5–M7 first). Stock is taken in one guarded D1 batch (Benjamin's choice); the StockLedger Durable Object is unused. Deliberate differences and what M13 must import are in the plan's §8 M8 notes. Next: M9 Consultations. Nothing deployed.
 
 ## 2. Shared working protocol
 

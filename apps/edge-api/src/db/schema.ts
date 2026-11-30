@@ -212,6 +212,8 @@ export const studioCatalogues = sqliteTable('studio_catalogues', {
   revision: integer('revision').notNull().default(1),
   created_at: text('created_at'),
   updated_at: text('updated_at'),
+  // M8: set by each catalogue write so the rest of its D1 batch runs only if that write won (no row locks in D1).
+  update_nonce: text('update_nonce'),
 }, (t) => [
   check('studio_catalogues_payload_json', sql`json_valid(${t.payload})`),
 ]);
@@ -458,6 +460,9 @@ export const catalogueColours = sqliteTable('catalogue_colours', {
   colour: text('colour').notNull(),
   fabric: text('fabric').notNull().default(''),
   payload: text('payload', { mode: 'json' }).notNull(),
+  // M8: 1 when the key is in inventory.visuals; 0 for a colour row that exists only for its variants.
+  listed: integer('listed', { mode: 'boolean' }).notNull().default(true),
+  sort_order: integer('sort_order').notNull().default(0),
 }, t => [
   uniqueIndex('catalogue_colours_product_colour_fabric').on(t.product_id, t.colour, t.fabric),
   check('catalogue_colours_payload_json', sql`json_valid(${t.payload})`),
@@ -475,6 +480,8 @@ export const catalogueStock = sqliteTable('catalogue_stock', {
   location: text('location'),
   version: integer('version').notNull().default(1),
   sort_order: integer('sort_order').notNull().default(0),
+  // M8: the variant exactly as NY Office saved it; quantity is always read from the column.
+  payload: text('payload', { mode: 'json' }),
 }, t => [
   index('catalogue_stock_product_index').on(t.product_id),
   check('catalogue_stock_quantity_nonnegative', sql`${t.quantity} >= 0`),
@@ -486,6 +493,12 @@ export const catalogueCollections = sqliteTable('catalogue_collections', {
   payload: text('payload', { mode: 'json' }).notNull(),
   sort_order: integer('sort_order').notNull().default(0),
 }, t => [check('catalogue_collections_payload_json', sql`json_valid(${t.payload})`)]);
+
+// M8: inventory.movements (stock history), in the order they were recorded.
+export const catalogueMovements = sqliteTable('catalogue_movements', {
+  seq: integer('seq').primaryKey({ autoIncrement: true }),
+  payload: text('payload', { mode: 'json' }).notNull(),
+}, t => [check('catalogue_movements_payload_json', sql`json_valid(${t.payload})`)]);
 
 export const catalogueRevisions = sqliteTable('catalogue_revisions', {
   id: integer('id').primaryKey({ autoIncrement: true }),

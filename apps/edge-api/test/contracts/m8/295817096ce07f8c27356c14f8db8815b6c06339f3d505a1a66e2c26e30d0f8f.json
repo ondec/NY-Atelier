@@ -1,0 +1,60 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/demo/staff/studio/catalogue",
+        "parameters": {},
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "inventory": {
+                "products": [
+                    {
+                        "id": "<redacted>",
+                        "name": "<redacted>",
+                        "type": "<redacted>",
+                        "price": 0,
+                        "photo": "<redacted>",
+                        "gallery": [
+                            "<redacted>"
+                        ]
+                    }
+                ],
+                "variants": [
+                    {
+                        "id": "<redacted>",
+                        "productId": "<redacted>",
+                        "colour": "<redacted>",
+                        "fabric": "<redacted>",
+                        "size": "<redacted>",
+                        "sku": "<redacted>",
+                        "quantity": 0,
+                        "reorderAt": 0
+                    }
+                ],
+                "visuals": {
+                    "<redacted-key>": {
+                        "gallery": [
+                            "<redacted>"
+                        ]
+                    }
+                },
+                "movements": [
+                    {
+                        "id": "<redacted>",
+                        "variantId": "<redacted>",
+                        "change": 0,
+                        "reason": "<redacted>",
+                        "note": "<redacted>",
+                        "occurredAt": "<redacted>"
+                    }
+                ]
+            },
+            "collections": [],
+            "revision": 0,
+            "updatedAt": "<redacted>"
+        }
+    }
+}
