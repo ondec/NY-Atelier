@@ -5,7 +5,7 @@ import { ExactLimiter } from '../../http/rate-limit';
 import { isoUtc,parseUtcTimestamp } from '../../db/dates';
 import { publicUrl } from '../../http/public-url';
 import { canAssign,INVITABLE_ROLES,permissionsFor,ROLE_LABELS } from '../../../../../packages/shared/permissions';
-import { equal,passwordHash,passwordMatches,randomHex,sealDelivery,signingKey } from '../customers/crypto';
+import { dummyHash,equal,passwordHash,passwordMatches,randomHex,sealDelivery,signingKey } from '../customers/crypto';
 import { recordNotificationFailure } from '../../notify/failures';
 import { apiDate,knownRole,members,profile,type StaffUser } from './serialize';
 
@@ -13,6 +13,9 @@ export const REQUEST_MESSAGE='If this email belongs to an active staff account, 
 export const INVALID_MESSAGE='This password reset link is invalid or expired. Request a new link.';
 const invalidSetup=()=>new ApiError(422,'This account setup link is invalid or expired. Ask for a new one.');
 const invalidReset=()=>new ApiError(422,INVALID_MESSAGE);
+// Per-email sign-in limit across all networks: 10 attempts in 15 minutes (plan §5).
+export const STAFF_EMAIL_LIMIT=10,STAFF_EMAIL_WINDOW=900;
+export const staffEmailKey=(emailHash:string)=>'staff-login-email:'+emailHash;
 const userType='App\\Models\\User';
 const roles=Object.keys(ROLE_LABELS).map(r=>"'"+r+"'").join(',');
 const invitable=INVITABLE_ROLES.map(r=>"'"+r+"'").join(',');
@@ -36,13 +39,20 @@ function sessionBody(u:StaffUser,id:number,secret:string){return {token:id+'|'+s
 export async function login(env:Env,email:string,password:string,ip:string|null,bearer?:string){
  const limiter=new ExactLimiter(env.DB),key='staff-login:'+await sha256(email.toLowerCase()+'|'+(ip??''));
  if(!(await limiter.consume(key,5,60)).success)throw new ApiError(429,'Too many sign-in attempts. Please try again in a minute.');
+ // Deliberate addition to Laravel (plan §5): an exact, global limit per email across every network.
+ // Every attempt is admitted atomically before bcrypt; success clears it, so it counts failures in practice.
+ const perEmail=await limiter.consume(staffEmailKey(await sha256(email.trim().toLowerCase())),STAFF_EMAIL_LIMIT,STAFF_EMAIL_WINDOW);
+ if(!perEmail.success)throw new ApiError(429,'Too many sign-in attempts. Please try again in a minute.',{'Retry-After':String(perEmail.retryAfter)});
  const u=await env.DB.prepare('SELECT * FROM users WHERE LOWER(email)=? ORDER BY id LIMIT 1').bind(email.toLowerCase()).first<StaffUser>();
  const denied=()=>new ApiError(401,'The email or password is incorrect, or staff access is unavailable.');
- if(!u||!u.staff_active||!knownRole(u.staff_role)||!await passwordMatches(password,u.password))throw denied();
+ const usable=Boolean(u&&u.staff_active&&knownRole(u.staff_role)&&typeof u.password==='string'&&u.password.startsWith('$2'));
+ // Unknown, inactive and invited accounts still pay one real bcrypt check, so timing reveals nothing.
+ const correct=await passwordMatches(password,usable?u!.password:await dummyHash(env));
+ if(!u||!usable||!correct)throw denied();
  const secret=randomHex(),hash=await sha256(secret),guard={sql:'EXISTS (SELECT 1 FROM users WHERE id=? AND staff_auth_version=? AND password=? AND staff_active=1)',args:[u.id,u.staff_auth_version,u.password]};
  const statements=[session(env,u,hash,guard)];
  if(bearer){const pipe=bearer.indexOf('|'),validId=pipe<0||/^\d+$/.test(bearer.slice(0,pipe));if(validId){const oldHash=await sha256(pipe<0?bearer:bearer.slice(pipe+1));statements.push(env.DB.prepare(`DELETE FROM personal_access_tokens WHERE token=? ${pipe<0?'':'AND id=?'} AND EXISTS (SELECT 1 FROM personal_access_tokens WHERE token=?)`).bind(oldHash,...(pipe<0?[]:[bearer.slice(0,pipe)]),hash));}}
- const result=await env.DB.batch(statements),row=result[0].results[0] as {id:number}|undefined;if(!row)throw denied();await limiter.clear(key);return sessionBody(u,row.id,secret);
+ const result=await env.DB.batch(statements),row=result[0].results[0] as {id:number}|undefined;if(!row)throw denied();await limiter.clear(key);await limiter.clear(staffEmailKey(await sha256(email.trim().toLowerCase())));return sessionBody(u,row.id,secret);
 }
 async function activation(env:Env,token:string){const hash=await sha256(token),row=await env.DB.prepare('SELECT user_id,expires_at FROM staff_activation_tokens WHERE hash=?').bind(hash).first<{user_id:number;expires_at:string}>();if(!row||parseUtcTimestamp(row.expires_at)<=Date.now())throw invalidSetup();const u=await user(env,row.user_id);if(!u)throw new ApiError(404,'No query results for model [App\\Models\\User].');if(!knownRole(u.staff_role)||u.staff_active||u.staff_deactivated_at!==null)throw new ApiError(422,'This setup link is no longer available.');return {u,hash};}
 export async function preview(env:Env,token:string){const {u}=await activation(env,token);return {name:u.name,email:u.email,role:u.staff_role};}
@@ -80,7 +90,10 @@ export async function reset(env:Env,email:string,token:string,password:string){
  const newHash=await passwordHash(env,password),now=isoUtc();
  const result=await mutation(env,u,'password=?,remember_token=?,updated_at=?',[newHash,randomHex(30),now],{sql:`staff_active=1 AND staff_deactivated_at IS NULL AND staff_role IN (${roles}) AND EXISTS (SELECT 1 FROM staff_password_resets WHERE user_id=users.id AND hash=? AND julianday(expires_at)>julianday(?))`,args:[hash,now]},g=>[
  env.DB.prepare(`DELETE FROM personal_access_tokens WHERE tokenable_type=? AND tokenable_id=? AND ${g.sql}`).bind(userType,u.id,...g.args),env.DB.prepare(`DELETE FROM staff_activation_tokens WHERE user_id=? AND ${g.sql}`).bind(u.id,...g.args),env.DB.prepare(`DELETE FROM staff_password_resets WHERE user_id=? AND ${g.sql}`).bind(u.id,...g.args),env.DB.prepare(`DELETE FROM staff_mail_deliveries WHERE user_id=? AND ${g.sql}`).bind(u.id,...g.args)]);
- if(!succeeded(result))throw invalidReset();return {message:'Your password has been reset. Sign in with your new password.'};
+ if(!succeeded(result))throw invalidReset();
+ // A completed reset proves the owner has the mailbox, so lift any sign-in lock on this email.
+ await new ExactLimiter(env.DB).clear(staffEmailKey(await sha256(email.trim().toLowerCase())));
+ return {message:'Your password has been reset. Sign in with your new password.'};
 }
 
 export async function directory(env:Env,p:Principal){const actor=await teamStaff(env,p);return {members:await members(env,actor),emailDelivery:delivers(env),invitableRoles:INVITABLE_ROLES.filter(r=>canAssign(actor.staff_role,r)).map(id=>({id,label:ROLE_LABELS[id]}))};}

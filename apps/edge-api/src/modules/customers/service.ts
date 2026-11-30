@@ -5,7 +5,7 @@ import { sha256 } from '../../http/auth';
 import { isoUtc,parseUtcTimestamp } from '../../db/dates';
 import { isNoticeRecipient } from '../../mail/address';
 import { recordNotificationFailure } from '../../notify/failures';
-import { equal,hmac,needsRehash,passwordHash,passwordMatches,randomHex,randomCode,sealDelivery,signingKey } from './crypto';
+import { dummyHash,equal,hmac,needsRehash,passwordHash,passwordMatches,randomHex,randomCode,sealDelivery,signingKey } from './crypto';
 
 export type Customer={id:number;name:string;email:string|null;phone:string|null;password:string|null;email_verified_at:string|null;phone_verified_at:string|null;first_signed_in_at:string|null};
 type Challenge={id:string;channel:string;destination:string;code_hash:string;link_hash:string|null;attempts:number;expires_at:string;consumed_at:string|null;password_hash:string|null};
@@ -86,12 +86,11 @@ export async function verify(env:Env,data:{challengeId:string;code:string|null;t
  if(!out[0].results.length)throw expired();const c=out.at(-1)!.results[0] as Customer;
  await fallback(env,c.id,row.channel,ip);return session(env,c.id,row.channel,c.password);
 }
-let dummy:Promise<string>|undefined;
 export async function login(env:Env,email:string,password:string,ip:string|null){
  const normalized=normalizeDestination('email',email),key='customer-password:'+await sha256(normalized??'');const limiter=new ExactLimiter(env.DB);
  if(!(await limiter.consume(key,8,900)).success)throw error('password','Too many attempts. Wait a few minutes, or sign in with an email code.');
  const c=normalized?await env.DB.prepare("SELECT * FROM customers WHERE LOWER(email)=? AND password IS NOT NULL ORDER BY id LIMIT 1").bind(normalized).first<Customer>():null;
- const candidate=c?.password??await (dummy??=passwordHash(env,randomHex()));const correct=await passwordMatches(password,candidate);
+ const candidate=c?.password??await dummyHash(env);const correct=await passwordMatches(password,candidate);
  if(!c||!correct){await record(env,c?.id??null,'password_failed','email',[],ip);throw error('password','That email and password do not match.');}
  await limiter.clear(key);const hash=needsRehash(env,c.password!)?await passwordHash(env,password):c.password;
  const now=isoUtc();const updated=await env.DB.prepare('UPDATE customers SET password=?,first_signed_in_at=COALESCE(first_signed_in_at,?),last_signed_in_at=?,updated_at=? WHERE id=? AND password=? RETURNING id').bind(hash,now,now,now,c.id,c.password).first();
