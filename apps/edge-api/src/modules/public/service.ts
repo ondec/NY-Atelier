@@ -54,9 +54,14 @@ export async function answerAppointment(env:Env,row:AppointmentRow,data:{action:
     requireFuture(option.date,option.time,'time');
     changes={status:'confirmed',confirmedDate:option.date,confirmedTime:option.time,options:row.options};
   }
-  const updated=await env.DB.prepare("UPDATE consultations SET status=?,confirmedDate=?,confirmedTime=?,options=?,version=version+1,updated_at=? WHERE id=? AND version=? AND status='awaiting-customer' RETURNING *")
-    .bind(changes.status,changes.confirmedDate,changes.confirmedTime,changes.options,isoUtc(),row.id,data.version).first<AppointmentRow>();
+  const nonce=crypto.randomUUID();
+  const result=await env.DB.batch([
+    env.DB.prepare("UPDATE consultations SET status=?,confirmedDate=?,confirmedTime=?,options=?,version=version+1,updated_at=?,update_nonce=? WHERE id=? AND version=? AND status='awaiting-customer'")
+      .bind(changes.status,changes.confirmedDate,changes.confirmedTime,changes.options,isoUtc(),nonce,row.id,data.version),
+    env.DB.prepare('SELECT * FROM consultations WHERE id=? AND update_nonce=?').bind(row.id,nonce),
+  ]);
+  const updated=result[1].results[0] as AppointmentRow|undefined;
   if(!updated)throw conflict();
-  if(data.action==='accept')await queueAppointmentNotice(env,row.id,'confirmed');
+  if(data.action==='accept')await queueAppointmentNotice(env,row.id,'confirmed',updated.version);
   return updated;
 }

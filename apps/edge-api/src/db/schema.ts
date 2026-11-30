@@ -185,6 +185,7 @@ export const staffMembers = sqliteTable('staff_members', {
 
 export const consultations = sqliteTable('consultations', {
   id: text('id').primaryKey().notNull(),
+  update_nonce: text('update_nonce'),
   method: text('method').notNull(),
   purpose: text('purpose').notNull(),
   preferredDate: text('preferredDate').notNull(),

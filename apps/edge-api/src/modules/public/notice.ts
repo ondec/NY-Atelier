@@ -36,10 +36,11 @@ export async function appointmentMail(env:Env,job:AppointmentNotification) {
     when:job.kind==='confirmed'?readable(row.confirmedDate!,row.confirmedTime!):null,
     options:job.kind==='options'?(row.options?JSON.parse(row.options):[]).map((o:{date:string;time:string})=>readable(o.date,o.time)):[],link})};
 }
-export async function queueAppointmentNotice(env:Env,id:string,kind:'confirmed'|'options'):Promise<void> {
+export async function queueAppointmentNotice(env:Env,id:string,kind:'confirmed'|'options',expectedVersion?:number):Promise<void> {
   let job:AppointmentNotification|undefined;
   try {
     const row=await noticeRow(env,id);
+    if(expectedVersion!==undefined&&row?.version!==expectedVersion)return;
     if(!row?.email || !isNoticeRecipient(row.email))return;
     job={type:'appointment.email',id:`appointment-${id}-${row.version}-${kind}`,consultationId:id,version:row.version,kind};
     await env.NOTIFY.send(job);

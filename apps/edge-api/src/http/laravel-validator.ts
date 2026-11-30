@@ -155,7 +155,7 @@ async function passes(rule: Parsed, value: unknown, attribute: string, all: Pars
     case 'between': { const n = size(value, numeric); return n >= Number(rule.params[0]) && n <= Number(rule.params[1]); }
     case 'string': return typeof value === 'string';
     // PHP FILTER_VALIDATE_INT: optional sign, no leading zeros, surrounding whitespace allowed.
-    case 'integer': return (typeof value === 'number' && Number.isInteger(value)) || (typeof value === 'string' && /^\s*[+-]?(0|[1-9]\d*)\s*$/.test(value));
+    case 'integer': return value === true || (typeof value === 'number' && Number.isInteger(value)) || (typeof value === 'string' && /^\s*[+-]?(0|[1-9]\d*)\s*$/.test(value));
     case 'numeric': return isNumeric(value);
     case 'array': return isObject(value) && (rule.params.length === 0 || Object.keys(value).every(key => rule.params.includes(key)));
     case 'list': return isObject(value) && isList(value);
@@ -170,7 +170,7 @@ async function passes(rule: Parsed, value: unknown, attribute: string, all: Pars
     }
     case 'in': return (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean' || value === null) && rule.params.includes(phpString(value));
     case 'uuid': return typeof value === 'string' && /^[\da-fA-F]{8}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{12}$/.test(value);
-    case 'date_format': return typeof value === 'string' && rule.params[0] === 'Y-m-d' && validDate(value);
+    case 'date_format': return typeof value === 'string' && (rule.params[0] === 'Y-m-d' ? validDate(value) : rule.params[0] === 'H:i' && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value));
     case 'before_or_equal': { const at = timestamp(value), limit = timestamp(rule.params[0]); return at !== null && limit !== null && at <= limit; }
     case 'after': { const at = timestamp(value), limit = timestamp(rule.params[0]); return at !== null && limit !== null && at > limit; }
     case 'before': { const at = timestamp(value), limit = timestamp(rule.params[0]); return at !== null && limit !== null && at < limit; }
@@ -206,7 +206,7 @@ async function passes(rule: Parsed, value: unknown, attribute: string, all: Pars
 }
 
 function display(attribute: string, wildcard: boolean): string {
-  return wildcard ? attribute : attribute.replace(/_/g, ' ');
+  return wildcard ? attribute : attribute.replace(/_/g, ' ').replace(/([A-Z])/g,' $1').trim().toLowerCase();
 }
 function message(rule: Parsed, attribute: string, value: unknown, all: Parsed[], label: string, data: Input): string {
   const type = kind(value, all);

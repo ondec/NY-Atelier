@@ -1,0 +1,51 @@
+{
+    "request": {
+        "method": "PATCH",
+        "route": "/api/demo/consultations/{id}/customer",
+        "parameters": {
+            "id": "<redacted>"
+        },
+        "query": {},
+        "body": {
+            "action": "<redacted>",
+            "version": 0,
+            "option": 0
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "id": "<redacted>",
+            "method": "<redacted>",
+            "purpose": "<redacted>",
+            "preferredDate": "<redacted>",
+            "preferredTime": "<redacted>",
+            "notes": null,
+            "status": "<redacted>",
+            "options": [
+                {
+                    "date": "<redacted>",
+                    "time": "<redacted>"
+                },
+                {
+                    "date": "<redacted>",
+                    "time": "<redacted>"
+                }
+            ],
+            "confirmedDate": "<redacted>",
+            "confirmedTime": "<redacted>",
+            "version": 0,
+            "created_at": "<redacted>",
+            "updated_at": "<redacted>",
+            "customer_id": 0,
+            "source": null,
+            "contact_name": null,
+            "contact_email": null,
+            "contact_phone": null,
+            "order_reference": null,
+            "customer_name": "<redacted>",
+            "customer_email": null,
+            "customer_phone": null
+        }
+    }
+}
