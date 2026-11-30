@@ -1,0 +1,96 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/catalogue",
+        "parameters": {},
+        "query": {},
+        "body": {
+            "inventory": {
+                "products": [
+                    {
+                        "id": "<redacted>",
+                        "name": "<redacted>",
+                        "type": "<redacted>",
+                        "price": 0,
+                        "photo": "<redacted>",
+                        "gallery": [
+                            "<redacted>"
+                        ],
+                        "wordpressId": 0,
+                        "sourceUrl": "<redacted>",
+                        "description": "<redacted>"
+                    }
+                ],
+                "variants": [
+                    {
+                        "id": "<redacted>",
+                        "productId": "<redacted>",
+                        "colour": "<redacted>",
+                        "fabric": "<redacted>",
+                        "size": "<redacted>",
+                        "sku": "<redacted>",
+                        "quantity": 0,
+                        "reorderAt": 0,
+                        "stockVerified": true
+                    }
+                ],
+                "visuals": {
+                    "<redacted-key>": {
+                        "gallery": [
+                            "<redacted>"
+                        ]
+                    }
+                },
+                "movements": []
+            },
+            "collections": [],
+            "revision": 0
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "inventory": {
+                "products": [
+                    {
+                        "id": "<redacted>",
+                        "name": "<redacted>",
+                        "type": "<redacted>",
+                        "price": 0,
+                        "photo": "<redacted>",
+                        "gallery": [
+                            "<redacted>"
+                        ],
+                        "wordpressId": 0,
+                        "sourceUrl": "<redacted>",
+                        "description": "<redacted>"
+                    }
+                ],
+                "variants": [
+                    {
+                        "id": "<redacted>",
+                        "productId": "<redacted>",
+                        "colour": "<redacted>",
+                        "fabric": "<redacted>",
+                        "size": "<redacted>",
+                        "sku": "<redacted>",
+                        "quantity": 0,
+                        "reorderAt": 0,
+                        "stockVerified": true
+                    }
+                ],
+                "visuals": {
+                    "<redacted-key>": {
+                        "gallery": [
+                            "<redacted>"
+                        ]
+                    }
+                },
+                "movements": []
+            },
+            "collections": [],
+            "revision": 0,
+            "updatedAt": "<redacted>"
+        }
+    }
+}

@@ -1,0 +1,86 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/catalogue/transfer",
+        "parameters": {},
+        "query": {},
+        "body": {
+            "transfer": {
+                "format": "<redacted>",
+                "version": 0,
+                "source": "<redacted>",
+                "exported_at": "<redacted>",
+                "products": [
+                    {
+                        "id": "<redacted>",
+                        "name": "<redacted>",
+                        "type": "<redacted>",
+                        "price": 0,
+                        "wordpressId": 0,
+                        "photo": "<redacted>",
+                        "gallery": [
+                            "<redacted>"
+                        ],
+                        "sourceUrl": "<redacted>"
+                    },
+                    {
+                        "id": "<redacted>",
+                        "name": "<redacted>",
+                        "type": "<redacted>",
+                        "price": 0,
+                        "wordpressId": 0,
+                        "photo": "<redacted>",
+                        "gallery": [
+                            "<redacted>"
+                        ],
+                        "description": "<redacted>"
+                    }
+                ],
+                "variants": [
+                    {
+                        "id": "<redacted>",
+                        "productId": "<redacted>",
+                        "colour": "<redacted>",
+                        "size": "<redacted>",
+                        "sku": "<redacted>",
+                        "reorderAt": 0
+                    },
+                    {
+                        "id": "<redacted>",
+                        "productId": "<redacted>",
+                        "colour": "<redacted>",
+                        "size": "<redacted>",
+                        "sku": "<redacted>",
+                        "reorderAt": 0
+                    },
+                    {
+                        "id": "<redacted>",
+                        "productId": "<redacted>",
+                        "colour": "<redacted>",
+                        "size": "<redacted>",
+                        "sku": "<redacted>",
+                        "reorderAt": 0
+                    }
+                ],
+                "visuals": [
+                    {
+                        "productId": "<redacted>",
+                        "colour": "<redacted>",
+                        "fabric": "<redacted>",
+                        "gallery": [
+                            "<redacted>"
+                        ]
+                    }
+                ]
+            },
+            "apply": true,
+            "revision": 0
+        }
+    },
+    "response": {
+        "status": 409,
+        "body": {
+            "message": "<redacted>"
+        }
+    }
+}

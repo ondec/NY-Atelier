@@ -1,0 +1,62 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/shop/catalogue",
+        "parameters": {},
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "revision": 0,
+            "currency": "<redacted>",
+            "products": [
+                {
+                    "id": "<redacted>",
+                    "name": "<redacted>",
+                    "description": "<redacted>",
+                    "type": "<redacted>",
+                    "section": "<redacted>",
+                    "priceMinor": 0,
+                    "offerPriceMinor": 0,
+                    "isNew": true,
+                    "sizing": [
+                        "<redacted>",
+                        "<redacted>"
+                    ],
+                    "photos": [
+                        {
+                            "src": "<redacted>",
+                            "alt": "<redacted>"
+                        }
+                    ],
+                    "colours": [
+                        {
+                            "id": "<redacted>",
+                            "name": "<redacted>",
+                            "fabric": "<redacted>",
+                            "swatch": "<redacted>",
+                            "group": "<redacted>",
+                            "photos": [
+                                {
+                                    "src": "<redacted>",
+                                    "alt": "<redacted>"
+                                }
+                            ],
+                            "sizes": [
+                                {
+                                    "label": "<redacted>",
+                                    "availability": "<redacted>"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "collections": [],
+            "heroes": [],
+            "promotions": []
+        }
+    }
+}

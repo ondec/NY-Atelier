@@ -12,7 +12,7 @@ case "$module" in
   m5) filter='DemoOrdersTest|DemoStaffOrderTest|DemoOrderWorkflowTest|OrderSourceTest|OrderFlowNotificationsTest|CustomerOrderTest' ;;
   m6) filter='ProductionTest|ReceptionPackagingTest|OrderFlowNotificationsTest' ;;
   m7) filter='DeliveryTest|ReceptionPackagingTest' ;;
-  m8) filter='StudioSale|Catalogue|SizeChart' ;;
+  m8) filter='DemoStudioSaleTest|CatalogueTransferTest|SizeChartPublicationTest' ;;
   m9) filter='ConsultationTest' ;;
   m10) filter='Overview|Finance|Salary' ;;
   *) echo 'Usage: scripts/record-contracts.sh m0|m1|...|m10' >&2; exit 2 ;;

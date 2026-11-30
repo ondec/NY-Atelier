@@ -26,3 +26,15 @@
 - Branch `rebuild/m7-deliveries`, stacked on M6. Recorded 52 Laravel contracts (`test/contracts/m7`), 41 shapes (`delivery-shapes.php`); m7 recorder filter is DeliveryTest and ReceptionPackagingTest.
 - Code: `src/modules/deliveries/` (service, OSRM planner, routes); validator rules `after`, `before`, `distinct`, `gte`; env `OSRM_URL`.
 - Checks: typecheck, lint, drizzle-kit check clean; 609 tests + 7 interop pass; bcrypt benchmark and contract scrubber pass. PR opened; not merged. Next: M8 Studio sales & catalogue.
+
+## 2026-11-30 — Paused before M8 for a design decision (Claude, unattended)
+- PRs open, not merged: #6 M5 (10/10 green), #7 M6 (10/10 green), #8 M7 (checks running). Merge in that order.
+- Branch `rebuild/m8-studio` created from M7; nothing written yet.
+- Decision needed from Benjamin before M8: the plan sends every sale through the `StockLedger` Durable Object. A single D1 batch with `UPDATE catalogue_stock SET quantity=quantity-? WHERE id=? AND quantity>=?` (plus the guarded order/sale inserts) also stops stock going below zero, keeps one source of truth for stock, and is simpler. Recommended: the D1 batch; keep the Durable Object binding unused for now.
+- Benjamin chose the D1 batch. M8 continued.
+
+## 2026-11-30 — M8 Studio sales & catalogue built (Claude, unattended)
+- Branch `rebuild/m8-studio`, stacked on M7. Recorded 62 Laravel contracts (`test/contracts/m8`), 51 shapes (`studio-shapes.php`); m8 recorder filter is DemoStudioSaleTest, CatalogueTransferTest, SizeChartPublicationTest.
+- Code: `src/modules/studio/` (catalogue on the split tables, sales, transfer with R2 backups and undo, size charts, routes); migration `0008_studio_catalogue`; validator rules `required_unless`, `required_if_accepted`, `accepted`, `gt`, `starts_with`, `url`, `distinct:ignore_case`; `shortReference` exported from orders.
+- Stock: one guarded D1 batch per sale (`quantity>=?`), rolled back whole if any line's stock was not taken. StockLedger binding unused.
+- Checks: typecheck, lint, drizzle-kit check clean; 648 tests + 7 interop pass; bcrypt benchmark and contract scrubber pass. PR opened; not merged. Next: M9 Consultations.

@@ -7,10 +7,12 @@ export type Input = Record<string, unknown>;
 export type Rule = string | { name: string; check: (value: unknown, attribute: string, data: Input) => boolean | Promise<boolean>; message: string };
 export type RuleSet = [pattern: string, rules: Rule[]][];
 
-const IMPLICIT = new Set(['required', 'present', 'required_without', 'required_if', 'required_with']);
+const IMPLICIT = new Set(['required', 'present', 'required_without', 'required_if', 'required_with', 'required_unless', 'required_if_accepted', 'accepted']);
 // Database rules are skipped once the field has failed another rule (Laravel's hasNotFailedPreviousRuleIfPresenceRule).
 const AFTER_OTHERS = new Set(['unique', 'exists']);
 const NUMERIC = new Set(['numeric', 'integer', 'decimal']);
+// Laravel's accepted values.
+const ACCEPTED = ['yes', 'on', '1', 1, true, 'true'];
 
 const isObject = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === 'object' && !(v instanceof File);
 const has = (data: unknown, path: string[]): boolean => {
@@ -120,15 +122,25 @@ function timestamp(value: unknown): number | null {
   const parsed = Date.parse(text);
   return Number.isFinite(parsed) ? parsed : null;
 }
-/** The other values in the same array, for distinct ("a.*" compares a.0 with a.1, …). */
-function siblings(data: Input, attribute: string): unknown[] {
-  const path = attribute.split('.'), key = path.pop()!;
-  const parent = path.length ? get(data, path) : data;
-  return isObject(parent) ? Object.entries(parent).filter(([k]) => k !== key).map(([, v]) => v) : [];
+/**
+ * How often each value occurs under one wildcard pattern ("a.*.b" counts a.0.b, a.1.b, …), built once per pattern so
+ * distinct stays linear for a 50,000-variant catalogue.
+ */
+function occurrences(ctx: Context, pattern: string, fold: (value: unknown) => string, cacheKey: string): Map<string, number> {
+  const cached = ctx.distinct?.get(cacheKey);
+  if (cached) return cached;
+  const counts = new Map<string, number>();
+  for (const other of expand(pattern, ctx.data)) {
+    if (!has(ctx.data, other.path)) continue;
+    const key = fold(get(ctx.data, other.path));
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+  ctx.distinct?.set(cacheKey, counts);
+  return counts;
 }
 
 export type Sniffer = (file: File) => Promise<string | null>;
-export type Context = { data: Input; sniff?: Sniffer };
+export type Context = { data: Input; sniff?: Sniffer; pattern?: string; distinct?: Map<string, Map<string, number>> };
 
 async function passes(rule: Parsed, value: unknown, attribute: string, all: Parsed[], ctx: Context): Promise<boolean> {
   const numeric = all.some(r => NUMERIC.has(r.name));
@@ -162,7 +174,23 @@ async function passes(rule: Parsed, value: unknown, attribute: string, all: Pars
     case 'before_or_equal': { const at = timestamp(value), limit = timestamp(rule.params[0]); return at !== null && limit !== null && at <= limit; }
     case 'after': { const at = timestamp(value), limit = timestamp(rule.params[0]); return at !== null && limit !== null && at > limit; }
     case 'before': { const at = timestamp(value), limit = timestamp(rule.params[0]); return at !== null && limit !== null && at < limit; }
-    case 'distinct': return !siblings(ctx.data, attribute).some(other => (isObject(other) || isObject(value)) ? JSON.stringify(other) === JSON.stringify(value) : phpString(other) === phpString(value));
+    case 'distinct': {
+      const ignoreCase = rule.params.includes('ignore_case'), pattern = ctx.pattern ?? attribute;
+      const fold = (v: unknown) => isObject(v) ? 'object:' + JSON.stringify(v) : 'scalar:' + (ignoreCase ? phpString(v).toLowerCase() : phpString(v));
+      return (occurrences(ctx, pattern, fold, pattern + (ignoreCase ? '|i' : '')).get(fold(value)) ?? 0) <= 1;
+    }
+    case 'required_unless': return dependentMatches(get(ctx.data, rule.params[0].split('.')), rule.params.slice(1)) || requiredPasses(value);
+    case 'required_if_accepted': return !ACCEPTED.includes(get(ctx.data, rule.params[0].split('.')) as never) || requiredPasses(value);
+    case 'accepted': return requiredPasses(value) && ACCEPTED.includes(value as never);
+    case 'gt': return isNumeric(value) && Number(value) > Number(rule.params[0]);
+    case 'starts_with': return rule.params.some(prefix => phpString(value).startsWith(prefix));
+    case 'url': {
+      if (typeof value !== 'string') return false;
+      try {
+        const url = new URL(value);
+        return (rule.params.length === 0 || rule.params.includes(url.protocol.slice(0, -1))) && url.hostname !== '' && !/\s/.test(value);
+      } catch { return false; }
+    }
     case 'gte': { const other = get(ctx.data, rule.params[0].split('.')); return isNumeric(value) && isNumeric(other) && Number(value) >= Number(other); }
     case 'regex': {
       if (typeof value !== 'string' && !isNumeric(value)) return false;
@@ -207,6 +235,12 @@ function message(rule: Parsed, attribute: string, value: unknown, all: Parsed[],
     case 'after': return `The ${label} field must be a date after ${rule.params[0]}.`;
     case 'before': return `The ${label} field must be a date before ${rule.params[0]}.`;
     case 'distinct': return `The ${label} field has a duplicate value.`;
+    case 'required_unless': return `The ${label} field is required unless ${display(rule.params[0], false)} is in ${rule.params.slice(1).join(', ')}.`;
+    case 'required_if_accepted': return `The ${label} field is required when ${display(rule.params[0], false)} is accepted.`;
+    case 'accepted': return `The ${label} field must be accepted.`;
+    case 'gt': return { numeric: `The ${label} field must be greater than ${rule.params[0]}.`, array: `The ${label} field must have more than ${rule.params[0]} items.`, file: `The ${label} field must be greater than ${rule.params[0]} kilobytes.`, string: `The ${label} field must be greater than ${rule.params[0]} characters.` }[type];
+    case 'starts_with': return `The ${label} field must start with one of the following: ${rule.params.join(', ')}.`;
+    case 'url': return `The ${label} field must be a valid URL.`;
     case 'gte': {
       const other = get(data, rule.params[0].split('.'));
       const shown = other === null || other === undefined ? display(rule.params[0], false) : String(size(other, all.some(r => NUMERIC.has(r.name))));
@@ -222,6 +256,7 @@ function message(rule: Parsed, attribute: string, value: unknown, all: Parsed[],
 /** Runs the rules and returns Laravel's error bag (attribute → unique messages, in Laravel's order). */
 export async function check(rules: RuleSet, ctx: Context): Promise<Record<string, string[]>> {
   const errors: Record<string, string[]> = {};
+  const distinct = new Map<string, Map<string, number>>();
   for (const [pattern, list] of rules) {
     const parsed = list.map(parse);
     const names = new Set(parsed.map(r => r.name));
@@ -236,7 +271,7 @@ export async function check(rules: RuleSet, ctx: Context): Promise<Record<string
         if (!present && !implicit) continue;
         if (!implicit && names.has('nullable') && value === null) continue;
         if (AFTER_OTHERS.has(rule.name) && failed.size > 0) continue;
-        const ok = rule.name === 'present' ? present : await passes(rule, value, attribute, parsed, ctx);
+        const ok = rule.name === 'present' ? present : await passes(rule, value, attribute, parsed, { ...ctx, pattern, distinct });
         if (ok) continue;
         failed.add(rule.name);
         const text = message(rule, attribute, value, parsed, display(attribute, wildcard), ctx.data);

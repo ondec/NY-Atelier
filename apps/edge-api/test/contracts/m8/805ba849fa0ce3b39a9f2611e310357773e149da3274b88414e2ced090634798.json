@@ -1,0 +1,60 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/demo/staff/studio/sales",
+        "parameters": {},
+        "query": {
+            "search": "<redacted>"
+        },
+        "body": []
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "sales": [
+                {
+                    "lines": [
+                        {
+                            "variantId": "<redacted>",
+                            "name": "<redacted>",
+                            "colour": "<redacted>",
+                            "fabric": "<redacted>",
+                            "size": "<redacted>",
+                            "sku": "<redacted>",
+                            "quantity": 0,
+                            "unit_minor": 0,
+                            "total_minor": 0,
+                            "photo": "<redacted>"
+                        }
+                    ],
+                    "total_minor": 0,
+                    "currency": "<redacted>",
+                    "revision": 0,
+                    "staff": {
+                        "id": 0,
+                        "name": "<redacted>",
+                        "role": "<redacted>"
+                    },
+                    "id": "<redacted>",
+                    "reference": "<redacted>",
+                    "customer": {
+                        "id": 0,
+                        "name": "<redacted>"
+                    },
+                    "payment_method": "<redacted>",
+                    "payment_reference": "<redacted>",
+                    "tendered_minor": 0,
+                    "change_minor": 0,
+                    "handover": "<redacted>",
+                    "instructions": null,
+                    "paid_at": "<redacted>",
+                    "status": "<redacted>",
+                    "alteration": null
+                }
+            ],
+            "page": 0,
+            "pages": 0,
+            "total": 0
+        }
+    }
+}

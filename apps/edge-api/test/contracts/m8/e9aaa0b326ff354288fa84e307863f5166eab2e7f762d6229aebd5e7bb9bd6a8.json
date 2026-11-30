@@ -1,0 +1,32 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/size-charts",
+        "parameters": {},
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "version": "<redacted>",
+            "revision": 0,
+            "charts": [
+                {
+                    "id": "<redacted>",
+                    "gender": "<redacted>",
+                    "category": "<redacted>",
+                    "rows": []
+                }
+            ],
+            "products": {
+                "ember": {
+                    "gender": "<redacted>",
+                    "category": "<redacted>",
+                    "chartId": "<redacted>"
+                }
+            },
+            "collections": {}
+        }
+    }
+}

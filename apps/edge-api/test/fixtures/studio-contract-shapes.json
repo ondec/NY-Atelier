@@ -1,0 +1,1266 @@
+[
+    {
+        "method": "PUT",
+        "route": "/api/demo/staff/size-charts",
+        "status": 200,
+        "body": {
+            "version": "<redacted>",
+            "revision": 0,
+            "charts": [
+                {
+                    "id": "<redacted>",
+                    "gender": "<redacted>",
+                    "category": "<redacted>",
+                    "rows": []
+                }
+            ],
+            "products": {
+                "ember": {
+                    "gender": "<redacted>",
+                    "category": "<redacted>",
+                    "chartId": "<redacted>"
+                }
+            },
+            "collections": {
+                "clover:men": {
+                    "productIds": [
+                        "<redacted>"
+                    ],
+                    "profile": {
+                        "gender": "<redacted>",
+                        "category": "<redacted>"
+                    }
+                }
+            }
+        }
+    },
+    {
+        "method": "PUT",
+        "route": "/api/demo/staff/size-charts",
+        "status": 200,
+        "body": {
+            "version": "<redacted>",
+            "revision": 0,
+            "charts": [
+                {
+                    "id": "<redacted>",
+                    "gender": "<redacted>",
+                    "category": "<redacted>",
+                    "rows": []
+                }
+            ],
+            "products": {
+                "ember": {
+                    "gender": "<redacted>",
+                    "category": "<redacted>",
+                    "chartId": "<redacted>"
+                }
+            },
+            "collections": {}
+        }
+    },
+    {
+        "method": "PUT",
+        "route": "/api/demo/staff/size-charts",
+        "status": 401,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "PUT",
+        "route": "/api/demo/staff/size-charts",
+        "status": 403,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "PUT",
+        "route": "/api/demo/staff/size-charts",
+        "status": 409,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "PUT",
+        "route": "/api/demo/staff/size-charts",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "publication": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/studio/catalogue",
+        "status": 200,
+        "body": {
+            "inventory": {
+                "products": [
+                    {
+                        "id": "<redacted>",
+                        "name": "<redacted>",
+                        "type": "<redacted>",
+                        "price": 0,
+                        "photo": "<redacted>",
+                        "gallery": [
+                            "<redacted>"
+                        ]
+                    }
+                ],
+                "variants": [
+                    {
+                        "id": "<redacted>",
+                        "productId": "<redacted>",
+                        "colour": "<redacted>",
+                        "fabric": "<redacted>",
+                        "size": "<redacted>",
+                        "sku": "<redacted>",
+                        "quantity": 0,
+                        "reorderAt": 0
+                    }
+                ],
+                "visuals": {
+                    "<redacted-key>": {
+                        "gallery": [
+                            "<redacted>"
+                        ]
+                    }
+                },
+                "movements": []
+            },
+            "collections": [],
+            "revision": 0,
+            "updatedAt": "<redacted>"
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/studio/catalogue",
+        "status": 200,
+        "body": {
+            "inventory": {
+                "products": [
+                    {
+                        "id": "<redacted>",
+                        "name": "<redacted>",
+                        "type": "<redacted>",
+                        "price": 0,
+                        "photo": "<redacted>",
+                        "gallery": [
+                            "<redacted>"
+                        ]
+                    }
+                ],
+                "variants": [
+                    {
+                        "id": "<redacted>",
+                        "productId": "<redacted>",
+                        "colour": "<redacted>",
+                        "fabric": "<redacted>",
+                        "size": "<redacted>",
+                        "sku": "<redacted>",
+                        "quantity": 0,
+                        "reorderAt": 0
+                    }
+                ],
+                "visuals": {
+                    "<redacted-key>": {
+                        "gallery": [
+                            "<redacted>"
+                        ]
+                    }
+                },
+                "movements": [
+                    {
+                        "id": "<redacted>",
+                        "variantId": "<redacted>",
+                        "change": 0,
+                        "reason": "<redacted>",
+                        "note": "<redacted>",
+                        "occurredAt": "<redacted>"
+                    }
+                ]
+            },
+            "collections": [],
+            "revision": 0,
+            "updatedAt": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/catalogue",
+        "status": 200,
+        "body": {
+            "inventory": {
+                "products": [
+                    {
+                        "id": "<redacted>",
+                        "name": "<redacted>",
+                        "type": "<redacted>",
+                        "price": 0,
+                        "photo": "<redacted>",
+                        "gallery": [
+                            "<redacted>"
+                        ],
+                        "description": "<redacted>",
+                        "section": "<redacted>",
+                        "isNew": true,
+                        "offerPrice": 0,
+                        "sizing": [
+                            "<redacted>",
+                            "<redacted>"
+                        ]
+                    }
+                ],
+                "variants": [
+                    {
+                        "id": "<redacted>",
+                        "productId": "<redacted>",
+                        "colour": "<redacted>",
+                        "fabric": "<redacted>",
+                        "size": "<redacted>",
+                        "sku": "<redacted>",
+                        "quantity": 0,
+                        "reorderAt": 0
+                    }
+                ],
+                "visuals": {
+                    "<redacted-key>": {
+                        "gallery": [
+                            "<redacted>"
+                        ],
+                        "swatch": "<redacted>",
+                        "group": "<redacted>"
+                    }
+                },
+                "movements": []
+            },
+            "collections": [],
+            "revision": 0,
+            "updatedAt": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/catalogue",
+        "status": 200,
+        "body": {
+            "inventory": {
+                "products": [
+                    {
+                        "id": "<redacted>",
+                        "name": "<redacted>",
+                        "type": "<redacted>",
+                        "price": 0,
+                        "photo": "<redacted>",
+                        "gallery": [
+                            "<redacted>"
+                        ],
+                        "wordpressId": 0,
+                        "sourceUrl": "<redacted>",
+                        "description": "<redacted>"
+                    }
+                ],
+                "variants": [
+                    {
+                        "id": "<redacted>",
+                        "productId": "<redacted>",
+                        "colour": "<redacted>",
+                        "fabric": "<redacted>",
+                        "size": "<redacted>",
+                        "sku": "<redacted>",
+                        "quantity": 0,
+                        "reorderAt": 0,
+                        "stockVerified": false
+                    }
+                ],
+                "visuals": {
+                    "<redacted-key>": {
+                        "gallery": [
+                            "<redacted>"
+                        ]
+                    }
+                },
+                "movements": []
+            },
+            "collections": [],
+            "revision": 0,
+            "updatedAt": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/catalogue",
+        "status": 200,
+        "body": {
+            "inventory": {
+                "products": [
+                    {
+                        "id": "<redacted>",
+                        "name": "<redacted>",
+                        "type": "<redacted>",
+                        "price": 0,
+                        "photo": "<redacted>",
+                        "gallery": [
+                            "<redacted>"
+                        ],
+                        "wordpressId": 0,
+                        "sourceUrl": "<redacted>",
+                        "description": "<redacted>"
+                    }
+                ],
+                "variants": [
+                    {
+                        "id": "<redacted>",
+                        "productId": "<redacted>",
+                        "colour": "<redacted>",
+                        "fabric": "<redacted>",
+                        "size": "<redacted>",
+                        "sku": "<redacted>",
+                        "quantity": 0,
+                        "reorderAt": 0,
+                        "stockVerified": true
+                    }
+                ],
+                "visuals": {
+                    "<redacted-key>": {
+                        "gallery": [
+                            "<redacted>"
+                        ]
+                    }
+                },
+                "movements": []
+            },
+            "collections": [],
+            "revision": 0,
+            "updatedAt": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/catalogue",
+        "status": 200,
+        "body": {
+            "inventory": {
+                "products": [
+                    {
+                        "id": "<redacted>",
+                        "name": "<redacted>",
+                        "type": "<redacted>",
+                        "price": 0,
+                        "photo": "<redacted>",
+                        "gallery": [
+                            "<redacted>"
+                        ]
+                    }
+                ],
+                "variants": [
+                    {
+                        "id": "<redacted>",
+                        "productId": "<redacted>",
+                        "colour": "<redacted>",
+                        "fabric": "<redacted>",
+                        "size": "<redacted>",
+                        "sku": "<redacted>",
+                        "quantity": 0,
+                        "reorderAt": 0
+                    }
+                ],
+                "visuals": {
+                    "<redacted-key>": {
+                        "gallery": [
+                            "<redacted>"
+                        ]
+                    }
+                },
+                "movements": []
+            },
+            "collections": [],
+            "revision": 0,
+            "updatedAt": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/catalogue",
+        "status": 409,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/catalogue",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "<redacted-key>": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/catalogue",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "inventory.products.0.price": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/catalogue",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "inventory.products.0.section": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/catalogue",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "inventory.products.0.sizing.0": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/catalogue/initialize",
+        "status": 200,
+        "body": {
+            "inventory": {
+                "products": [
+                    {
+                        "id": "<redacted>",
+                        "name": "<redacted>",
+                        "type": "<redacted>",
+                        "price": 0,
+                        "photo": "<redacted>",
+                        "gallery": [
+                            "<redacted>"
+                        ]
+                    }
+                ],
+                "variants": [
+                    {
+                        "id": "<redacted>",
+                        "productId": "<redacted>",
+                        "colour": "<redacted>",
+                        "fabric": "<redacted>",
+                        "size": "<redacted>",
+                        "sku": "<redacted>",
+                        "quantity": 0,
+                        "reorderAt": 0
+                    }
+                ],
+                "visuals": {
+                    "<redacted-key>": {
+                        "gallery": [
+                            "<redacted>"
+                        ]
+                    }
+                },
+                "movements": []
+            },
+            "collections": [],
+            "revision": 0,
+            "updatedAt": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/catalogue/initialize",
+        "status": 200,
+        "body": {
+            "inventory": {
+                "products": [
+                    {
+                        "id": "<redacted>",
+                        "name": "<redacted>",
+                        "type": "<redacted>",
+                        "price": 0,
+                        "photo": "<redacted>",
+                        "gallery": [
+                            "<redacted>"
+                        ]
+                    }
+                ],
+                "variants": [
+                    {
+                        "id": "<redacted>",
+                        "productId": "<redacted>",
+                        "colour": "<redacted>",
+                        "fabric": "<redacted>",
+                        "size": "<redacted>",
+                        "sku": "<redacted>",
+                        "quantity": 0,
+                        "reorderAt": 0
+                    }
+                ],
+                "visuals": {
+                    "<redacted-key>": {
+                        "gallery": [
+                            "<redacted>"
+                        ]
+                    }
+                },
+                "movements": [
+                    {
+                        "id": "<redacted>",
+                        "variantId": "<redacted>",
+                        "change": 0,
+                        "reason": "<redacted>",
+                        "note": "<redacted>",
+                        "occurredAt": "<redacted>"
+                    }
+                ]
+            },
+            "collections": [],
+            "revision": 0,
+            "updatedAt": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/catalogue/transfer",
+        "status": 200,
+        "body": {
+            "summary": {
+                "added_products": 0,
+                "added_sizes": 0,
+                "added_photo_sets": 0,
+                "kept_products": [
+                    "<redacted>"
+                ],
+                "skipped_sizes": 0
+            },
+            "revision": 0,
+            "backup": 0
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/catalogue/transfer",
+        "status": 200,
+        "body": {
+            "summary": {
+                "added_products": 0,
+                "added_sizes": 0,
+                "added_photo_sets": 0,
+                "kept_products": [
+                    "<redacted>"
+                ],
+                "skipped_sizes": 0
+            },
+            "revision": 0
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/catalogue/transfer",
+        "status": 401,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/catalogue/transfer",
+        "status": 403,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/catalogue/transfer",
+        "status": 409,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/catalogue/transfer",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "format": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/catalogue/transfer",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "transfer": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/catalogue/transfer",
+        "status": 422,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/catalogue/transfer/{backup}/undo",
+        "status": 200,
+        "body": {
+            "revision": 0
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/catalogue/transfer/{backup}/undo",
+        "status": 409,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/studio/sales",
+        "status": 200,
+        "body": {
+            "sales": [
+                {
+                    "lines": [
+                        {
+                            "variantId": "<redacted>",
+                            "name": "<redacted>",
+                            "colour": "<redacted>",
+                            "fabric": "<redacted>",
+                            "size": "<redacted>",
+                            "sku": "<redacted>",
+                            "quantity": 0,
+                            "unit_minor": 0,
+                            "total_minor": 0,
+                            "photo": "<redacted>"
+                        }
+                    ],
+                    "total_minor": 0,
+                    "currency": "<redacted>",
+                    "revision": 0,
+                    "staff": {
+                        "id": 0,
+                        "name": "<redacted>",
+                        "role": "<redacted>"
+                    },
+                    "id": "<redacted>",
+                    "reference": "<redacted>",
+                    "customer": {
+                        "id": 0,
+                        "name": "<redacted>"
+                    },
+                    "payment_method": "<redacted>",
+                    "payment_reference": "<redacted>",
+                    "tendered_minor": 0,
+                    "change_minor": 0,
+                    "handover": "<redacted>",
+                    "instructions": null,
+                    "paid_at": "<redacted>",
+                    "status": "<redacted>",
+                    "alteration": null
+                }
+            ],
+            "page": 0,
+            "pages": 0,
+            "total": 0
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/studio/sales",
+        "status": 200,
+        "body": {
+            "sales": [
+                {
+                    "lines": [
+                        {
+                            "variantId": "<redacted>",
+                            "name": "<redacted>",
+                            "colour": "<redacted>",
+                            "fabric": "<redacted>",
+                            "size": "<redacted>",
+                            "sku": "<redacted>",
+                            "quantity": 0,
+                            "unit_minor": 0,
+                            "total_minor": 0,
+                            "photo": "<redacted>"
+                        }
+                    ],
+                    "total_minor": 0,
+                    "currency": "<redacted>",
+                    "revision": 0,
+                    "staff": {
+                        "id": 0,
+                        "name": "<redacted>",
+                        "role": "<redacted>"
+                    },
+                    "id": "<redacted>",
+                    "reference": "<redacted>",
+                    "customer": {
+                        "id": 0,
+                        "name": "<redacted>"
+                    },
+                    "payment_method": "<redacted>",
+                    "payment_reference": null,
+                    "tendered_minor": 0,
+                    "change_minor": 0,
+                    "handover": "<redacted>",
+                    "instructions": null,
+                    "paid_at": "<redacted>",
+                    "status": "<redacted>",
+                    "alteration": null
+                }
+            ],
+            "page": 0,
+            "pages": 0,
+            "total": 0
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/sales",
+        "status": 200,
+        "body": {
+            "receipt": {
+                "lines": [
+                    {
+                        "variantId": "<redacted>",
+                        "name": "<redacted>",
+                        "colour": "<redacted>",
+                        "fabric": "<redacted>",
+                        "size": "<redacted>",
+                        "sku": "<redacted>",
+                        "quantity": 0,
+                        "unit_minor": 0,
+                        "total_minor": 0,
+                        "photo": "<redacted>"
+                    }
+                ],
+                "total_minor": 0,
+                "currency": "<redacted>",
+                "revision": 0,
+                "staff": {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "role": "<redacted>"
+                },
+                "id": "<redacted>",
+                "reference": "<redacted>",
+                "customer": {
+                    "id": 0,
+                    "name": "<redacted>"
+                },
+                "payment_method": "<redacted>",
+                "payment_reference": null,
+                "tendered_minor": 0,
+                "change_minor": 0,
+                "handover": "<redacted>",
+                "instructions": null,
+                "paid_at": "<redacted>",
+                "status": "<redacted>",
+                "alteration": null
+            },
+            "replayed": true
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/sales",
+        "status": 201,
+        "body": {
+            "receipt": {
+                "lines": [
+                    {
+                        "variantId": "<redacted>",
+                        "name": "<redacted>",
+                        "colour": "<redacted>",
+                        "fabric": "<redacted>",
+                        "size": "<redacted>",
+                        "sku": "<redacted>",
+                        "quantity": 0,
+                        "unit_minor": 0,
+                        "total_minor": 0,
+                        "photo": "<redacted>"
+                    }
+                ],
+                "total_minor": 0,
+                "currency": "<redacted>",
+                "revision": 0,
+                "staff": {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "role": "<redacted>"
+                },
+                "id": "<redacted>",
+                "reference": "<redacted>",
+                "customer": {
+                    "id": 0,
+                    "name": "<redacted>"
+                },
+                "payment_method": "<redacted>",
+                "payment_reference": "<redacted>",
+                "tendered_minor": 0,
+                "change_minor": 0,
+                "handover": "<redacted>",
+                "instructions": null,
+                "paid_at": "<redacted>",
+                "status": "<redacted>",
+                "alteration": null
+            },
+            "replayed": false
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/sales",
+        "status": 201,
+        "body": {
+            "receipt": {
+                "lines": [
+                    {
+                        "variantId": "<redacted>",
+                        "name": "<redacted>",
+                        "colour": "<redacted>",
+                        "fabric": "<redacted>",
+                        "size": "<redacted>",
+                        "sku": "<redacted>",
+                        "quantity": 0,
+                        "unit_minor": 0,
+                        "total_minor": 0,
+                        "photo": "<redacted>"
+                    }
+                ],
+                "total_minor": 0,
+                "currency": "<redacted>",
+                "revision": 0,
+                "staff": {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "role": "<redacted>"
+                },
+                "id": "<redacted>",
+                "reference": "<redacted>",
+                "customer": {
+                    "id": 0,
+                    "name": "<redacted>"
+                },
+                "payment_method": "<redacted>",
+                "payment_reference": null,
+                "tendered_minor": 0,
+                "change_minor": 0,
+                "handover": "<redacted>",
+                "instructions": "<redacted>",
+                "paid_at": "<redacted>",
+                "status": "<redacted>",
+                "alteration": null
+            },
+            "replayed": false
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/sales",
+        "status": 201,
+        "body": {
+            "receipt": {
+                "lines": [
+                    {
+                        "variantId": "<redacted>",
+                        "name": "<redacted>",
+                        "colour": "<redacted>",
+                        "fabric": "<redacted>",
+                        "size": "<redacted>",
+                        "sku": "<redacted>",
+                        "quantity": 0,
+                        "unit_minor": 0,
+                        "total_minor": 0,
+                        "photo": "<redacted>"
+                    }
+                ],
+                "total_minor": 0,
+                "currency": "<redacted>",
+                "revision": 0,
+                "staff": {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "role": "<redacted>"
+                },
+                "id": "<redacted>",
+                "reference": "<redacted>",
+                "customer": {
+                    "id": 0,
+                    "name": "<redacted>"
+                },
+                "payment_method": "<redacted>",
+                "payment_reference": null,
+                "tendered_minor": 0,
+                "change_minor": 0,
+                "handover": "<redacted>",
+                "instructions": null,
+                "paid_at": "<redacted>",
+                "status": "<redacted>",
+                "alteration": "<redacted>"
+            },
+            "replayed": false
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/sales",
+        "status": 201,
+        "body": {
+            "receipt": {
+                "lines": [
+                    {
+                        "variantId": "<redacted>",
+                        "name": "<redacted>",
+                        "colour": "<redacted>",
+                        "fabric": "<redacted>",
+                        "size": "<redacted>",
+                        "sku": "<redacted>",
+                        "quantity": 0,
+                        "unit_minor": 0,
+                        "total_minor": 0,
+                        "photo": "<redacted>"
+                    }
+                ],
+                "total_minor": 0,
+                "currency": "<redacted>",
+                "revision": 0,
+                "staff": {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "role": "<redacted>"
+                },
+                "id": "<redacted>",
+                "reference": "<redacted>",
+                "customer": {
+                    "id": 0,
+                    "name": "<redacted>"
+                },
+                "payment_method": "<redacted>",
+                "payment_reference": null,
+                "tendered_minor": 0,
+                "change_minor": 0,
+                "handover": "<redacted>",
+                "instructions": null,
+                "paid_at": "<redacted>",
+                "status": "<redacted>",
+                "alteration": null
+            },
+            "replayed": false
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/sales",
+        "status": 409,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/sales",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "handover": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/sales",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "handover_confirmed": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/sales",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "instructions": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/sales",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "lines": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/sales",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "lines.0.quantity": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/sales",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "lines.0.variantId": [
+                    "<redacted>"
+                ],
+                "lines.1.variantId": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/sales",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "payment_confirmed": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/sales",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "payment_method": [
+                    "<redacted>"
+                ],
+                "payment_reference": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/sales",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "payment_reference": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/sales",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "tendered_minor": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/sales/quote",
+        "status": 200,
+        "body": {
+            "lines": [
+                {
+                    "variantId": "<redacted>",
+                    "name": "<redacted>",
+                    "colour": "<redacted>",
+                    "fabric": "<redacted>",
+                    "size": "<redacted>",
+                    "sku": "<redacted>",
+                    "quantity": 0,
+                    "unit_minor": 0,
+                    "total_minor": 0,
+                    "photo": "<redacted>"
+                }
+            ],
+            "total_minor": 0,
+            "currency": "<redacted>",
+            "revision": 0
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/sales/quote",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "lines": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/studio/sales/{id}",
+        "status": 200,
+        "body": {
+            "receipt": {
+                "lines": [
+                    {
+                        "variantId": "<redacted>",
+                        "name": "<redacted>",
+                        "colour": "<redacted>",
+                        "fabric": "<redacted>",
+                        "size": "<redacted>",
+                        "sku": "<redacted>",
+                        "quantity": 0,
+                        "unit_minor": 0,
+                        "total_minor": 0,
+                        "photo": "<redacted>"
+                    }
+                ],
+                "total_minor": 0,
+                "currency": "<redacted>",
+                "revision": 0,
+                "staff": {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "role": "<redacted>"
+                },
+                "id": "<redacted>",
+                "reference": "<redacted>",
+                "customer": {
+                    "id": 0,
+                    "name": "<redacted>"
+                },
+                "payment_method": "<redacted>",
+                "payment_reference": null,
+                "tendered_minor": 0,
+                "change_minor": 0,
+                "handover": "<redacted>",
+                "instructions": "<redacted>",
+                "paid_at": "<redacted>",
+                "status": "<redacted>",
+                "alteration": null
+            }
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/studio/sales/{id}",
+        "status": 200,
+        "body": {
+            "receipt": {
+                "lines": [
+                    {
+                        "variantId": "<redacted>",
+                        "name": "<redacted>",
+                        "colour": "<redacted>",
+                        "fabric": "<redacted>",
+                        "size": "<redacted>",
+                        "sku": "<redacted>",
+                        "quantity": 0,
+                        "unit_minor": 0,
+                        "total_minor": 0,
+                        "photo": "<redacted>"
+                    }
+                ],
+                "total_minor": 0,
+                "currency": "<redacted>",
+                "revision": 0,
+                "staff": {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "role": "<redacted>"
+                },
+                "id": "<redacted>",
+                "reference": "<redacted>",
+                "customer": {
+                    "id": 0,
+                    "name": "<redacted>"
+                },
+                "payment_method": "<redacted>",
+                "payment_reference": null,
+                "tendered_minor": 0,
+                "change_minor": 0,
+                "handover": "<redacted>",
+                "instructions": null,
+                "paid_at": "<redacted>",
+                "status": "<redacted>",
+                "alteration": null
+            }
+        }
+    }
+]

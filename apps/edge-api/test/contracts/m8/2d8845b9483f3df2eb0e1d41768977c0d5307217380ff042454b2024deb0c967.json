@@ -1,0 +1,37 @@
+{
+    "request": {
+        "method": "PUT",
+        "route": "/api/demo/staff/size-charts",
+        "parameters": {},
+        "query": {},
+        "body": {
+            "revision": 0,
+            "publication": {
+                "version": "<redacted>",
+                "revision": 0,
+                "charts": [
+                    {
+                        "id": "<redacted>",
+                        "gender": "<redacted>",
+                        "category": "<redacted>",
+                        "rows": []
+                    }
+                ],
+                "products": {
+                    "ember": {
+                        "gender": "<redacted>",
+                        "category": "<redacted>",
+                        "chartId": "<redacted>"
+                    }
+                },
+                "collections": {}
+            }
+        }
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "<redacted>"
+        }
+    }
+}
