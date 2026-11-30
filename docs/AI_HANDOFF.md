@@ -34,7 +34,7 @@ This is the current implementation guide for continuing work in Claude, Codex or
 - **M10 Overview, finance & salaries:** ✅ merged by Benjamin ([PR #11](https://github.com/ondec/NY-Atelier/pull/11), `rebuild/main` 5a75d89). Nothing deployed.
 
 - **M11 Operations:** ✅ merged by Benjamin ([PR #12](https://github.com/ondec/NY-Atelier/pull/12), `rebuild/main` 1412688). Its local command runner was fixed in M12 (it could not start under the Miniflare 5 alpha). Nothing deployed.
-- **M12 Hosting:** 🟦 code in review on `rebuild/m12-hosting` (Claude). Staff workspace on OpenNext with the API binding (`apps/portal/wrangler.jsonc`, `src/lib/api-fetch.ts`), new `apps/site` ny-site Worker for the website and shop, CI checks and a manual `deploy-staging.yml`. Checked locally with all three Workers. **Nothing deployed; staging needs Benjamin**: resources, D1 id, GitHub secrets, API secrets (list in the plan's M12 as-built note). M13 not started.
+- **M12 Hosting:** 🟦 code in review: [PR #13](https://github.com/ondec/NY-Atelier/pull/13), `rebuild/m12-hosting` (Claude). Staff workspace on OpenNext with the API binding (`apps/portal/wrangler.jsonc`, `src/lib/api-fetch.ts`), new `apps/site` ny-site Worker for the website and shop, CI checks and a manual `deploy-staging.yml`. Checked locally with all three Workers. **Nothing deployed; staging needs Benjamin**: resources, D1 id, GitHub secrets, API secrets (list in the plan's M12 as-built note). M13 not started.
 
 ## 2. Shared working protocol
 

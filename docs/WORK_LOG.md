@@ -111,4 +111,5 @@
 - M12 on `rebuild/m12-hosting`: staff workspace on OpenNext (`@opennextjs/cloudflare` 1.20.17, Next 16.4.6 supported), every server API call through `src/lib/api-fetch.ts` (API binding on Cloudflare, `API_BASE_URL` elsewhere); site proxy renamed `proxy.render.ts` and left out of the Cloudflare build; new `apps/site` ny-site Worker (website at /, shop at /shop, public API allow-list, customer cookies, robots/sitemap); CI site job and portal `cf:build`; manual `deploy-staging.yml`; configurable E2E addresses.
 - Fixed M11's local Operations runner (Miniflare 5 alpha rejected its options; now Wrangler `getPlatformProxy`).
 - Checked: portal typecheck/lint, 97 portal unit tests, Render build still includes the proxy, OpenNext build; ny-site typecheck, 9 tests, dry-run deploy; operations 5 tests. Ran API, ny-site and portal together under `wrangler dev`: pages, catalogue, size charts, staff sign-in and staff data all went through the bindings.
+- PR #13 opened into `rebuild/main`; not merged.
 - Not done (needs Benjamin): staging resources, D1 id, GitHub and API secrets, first staging deploy, E2E on staging, domains. Hero media upload to R2 is a follow-up.
