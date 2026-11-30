@@ -1,0 +1,69 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/demo/staff/customers/{customer}",
+        "parameters": {
+            "customer": {
+                "incrementing": true,
+                "preventsLazyLoading": false,
+                "exists": true,
+                "wasRecentlyCreated": false,
+                "timestamps": true,
+                "usesUniqueIds": false
+            }
+        },
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "customer": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "phone": null,
+                "account_reference": null
+            },
+            "measurements": [
+                {
+                    "id": 0,
+                    "measured_on": "<redacted>",
+                    "notes": null,
+                    "garment_type": null,
+                    "unit": "<redacted>",
+                    "recorded_unit": "<redacted>",
+                    "values": {
+                        "waist": 0
+                    },
+                    "additional_measurements": [],
+                    "pieces": [],
+                    "attachments": []
+                },
+                {
+                    "id": 0,
+                    "measured_on": "<redacted>",
+                    "notes": null,
+                    "garment_type": null,
+                    "unit": "<redacted>",
+                    "recorded_unit": "<redacted>",
+                    "values": {
+                        "waist": 0,
+                        "height": 0
+                    },
+                    "additional_measurements": [],
+                    "pieces": [],
+                    "attachments": []
+                }
+            ],
+            "orders": [
+                {
+                    "reference": "<redacted>",
+                    "category": "<redacted>",
+                    "status": "<redacted>",
+                    "measurement_id": 0
+                }
+            ]
+        }
+    }
+}

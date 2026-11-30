@@ -1,0 +1,1514 @@
+[
+    {
+        "name": "Customer records validation 0",
+        "method": "GET",
+        "route": "/demo/staff/customers",
+        "input": {
+            "q": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "page": "0",
+            "per_page": "101"
+        },
+        "body": {
+            "message": "The q field must not be greater than 100 characters. (and 2 more errors)",
+            "errors": {
+                "q": [
+                    "The q field must not be greater than 100 characters."
+                ],
+                "page": [
+                    "The page field must be at least 1."
+                ],
+                "per_page": [
+                    "The per page field must not be greater than 100."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 1",
+        "method": "GET",
+        "route": "/demo/staff/customers",
+        "input": {
+            "page": "x",
+            "per_page": "0"
+        },
+        "body": {
+            "message": "The page field must be an integer. (and 1 more error)",
+            "errors": {
+                "page": [
+                    "The page field must be an integer."
+                ],
+                "per_page": [
+                    "The per page field must be at least 1."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 2",
+        "method": "GET",
+        "route": "/demo/staff/customers",
+        "input": {
+            "page": "10001",
+            "per_page": "1.5"
+        },
+        "body": {
+            "message": "The page field must not be greater than 10000. (and 1 more error)",
+            "errors": {
+                "page": [
+                    "The page field must not be greater than 10000."
+                ],
+                "per_page": [
+                    "The per page field must be an integer."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 3",
+        "method": "GET",
+        "route": "/demo/staff/customers",
+        "input": {
+            "q": [
+                "a"
+            ]
+        },
+        "body": {
+            "message": "The q field must be a string.",
+            "errors": {
+                "q": [
+                    "The q field must be a string."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 4",
+        "method": "POST",
+        "route": "/demo/staff/customers",
+        "input": {},
+        "body": {
+            "message": "The name field is required. (and 2 more errors)",
+            "errors": {
+                "name": [
+                    "The name field is required."
+                ],
+                "email": [
+                    "The email field is required when phone is not present."
+                ],
+                "phone": [
+                    "The phone field is required when email is not present."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 5",
+        "method": "POST",
+        "route": "/demo/staff/customers",
+        "input": {
+            "name": "Walk-in"
+        },
+        "body": {
+            "message": "The email field is required when phone is not present. (and 1 more error)",
+            "errors": {
+                "email": [
+                    "The email field is required when phone is not present."
+                ],
+                "phone": [
+                    "The phone field is required when email is not present."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 6",
+        "method": "POST",
+        "route": "/demo/staff/customers",
+        "input": {
+            "name": "Walk-in",
+            "email": "",
+            "phone": "   "
+        },
+        "body": {
+            "message": "The email field is required when phone is not present. (and 1 more error)",
+            "errors": {
+                "email": [
+                    "The email field is required when phone is not present."
+                ],
+                "phone": [
+                    "The phone field is required when email is not present."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 7",
+        "method": "POST",
+        "route": "/demo/staff/customers",
+        "input": {
+            "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "email": "not-an-email",
+            "phone": "abc"
+        },
+        "body": {
+            "message": "The name field must not be greater than 150 characters. (and 2 more errors)",
+            "errors": {
+                "name": [
+                    "The name field must not be greater than 150 characters."
+                ],
+                "email": [
+                    "The email field must be a valid email address."
+                ],
+                "phone": [
+                    "The phone field format is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 8",
+        "method": "POST",
+        "route": "/demo/staff/customers",
+        "input": {
+            "name": [
+                "a"
+            ],
+            "email": [
+                "a"
+            ],
+            "phone": 2330000000
+        },
+        "body": {
+            "message": "The name field must be a string. (and 2 more errors)",
+            "errors": {
+                "name": [
+                    "The name field must be a string."
+                ],
+                "email": [
+                    "The email field must be a valid email address."
+                ],
+                "phone": [
+                    "The phone field must be a string."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 9",
+        "method": "POST",
+        "route": "/demo/staff/customers",
+        "input": {
+            "name": "A",
+            "phone": "+233 20 000 0000 ext"
+        },
+        "body": {
+            "message": "The phone field format is invalid.",
+            "errors": {
+                "phone": [
+                    "The phone field format is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 10",
+        "method": "POST",
+        "route": "/demo/staff/customers",
+        "input": {
+            "name": "A",
+            "phone": "+() .-"
+        },
+        "body": {
+            "message": "The phone field format is invalid.",
+            "errors": {
+                "phone": [
+                    "The phone field format is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 11",
+        "method": "POST",
+        "route": "/demo/staff/customers",
+        "input": {
+            "name": "A",
+            "phone": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "body": {
+            "message": "The phone field must not be greater than 40 characters. (and 1 more error)",
+            "errors": {
+                "phone": [
+                    "The phone field must not be greater than 40 characters.",
+                    "The phone field format is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 12",
+        "method": "POST",
+        "route": "/demo/staff/customers",
+        "input": {
+            "name": "A",
+            "email": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.test"
+        },
+        "body": {
+            "message": "The email field must not be greater than 254 characters.",
+            "errors": {
+                "email": [
+                    "The email field must not be greater than 254 characters."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 13",
+        "method": "POST",
+        "route": "/demo/staff/customers",
+        "input": {
+            "name": "A",
+            "email": "new@example.test",
+            "account_reference": "NY-TAKEN"
+        },
+        "body": {
+            "message": "The account reference has already been taken.",
+            "errors": {
+                "account_reference": [
+                    "The account reference has already been taken."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 14",
+        "method": "POST",
+        "route": "/demo/staff/customers",
+        "input": {
+            "name": "A",
+            "email": "new@example.test",
+            "account_reference": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "body": {
+            "message": "The account reference field must not be greater than 100 characters.",
+            "errors": {
+                "account_reference": [
+                    "The account reference field must not be greater than 100 characters."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 15",
+        "method": "POST",
+        "route": "/demo/staff/customers",
+        "input": {
+            "name": "A",
+            "email": "new@example.test",
+            "account_reference": [
+                "x"
+            ]
+        },
+        "body": {
+            "message": "The account reference field must be a string.",
+            "errors": {
+                "account_reference": [
+                    "The account reference field must be a string."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 16",
+        "method": "POST",
+        "route": "/demo/staff/customers",
+        "input": {
+            "name": "Ama Mensah (demo)",
+            "email": "demo-claim@example.test"
+        },
+        "body": {
+            "message": "The demo customer name is reserved.",
+            "errors": {
+                "name": [
+                    "The demo customer name is reserved."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 17",
+        "method": "PATCH",
+        "route": "/demo/staff/customers/{customer}",
+        "input": {
+            "name": "",
+            "email": null,
+            "phone": null
+        },
+        "body": {
+            "message": "The name field is required. (and 2 more errors)",
+            "errors": {
+                "name": [
+                    "The name field is required."
+                ],
+                "email": [
+                    "The email field is required when phone is not present."
+                ],
+                "phone": [
+                    "The phone field is required when email is not present."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 18",
+        "method": "POST",
+        "route": "/demo/staff/customers/{customer}/measurements",
+        "input": {},
+        "body": {
+            "message": "The request id field is required. (and 2 more errors)",
+            "errors": {
+                "request_id": [
+                    "The request id field is required."
+                ],
+                "measured_on": [
+                    "The measured on field is required."
+                ],
+                "values": [
+                    "The values field must be present."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 19",
+        "method": "POST",
+        "route": "/demo/staff/customers/{customer}/measurements",
+        "input": {
+            "request_id": "not-a-uuid",
+            "measured_on": "2026-13-01",
+            "unit": "feet",
+            "values": "x",
+            "notes": [
+                "a"
+            ],
+            "garment_type": "robe"
+        },
+        "body": {
+            "message": "The request id field must be a valid UUID. (and 6 more errors)",
+            "errors": {
+                "request_id": [
+                    "The request id field must be a valid UUID."
+                ],
+                "garment_type": [
+                    "The selected garment type is invalid."
+                ],
+                "measured_on": [
+                    "The measured on field must match the format Y-m-d.",
+                    "The measured on field must be a date before or equal to 2026-11-30."
+                ],
+                "unit": [
+                    "The selected unit is invalid."
+                ],
+                "values": [
+                    "The values field must be an array."
+                ],
+                "notes": [
+                    "The notes field must be a string."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 20",
+        "method": "POST",
+        "route": "/demo/staff/customers/{customer}/measurements",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "measured_on": "2999-01-01",
+            "values": {
+                "chest": 40
+            }
+        },
+        "body": {
+            "message": "The measured on field must be a date before or equal to 2026-11-30.",
+            "errors": {
+                "measured_on": [
+                    "The measured on field must be a date before or equal to 2026-11-30."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 21",
+        "method": "POST",
+        "route": "/demo/staff/customers/{customer}/measurements",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "measured_on": "01/02/2026",
+            "values": {
+                "chest": 40
+            }
+        },
+        "body": {
+            "message": "The measured on field must match the format Y-m-d.",
+            "errors": {
+                "measured_on": [
+                    "The measured on field must match the format Y-m-d."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 22",
+        "method": "POST",
+        "route": "/demo/staff/customers/{customer}/measurements",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "measured_on": "2026-01-01",
+            "values": null
+        },
+        "body": {
+            "message": "The values field must be an array.",
+            "errors": {
+                "values": [
+                    "The values field must be an array."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 23",
+        "method": "POST",
+        "route": "/demo/staff/customers/{customer}/measurements",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "measured_on": "2026-01-01",
+            "values": {
+                "chest": -5,
+                "waist": "abc",
+                "hips": 1.234,
+                "neck": 1000,
+                "arm": null,
+                "wrist": 0.05,
+                "top_length": true
+            }
+        },
+        "body": {
+            "message": "The values.chest field must be at least 0.1. (and 8 more errors)",
+            "errors": {
+                "values.chest": [
+                    "The values.chest field must be at least 0.1."
+                ],
+                "values.waist": [
+                    "The values.waist field must be a number.",
+                    "The values.waist field must have 0-2 decimal places."
+                ],
+                "values.hips": [
+                    "The values.hips field must have 0-2 decimal places."
+                ],
+                "values.neck": [
+                    "The values.neck field must not be greater than 999."
+                ],
+                "values.arm": [
+                    "The values.arm field is required."
+                ],
+                "values.wrist": [
+                    "The values.wrist field must be at least 0.1."
+                ],
+                "values.top_length": [
+                    "The values.top_length field must be a number.",
+                    "The values.top_length field must have 0-2 decimal places."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 24",
+        "method": "POST",
+        "route": "/demo/staff/customers/{customer}/measurements",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "measured_on": "2026-01-01",
+            "values": {
+                "unexpected_field": 10
+            }
+        },
+        "body": {
+            "message": "The values field must be an array.",
+            "errors": {
+                "values": [
+                    "The values field must be an array."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 25",
+        "method": "POST",
+        "route": "/demo/staff/customers/{customer}/measurements",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "measured_on": "2026-01-01",
+            "values": {
+                "chest": "40.50",
+                "waist": " 82 ",
+                "hips": "1e2",
+                "neck": ".5"
+            }
+        },
+        "body": {
+            "message": "The values.hips field must have 0-2 decimal places.",
+            "errors": {
+                "values.hips": [
+                    "The values.hips field must have 0-2 decimal places."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 26",
+        "method": "POST",
+        "route": "/demo/staff/customers/{customer}/measurements",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "measured_on": "2026-01-01",
+            "values": []
+        },
+        "body": {
+            "message": "Enter at least one measurement.",
+            "errors": {
+                "values": [
+                    "Enter at least one measurement."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 27",
+        "method": "POST",
+        "route": "/demo/staff/customers/{customer}/measurements",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "measured_on": "2026-01-01",
+            "values": {
+                "chest": 40
+            },
+            "notes": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "unit": null
+        },
+        "body": {
+            "message": "The selected unit is invalid. (and 1 more error)",
+            "errors": {
+                "unit": [
+                    "The selected unit is invalid."
+                ],
+                "notes": [
+                    "The notes field must not be greater than 1000 characters."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 28",
+        "method": "POST",
+        "route": "/demo/staff/customers/{customer}/measurements",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "measured_on": "2026-01-01",
+            "values": {
+                "chest": 40
+            },
+            "additional_measurements": "x"
+        },
+        "body": {
+            "message": "The additional measurements field must be an array. (and 1 more error)",
+            "errors": {
+                "additional_measurements": [
+                    "The additional measurements field must be an array.",
+                    "The additional measurements field must be a list."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 29",
+        "method": "POST",
+        "route": "/demo/staff/customers/{customer}/measurements",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "measured_on": "2026-01-01",
+            "values": {
+                "chest": 40
+            },
+            "additional_measurements": {
+                "a": {
+                    "label": "x",
+                    "value": 1
+                }
+            }
+        },
+        "body": {
+            "message": "The additional measurements field must be a list.",
+            "errors": {
+                "additional_measurements": [
+                    "The additional measurements field must be a list."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 30",
+        "method": "POST",
+        "route": "/demo/staff/customers/{customer}/measurements",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "measured_on": "2026-01-01",
+            "values": {
+                "chest": 40
+            },
+            "additional_measurements": [
+                {
+                    "label": "x",
+                    "value": 1
+                },
+                {
+                    "label": "x",
+                    "value": 1
+                },
+                {
+                    "label": "x",
+                    "value": 1
+                },
+                {
+                    "label": "x",
+                    "value": 1
+                },
+                {
+                    "label": "x",
+                    "value": 1
+                },
+                {
+                    "label": "x",
+                    "value": 1
+                },
+                {
+                    "label": "x",
+                    "value": 1
+                },
+                {
+                    "label": "x",
+                    "value": 1
+                },
+                {
+                    "label": "x",
+                    "value": 1
+                },
+                {
+                    "label": "x",
+                    "value": 1
+                },
+                {
+                    "label": "x",
+                    "value": 1
+                },
+                {
+                    "label": "x",
+                    "value": 1
+                },
+                {
+                    "label": "x",
+                    "value": 1
+                },
+                {
+                    "label": "x",
+                    "value": 1
+                },
+                {
+                    "label": "x",
+                    "value": 1
+                },
+                {
+                    "label": "x",
+                    "value": 1
+                },
+                {
+                    "label": "x",
+                    "value": 1
+                },
+                {
+                    "label": "x",
+                    "value": 1
+                },
+                {
+                    "label": "x",
+                    "value": 1
+                },
+                {
+                    "label": "x",
+                    "value": 1
+                },
+                {
+                    "label": "x",
+                    "value": 1
+                },
+                {
+                    "label": "x",
+                    "value": 1
+                },
+                {
+                    "label": "x",
+                    "value": 1
+                },
+                {
+                    "label": "x",
+                    "value": 1
+                },
+                {
+                    "label": "x",
+                    "value": 1
+                },
+                {
+                    "label": "x",
+                    "value": 1
+                },
+                {
+                    "label": "x",
+                    "value": 1
+                },
+                {
+                    "label": "x",
+                    "value": 1
+                },
+                {
+                    "label": "x",
+                    "value": 1
+                },
+                {
+                    "label": "x",
+                    "value": 1
+                },
+                {
+                    "label": "x",
+                    "value": 1
+                }
+            ]
+        },
+        "body": {
+            "message": "The additional measurements field must not have more than 30 items.",
+            "errors": {
+                "additional_measurements": [
+                    "The additional measurements field must not have more than 30 items."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 31",
+        "method": "POST",
+        "route": "/demo/staff/customers/{customer}/measurements",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "measured_on": "2026-01-01",
+            "values": {
+                "chest": 40
+            },
+            "additional_measurements": [
+                null,
+                "x",
+                {
+                    "label": "x"
+                },
+                {
+                    "label": "y",
+                    "value": 1,
+                    "extra": 1
+                }
+            ]
+        },
+        "body": {
+            "message": "The additional_measurements.0 field is required. (and 7 more errors)",
+            "errors": {
+                "additional_measurements.0": [
+                    "The additional_measurements.0 field is required."
+                ],
+                "additional_measurements.1": [
+                    "The additional_measurements.1 field must be an array."
+                ],
+                "additional_measurements.3": [
+                    "The additional_measurements.3 field must be an array."
+                ],
+                "additional_measurements.0.label": [
+                    "The additional_measurements.0.label field is required."
+                ],
+                "additional_measurements.1.label": [
+                    "The additional_measurements.1.label field is required."
+                ],
+                "additional_measurements.0.value": [
+                    "The additional_measurements.0.value field is required."
+                ],
+                "additional_measurements.1.value": [
+                    "The additional_measurements.1.value field is required."
+                ],
+                "additional_measurements.2.value": [
+                    "The additional_measurements.2.value field is required."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 32",
+        "method": "POST",
+        "route": "/demo/staff/customers/{customer}/measurements",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "measured_on": "2026-01-01",
+            "values": {
+                "chest": 40
+            },
+            "additional_measurements": [
+                {
+                    "label": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "value": 0,
+                    "group": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                },
+                {
+                    "label": [
+                        "x"
+                    ],
+                    "value": "big",
+                    "group": [
+                        "y"
+                    ]
+                }
+            ]
+        },
+        "body": {
+            "message": "The additional_measurements.0.label field must not be greater than 80 characters. (and 6 more errors)",
+            "errors": {
+                "additional_measurements.0.label": [
+                    "The additional_measurements.0.label field must not be greater than 80 characters."
+                ],
+                "additional_measurements.1.label": [
+                    "The additional_measurements.1.label field must be a string."
+                ],
+                "additional_measurements.0.value": [
+                    "The additional_measurements.0.value field must be at least 0.1."
+                ],
+                "additional_measurements.1.value": [
+                    "The additional_measurements.1.value field must be a number.",
+                    "The additional_measurements.1.value field must have 0-2 decimal places."
+                ],
+                "additional_measurements.0.group": [
+                    "The additional_measurements.0.group field must not be greater than 80 characters."
+                ],
+                "additional_measurements.1.group": [
+                    "The additional_measurements.1.group field must be a string."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 33",
+        "method": "POST",
+        "route": "/demo/staff/customers/{customer}/measurements",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "measured_on": "2026-01-01",
+            "values": {
+                "chest": 40
+            },
+            "additional_measurements": [
+                {
+                    "label": "   ",
+                    "value": 5
+                }
+            ]
+        },
+        "body": {
+            "message": "The additional_measurements.0.label field is required.",
+            "errors": {
+                "additional_measurements.0.label": [
+                    "The additional_measurements.0.label field is required."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 34",
+        "method": "POST",
+        "route": "/demo/staff/customers/{customer}/measurements",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "measured_on": "2026-01-01",
+            "values": {
+                "chest": 40
+            },
+            "additional_measurements": [
+                {
+                    "label": "Label length",
+                    "value": 1
+                },
+                {
+                    "label": "label length",
+                    "value": 2
+                }
+            ]
+        },
+        "body": {
+            "message": "Give each additional measurement a distinct label.",
+            "errors": {
+                "additional_measurements.1.label": [
+                    "Give each additional measurement a distinct label."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 35",
+        "method": "POST",
+        "route": "/demo/staff/customers/{customer}/measurements",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "measured_on": "2026-01-01",
+            "values": {
+                "chest": 40
+            },
+            "additional_measurements": [
+                {
+                    "label": "Chest / bust",
+                    "value": 1
+                }
+            ]
+        },
+        "body": {
+            "message": "Give each additional measurement a distinct label.",
+            "errors": {
+                "additional_measurements.0.label": [
+                    "Give each additional measurement a distinct label."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 36",
+        "method": "POST",
+        "route": "/demo/staff/customers/{customer}/measurements",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "measured_on": "2026-01-01",
+            "values": {
+                "chest": 40
+            },
+            "pieces": "x"
+        },
+        "body": {
+            "message": "The pieces field must be an array. (and 1 more error)",
+            "errors": {
+                "pieces": [
+                    "The pieces field must be an array.",
+                    "The pieces field must be a list."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 37",
+        "method": "POST",
+        "route": "/demo/staff/customers/{customer}/measurements",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "measured_on": "2026-01-01",
+            "values": {
+                "chest": 40
+            },
+            "pieces": [
+                {
+                    "key": "custom",
+                    "title": "x",
+                    "values": []
+                },
+                {
+                    "key": "custom",
+                    "title": "x",
+                    "values": []
+                },
+                {
+                    "key": "custom",
+                    "title": "x",
+                    "values": []
+                },
+                {
+                    "key": "custom",
+                    "title": "x",
+                    "values": []
+                },
+                {
+                    "key": "custom",
+                    "title": "x",
+                    "values": []
+                },
+                {
+                    "key": "custom",
+                    "title": "x",
+                    "values": []
+                },
+                {
+                    "key": "custom",
+                    "title": "x",
+                    "values": []
+                }
+            ]
+        },
+        "body": {
+            "message": "The pieces field must not have more than 6 items.",
+            "errors": {
+                "pieces": [
+                    "The pieces field must not have more than 6 items."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 38",
+        "method": "POST",
+        "route": "/demo/staff/customers/{customer}/measurements",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "measured_on": "2026-01-01",
+            "values": {
+                "chest": 40
+            },
+            "pieces": [
+                [],
+                null,
+                {
+                    "key": "bad",
+                    "values": []
+                },
+                {
+                    "key": "jacket"
+                },
+                {
+                    "key": "custom",
+                    "title": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "values": "x"
+                },
+                {
+                    "key": "jacket",
+                    "values": {
+                        "chest": 0
+                    },
+                    "extra": 1
+                }
+            ]
+        },
+        "body": {
+            "message": "The pieces.0 field is required. (and 11 more errors)",
+            "errors": {
+                "pieces.0": [
+                    "The pieces.0 field is required."
+                ],
+                "pieces.1": [
+                    "The pieces.1 field is required."
+                ],
+                "pieces.5": [
+                    "The pieces.5 field must be an array."
+                ],
+                "pieces.0.key": [
+                    "The pieces.0.key field is required."
+                ],
+                "pieces.1.key": [
+                    "The pieces.1.key field is required."
+                ],
+                "pieces.2.key": [
+                    "The selected pieces.2.key is invalid."
+                ],
+                "pieces.4.title": [
+                    "The pieces.4.title field must not be greater than 60 characters."
+                ],
+                "pieces.0.values": [
+                    "The pieces.0.values field must be present."
+                ],
+                "pieces.1.values": [
+                    "The pieces.1.values field must be present."
+                ],
+                "pieces.3.values": [
+                    "The pieces.3.values field must be present."
+                ],
+                "pieces.4.values": [
+                    "The pieces.4.values field must be an array."
+                ],
+                "pieces.5.values.chest": [
+                    "The pieces.5.values.chest field must be at least 0.1."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 39",
+        "method": "POST",
+        "route": "/demo/staff/customers/{customer}/measurements",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "measured_on": "2026-01-01",
+            "values": {
+                "chest": 40
+            },
+            "garment_type": "suit",
+            "pieces": [
+                {
+                    "key": "jacket",
+                    "values": {
+                        "chest": 40
+                    }
+                }
+            ]
+        },
+        "body": {
+            "message": "Jacket is already part of this fitting.",
+            "errors": {
+                "pieces.0.title": [
+                    "Jacket is already part of this fitting."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 40",
+        "method": "POST",
+        "route": "/demo/staff/customers/{customer}/measurements",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "measured_on": "2026-01-01",
+            "values": {
+                "chest": 40
+            },
+            "pieces": [
+                {
+                    "key": "custom",
+                    "title": "  ",
+                    "values": []
+                }
+            ]
+        },
+        "body": {
+            "message": "Name the piece you are adding.",
+            "errors": {
+                "pieces.0.title": [
+                    "Name the piece you are adding."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 41",
+        "method": "POST",
+        "route": "/demo/staff/customers/{customer}/measurements",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "measured_on": "2026-01-01",
+            "values": {
+                "chest": 40
+            },
+            "pieces": [
+                {
+                    "key": "waistcoat",
+                    "values": []
+                }
+            ]
+        },
+        "body": {
+            "message": "Enter at least one measurement for the Waistcoat.",
+            "errors": {
+                "pieces.0.values": [
+                    "Enter at least one measurement for the Waistcoat."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 42",
+        "method": "POST",
+        "route": "/demo/staff/customers/{customer}/measurements",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "measured_on": "2026-01-01",
+            "values": {
+                "chest": 40
+            },
+            "pieces": [
+                {
+                    "key": "waistcoat",
+                    "values": {
+                        "inseam": 30
+                    }
+                }
+            ]
+        },
+        "body": {
+            "message": "Choose measurements that belong to the Waistcoat.",
+            "errors": {
+                "pieces.0.values": [
+                    "Choose measurements that belong to the Waistcoat."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 43",
+        "method": "POST",
+        "route": "/demo/staff/customers/{customer}/measurements",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "measured_on": "2026-01-01",
+            "values": {
+                "chest": 40
+            },
+            "pieces": [
+                {
+                    "key": "shirt-long",
+                    "values": {
+                        "neck": 15
+                    }
+                },
+                {
+                    "key": "shirt-long",
+                    "values": {
+                        "neck": 15
+                    }
+                }
+            ]
+        },
+        "body": {
+            "message": "Shirt is already part of this fitting.",
+            "errors": {
+                "pieces.1.title": [
+                    "Shirt is already part of this fitting."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 44",
+        "method": "POST",
+        "route": "/demo/staff/customers/{customer}/measurements",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "measured_on": "2026-01-01",
+            "values": {
+                "chest": 40
+            },
+            "pieces": [
+                {
+                    "key": "shirt-long",
+                    "values": {
+                        "neck": 15
+                    }
+                }
+            ],
+            "additional_measurements": [
+                {
+                    "label": "neck",
+                    "value": 1,
+                    "group": "shirt"
+                }
+            ]
+        },
+        "body": {
+            "message": "Give each additional measurement a distinct label.",
+            "errors": {
+                "additional_measurements.0.label": [
+                    "Give each additional measurement a distinct label."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 45",
+        "method": "POST",
+        "route": "/demo/staff/customers/{customer}/measurements",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "measured_on": "2026-01-01",
+            "values": {
+                "chest": 40
+            },
+            "attachments": "x"
+        },
+        "body": {
+            "message": "The attachments field must be an array. (and 1 more error)",
+            "errors": {
+                "attachments": [
+                    "The attachments field must be an array.",
+                    "The attachments field must be a list."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 46",
+        "method": "POST",
+        "route": "/demo/staff/customers/{customer}/measurements",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "measured_on": "2026-01-01",
+            "values": {
+                "chest": 40
+            },
+            "attachments": [
+                "x",
+                null
+            ]
+        },
+        "body": {
+            "message": "The attachments.0 field must be a file. (and 2 more errors)",
+            "errors": {
+                "attachments.0": [
+                    "The attachments.0 field must be a file.",
+                    "The attachments.0 field must be a file of type: image/jpeg, image/png, image/webp, image/gif, image/heic, image/heif, video/mp4, video/quicktime, video/webm."
+                ],
+                "attachments.1": [
+                    "The attachments.1 field is required."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 47",
+        "method": "POST",
+        "route": "/demo/staff/customers/{customer}/measurements",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "measured_on": "2026-01-01",
+            "values": {
+                "chest": 40
+            },
+            "attachments": {
+                "a": "x"
+            }
+        },
+        "body": {
+            "message": "The attachments field must be a list. (and 2 more errors)",
+            "errors": {
+                "attachments": [
+                    "The attachments field must be a list."
+                ],
+                "attachments.a": [
+                    "The attachments.a field must be a file.",
+                    "The attachments.a field must be a file of type: image/jpeg, image/png, image/webp, image/gif, image/heic, image/heif, video/mp4, video/quicktime, video/webm."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 48",
+        "method": "POST",
+        "route": "/demo/staff/customers/{customer}/measurements",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "measured_on": "2026-01-01",
+            "values": {
+                "chest": 40
+            },
+            "attachments": [
+                "x",
+                "x",
+                "x",
+                "x",
+                "x",
+                "x",
+                "x"
+            ]
+        },
+        "body": {
+            "message": "The attachments field must not have more than 6 items. (and 14 more errors)",
+            "errors": {
+                "attachments": [
+                    "The attachments field must not have more than 6 items."
+                ],
+                "attachments.0": [
+                    "The attachments.0 field must be a file.",
+                    "The attachments.0 field must be a file of type: image/jpeg, image/png, image/webp, image/gif, image/heic, image/heif, video/mp4, video/quicktime, video/webm."
+                ],
+                "attachments.1": [
+                    "The attachments.1 field must be a file.",
+                    "The attachments.1 field must be a file of type: image/jpeg, image/png, image/webp, image/gif, image/heic, image/heif, video/mp4, video/quicktime, video/webm."
+                ],
+                "attachments.2": [
+                    "The attachments.2 field must be a file.",
+                    "The attachments.2 field must be a file of type: image/jpeg, image/png, image/webp, image/gif, image/heic, image/heif, video/mp4, video/quicktime, video/webm."
+                ],
+                "attachments.3": [
+                    "The attachments.3 field must be a file.",
+                    "The attachments.3 field must be a file of type: image/jpeg, image/png, image/webp, image/gif, image/heic, image/heif, video/mp4, video/quicktime, video/webm."
+                ],
+                "attachments.4": [
+                    "The attachments.4 field must be a file.",
+                    "The attachments.4 field must be a file of type: image/jpeg, image/png, image/webp, image/gif, image/heic, image/heif, video/mp4, video/quicktime, video/webm."
+                ],
+                "attachments.5": [
+                    "The attachments.5 field must be a file.",
+                    "The attachments.5 field must be a file of type: image/jpeg, image/png, image/webp, image/gif, image/heic, image/heif, video/mp4, video/quicktime, video/webm."
+                ],
+                "attachments.6": [
+                    "The attachments.6 field must be a file.",
+                    "The attachments.6 field must be a file of type: image/jpeg, image/png, image/webp, image/gif, image/heic, image/heif, video/mp4, video/quicktime, video/webm."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 49",
+        "method": "FORM",
+        "route": "/demo/staff/customers/{customer}/measurements",
+        "input": {
+            "payload": "{"
+        },
+        "body": {
+            "message": "The fitting details could not be read.",
+            "errors": {
+                "payload": [
+                    "The fitting details could not be read."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer records validation 50",
+        "method": "FORM",
+        "route": "/demo/staff/customers/{customer}/measurements",
+        "input": {
+            "payload": "5"
+        },
+        "body": {
+            "message": "Choose valid fitting details."
+        }
+    },
+    {
+        "name": "Customer records validation 51",
+        "method": "FORM",
+        "route": "/demo/staff/customers/{customer}/measurements",
+        "input": {
+            "payload": "\"text\""
+        },
+        "body": {
+            "message": "Choose valid fitting details."
+        }
+    },
+    {
+        "name": "Customer records validation 52",
+        "method": "FORM",
+        "route": "/demo/staff/customers/{customer}/measurements",
+        "input": {
+            "payload": "{\"request_id\":\"7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b\",\"measured_on\":\" 2026-01-01 \",\"values\":{\"chest\":\"40\"},\"notes\":\"\",\"unit\":\"\"}"
+        },
+        "body": {
+            "message": "The measured on field must match the format Y-m-d.",
+            "errors": {
+                "measured_on": [
+                    "The measured on field must match the format Y-m-d."
+                ]
+            }
+        }
+    }
+]

@@ -1,0 +1,29 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/demo/staff/customers/{customer}/measurements",
+        "parameters": {
+            "customer": {
+                "incrementing": true,
+                "preventsLazyLoading": false,
+                "exists": true,
+                "wasRecentlyCreated": false,
+                "timestamps": true,
+                "usesUniqueIds": false
+            }
+        },
+        "query": {},
+        "body": null
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "attachments.0": [
+                    "<redacted>"
+                ]
+            }
+        }
+    }
+}

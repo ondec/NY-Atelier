@@ -112,6 +112,8 @@ export const customerMeasurements = sqliteTable('customer_measurements', {
   additional_measurements: text('additional_measurements', { mode: 'json' }),
   recorded_unit: text('recorded_unit').notNull().default("cm"),
   pieces: text('pieces', { mode: 'json' }),
+  // Worker-only: ties a fitting's attachment rows to the exact insert that created it, in one D1 batch.
+  create_nonce: text('create_nonce'),
 }, (t) => [
   check('customer_measurements_values_json', sql`json_valid(${t.values})`),
   check('customer_measurements_additional_measurements_json', sql`${t.additional_measurements} IS NULL OR json_valid(${t.additional_measurements})`),

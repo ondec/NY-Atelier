@@ -1,0 +1,214 @@
+// A small port of Laravel's Validator for the rules M4 uses, with the same rule-skipping,
+// wildcard expansion, message wording and message order. Checked against recorded Laravel
+// responses in test/fixtures/customer-records-validation.json.
+import { ValidationError } from './errors';
+
+export type Input = Record<string, unknown>;
+export type Rule = string | { name: string; check: (value: unknown, attribute: string, data: Input) => boolean | Promise<boolean>; message: string };
+export type RuleSet = [pattern: string, rules: Rule[]][];
+
+const IMPLICIT = new Set(['required', 'present', 'required_without']);
+const NUMERIC = new Set(['numeric', 'integer', 'decimal']);
+
+const isObject = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === 'object' && !(v instanceof File);
+const has = (data: unknown, path: string[]): boolean => {
+  let current = data;
+  for (const key of path) {
+    if (!isObject(current) || !Object.hasOwn(current, key)) return false;
+    current = (current as Record<string, unknown>)[key];
+  }
+  return true;
+};
+export const get = (data: unknown, path: string[]): unknown => {
+  let current = data;
+  for (const key of path) {
+    if (!isObject(current)) return undefined;
+    current = (current as Record<string, unknown>)[key];
+  }
+  return current;
+};
+
+/** PHP is_numeric: numbers, and strings such as " 1", "1.5", ".5" or "1e3". Booleans are not numeric. */
+export function isNumeric(value: unknown): boolean {
+  if (typeof value === 'number') return Number.isFinite(value);
+  return typeof value === 'string' && /^\s*[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?\s*$/.test(value);
+}
+/** PHP's string form of a scalar, as Laravel's string-based rules see it. */
+function phpString(value: unknown): string {
+  if (value === true) return '1';
+  if (value === false || value === null || value === undefined) return '';
+  return String(value);
+}
+/** PHP array_is_list: a JSON array, or an object whose keys are exactly "0".."n-1" in order. */
+export function isList(value: unknown): boolean {
+  if (Array.isArray(value)) return true;
+  if (!isObject(value)) return false;
+  return Object.keys(value).every((key, index) => key === String(index));
+}
+const count = (value: unknown) => Array.isArray(value) ? value.length : Object.keys(value as object).length;
+
+function requiredPasses(value: unknown): boolean {
+  if (value === undefined || value === null) return false;
+  if (typeof value === 'string') return value.trim() !== '';
+  if (value instanceof File) return true;
+  if (isObject(value)) return count(value) > 0;
+  return true;
+}
+
+/** Expands "a.*.b" against the data in data order. A "*" over a non-array matches nothing; later fixed segments always expand. */
+function expand(pattern: string, data: Input): { attribute: string; path: string[]; wildcard: boolean }[] {
+  const parts = pattern.split('.');
+  let paths: string[][] = [[]];
+  for (const part of parts) {
+    const next: string[][] = [];
+    for (const path of paths) {
+      if (part === '*') {
+        const value = get(data, path);
+        if (isObject(value)) for (const key of Object.keys(value)) next.push([...path, key]);
+      } else next.push([...path, part]);
+    }
+    paths = next;
+  }
+  return paths.map(path => ({ attribute: path.join('.'), path, wildcard: parts.includes('*') }));
+}
+
+type Parsed = { name: string; params: string[]; custom?: Exclude<Rule, string> };
+function parse(rule: Rule): Parsed {
+  if (typeof rule !== 'string') return { name: rule.name, params: [], custom: rule };
+  const colon = rule.indexOf(':');
+  if (colon < 0) return { name: rule, params: [] };
+  const name = rule.slice(0, colon), raw = rule.slice(colon + 1);
+  return { name, params: name === 'regex' ? [raw] : raw.split(',') };
+}
+
+/** Laravel's getSize: numbers only when a numeric rule is present, arrays by count, files in kilobytes, else characters. */
+function size(value: unknown, numeric: boolean): number {
+  if (numeric && isNumeric(value)) return Number(value);
+  if (value instanceof File) return value.size / 1024;
+  if (isObject(value)) return count(value);
+  return Array.from(phpString(value)).length;
+}
+function kind(value: unknown, rules: Parsed[]): 'numeric' | 'array' | 'file' | 'string' {
+  if (rules.some(r => NUMERIC.has(r.name))) return 'numeric';
+  if (rules.some(r => r.name === 'array' || r.name === 'list')) return 'array';
+  if (value instanceof File) return 'file';
+  return 'string';
+}
+function validDate(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parsed = new Date(value + 'T00:00:00Z');
+  return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+}
+/** Approximates PHP strtotime for the dates staff send: strict Y-m-d first, then the platform parser. */
+function timestamp(value: unknown): number | null {
+  if (typeof value !== 'string' && typeof value !== 'number') return null;
+  const text = String(value).trim();
+  if (validDate(text)) return Date.parse(text + 'T00:00:00Z');
+  if (/^\d{4}-\d{2}-\d{2}$/.test(text)) return null;
+  const parsed = Date.parse(text);
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+export type Sniffer = (file: File) => Promise<string | null>;
+export type Context = { data: Input; sniff?: Sniffer };
+
+async function passes(rule: Parsed, value: unknown, attribute: string, all: Parsed[], ctx: Context): Promise<boolean> {
+  const numeric = all.some(r => NUMERIC.has(r.name));
+  switch (rule.name) {
+    case 'required': return requiredPasses(value);
+    case 'present': return true; // Checked by key presence before rules run.
+    case 'required_without': return rule.params.every(other => requiredPasses(get(ctx.data, other.split('.')))) || requiredPasses(value);
+    case 'string': return typeof value === 'string';
+    // PHP FILTER_VALIDATE_INT: optional sign, no leading zeros, surrounding whitespace allowed.
+    case 'integer': return (typeof value === 'number' && Number.isInteger(value)) || (typeof value === 'string' && /^\s*[+-]?(0|[1-9]\d*)\s*$/.test(value));
+    case 'numeric': return isNumeric(value);
+    case 'array': return isObject(value) && (rule.params.length === 0 || Object.keys(value).every(key => rule.params.includes(key)));
+    case 'list': return isObject(value) && isList(value);
+    case 'min': return size(value, numeric) >= Number(rule.params[0]);
+    case 'max': return size(value, numeric) <= Number(rule.params[0]);
+    case 'decimal': {
+      if (!isNumeric(value)) return false;
+      const match = /^[+-]?\d*\.?(\d*)$/.exec(phpString(value));
+      if (!match) return false;
+      const places = match[1].length;
+      return places >= Number(rule.params[0]) && places <= Number(rule.params[1] ?? rule.params[0]);
+    }
+    case 'in': return (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean' || value === null) && rule.params.includes(phpString(value));
+    case 'uuid': return typeof value === 'string' && /^[\da-fA-F]{8}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{12}$/.test(value);
+    case 'date_format': return typeof value === 'string' && rule.params[0] === 'Y-m-d' && validDate(value);
+    case 'before_or_equal': { const at = timestamp(value), limit = timestamp(rule.params[0]); return at !== null && limit !== null && at <= limit; }
+    case 'regex': {
+      if (typeof value !== 'string' && !isNumeric(value)) return false;
+      const raw = rule.params[0], end = raw.lastIndexOf('/');
+      return new RegExp(raw.slice(1, end), raw.slice(end + 1)).test(String(value));
+    }
+    case 'file': return value instanceof File;
+    case 'mimetypes': return value instanceof File && ctx.sniff !== undefined && rule.params.includes((await ctx.sniff(value)) ?? '');
+    default:
+      if (rule.custom) return rule.custom.check(value, attribute, ctx.data);
+      throw new Error('Unsupported validation rule ' + rule.name);
+  }
+}
+
+function display(attribute: string, wildcard: boolean): string {
+  return wildcard ? attribute : attribute.replace(/_/g, ' ');
+}
+function message(rule: Parsed, attribute: string, value: unknown, all: Parsed[], label: string): string {
+  const type = kind(value, all);
+  switch (rule.name) {
+    case 'required': return `The ${label} field is required.`;
+    case 'present': return `The ${label} field must be present.`;
+    case 'required_without': return `The ${label} field is required when ${rule.params.map(p => display(p, false)).join(' / ')} is not present.`;
+    case 'string': return `The ${label} field must be a string.`;
+    case 'integer': return `The ${label} field must be an integer.`;
+    case 'numeric': return `The ${label} field must be a number.`;
+    case 'array': return `The ${label} field must be an array.`;
+    case 'list': return `The ${label} field must be a list.`;
+    case 'min': return { numeric: `The ${label} field must be at least ${rule.params[0]}.`, array: `The ${label} field must have at least ${rule.params[0]} items.`, file: `The ${label} field must be at least ${rule.params[0]} kilobytes.`, string: `The ${label} field must be at least ${rule.params[0]} characters.` }[type];
+    case 'max': return { numeric: `The ${label} field must not be greater than ${rule.params[0]}.`, array: `The ${label} field must not have more than ${rule.params[0]} items.`, file: `The ${label} field must not be greater than ${rule.params[0]} kilobytes.`, string: `The ${label} field must not be greater than ${rule.params[0]} characters.` }[type];
+    case 'decimal': return `The ${label} field must have ${rule.params.join('-')} decimal places.`;
+    case 'in': return `The selected ${label} is invalid.`;
+    case 'uuid': return `The ${label} field must be a valid UUID.`;
+    case 'date_format': return `The ${label} field must match the format ${rule.params[0]}.`;
+    case 'before_or_equal': return `The ${label} field must be a date before or equal to ${rule.params[0]}.`;
+    case 'regex': return `The ${label} field format is invalid.`;
+    case 'file': return `The ${label} field must be a file.`;
+    case 'mimetypes': return `The ${label} field must be a file of type: ${rule.params.join(', ')}.`;
+    default: return (rule.custom?.message ?? 'The :attribute field is invalid.').replace(':attribute', label);
+  }
+}
+
+/** Runs the rules and returns Laravel's error bag (attribute → unique messages, in Laravel's order). */
+export async function check(rules: RuleSet, ctx: Context): Promise<Record<string, string[]>> {
+  const errors: Record<string, string[]> = {};
+  for (const [pattern, list] of rules) {
+    const parsed = list.map(parse);
+    const names = new Set(parsed.map(r => r.name));
+    for (const { attribute, path, wildcard } of expand(pattern, ctx.data)) {
+      const present = has(ctx.data, path), value = get(ctx.data, path);
+      if (names.has('sometimes') && !present) continue;
+      const failed = new Set<string>();
+      for (const rule of parsed) {
+        if (rule.name === 'sometimes' || rule.name === 'nullable') continue;
+        const implicit = IMPLICIT.has(rule.name);
+        if (typeof value === 'string' && value.trim() === '' && !implicit) continue;
+        if (!present && !implicit) continue;
+        if (!implicit && names.has('nullable') && value === null) continue;
+        if (rule.name === 'unique' && failed.size > 0) continue;
+        const ok = rule.name === 'present' ? present : await passes(rule, value, attribute, parsed, ctx);
+        if (ok) continue;
+        failed.add(rule.name);
+        const text = message(rule, attribute, value, parsed, display(attribute, wildcard));
+        const bag = (errors[attribute] ??= []);
+        if (!bag.includes(text)) bag.push(text);
+        // Laravel stops at a failed implicit rule: there is no point checking an absent value further.
+        if (implicit) break;
+      }
+    }
+  }
+  return errors;
+}
+export async function validateOrThrow(rules: RuleSet, ctx: Context): Promise<void> {
+  const errors = await check(rules, ctx);
+  if (Object.keys(errors).length) throw new ValidationError(errors);
+}

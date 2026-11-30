@@ -5,7 +5,7 @@ export const UUID_PATTERN='[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA
 const label=(field:string)=>field.replace(/([A-Z])/g,' $1').toLowerCase();
 const missing=(value:unknown)=>value===undefined || value===null || value==='' || (Array.isArray(value)&&value.length===0) || (value!==null && typeof value==='object' && Object.keys(value).length===0);
 function issue(ctx:z.RefinementCtx,message:string) {ctx.addIssue({code:'custom',message});}
-function email(value:string):boolean {
+export function email(value:string):boolean {
   if(/[\r\n]/.test(value))return false;
   // Match the installed Egulias RFCValidation, including its obsolete comment syntax.
   // Domain whitespace is invalid; a domain comment must precede a remaining dot.

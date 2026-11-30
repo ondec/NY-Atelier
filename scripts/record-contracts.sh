@@ -8,7 +8,7 @@ case "$module" in
   m1) filter='ShopCatalogue|SizeChart|PublicConsultation|AppointmentEmail' ;;
   m2) filter='CustomerAuth|CustomerPassword|Passkey|CustomerOrder|CustomerConsultation' ;;
   m3) filter='StaffAuth|StaffAccess|StaffPasswordReset|StaffInvitation|Team' ;;
-  m4) filter='CustomerTest|Fitting|Measurement' ;;
+  m4) filter='DemoCustomersTest|CustomerSearchTest|FittingDetailsTest|FittingStorageTest' ;;
   m5) filter='OrderTest|OrderWorkflow|OrderSource|OrderAttachment' ;;
   m6) filter='Production|FrontDesk|Handover' ;;
   m7) filter='Delivery' ;;

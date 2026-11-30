@@ -43,6 +43,13 @@
       "when": 1796000670691,
       "tag": "0005_staff_accounts",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1796003106801,
+      "tag": "0006_fitting_create_nonce",
+      "breakpoints": true
     }
   ]
 }

@@ -1,0 +1,1 @@
+ALTER TABLE `customer_measurements` ADD `create_nonce` text;

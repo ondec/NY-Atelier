@@ -1,0 +1,26 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/demo/staff/customers",
+        "parameters": {},
+        "query": {},
+        "body": {
+            "name": "<redacted>",
+            "phone": "<redacted>"
+        }
+    },
+    "response": {
+        "status": 409,
+        "body": {
+            "message": "<redacted>",
+            "duplicate": {
+                "id": 0,
+                "name": "<redacted>",
+                "phone": "<redacted>",
+                "email": null
+            },
+            "field": "<redacted>",
+            "can_save_anyway": true
+        }
+    }
+}

@@ -1,0 +1,26 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/demo/staff/orders/options",
+        "parameters": {},
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "customer_count": 0,
+            "demo_customer_id": null,
+            "offerings": {
+                "couture": "<redacted>",
+                "bespoke": "<redacted>",
+                "special-events": "<redacted>",
+                "consultancy": "<redacted>",
+                "fabric": "<redacted>",
+                "wardrobe": "<redacted>",
+                "accessories": "<redacted>"
+            },
+            "consultations": []
+        }
+    }
+}

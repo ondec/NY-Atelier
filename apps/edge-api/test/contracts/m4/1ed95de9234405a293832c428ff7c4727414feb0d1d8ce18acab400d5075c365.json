@@ -1,0 +1,19 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/demo/staff/customers",
+        "parameters": {},
+        "query": {},
+        "body": {
+            "name": "<redacted>",
+            "phone": "<redacted>",
+            "allow_duplicate": true
+        }
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "id": 0
+        }
+    }
+}

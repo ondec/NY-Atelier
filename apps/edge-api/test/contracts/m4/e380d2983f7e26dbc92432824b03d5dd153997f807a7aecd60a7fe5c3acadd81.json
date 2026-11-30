@@ -1,0 +1,19 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/demo/staff/customers/{customer}/measurements/{measurement}/attachments/{attachment}",
+        "parameters": {
+            "customer": "<redacted>",
+            "measurement": "<redacted>",
+            "attachment": "<redacted>"
+        },
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "<redacted>"
+        }
+    }
+}

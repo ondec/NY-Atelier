@@ -22,7 +22,8 @@ This is the current implementation guide for continuing work in Claude, Codex or
 - **M0:** ✅ merged into `rebuild/main` at `50cbde5`, [PR #1](https://github.com/ondec/NY-Atelier/pull/1), reviewed by Claude and approved by Benjamin. Postgres schema comparison and a real staging-token check remain cut-over gates.
 - **M1 Public:** ✅ merged into `rebuild/main` at `27ff3f5`, [PR #2](https://github.com/ondec/NY-Atelier/pull/2), reviewed by Claude and approved by Benjamin. Claude reports 204 core and 2 interop tests pass, one M9 todo, 10/10 checks green.
 - **M2 Customer accounts:** ✅ merged into rebuild/main at 2478b1d, [PR #3](https://github.com/ondec/NY-Atelier/pull/3), reviewed by Claude and approved by Benjamin; 277 core + 6 interop tests and 10 GitHub checks passed per Claude.
-- **M3 Staff accounts & team:** built by Codex, reviewed by Claude, PR #4 open into `rebuild/main`. Claude added two staff sign-in protections (plan §5). **Codex is out of credits; Claude is now building as well as reviewing** until Benjamin says otherwise.
+- **M3 Staff accounts & team:** ✅ merged into `rebuild/main` at `59579e7`, [PR #4](https://github.com/ondec/NY-Atelier/pull/4), built by Codex, reviewed by Claude, with Claude's two staff sign-in protections (plan §5).
+- **M4 Customers & fittings:** built by Claude, [PR #5](https://github.com/ondec/NY-Atelier/pull/5) open into `rebuild/main`; awaiting Benjamin's merge approval. Deliberate differences are listed in plan §8. **Codex is out of credits; Claude is building as well as reviewing** until Benjamin says otherwise.
 
 ## 2. Shared working protocol
 

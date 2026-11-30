@@ -1,0 +1,60 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/demo/staff/customers/{customer}/measurements",
+        "parameters": {
+            "customer": {
+                "incrementing": true,
+                "preventsLazyLoading": false,
+                "exists": true,
+                "wasRecentlyCreated": false,
+                "timestamps": true,
+                "usesUniqueIds": false
+            }
+        },
+        "query": {},
+        "body": {
+            "request_id": "<redacted>",
+            "measured_on": "<redacted>",
+            "garment_type": "<redacted>",
+            "unit": "<redacted>",
+            "values": {
+                "neck": 0,
+                "chest": 0
+            },
+            "pieces": [
+                {
+                    "key": "<redacted>",
+                    "title": null,
+                    "values": {
+                        "neck": 0,
+                        "sleeve": 0
+                    }
+                },
+                {
+                    "key": "<redacted>",
+                    "title": "<redacted>",
+                    "values": []
+                }
+            ],
+            "additional_measurements": [
+                {
+                    "label": "<redacted>",
+                    "value": 0,
+                    "group": "<redacted>"
+                },
+                {
+                    "label": "<redacted>",
+                    "value": 0,
+                    "group": "<redacted>"
+                }
+            ]
+        }
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "id": 0
+        }
+    }
+}
