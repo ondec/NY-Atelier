@@ -1,6 +1,6 @@
 # NY Atelier: Cloudflare rebuild plan
 
-Status: **M0–M8 merged; M9–M10 built locally, awaiting native checks** (30 November 2026). Owner: Benjamin. Builders: Claude and Codex, working from this file, `docs/AI_HANDOFF.md` and `docs/WORK_LOG.md`.
+Status: **M0–M9 merged; M10 in review; M11 in progress** (30 November 2026). Owner: Benjamin. Builders: Claude and Codex, working from this file, `docs/AI_HANDOFF.md` and `docs/WORK_LOG.md`.
 
 The goal is to move the whole system from Render (Laravel + Next.js + Postgres) to Cloudflare. The back end is rewritten in **TypeScript** as a **separate API Worker**, the data moves to **Cloudflare D1** (SQLite), files to **R2**, and the staff workspace, website and shop run on Workers too. Laravel and Postgres stay live, untouched, until the cut-over, and then stay available as a rollback for at least four weeks.
 
@@ -326,9 +326,9 @@ Each module lists the Laravel sources to port and its tests. Estimates assume on
 | M6 | Production & front desk | ✅ merged | Claude | [PR #7](https://github.com/ondec/NY-Atelier/pull/7) → `rebuild/main` (bb6a402) | 76 recorded pairs, 48 shapes + 15 new | Approved and merged by Benjamin. Deliberate differences in the as-built notes; nothing deployed. |
 | M7 | Deliveries | ✅ merged | Claude | [PR #8](https://github.com/ondec/NY-Atelier/pull/8) → `rebuild/main` (3945867) | 52 recorded pairs, 41 shapes + 10 new | Approved and merged by Benjamin. Deliberate differences in the as-built notes; nothing deployed. |
 | M8 | Studio sales & catalogue | ✅ merged | Claude | [PR #9](https://github.com/ondec/NY-Atelier/pull/9) → `rebuild/main` (72e3587) | 62 recorded pairs, 51 shapes; 3 Laravel files ported (39 tests incl. new race and storage checks) | Approved and merged by Benjamin. Deliberate differences in the as-built notes; nothing deployed. |
-| M9 | Consultations (staff) | 🟦 in review | Codex | `rebuild/m9-consultations` | 44 added + M1 todo resolved; 15 pairs, 15 shapes, 21 validation goldens | Built by Codex. Full native suite passed locally (767 + 7 interop, run by Claude on the M10 branch); [PR #10](https://github.com/ondec/NY-Atelier/pull/10) opened by Claude. Awaiting \"merge M9\". |
+| M9 | Consultations (staff) | ✅ merged | Codex | [PR #10](https://github.com/ondec/NY-Atelier/pull/10) → `rebuild/main` (eb14ee6) | 44 added + M1 todo resolved; 15 pairs, 15 shapes, 21 validation goldens | Approved and merged by Benjamin; Claude ran the full native suite. Nothing deployed. |
 | M10 | Overview, finance, salaries | 🟦 in review | Codex | `rebuild/m10-finance` (stacked on M9) | 74 added; 46 pairs, 41 shapes, 38 validation goldens | Built by Codex. Full native suite passed locally (767 + 7 interop, run by Claude); [PR #11](https://github.com/ondec/NY-Atelier/pull/11) opened by Claude, stacked on M9. Awaiting \"merge M10\" after M9. |
-| M11 | Operations | ⬜ | | | | |
+| M11 | Operations | 🟨 in progress | Codex | `rebuild/m11-operations` (stacked on M10) | | Claimed 30 November 2026; stop before M12/M13. |
 | M12 | Hosting | ⬜ | | | | |
 | M13 | Data move & cut-over | ⬜ | | | | |
 

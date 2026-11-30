@@ -83,3 +83,9 @@
 
 ## 2026-11-30 — M9 and M10 published (Claude)
 - Codex's sandbox blocked GitHub and the native test pool. Claude ran the full suite on `rebuild/m10-finance` (767 tests + 7 interop, typecheck, lint, drizzle-kit check all pass), pushed both branches and opened PR #10 (M9) and PR #11 (M10, stacked on M9). Not merged.
+
+
+## 2026-11-30 — M9 merged; M11 Operations claimed (Codex)
+- Benjamin confirms M9 merged at eb14ee6 (PR #10), M0–M9 merged; M10 PR #11 is green and awaiting review. Updated the plan and both handoffs. Nothing deployed.
+- git fetch origin attempted first and failed resolving github.com. The cached origin/rebuild/m10-finance and local M10 head both point to 35bf303; created rebuild/m11-operations from that exact remote-tracking ref without changing M10. This first M11 commit contains documentation only.
+- Reading/recording Operations commands and tests before implementation. M12 hosting/deployment and M13 live-data movement are explicitly out of scope; stop after M11. One assistant edits this checkout.
