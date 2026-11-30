@@ -1,0 +1,9 @@
+import { env } from 'cloudflare:test';
+import { describe,expect,it } from 'vitest';
+import { loginOptions,registrationOptions,store,login } from '../../src/modules/customers/passkeys';
+import { config,seedCustomer } from './helpers';
+describe('Passkey deployment configuration',()=>{
+ it.each(['staging','production'] as const)('fails closed without explicit RP and origins in %s',async APP_ENV=>{for(const partial of [{},{CUSTOMER_PASSKEY_RP_ID:'thenyatelier.com'},{CUSTOMER_PASSKEY_ORIGINS:'https://thenyatelier.com'}]){const c={...config(),APP_ENV,...partial};await expect(loginOptions(c)).rejects.toMatchObject({status:503});const u=await seedCustomer();await expect(registrationOptions(c,Number(u.id))).rejects.toMatchObject({status:503});await expect(store(c,Number(u.id),{ceremonyId:crypto.randomUUID(),credential:{},name:null},null)).rejects.toMatchObject({status:503});await expect(login(c,{ceremonyId:crypto.randomUUID(),credential:{}},null)).rejects.toMatchObject({status:503});}expect(await env.DB.prepare('SELECT id FROM customer_passkey_ceremonies').first()).toBeNull();});
+ it.each([['https://thenyatelier.com','https://thenyatelier.com'],['localhost','https://localhost'],['thenyatelier.com','http://thenyatelier.com'],['thenyatelier.com','https://elsewhere.test'],['thenyatelier.com','   ']])('rejects invalid deployment config: %s / %s',async(CUSTOMER_PASSKEY_RP_ID,CUSTOMER_PASSKEY_ORIGINS)=>{await expect(loginOptions({...config(),APP_ENV:'production',CUSTOMER_PASSKEY_RP_ID,CUSTOMER_PASSKEY_ORIGINS})).rejects.toMatchObject({status:503});});
+ it('accepts explicit RP and related HTTPS origins and keeps local defaults',async()=>{const r=await loginOptions({...config(),APP_ENV:'staging',CUSTOMER_PASSKEY_RP_ID:'thenyatelier.com',CUSTOMER_PASSKEY_ORIGINS:'https://thenyatelier.com, https://shop.thenyatelier.com'});expect(r.options.rpId).toBe('thenyatelier.com');expect((await loginOptions(config())).options.rpId).toBe('thenyatelier.com');});
+});

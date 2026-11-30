@@ -1,0 +1,24 @@
+{
+    "request": {
+        "method": "PATCH",
+        "route": "/api/demo/staff/team/{member}/role",
+        "parameters": {
+            "member": "<redacted>"
+        },
+        "query": {},
+        "body": {
+            "role": "<redacted>"
+        }
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "role": [
+                    "<redacted>"
+                ]
+            }
+        }
+    }
+}

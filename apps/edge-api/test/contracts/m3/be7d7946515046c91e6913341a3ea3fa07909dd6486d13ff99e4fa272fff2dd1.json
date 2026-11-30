@@ -1,0 +1,85 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/demo/staff/team",
+        "parameters": {},
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "members": [
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "job_title": "<redacted>",
+                    "salary_eligible": false,
+                    "has_account": true,
+                    "user_id": 0,
+                    "email": "<redacted>",
+                    "role": "<redacted>",
+                    "role_label": "<redacted>",
+                    "location": null,
+                    "status": "<redacted>",
+                    "invitation_expires_at": null,
+                    "is_self": true,
+                    "manageable": false,
+                    "can_reinvite": false
+                },
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "job_title": "<redacted>",
+                    "salary_eligible": false,
+                    "has_account": true,
+                    "user_id": 0,
+                    "email": "<redacted>",
+                    "role": "<redacted>",
+                    "role_label": "<redacted>",
+                    "location": null,
+                    "status": "<redacted>",
+                    "invitation_expires_at": null,
+                    "is_self": false,
+                    "manageable": false,
+                    "can_reinvite": false
+                }
+            ],
+            "emailDelivery": false,
+            "invitableRoles": [
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>"
+                }
+            ]
+        }
+    }
+}

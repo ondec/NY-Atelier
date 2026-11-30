@@ -3,6 +3,7 @@ import { WorkerEntrypoint } from 'cloudflare:workers';
 import type { Env, AppEnv } from './env';
 import { registerCustomerRoutes } from './modules/customers/routes';
 import { registerPublicRoutes } from './modules/public/routes';
+import { registerStaffRoutes } from './modules/staff/routes';
 import { trustedBindingRequest } from './http/client-ip';
 import { registerErrors } from './http/errors';
 import { scheduled } from './cron';
@@ -14,6 +15,7 @@ app.get('/healthz', c => c.json({ status: 'ok' }));
 
 registerPublicRoutes(app);
 registerCustomerRoutes(app);
+registerStaffRoutes(app);
 export default Object.assign(app, { scheduled, queue: consumeNotifications });
 export { StockLedger } from './stock/StockLedger';
 

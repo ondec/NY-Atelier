@@ -10,7 +10,12 @@ export function randomHex(size=32){return Array.from(crypto.getRandomValues(new 
 export function randomCode(){let value:number;do{value=crypto.getRandomValues(new Uint32Array(1))[0];}while(value>=4294000000);return String(value%1000000).padStart(6,'0');}
 export async function passwordHash(env:Env,password:string){return (await bcrypt.hash(password,env.APP_ENV==='test'?4:12)).replace(/^\$2[ab]\$/,'$2y$');}
 export function needsRehash(env:Env,hash:string){return !hash.startsWith(env.APP_ENV==='test'?'$2y$04$':'$2y$12$');}
-export async function passwordMatches(password:string,hash:string){try{return await bcrypt.compare(password,hash);}catch{return false;}}
+// A real-cost hash of a random secret, so unknown accounts cost the same bcrypt check as real ones.
+const dummies=new Map<number,Promise<string>>();
+export function dummyHash(env:Env){const cost=env.APP_ENV==='test'?4:12;let value=dummies.get(cost);if(!value){value=passwordHash(env,randomHex());dummies.set(cost,value);}return value;}
+// Every password check goes through this one object, so tests can count bcrypt work.
+export const bcryptChecks={compare:(password:string,hash:string)=>bcrypt.compare(password,hash)};
+export async function passwordMatches(password:string,hash:string){try{return await bcryptChecks.compare(password,hash);}catch{return false;}}
 export function signingKey(env:Env){if(!env.APP_KEY)throw new ApiError(503,'Service Unavailable');return env.APP_KEY;}
 export async function hmac(env:Env,value:string,key=signingKey(env)){
  const material=await crypto.subtle.importKey('raw',bytes(key),{name:'HMAC',hash:'SHA-256'},false,['sign']);
