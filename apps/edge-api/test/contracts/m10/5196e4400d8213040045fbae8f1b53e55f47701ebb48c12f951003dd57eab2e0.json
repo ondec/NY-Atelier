@@ -1,0 +1,32 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/demo/staff/salaries",
+        "parameters": {},
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "label": [
+                    "<redacted>"
+                ],
+                "period_start": [
+                    "<redacted>"
+                ],
+                "period_end": [
+                    "<redacted>"
+                ],
+                "prepared_by": [
+                    "<redacted>"
+                ],
+                "entries": [
+                    "<redacted>"
+                ]
+            }
+        }
+    }
+}

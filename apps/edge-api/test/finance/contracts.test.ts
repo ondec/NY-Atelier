@@ -1,0 +1,7 @@
+import { afterEach,expect,it,vi } from 'vitest';
+import shapes from '../fixtures/finance-contract-shapes.json';
+import { scrub } from '../public/helpers';
+import { action,api,config,create,json,staffToken,type Batch } from './helpers';
+afterEach(()=>vi.useRealTimers());
+async function recorded(r:Response,route:string,method='GET'){const candidates=shapes.filter(s=>s.route==='/api'+route&&s.method===method&&s.status===r.status);expect(candidates.length).toBeGreaterThan(0);expect(candidates.map(c=>c.body)).toContainEqual(scrub(await r.clone().json()));}
+it('matches Laravel report and salary create update list and detail shapes',async()=>{vi.useFakeTimers({toFake:['Date']});vi.setSystemTime(new Date('2026-11-19T14:30:00Z'));const c=config(),s=await staffToken(c);await recorded(await api('/demo/staff/overview',{config:c,token:s.token}),'/demo/staff/overview');vi.setSystemTime(new Date('2026-11-21T14:30:00Z'));await recorded(await api('/demo/staff/finances/overview',{config:c,token:s.token}),'/demo/staff/finances/overview');const created=await create(c,s.token),batch=await json<Batch>(created);await recorded(created,'/demo/staff/salaries','POST');await recorded(await api('/demo/staff/salaries/'+batch.id,{config:c,token:s.token}),'/demo/staff/salaries/{id}');await recorded(await api('/demo/staff/salaries',{config:c,token:s.token}),'/demo/staff/salaries');await recorded(await action(c,s.token,batch.id,1,'submit'),'/demo/staff/salaries/{id}','PATCH');});

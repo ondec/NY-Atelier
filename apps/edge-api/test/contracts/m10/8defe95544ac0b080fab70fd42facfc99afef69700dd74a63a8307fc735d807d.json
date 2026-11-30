@@ -1,0 +1,22 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/demo/staff/overview",
+        "parameters": {},
+        "query": {
+            "period": "<redacted>"
+        },
+        "body": []
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "period": [
+                    "<redacted>"
+                ]
+            }
+        }
+    }
+}

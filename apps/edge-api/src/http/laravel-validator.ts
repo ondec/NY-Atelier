@@ -173,6 +173,7 @@ async function passes(rule: Parsed, value: unknown, attribute: string, all: Pars
     case 'date_format': return typeof value === 'string' && (rule.params[0] === 'Y-m-d' ? validDate(value) : rule.params[0] === 'H:i' && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value));
     case 'before_or_equal': { const at = timestamp(value), limit = timestamp(rule.params[0]); return at !== null && limit !== null && at <= limit; }
     case 'after': { const at = timestamp(value), limit = timestamp(rule.params[0]); return at !== null && limit !== null && at > limit; }
+    case 'after_or_equal': { const at=timestamp(value),limit=timestamp(get(ctx.data,rule.params[0].split('.'))??rule.params[0]);return at!==null&&limit!==null&&at>=limit; }
     case 'before': { const at = timestamp(value), limit = timestamp(rule.params[0]); return at !== null && limit !== null && at < limit; }
     case 'distinct': {
       const ignoreCase = rule.params.includes('ignore_case'), pattern = ctx.pattern ?? attribute;
@@ -212,6 +213,7 @@ function message(rule: Parsed, attribute: string, value: unknown, all: Parsed[],
   const type = kind(value, all);
   const other = rule.name === 'required_if' ? get(data, rule.params[0].split('.')) : undefined;
   switch (rule.name) {
+    case 'after_or_equal': return `The ${label} field must be a date after or equal to ${display(rule.params[0],false)}.`;
     case 'required': return `The ${label} field is required.`;
     case 'present': return `The ${label} field must be present.`;
     case 'required_without': return `The ${label} field is required when ${rule.params.map(p => display(p, false)).join(' / ')} is not present.`;

@@ -1,0 +1,107 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/demo/staff/overview",
+        "parameters": {},
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "period": "<redacted>",
+            "from": "<redacted>",
+            "to": "<redacted>",
+            "previous_from": "<redacted>",
+            "previous_to": "<redacted>",
+            "sales_minor": 0,
+            "sales_count": 0,
+            "previous_sales_minor": 0,
+            "previous_sales_count": 0,
+            "average_sale_minor": null,
+            "series": [
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                }
+            ],
+            "payroll_paid_minor": 0,
+            "payroll_outstanding_minor": 0,
+            "salary_approvals": 0,
+            "scope": "<redacted>",
+            "updated_at": "<redacted>"
+        }
+    }
+}

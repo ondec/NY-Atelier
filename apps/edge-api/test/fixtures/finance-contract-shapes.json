@@ -1,0 +1,2778 @@
+[
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/finances/overview",
+        "status": 200,
+        "body": {
+            "period": "<redacted>",
+            "from": "<redacted>",
+            "to": "<redacted>",
+            "currency": "<redacted>",
+            "received_minor": 0,
+            "spent_minor": 0,
+            "net_minor": 0,
+            "received_count": 0,
+            "spent_count": 0,
+            "series": [
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                }
+            ],
+            "income_sources": [
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>",
+                    "total_minor": 0,
+                    "connected": true
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>",
+                    "total_minor": null,
+                    "connected": false
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>",
+                    "total_minor": null,
+                    "connected": false
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>",
+                    "total_minor": null,
+                    "connected": false
+                }
+            ],
+            "expense_categories": [
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>",
+                    "total_minor": 0,
+                    "connected": true
+                }
+            ],
+            "payment_methods": [
+                {
+                    "id": "<redacted>",
+                    "total_minor": 0
+                }
+            ],
+            "recent_activity": [
+                {
+                    "id": "<redacted>",
+                    "date": "<redacted>",
+                    "label": "<redacted>",
+                    "category": "<redacted>",
+                    "direction": "<redacted>",
+                    "amount_minor": 0,
+                    "register": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "date": "<redacted>",
+                    "label": "<redacted>",
+                    "category": "<redacted>",
+                    "direction": "<redacted>",
+                    "amount_minor": 0,
+                    "register": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "date": "<redacted>",
+                    "label": "<redacted>",
+                    "category": "<redacted>",
+                    "direction": "<redacted>",
+                    "amount_minor": 0,
+                    "register": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "date": "<redacted>",
+                    "label": "<redacted>",
+                    "category": "<redacted>",
+                    "direction": "<redacted>",
+                    "amount_minor": 0,
+                    "register": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "date": "<redacted>",
+                    "label": "<redacted>",
+                    "category": "<redacted>",
+                    "direction": "<redacted>",
+                    "amount_minor": 0,
+                    "register": "<redacted>"
+                }
+            ],
+            "scope": "<redacted>",
+            "updated_at": "<redacted>"
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/finances/overview",
+        "status": 200,
+        "body": {
+            "period": "<redacted>",
+            "from": "<redacted>",
+            "to": "<redacted>",
+            "currency": "<redacted>",
+            "received_minor": 0,
+            "spent_minor": 0,
+            "net_minor": 0,
+            "received_count": 0,
+            "spent_count": 0,
+            "series": [
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                }
+            ],
+            "income_sources": [
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>",
+                    "total_minor": 0,
+                    "connected": true
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>",
+                    "total_minor": null,
+                    "connected": false
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>",
+                    "total_minor": null,
+                    "connected": false
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>",
+                    "total_minor": null,
+                    "connected": false
+                }
+            ],
+            "expense_categories": [
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>",
+                    "total_minor": 0,
+                    "connected": true
+                }
+            ],
+            "payment_methods": [
+                {
+                    "id": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "id": "<redacted>",
+                    "total_minor": 0
+                }
+            ],
+            "recent_activity": [
+                {
+                    "id": "<redacted>",
+                    "date": "<redacted>",
+                    "label": "<redacted>",
+                    "category": "<redacted>",
+                    "direction": "<redacted>",
+                    "amount_minor": 0,
+                    "register": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "date": "<redacted>",
+                    "label": "<redacted>",
+                    "category": "<redacted>",
+                    "direction": "<redacted>",
+                    "amount_minor": 0,
+                    "register": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "date": "<redacted>",
+                    "label": "<redacted>",
+                    "category": "<redacted>",
+                    "direction": "<redacted>",
+                    "amount_minor": 0,
+                    "register": "<redacted>"
+                }
+            ],
+            "scope": "<redacted>",
+            "updated_at": "<redacted>"
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/finances/overview",
+        "status": 200,
+        "body": {
+            "period": "<redacted>",
+            "from": "<redacted>",
+            "to": "<redacted>",
+            "currency": "<redacted>",
+            "received_minor": 0,
+            "spent_minor": 0,
+            "net_minor": 0,
+            "received_count": 0,
+            "spent_count": 0,
+            "series": [
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                }
+            ],
+            "income_sources": [
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>",
+                    "total_minor": 0,
+                    "connected": true
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>",
+                    "total_minor": null,
+                    "connected": false
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>",
+                    "total_minor": null,
+                    "connected": false
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>",
+                    "total_minor": null,
+                    "connected": false
+                }
+            ],
+            "expense_categories": [
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>",
+                    "total_minor": 0,
+                    "connected": true
+                }
+            ],
+            "payment_methods": [],
+            "recent_activity": [],
+            "scope": "<redacted>",
+            "updated_at": "<redacted>"
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/finances/overview",
+        "status": 200,
+        "body": {
+            "period": "<redacted>",
+            "from": "<redacted>",
+            "to": "<redacted>",
+            "currency": "<redacted>",
+            "received_minor": 0,
+            "spent_minor": 0,
+            "net_minor": 0,
+            "received_count": 0,
+            "spent_count": 0,
+            "series": [
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                }
+            ],
+            "income_sources": [
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>",
+                    "total_minor": 0,
+                    "connected": true
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>",
+                    "total_minor": null,
+                    "connected": false
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>",
+                    "total_minor": null,
+                    "connected": false
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>",
+                    "total_minor": null,
+                    "connected": false
+                }
+            ],
+            "expense_categories": [
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>",
+                    "total_minor": 0,
+                    "connected": true
+                }
+            ],
+            "payment_methods": [
+                {
+                    "id": "<redacted>",
+                    "total_minor": 0
+                }
+            ],
+            "recent_activity": [
+                {
+                    "id": "<redacted>",
+                    "date": "<redacted>",
+                    "label": "<redacted>",
+                    "category": "<redacted>",
+                    "direction": "<redacted>",
+                    "amount_minor": 0,
+                    "register": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "date": "<redacted>",
+                    "label": "<redacted>",
+                    "category": "<redacted>",
+                    "direction": "<redacted>",
+                    "amount_minor": 0,
+                    "register": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "date": "<redacted>",
+                    "label": "<redacted>",
+                    "category": "<redacted>",
+                    "direction": "<redacted>",
+                    "amount_minor": 0,
+                    "register": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "date": "<redacted>",
+                    "label": "<redacted>",
+                    "category": "<redacted>",
+                    "direction": "<redacted>",
+                    "amount_minor": 0,
+                    "register": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "date": "<redacted>",
+                    "label": "<redacted>",
+                    "category": "<redacted>",
+                    "direction": "<redacted>",
+                    "amount_minor": 0,
+                    "register": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "date": "<redacted>",
+                    "label": "<redacted>",
+                    "category": "<redacted>",
+                    "direction": "<redacted>",
+                    "amount_minor": 0,
+                    "register": "<redacted>"
+                }
+            ],
+            "scope": "<redacted>",
+            "updated_at": "<redacted>"
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/finances/overview",
+        "status": 200,
+        "body": {
+            "period": "<redacted>",
+            "from": "<redacted>",
+            "to": "<redacted>",
+            "currency": "<redacted>",
+            "received_minor": 0,
+            "spent_minor": 0,
+            "net_minor": 0,
+            "received_count": 0,
+            "spent_count": 0,
+            "series": [
+                {
+                    "date": "<redacted>",
+                    "received_minor": 0,
+                    "spent_minor": 0,
+                    "net_minor": 0,
+                    "cumulative_minor": 0
+                }
+            ],
+            "income_sources": [
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>",
+                    "total_minor": 0,
+                    "connected": true
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>",
+                    "total_minor": null,
+                    "connected": false
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>",
+                    "total_minor": null,
+                    "connected": false
+                },
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>",
+                    "total_minor": null,
+                    "connected": false
+                }
+            ],
+            "expense_categories": [
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>",
+                    "total_minor": 0,
+                    "connected": true
+                }
+            ],
+            "payment_methods": [
+                {
+                    "id": "<redacted>",
+                    "total_minor": 0
+                }
+            ],
+            "recent_activity": [
+                {
+                    "id": "<redacted>",
+                    "date": "<redacted>",
+                    "label": "<redacted>",
+                    "category": "<redacted>",
+                    "direction": "<redacted>",
+                    "amount_minor": 0,
+                    "register": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "date": "<redacted>",
+                    "label": "<redacted>",
+                    "category": "<redacted>",
+                    "direction": "<redacted>",
+                    "amount_minor": 0,
+                    "register": "<redacted>"
+                }
+            ],
+            "scope": "<redacted>",
+            "updated_at": "<redacted>"
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/finances/overview",
+        "status": 401,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/finances/overview",
+        "status": 403,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/finances/overview",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "period": [
+                    "<redacted>",
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/finances/overview",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "period": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/overview",
+        "status": 200,
+        "body": {
+            "period": "<redacted>",
+            "from": "<redacted>",
+            "to": "<redacted>",
+            "previous_from": "<redacted>",
+            "previous_to": "<redacted>",
+            "sales_minor": 0,
+            "sales_count": 0,
+            "previous_sales_minor": 0,
+            "previous_sales_count": 0,
+            "average_sale_minor": 0,
+            "series": [
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                }
+            ],
+            "payroll_paid_minor": 0,
+            "payroll_outstanding_minor": 0,
+            "salary_approvals": 0,
+            "scope": "<redacted>",
+            "updated_at": "<redacted>"
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/overview",
+        "status": 200,
+        "body": {
+            "period": "<redacted>",
+            "from": "<redacted>",
+            "to": "<redacted>",
+            "previous_from": "<redacted>",
+            "previous_to": "<redacted>",
+            "sales_minor": 0,
+            "sales_count": 0,
+            "previous_sales_minor": 0,
+            "previous_sales_count": 0,
+            "average_sale_minor": 0,
+            "series": [
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                }
+            ],
+            "payroll_paid_minor": 0,
+            "payroll_outstanding_minor": 0,
+            "salary_approvals": 0,
+            "scope": "<redacted>",
+            "updated_at": "<redacted>"
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/overview",
+        "status": 200,
+        "body": {
+            "period": "<redacted>",
+            "from": "<redacted>",
+            "to": "<redacted>",
+            "previous_from": "<redacted>",
+            "previous_to": "<redacted>",
+            "sales_minor": 0,
+            "sales_count": 0,
+            "previous_sales_minor": 0,
+            "previous_sales_count": 0,
+            "average_sale_minor": 0,
+            "series": [
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                }
+            ],
+            "payroll_paid_minor": 0,
+            "payroll_outstanding_minor": 0,
+            "salary_approvals": 0,
+            "scope": "<redacted>",
+            "updated_at": "<redacted>"
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/overview",
+        "status": 200,
+        "body": {
+            "period": "<redacted>",
+            "from": "<redacted>",
+            "to": "<redacted>",
+            "previous_from": "<redacted>",
+            "previous_to": "<redacted>",
+            "sales_minor": 0,
+            "sales_count": 0,
+            "previous_sales_minor": 0,
+            "previous_sales_count": 0,
+            "average_sale_minor": null,
+            "series": [
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                }
+            ],
+            "payroll_paid_minor": 0,
+            "payroll_outstanding_minor": 0,
+            "salary_approvals": 0,
+            "scope": "<redacted>",
+            "updated_at": "<redacted>"
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/overview",
+        "status": 200,
+        "body": {
+            "period": "<redacted>",
+            "from": "<redacted>",
+            "to": "<redacted>",
+            "previous_from": "<redacted>",
+            "previous_to": "<redacted>",
+            "sales_minor": 0,
+            "sales_count": 0,
+            "previous_sales_minor": 0,
+            "previous_sales_count": 0,
+            "average_sale_minor": null,
+            "series": [
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                },
+                {
+                    "date": "<redacted>",
+                    "total_minor": 0
+                }
+            ],
+            "payroll_paid_minor": 0,
+            "payroll_outstanding_minor": 0,
+            "salary_approvals": 0,
+            "scope": "<redacted>",
+            "updated_at": "<redacted>"
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/overview",
+        "status": 401,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/overview",
+        "status": 403,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/overview",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "period": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/salaries",
+        "status": 200,
+        "body": {
+            "batches": []
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/salaries",
+        "status": 200,
+        "body": {
+            "batches": [
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>",
+                    "period_start": "<redacted>",
+                    "period_end": "<redacted>",
+                    "prepared_by": "<redacted>",
+                    "status": "<redacted>",
+                    "version": 0,
+                    "entries": [
+                        {
+                            "id": "<redacted>",
+                            "name": "<redacted>",
+                            "lines": [
+                                {
+                                    "description": "<redacted>",
+                                    "quantity": 0,
+                                    "amount_minor": 0,
+                                    "order_reference": null
+                                },
+                                {
+                                    "description": "<redacted>",
+                                    "quantity": 0,
+                                    "amount_minor": 0,
+                                    "order_reference": null
+                                }
+                            ],
+                            "adjustment_minor": 0,
+                            "adjustment_reason": "<redacted>"
+                        }
+                    ],
+                    "approved_by": "<redacted>",
+                    "approved_at": "<redacted>",
+                    "created_at": "<redacted>",
+                    "updated_at": "<redacted>",
+                    "total_minor": 0,
+                    "paid_minor": 0,
+                    "payment_status": "<redacted>",
+                    "payments": [
+                        {
+                            "id": "<redacted>",
+                            "batch_id": "<redacted>",
+                            "entry_id": "<redacted>",
+                            "amount_minor": 0,
+                            "paid_on": "<redacted>",
+                            "method": "<redacted>",
+                            "reference": "<redacted>",
+                            "recorded_by": "<redacted>",
+                            "created_at": "<redacted>"
+                        },
+                        {
+                            "id": "<redacted>",
+                            "batch_id": "<redacted>",
+                            "entry_id": "<redacted>",
+                            "amount_minor": 0,
+                            "paid_on": "<redacted>",
+                            "method": "<redacted>",
+                            "reference": "<redacted>",
+                            "recorded_by": "<redacted>",
+                            "created_at": "<redacted>"
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/salaries",
+        "status": 200,
+        "body": {
+            "batches": [
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>",
+                    "period_start": "<redacted>",
+                    "period_end": "<redacted>",
+                    "prepared_by": "<redacted>",
+                    "status": "<redacted>",
+                    "version": 0,
+                    "entries": [
+                        {
+                            "id": "<redacted>",
+                            "name": "<redacted>",
+                            "lines": [
+                                {
+                                    "description": "<redacted>",
+                                    "quantity": 0,
+                                    "amount_minor": 0,
+                                    "order_reference": null
+                                },
+                                {
+                                    "description": "<redacted>",
+                                    "quantity": 0,
+                                    "amount_minor": 0,
+                                    "order_reference": null
+                                }
+                            ],
+                            "adjustment_minor": 0,
+                            "adjustment_reason": "<redacted>"
+                        }
+                    ],
+                    "approved_by": null,
+                    "approved_at": null,
+                    "created_at": "<redacted>",
+                    "updated_at": "<redacted>",
+                    "total_minor": 0,
+                    "paid_minor": 0,
+                    "payment_status": "<redacted>",
+                    "payments": []
+                }
+            ]
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/salaries",
+        "status": 201,
+        "body": {
+            "id": "<redacted>",
+            "label": "<redacted>",
+            "period_start": "<redacted>",
+            "period_end": "<redacted>",
+            "prepared_by": "<redacted>",
+            "status": "<redacted>",
+            "version": 0,
+            "entries": [
+                {
+                    "id": "<redacted>",
+                    "name": "<redacted>",
+                    "lines": [
+                        {
+                            "description": "<redacted>",
+                            "quantity": 0,
+                            "amount_minor": 0,
+                            "order_reference": null
+                        },
+                        {
+                            "description": "<redacted>",
+                            "quantity": 0,
+                            "amount_minor": 0,
+                            "order_reference": null
+                        }
+                    ],
+                    "adjustment_minor": 0,
+                    "adjustment_reason": "<redacted>"
+                }
+            ],
+            "approved_by": null,
+            "approved_at": null,
+            "created_at": "<redacted>",
+            "updated_at": "<redacted>",
+            "total_minor": 0,
+            "paid_minor": 0,
+            "payment_status": "<redacted>",
+            "payments": [],
+            "events": [
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                }
+            ]
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/salaries",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "entries.0.adjustment_minor": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/salaries",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "entries.0.lines.0.amount_minor": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/salaries",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "entries.0.lines.0.order_reference": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/salaries",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "entries.1.name": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/salaries",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "label": [
+                    "<redacted>"
+                ],
+                "period_start": [
+                    "<redacted>"
+                ],
+                "period_end": [
+                    "<redacted>"
+                ],
+                "prepared_by": [
+                    "<redacted>"
+                ],
+                "entries": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/demo/staff/salaries",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "period_end": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/salaries/{id}",
+        "status": 200,
+        "body": {
+            "id": "<redacted>",
+            "label": "<redacted>",
+            "period_start": "<redacted>",
+            "period_end": "<redacted>",
+            "prepared_by": "<redacted>",
+            "status": "<redacted>",
+            "version": 0,
+            "entries": [
+                {
+                    "id": "<redacted>",
+                    "name": "<redacted>",
+                    "lines": [
+                        {
+                            "description": "<redacted>",
+                            "quantity": 0,
+                            "amount_minor": 0,
+                            "order_reference": null
+                        },
+                        {
+                            "description": "<redacted>",
+                            "quantity": 0,
+                            "amount_minor": 0,
+                            "order_reference": null
+                        }
+                    ],
+                    "adjustment_minor": 0,
+                    "adjustment_reason": "<redacted>"
+                }
+            ],
+            "approved_by": "<redacted>",
+            "approved_at": "<redacted>",
+            "created_at": "<redacted>",
+            "updated_at": "<redacted>",
+            "total_minor": 0,
+            "paid_minor": 0,
+            "payment_status": "<redacted>",
+            "payments": [
+                {
+                    "id": "<redacted>",
+                    "batch_id": "<redacted>",
+                    "entry_id": "<redacted>",
+                    "amount_minor": 0,
+                    "paid_on": "<redacted>",
+                    "method": "<redacted>",
+                    "reference": "<redacted>",
+                    "recorded_by": "<redacted>",
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "batch_id": "<redacted>",
+                    "entry_id": "<redacted>",
+                    "amount_minor": 0,
+                    "paid_on": "<redacted>",
+                    "method": "<redacted>",
+                    "reference": "<redacted>",
+                    "recorded_by": "<redacted>",
+                    "created_at": "<redacted>"
+                }
+            ],
+            "events": [
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                }
+            ]
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/demo/staff/salaries/{id}",
+        "status": 200,
+        "body": {
+            "id": "<redacted>",
+            "label": "<redacted>",
+            "period_start": "<redacted>",
+            "period_end": "<redacted>",
+            "prepared_by": "<redacted>",
+            "status": "<redacted>",
+            "version": 0,
+            "entries": [
+                {
+                    "id": "<redacted>",
+                    "name": "<redacted>",
+                    "lines": [
+                        {
+                            "description": "<redacted>",
+                            "quantity": 0,
+                            "amount_minor": 0,
+                            "order_reference": null
+                        },
+                        {
+                            "description": "<redacted>",
+                            "quantity": 0,
+                            "amount_minor": 0,
+                            "order_reference": null
+                        }
+                    ],
+                    "adjustment_minor": 0,
+                    "adjustment_reason": "<redacted>"
+                }
+            ],
+            "approved_by": null,
+            "approved_at": null,
+            "created_at": "<redacted>",
+            "updated_at": "<redacted>",
+            "total_minor": 0,
+            "paid_minor": 0,
+            "payment_status": "<redacted>",
+            "payments": [],
+            "events": [
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                }
+            ]
+        }
+    },
+    {
+        "method": "PATCH",
+        "route": "/api/demo/staff/salaries/{id}",
+        "status": 200,
+        "body": {
+            "id": "<redacted>",
+            "label": "<redacted>",
+            "period_start": "<redacted>",
+            "period_end": "<redacted>",
+            "prepared_by": "<redacted>",
+            "status": "<redacted>",
+            "version": 0,
+            "entries": [
+                {
+                    "id": "<redacted>",
+                    "name": "<redacted>",
+                    "lines": [
+                        {
+                            "description": "<redacted>",
+                            "quantity": 0,
+                            "amount_minor": 0,
+                            "order_reference": null
+                        },
+                        {
+                            "description": "<redacted>",
+                            "quantity": 0,
+                            "amount_minor": 0,
+                            "order_reference": null
+                        }
+                    ],
+                    "adjustment_minor": 0,
+                    "adjustment_reason": "<redacted>"
+                }
+            ],
+            "approved_by": "<redacted>",
+            "approved_at": "<redacted>",
+            "created_at": "<redacted>",
+            "updated_at": "<redacted>",
+            "total_minor": 0,
+            "paid_minor": 0,
+            "payment_status": "<redacted>",
+            "payments": [],
+            "events": [
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": "<redacted>",
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                }
+            ]
+        }
+    },
+    {
+        "method": "PATCH",
+        "route": "/api/demo/staff/salaries/{id}",
+        "status": 200,
+        "body": {
+            "id": "<redacted>",
+            "label": "<redacted>",
+            "period_start": "<redacted>",
+            "period_end": "<redacted>",
+            "prepared_by": "<redacted>",
+            "status": "<redacted>",
+            "version": 0,
+            "entries": [
+                {
+                    "id": "<redacted>",
+                    "name": "<redacted>",
+                    "lines": [
+                        {
+                            "description": "<redacted>",
+                            "quantity": 0,
+                            "amount_minor": 0,
+                            "order_reference": null
+                        },
+                        {
+                            "description": "<redacted>",
+                            "quantity": 0,
+                            "amount_minor": 0,
+                            "order_reference": null
+                        }
+                    ],
+                    "adjustment_minor": 0,
+                    "adjustment_reason": "<redacted>"
+                }
+            ],
+            "approved_by": "<redacted>",
+            "approved_at": "<redacted>",
+            "created_at": "<redacted>",
+            "updated_at": "<redacted>",
+            "total_minor": 0,
+            "paid_minor": 0,
+            "payment_status": "<redacted>",
+            "payments": [],
+            "events": [
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                }
+            ]
+        }
+    },
+    {
+        "method": "PATCH",
+        "route": "/api/demo/staff/salaries/{id}",
+        "status": 200,
+        "body": {
+            "id": "<redacted>",
+            "label": "<redacted>",
+            "period_start": "<redacted>",
+            "period_end": "<redacted>",
+            "prepared_by": "<redacted>",
+            "status": "<redacted>",
+            "version": 0,
+            "entries": [
+                {
+                    "id": "<redacted>",
+                    "name": "<redacted>",
+                    "lines": [
+                        {
+                            "description": "<redacted>",
+                            "quantity": 0,
+                            "amount_minor": 0,
+                            "order_reference": null
+                        },
+                        {
+                            "description": "<redacted>",
+                            "quantity": 0,
+                            "amount_minor": 0,
+                            "order_reference": null
+                        }
+                    ],
+                    "adjustment_minor": 0,
+                    "adjustment_reason": "<redacted>"
+                }
+            ],
+            "approved_by": "<redacted>",
+            "approved_at": "<redacted>",
+            "created_at": "<redacted>",
+            "updated_at": "<redacted>",
+            "total_minor": 0,
+            "paid_minor": 0,
+            "payment_status": "<redacted>",
+            "payments": [
+                {
+                    "id": "<redacted>",
+                    "batch_id": "<redacted>",
+                    "entry_id": "<redacted>",
+                    "amount_minor": 0,
+                    "paid_on": "<redacted>",
+                    "method": "<redacted>",
+                    "reference": "<redacted>",
+                    "recorded_by": "<redacted>",
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": "<redacted>",
+                    "batch_id": "<redacted>",
+                    "entry_id": "<redacted>",
+                    "amount_minor": 0,
+                    "paid_on": "<redacted>",
+                    "method": "<redacted>",
+                    "reference": "<redacted>",
+                    "recorded_by": "<redacted>",
+                    "created_at": "<redacted>"
+                }
+            ],
+            "events": [
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                }
+            ]
+        }
+    },
+    {
+        "method": "PATCH",
+        "route": "/api/demo/staff/salaries/{id}",
+        "status": 200,
+        "body": {
+            "id": "<redacted>",
+            "label": "<redacted>",
+            "period_start": "<redacted>",
+            "period_end": "<redacted>",
+            "prepared_by": "<redacted>",
+            "status": "<redacted>",
+            "version": 0,
+            "entries": [
+                {
+                    "id": "<redacted>",
+                    "name": "<redacted>",
+                    "lines": [
+                        {
+                            "description": "<redacted>",
+                            "quantity": 0,
+                            "amount_minor": 0,
+                            "order_reference": null
+                        },
+                        {
+                            "description": "<redacted>",
+                            "quantity": 0,
+                            "amount_minor": 0,
+                            "order_reference": null
+                        }
+                    ],
+                    "adjustment_minor": 0,
+                    "adjustment_reason": "<redacted>"
+                }
+            ],
+            "approved_by": "<redacted>",
+            "approved_at": "<redacted>",
+            "created_at": "<redacted>",
+            "updated_at": "<redacted>",
+            "total_minor": 0,
+            "paid_minor": 0,
+            "payment_status": "<redacted>",
+            "payments": [
+                {
+                    "id": "<redacted>",
+                    "batch_id": "<redacted>",
+                    "entry_id": "<redacted>",
+                    "amount_minor": 0,
+                    "paid_on": "<redacted>",
+                    "method": "<redacted>",
+                    "reference": "<redacted>",
+                    "recorded_by": "<redacted>",
+                    "created_at": "<redacted>"
+                }
+            ],
+            "events": [
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                }
+            ]
+        }
+    },
+    {
+        "method": "PATCH",
+        "route": "/api/demo/staff/salaries/{id}",
+        "status": 200,
+        "body": {
+            "id": "<redacted>",
+            "label": "<redacted>",
+            "period_start": "<redacted>",
+            "period_end": "<redacted>",
+            "prepared_by": "<redacted>",
+            "status": "<redacted>",
+            "version": 0,
+            "entries": [
+                {
+                    "id": "<redacted>",
+                    "name": "<redacted>",
+                    "lines": [
+                        {
+                            "description": "<redacted>",
+                            "quantity": 0,
+                            "amount_minor": 0,
+                            "order_reference": null
+                        },
+                        {
+                            "description": "<redacted>",
+                            "quantity": 0,
+                            "amount_minor": 0,
+                            "order_reference": null
+                        }
+                    ],
+                    "adjustment_minor": 0,
+                    "adjustment_reason": "<redacted>"
+                }
+            ],
+            "approved_by": null,
+            "approved_at": null,
+            "created_at": "<redacted>",
+            "updated_at": "<redacted>",
+            "total_minor": 0,
+            "paid_minor": 0,
+            "payment_status": "<redacted>",
+            "payments": [],
+            "events": [
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": "<redacted>",
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": "<redacted>",
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                }
+            ]
+        }
+    },
+    {
+        "method": "PATCH",
+        "route": "/api/demo/staff/salaries/{id}",
+        "status": 200,
+        "body": {
+            "id": "<redacted>",
+            "label": "<redacted>",
+            "period_start": "<redacted>",
+            "period_end": "<redacted>",
+            "prepared_by": "<redacted>",
+            "status": "<redacted>",
+            "version": 0,
+            "entries": [
+                {
+                    "id": "<redacted>",
+                    "name": "<redacted>",
+                    "lines": [
+                        {
+                            "description": "<redacted>",
+                            "quantity": 0,
+                            "amount_minor": 0,
+                            "order_reference": null
+                        },
+                        {
+                            "description": "<redacted>",
+                            "quantity": 0,
+                            "amount_minor": 0,
+                            "order_reference": null
+                        }
+                    ],
+                    "adjustment_minor": 0,
+                    "adjustment_reason": "<redacted>"
+                }
+            ],
+            "approved_by": null,
+            "approved_at": null,
+            "created_at": "<redacted>",
+            "updated_at": "<redacted>",
+            "total_minor": 0,
+            "paid_minor": 0,
+            "payment_status": "<redacted>",
+            "payments": [],
+            "events": [
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": "<redacted>",
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                }
+            ]
+        }
+    },
+    {
+        "method": "PATCH",
+        "route": "/api/demo/staff/salaries/{id}",
+        "status": 200,
+        "body": {
+            "id": "<redacted>",
+            "label": "<redacted>",
+            "period_start": "<redacted>",
+            "period_end": "<redacted>",
+            "prepared_by": "<redacted>",
+            "status": "<redacted>",
+            "version": 0,
+            "entries": [
+                {
+                    "id": "<redacted>",
+                    "name": "<redacted>",
+                    "lines": [
+                        {
+                            "description": "<redacted>",
+                            "quantity": 0,
+                            "amount_minor": 0,
+                            "order_reference": null
+                        },
+                        {
+                            "description": "<redacted>",
+                            "quantity": 0,
+                            "amount_minor": 0,
+                            "order_reference": null
+                        }
+                    ],
+                    "adjustment_minor": 0,
+                    "adjustment_reason": "<redacted>"
+                }
+            ],
+            "approved_by": null,
+            "approved_at": null,
+            "created_at": "<redacted>",
+            "updated_at": "<redacted>",
+            "total_minor": 0,
+            "paid_minor": 0,
+            "payment_status": "<redacted>",
+            "payments": [],
+            "events": [
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": "<redacted>",
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                }
+            ]
+        }
+    },
+    {
+        "method": "PATCH",
+        "route": "/api/demo/staff/salaries/{id}",
+        "status": 200,
+        "body": {
+            "id": "<redacted>",
+            "label": "<redacted>",
+            "period_start": "<redacted>",
+            "period_end": "<redacted>",
+            "prepared_by": "<redacted>",
+            "status": "<redacted>",
+            "version": 0,
+            "entries": [
+                {
+                    "id": "<redacted>",
+                    "name": "<redacted>",
+                    "lines": [
+                        {
+                            "description": "<redacted>",
+                            "quantity": 0,
+                            "amount_minor": 0,
+                            "order_reference": null
+                        },
+                        {
+                            "description": "<redacted>",
+                            "quantity": 0,
+                            "amount_minor": 0,
+                            "order_reference": null
+                        }
+                    ],
+                    "adjustment_minor": 0,
+                    "adjustment_reason": "<redacted>"
+                }
+            ],
+            "approved_by": null,
+            "approved_at": null,
+            "created_at": "<redacted>",
+            "updated_at": "<redacted>",
+            "total_minor": 0,
+            "paid_minor": 0,
+            "payment_status": "<redacted>",
+            "payments": [],
+            "events": [
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": "<redacted>",
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                }
+            ]
+        }
+    },
+    {
+        "method": "PATCH",
+        "route": "/api/demo/staff/salaries/{id}",
+        "status": 200,
+        "body": {
+            "id": "<redacted>",
+            "label": "<redacted>",
+            "period_start": "<redacted>",
+            "period_end": "<redacted>",
+            "prepared_by": "<redacted>",
+            "status": "<redacted>",
+            "version": 0,
+            "entries": [
+                {
+                    "id": "<redacted>",
+                    "name": "<redacted>",
+                    "lines": [
+                        {
+                            "description": "<redacted>",
+                            "quantity": 0,
+                            "amount_minor": 0,
+                            "order_reference": null
+                        },
+                        {
+                            "description": "<redacted>",
+                            "quantity": 0,
+                            "amount_minor": 0,
+                            "order_reference": null
+                        }
+                    ],
+                    "adjustment_minor": 0,
+                    "adjustment_reason": "<redacted>"
+                }
+            ],
+            "approved_by": null,
+            "approved_at": null,
+            "created_at": "<redacted>",
+            "updated_at": "<redacted>",
+            "total_minor": 0,
+            "paid_minor": 0,
+            "payment_status": "<redacted>",
+            "payments": [],
+            "events": [
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                }
+            ]
+        }
+    },
+    {
+        "method": "PATCH",
+        "route": "/api/demo/staff/salaries/{id}",
+        "status": 409,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "PATCH",
+        "route": "/api/demo/staff/salaries/{id}",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "note": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "PATCH",
+        "route": "/api/demo/staff/salaries/{id}",
+        "status": 422,
+        "body": {
+            "message": "<redacted>"
+        }
+    }
+]

@@ -1,0 +1,27 @@
+{
+    "request": {
+        "method": "PATCH",
+        "route": "/api/demo/staff/salaries/{id}",
+        "parameters": {
+            "id": "<redacted>"
+        },
+        "query": {},
+        "body": {
+            "request_id": "<redacted>",
+            "version": 0,
+            "action": "<redacted>",
+            "actor": "<redacted>",
+            "entry_id": "<redacted>",
+            "amount_minor": 0,
+            "paid_on": "<redacted>",
+            "method": "<redacted>",
+            "reference": "<redacted>"
+        }
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "<redacted>"
+        }
+    }
+}

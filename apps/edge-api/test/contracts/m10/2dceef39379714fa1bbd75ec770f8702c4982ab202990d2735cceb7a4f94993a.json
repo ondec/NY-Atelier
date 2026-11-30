@@ -1,0 +1,78 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/demo/staff/salaries",
+        "parameters": {},
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "batches": [
+                {
+                    "id": "<redacted>",
+                    "label": "<redacted>",
+                    "period_start": "<redacted>",
+                    "period_end": "<redacted>",
+                    "prepared_by": "<redacted>",
+                    "status": "<redacted>",
+                    "version": 0,
+                    "entries": [
+                        {
+                            "id": "<redacted>",
+                            "name": "<redacted>",
+                            "lines": [
+                                {
+                                    "description": "<redacted>",
+                                    "quantity": 0,
+                                    "amount_minor": 0,
+                                    "order_reference": null
+                                },
+                                {
+                                    "description": "<redacted>",
+                                    "quantity": 0,
+                                    "amount_minor": 0,
+                                    "order_reference": null
+                                }
+                            ],
+                            "adjustment_minor": 0,
+                            "adjustment_reason": "<redacted>"
+                        }
+                    ],
+                    "approved_by": "<redacted>",
+                    "approved_at": "<redacted>",
+                    "created_at": "<redacted>",
+                    "updated_at": "<redacted>",
+                    "total_minor": 0,
+                    "paid_minor": 0,
+                    "payment_status": "<redacted>",
+                    "payments": [
+                        {
+                            "id": "<redacted>",
+                            "batch_id": "<redacted>",
+                            "entry_id": "<redacted>",
+                            "amount_minor": 0,
+                            "paid_on": "<redacted>",
+                            "method": "<redacted>",
+                            "reference": "<redacted>",
+                            "recorded_by": "<redacted>",
+                            "created_at": "<redacted>"
+                        },
+                        {
+                            "id": "<redacted>",
+                            "batch_id": "<redacted>",
+                            "entry_id": "<redacted>",
+                            "amount_minor": 0,
+                            "paid_on": "<redacted>",
+                            "method": "<redacted>",
+                            "reference": "<redacted>",
+                            "recorded_by": "<redacted>",
+                            "created_at": "<redacted>"
+                        }
+                    ]
+                }
+            ]
+        }
+    }
+}

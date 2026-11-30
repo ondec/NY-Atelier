@@ -1,0 +1,48 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/demo/staff/salaries",
+        "parameters": {},
+        "query": {},
+        "body": {
+            "request_id": "<redacted>",
+            "label": "<redacted>",
+            "period_start": "<redacted>",
+            "period_end": "<redacted>",
+            "prepared_by": "<redacted>",
+            "entries": [
+                {
+                    "id": "<redacted>",
+                    "name": "<redacted>",
+                    "lines": [
+                        {
+                            "description": "<redacted>",
+                            "quantity": 0,
+                            "amount_minor": 0,
+                            "order_reference": null
+                        },
+                        {
+                            "description": "<redacted>",
+                            "quantity": 0,
+                            "amount_minor": 0,
+                            "order_reference": null
+                        }
+                    ],
+                    "adjustment_minor": 0,
+                    "adjustment_reason": null
+                }
+            ]
+        }
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "entries.0.adjustment_minor": [
+                    "<redacted>"
+                ]
+            }
+        }
+    }
+}

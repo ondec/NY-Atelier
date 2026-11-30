@@ -1,0 +1,95 @@
+{
+    "request": {
+        "method": "PATCH",
+        "route": "/api/demo/staff/salaries/{id}",
+        "parameters": {
+            "id": "<redacted>"
+        },
+        "query": {},
+        "body": {
+            "request_id": "<redacted>",
+            "version": 0,
+            "action": "<redacted>",
+            "actor": "<redacted>"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "id": "<redacted>",
+            "label": "<redacted>",
+            "period_start": "<redacted>",
+            "period_end": "<redacted>",
+            "prepared_by": "<redacted>",
+            "status": "<redacted>",
+            "version": 0,
+            "entries": [
+                {
+                    "id": "<redacted>",
+                    "name": "<redacted>",
+                    "lines": [
+                        {
+                            "description": "<redacted>",
+                            "quantity": 0,
+                            "amount_minor": 0,
+                            "order_reference": null
+                        },
+                        {
+                            "description": "<redacted>",
+                            "quantity": 0,
+                            "amount_minor": 0,
+                            "order_reference": null
+                        }
+                    ],
+                    "adjustment_minor": 0,
+                    "adjustment_reason": "<redacted>"
+                }
+            ],
+            "approved_by": null,
+            "approved_at": null,
+            "created_at": "<redacted>",
+            "updated_at": "<redacted>",
+            "total_minor": 0,
+            "paid_minor": 0,
+            "payment_status": "<redacted>",
+            "payments": [],
+            "events": [
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": "<redacted>",
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                },
+                {
+                    "id": 0,
+                    "action": "<redacted>",
+                    "actor": "<redacted>",
+                    "note": null,
+                    "created_at": "<redacted>"
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,1 @@
+ALTER TABLE `salary_batches` ADD `update_nonce` text;
