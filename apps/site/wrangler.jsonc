@@ -10,12 +10,14 @@
   "compatibility_date": "2026-08-22",
   "workers_dev": false,
   "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": true, "html_handling": "none", "not_found_handling": "none" },
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "ny-atelier-media-local" }],
   "observability": { "enabled": true },
   "vars": { "NY_PUBLIC_SITES_NOINDEX": "1" },
   "services": [{ "binding": "API", "service": "ny-api-local", "entrypoint": "InternalApi" }],
   "env": {
     "staging": {
       "name": "ny-site-staging",
+      "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "ny-atelier-media-staging" }],
       "workers_dev": true,
       // Staging stays out of search engines. Set NY_WEBSITE_ORIGIN when it has its own address.
       "vars": { "NY_PUBLIC_SITES_NOINDEX": "1" },
@@ -23,6 +25,7 @@
     },
     "production": {
       "name": "ny-site-production",
+      "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "ny-atelier-media-production" }],
       "workers_dev": false,
       // At cut-over: the site's address, and "0" so search engines may list it (as on Render today).
       "vars": { "NY_WEBSITE_ORIGIN": "https://site.thenyatelier.com", "NY_PUBLIC_SITES_NOINDEX": "0" },
