@@ -15,7 +15,10 @@ export type CustomerAlertNotification = { type: 'customer.sign-in-alert'; id: st
 export type StaffNotification = { type: 'staff.invitation' | 'staff.password-reset'; id: string; deliveryId: string };
 export type OrderUpdateNotification = { type: 'order.update'; id: string; eventId: number };
 export type CourierReadyNotification = { type: 'order.courier-ready'; id: string; eventId: number; userId: number };
-export type NotifyMessage = { type: string; id: string } | AppointmentNotification | CustomerCodeNotification | CustomerAlertNotification | StaffNotification | OrderUpdateNotification | CourierReadyNotification;
+/** OrderAlerts' staff emails for the production hand-offs; userId null is the store's front-desk mailbox. */
+export type StaffAlertKind = 'sent_to_production' | 'back_to_front_desk' | 'to_package' | 'returned';
+export type StaffAlertNotification = { type: 'order.staff-alert'; id: string; kind: StaffAlertKind; eventId: number; userId: number | null };
+export type NotifyMessage = { type: string; id: string } | AppointmentNotification | CustomerCodeNotification | CustomerAlertNotification | StaffNotification | OrderUpdateNotification | CourierReadyNotification | StaffAlertNotification;
 export interface Env {
   NOTIFY_DEAD_LETTER_QUEUE: string;
   NOTIFICATION_ALERT_EMAIL?: string;
@@ -31,6 +34,8 @@ export interface Env {
   NY_ATELIER_FRONT_DESK_EMAIL?: string;
   NY_RTW_FRONT_DESK_EMAIL?: string;
   NY_STAFF_PORTAL_URL?: string;
+  NY_OFFICE_ORIGIN?: string;
+  NY_FRONT_DESK_EMAIL?: string;
   NY_DEMO_API_ENABLED?: string;
   ORDER_UPDATE_EMAIL_ENABLED?: string;
   ORDER_UPDATE_SMS_ENDPOINT?: string;

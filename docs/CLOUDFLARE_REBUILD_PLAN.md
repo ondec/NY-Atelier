@@ -1,6 +1,6 @@
 # NY Atelier: Cloudflare rebuild plan
 
-Status: **M0–M4 merged; M5 in review** (30 November 2026). Owner: Benjamin. Builders: Claude and Codex, working from this file, `docs/AI_HANDOFF.md` and `docs/WORK_LOG.md`.
+Status: **M0–M4 merged; M5 and M6 in review** (30 November 2026). Owner: Benjamin. Builders: Claude and Codex, working from this file, `docs/AI_HANDOFF.md` and `docs/WORK_LOG.md`.
 
 The goal is to move the whole system from Render (Laravel + Next.js + Postgres) to Cloudflare. The back end is rewritten in **TypeScript** as a **separate API Worker**, the data moves to **Cloudflare D1** (SQLite), files to **R2**, and the staff workspace, website and shop run on Workers too. Laravel and Postgres stay live, untouched, until the cut-over, and then stay available as a rollback for at least four weeks.
 
@@ -230,6 +230,8 @@ Each module lists the Laravel sources to port and its tests. Estimates assume on
 - Emails and SMS go onto the `ny-notify` queue instead of being sent inside the request. The consumer retries up to 5 times, and the SMS idempotency key (`order-event-{id}`) is kept.
 - **As built (M5):** 104 scrubbed pairs recorded, 83 shapes extracted (`scripts/contract-recorder/orders-shapes.php`) and 54 exact validation goldens (`orders-validation.php`). The workflow is a pure port in `src/modules/orders/workflow.ts`; each update is one D1 batch guarded by `workflow_version` and a Worker-only `orders.update_nonce`, so a race records one change and the loser gets 409; the same action key replays the first reply. Creation retries a clashing reference and returns the existing order for a repeated `request_id`. **Deliberate differences from Laravel:** (a) customer notices are queued, so `submitted` means the queue accepted them; enqueue or dead-letter failure sets `failed`, and a Worker-only `order_events.external_delivered_at` stops double sends; (b) courier pick-up alerts are one queued email per active courier, not one email to all; (c) a reference clash retries with a new code (Laravel returned 500); (d) events sort by `julianday(occurred_at)`; (e) the production-desk view flag stays off until M6 adds the production routes.
 
+**M6 Production & front desk, as built:** 76 scrubbed pairs recorded (ProductionTest, ReceptionPackagingTest, OrderFlowNotificationsTest); 48 shapes extracted (`scripts/contract-recorder/production-shapes.php`). NY Production (`src/modules/production/`), the brief, send-to-production, needs-alteration and the front-desk bell (`src/modules/orders/production.ts`). Each change is one D1 batch guarded by the version (and state) the request read, with history and garment statuses written together; production routes use the production-desk view. **Deliberate differences from Laravel:** (a) staff hand-off emails (new in production, back from production, to package, sent back) are queued, one job per recipient, instead of one email to all production managers; (b) a "sent back" email is skipped if the order was sent to production again before it went out; (c) where Laravel waited on a row lock, a concurrent change gets 409 "This order has changed"; (d) the back-from-production email is sent only when the packing step is newly recorded, not on a replayed request; (e) the consultations-desk check in ProductionTest waits for M9.
+
 **M8 Studio sales & catalogue, special care:**
 - Stock must never go below zero, even with two tills selling the last item at once. All sales go through the `StockLedger` Durable Object.
 - The portal's disk storage (`NY_STUDIO_DATA_DIR`, `NY_SIZE_CHART_DATA_DIR`) moves into D1 behind the API. Workers have no lasting disk.
@@ -313,7 +315,7 @@ Each module lists the Laravel sources to port and its tests. Estimates assume on
 | M3 | Staff accounts & team | ✅ merged | Codex, Claude | [PR #4](https://github.com/ondec/NY-Atelier/pull/4) → `rebuild/main` (59579e7) | 112 core + 1 interop (Codex) + 7 core (Claude) | Reviewed by Claude; 396 tests + 7 interop pass; 10/10 checks green. Includes the staff sign-in protections in §5. Laravel reset links must be re-sent at cut-over. |
 | M4 | Customers & fittings | ✅ merged | Claude | [PR #5](https://github.com/ondec/NY-Atelier/pull/5) → `rebuild/main` (2a0384f) | 4 Laravel files ported (21 cases) + 53 validation goldens + 20 new | Built by Claude (Codex out of credits); 490 tests + 7 interop pass; 10/10 checks green. Deliberate differences in §8. |
 | M5 | Orders core | 🟦 in review | Claude | `rebuild/m5-orders` → `rebuild/main` | 104 recorded pairs, 83 shapes, 54 validation goldens + 40 new | Built unattended by Claude; awaiting "merge M5". Deliberate differences in §8. |
-| M6 | Production & front desk | ⬜ | | | | |
+| M6 | Production & front desk | 🟦 in review | Claude | `rebuild/m6-production` (stacked on M5) → `rebuild/main` | 76 recorded pairs, 48 shapes + 15 new | Built unattended by Claude; awaiting "merge M6" after M5. Deliberate differences in §8. |
 | M7 | Deliveries | ⬜ | | | | |
 | M8 | Studio sales & catalogue | ⬜ | | | | |
 | M9 | Consultations (staff) | ⬜ | | | | |

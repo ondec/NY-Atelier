@@ -1,0 +1,18 @@
+{
+    "request": {
+        "method": "DELETE",
+        "route": "/api/demo/staff/orders/{reference}/attachments/{attachment}",
+        "parameters": {
+            "reference": "<redacted>",
+            "attachment": "<redacted>"
+        },
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "deleted": true
+        }
+    }
+}

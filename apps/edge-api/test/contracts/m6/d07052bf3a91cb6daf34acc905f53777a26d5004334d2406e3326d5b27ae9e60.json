@@ -1,0 +1,24 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/demo/staff/production/{reference}/return",
+        "parameters": {
+            "reference": "<redacted>"
+        },
+        "query": {},
+        "body": {
+            "reason": "<redacted>"
+        }
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "reason": [
+                    "<redacted>"
+                ]
+            }
+        }
+    }
+}
