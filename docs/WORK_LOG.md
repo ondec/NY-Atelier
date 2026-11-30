@@ -104,4 +104,4 @@
 ## 2026-11-30 — M10 merged; M11 reviewed and published (Claude)
 - M10: Benjamin approved; PR #11 merged, `rebuild/main` is 5a75d89. Nothing deployed.
 - M11 (Codex): reviewed against the Laravel commands. Fixed two WordPress import differences: `text()` kept dropping text after a `<` followed by a space (PHP `strip_tags` keeps it), and a size or colour of "0" is now skipped as in PHP. Two tests added.
-- Checks: typecheck, lint, drizzle-kit check clean; full native suite 811 core + 7 interop + 5 Node pass. Pushed `rebuild/m11-operations` and opened the PR into `rebuild/main`. Not merged; awaiting "merge M11". M12/M13 not started.
+- Checks: typecheck, lint, drizzle-kit check clean; full native suite 811 core + 7 interop + 5 Node pass. Pushed `rebuild/m11-operations` and opened [PR #12](https://github.com/ondec/NY-Atelier/pull/12) into `rebuild/main`. Not merged; awaiting "merge M11". M12/M13 not started.

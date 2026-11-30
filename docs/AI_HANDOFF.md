@@ -33,7 +33,7 @@ This is the current implementation guide for continuing work in Claude, Codex or
 
 - **M10 Overview, finance & salaries:** ✅ merged by Benjamin ([PR #11](https://github.com/ondec/NY-Atelier/pull/11), `rebuild/main` 5a75d89). Nothing deployed.
 
-- **M11 Operations:** 🟦 in review on `rebuild/m11-operations` (built by Codex, see the plan’s M11 as-built note and `scripts/operations/README.md`). Claude reviewed it, fixed two WordPress import differences (`<` + space kept as text; size/colour "0" skipped) and ran the full native suite: 811 core + 7 interop + 5 Node pass. PR opened by Claude; awaiting "merge M11". Nightly D1 backup stays disabled. Nothing deployed. M12/M13 need Benjamin.
+- **M11 Operations:** 🟦 in review on `rebuild/m11-operations` (built by Codex, see the plan’s M11 as-built note and `scripts/operations/README.md`). Claude reviewed it, fixed two WordPress import differences (`<` + space kept as text; size/colour "0" skipped) and ran the full native suite: 811 core + 7 interop + 5 Node pass. [PR #12](https://github.com/ondec/NY-Atelier/pull/12) opened by Claude; awaiting "merge M11". Nightly D1 backup stays disabled. Nothing deployed. M12/M13 need Benjamin.
 
 ## 2. Shared working protocol
 
