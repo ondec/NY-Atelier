@@ -1,0 +1,22 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/customer/auth/start",
+        "parameters": {},
+        "query": {},
+        "body": {
+            "channel": "<redacted>",
+            "destination": "<redacted>",
+            "password": "<redacted>"
+        }
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "challengeId": "<redacted>",
+            "channel": "<redacted>",
+            "destination": "<redacted>",
+            "expiresAt": "<redacted>"
+        }
+    }
+}

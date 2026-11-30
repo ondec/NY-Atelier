@@ -1,0 +1,16 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/customer/auth/link",
+        "parameters": {},
+        "query": {
+            "challenge": "<redacted>",
+            "token": "<redacted>"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": null
+    }
+}

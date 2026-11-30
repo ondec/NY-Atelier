@@ -38,8 +38,10 @@ foreach (glob(dirname(__DIR__, 2).'/apps/edge-api/test/contracts/*/*.json') as $
     assertProductionBody($contract->response->body);
 }
 $checks++;
-foreach (json_decode(file_get_contents(dirname(__DIR__, 2).'/apps/edge-api/test/fixtures/public-contract-shapes.json'), false, 512, JSON_THROW_ON_ERROR) as $shape) {
-    assertProductionBody($shape->body);
+foreach (glob(dirname(__DIR__, 2).'/apps/edge-api/test/fixtures/*-contract-shapes.json') as $file) {
+    foreach (json_decode(file_get_contents($file), false, 512, JSON_THROW_ON_ERROR) as $shape) {
+        assertProductionBody($shape->body);
+    }
 }
 $checks++;
 echo "Contract scrubber: $checks checks passed.\n";

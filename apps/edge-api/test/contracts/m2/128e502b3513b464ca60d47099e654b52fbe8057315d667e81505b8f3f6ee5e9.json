@@ -1,0 +1,28 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/customer/auth/me",
+        "parameters": {},
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "customer": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "phone": null,
+                "emailVerified": true,
+                "phoneVerified": false,
+                "hasPassword": false,
+                "firstSignedInAt": "<redacted>",
+                "passkey": {
+                    "status": "<redacted>",
+                    "requiredFrom": "<redacted>"
+                }
+            }
+        }
+    }
+}

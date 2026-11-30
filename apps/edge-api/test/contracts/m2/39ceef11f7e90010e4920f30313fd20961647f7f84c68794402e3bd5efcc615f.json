@@ -1,0 +1,17 @@
+{
+    "request": {
+        "method": "DELETE",
+        "route": "/api/customer/auth/passkeys/{id}",
+        "parameters": {
+            "id": "<redacted>"
+        },
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "<redacted>"
+        }
+    }
+}

@@ -1,0 +1,20 @@
+{
+    "request": {
+        "method": "PATCH",
+        "route": "/api/customer/consultations/{id}",
+        "parameters": {
+            "id": "<redacted>"
+        },
+        "query": {},
+        "body": {
+            "action": "<redacted>",
+            "version": 0
+        }
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "<redacted>"
+        }
+    }
+}

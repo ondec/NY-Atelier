@@ -1,0 +1,15 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/customer/auth/passkeys",
+        "parameters": {},
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "<redacted>"
+        }
+    }
+}

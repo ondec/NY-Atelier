@@ -1,0 +1,351 @@
+[
+    {
+        "name": "Customer validation 0",
+        "route": "/customer/auth/start",
+        "input": {},
+        "status": 422,
+        "body": {
+            "message": "The channel field is required. (and 1 more error)",
+            "errors": {
+                "channel": [
+                    "The channel field is required."
+                ],
+                "destination": [
+                    "The destination field is required."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer validation 1",
+        "route": "/customer/auth/start",
+        "input": {
+            "channel": "bad",
+            "destination": 5,
+            "password": "short"
+        },
+        "status": 422,
+        "body": {
+            "message": "The selected channel is invalid. (and 3 more errors)",
+            "errors": {
+                "channel": [
+                    "The selected channel is invalid."
+                ],
+                "destination": [
+                    "The destination field must be a string."
+                ],
+                "password": [
+                    "The password field must be at least 8 characters.",
+                    "The password field must contain at least one number."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer validation 2",
+        "route": "/customer/auth/start",
+        "input": {
+            "channel": "email",
+            "destination": "invalid"
+        },
+        "status": 422,
+        "body": {
+            "message": "Enter a valid email address.",
+            "errors": {
+                "destination": [
+                    "Enter a valid email address."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer validation 3",
+        "route": "/customer/auth/start",
+        "input": {
+            "channel": "phone",
+            "destination": "12"
+        },
+        "status": 422,
+        "body": {
+            "message": "Enter a valid phone number.",
+            "errors": {
+                "destination": [
+                    "Enter a valid phone number."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer validation 4",
+        "route": "/customer/auth/start",
+        "input": {
+            "channel": "email",
+            "destination": "valid@example.test",
+            "password": "onlyletters"
+        },
+        "status": 422,
+        "body": {
+            "message": "The password field must contain at least one number.",
+            "errors": {
+                "password": [
+                    "The password field must contain at least one number."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer validation 5",
+        "route": "/customer/auth/start",
+        "input": {
+            "channel": "email",
+            "destination": "valid@example.test",
+            "password": "12345678"
+        },
+        "status": 422,
+        "body": {
+            "message": "The password field must contain at least one letter.",
+            "errors": {
+                "password": [
+                    "The password field must contain at least one letter."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer validation 6",
+        "route": "/customer/auth/start",
+        "input": {
+            "channel": "email",
+            "destination": "valid@example.test",
+            "password": 123
+        },
+        "status": 422,
+        "body": {
+            "message": "The password field must be a string. (and 1 more error)",
+            "errors": {
+                "password": [
+                    "The password field must be a string.",
+                    "The password field must be at least 8 characters."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer validation 7",
+        "route": "/customer/auth/login",
+        "input": {},
+        "status": 422,
+        "body": {
+            "message": "The email field is required. (and 1 more error)",
+            "errors": {
+                "email": [
+                    "The email field is required."
+                ],
+                "password": [
+                    "The password field is required."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer validation 8",
+        "route": "/customer/auth/login",
+        "input": {
+            "email": [],
+            "password": []
+        },
+        "status": 422,
+        "body": {
+            "message": "The email field is required. (and 1 more error)",
+            "errors": {
+                "email": [
+                    "The email field is required."
+                ],
+                "password": [
+                    "The password field is required."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer validation 9",
+        "route": "/customer/auth/verify",
+        "input": {},
+        "status": 422,
+        "body": {
+            "message": "The challenge id field is required. (and 2 more errors)",
+            "errors": {
+                "challengeId": [
+                    "The challenge id field is required."
+                ],
+                "code": [
+                    "The code field is required when token is not present."
+                ],
+                "token": [
+                    "The token field is required when code is not present."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer validation 10",
+        "route": "/customer/auth/verify",
+        "input": {
+            "challengeId": "invalid",
+            "code": "1",
+            "token": "x"
+        },
+        "status": 422,
+        "body": {
+            "message": "The challenge id field must be a valid UUID. (and 2 more errors)",
+            "errors": {
+                "challengeId": [
+                    "The challenge id field must be a valid UUID."
+                ],
+                "code": [
+                    "The code field format is invalid."
+                ],
+                "token": [
+                    "The token field format is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer validation 11",
+        "route": "/customer/auth/verify",
+        "input": {
+            "challengeId": "12345678-1234-1234-1234-123456789abc",
+            "code": [],
+            "token": []
+        },
+        "status": 422,
+        "body": {
+            "message": "The code field is required when token is not present. (and 1 more error)",
+            "errors": {
+                "code": [
+                    "The code field is required when token is not present."
+                ],
+                "token": [
+                    "The token field is required when code is not present."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer validation 12",
+        "route": "/customer/auth/verify",
+        "input": {
+            "challengeId": "12345678-1234-1234-1234-123456789abc",
+            "code": null,
+            "token": null
+        },
+        "status": 422,
+        "body": {
+            "message": "The code field is required when token is not present. (and 1 more error)",
+            "errors": {
+                "code": [
+                    "The code field is required when token is not present."
+                ],
+                "token": [
+                    "The token field is required when code is not present."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer validation 13",
+        "route": "/customer/auth/passkey/login",
+        "input": {},
+        "status": 422,
+        "body": {
+            "message": "The ceremony id field is required. (and 5 more errors)",
+            "errors": {
+                "ceremonyId": [
+                    "The ceremony id field is required."
+                ],
+                "credential": [
+                    "The credential field is required."
+                ],
+                "credential.id": [
+                    "The credential.id field is required."
+                ],
+                "credential.rawId": [
+                    "The credential.raw id field is required."
+                ],
+                "credential.type": [
+                    "The credential.type field is required."
+                ],
+                "credential.response": [
+                    "The credential.response field is required."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer validation 14",
+        "route": "/customer/auth/passkey/login",
+        "input": {
+            "ceremonyId": "bad",
+            "credential": []
+        },
+        "status": 422,
+        "body": {
+            "message": "The ceremony id field must be a valid UUID. (and 5 more errors)",
+            "errors": {
+                "ceremonyId": [
+                    "The ceremony id field must be a valid UUID."
+                ],
+                "credential": [
+                    "The credential field is required."
+                ],
+                "credential.id": [
+                    "The credential.id field is required."
+                ],
+                "credential.rawId": [
+                    "The credential.raw id field is required."
+                ],
+                "credential.type": [
+                    "The credential.type field is required."
+                ],
+                "credential.response": [
+                    "The credential.response field is required."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Customer validation 15",
+        "route": "/customer/auth/passkey/login",
+        "input": {
+            "ceremonyId": "bad",
+            "credential": {
+                "id": 4,
+                "rawId": [],
+                "type": "bad",
+                "response": "bad"
+            }
+        },
+        "status": 422,
+        "body": {
+            "message": "The ceremony id field must be a valid UUID. (and 4 more errors)",
+            "errors": {
+                "ceremonyId": [
+                    "The ceremony id field must be a valid UUID."
+                ],
+                "credential.id": [
+                    "The credential.id field must be a string."
+                ],
+                "credential.rawId": [
+                    "The credential.raw id field is required."
+                ],
+                "credential.type": [
+                    "The selected credential.type is invalid."
+                ],
+                "credential.response": [
+                    "The credential.response field must be an array."
+                ]
+            }
+        }
+    }
+]

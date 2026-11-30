@@ -1,0 +1,22 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/customer/auth/passkey/login/options",
+        "parameters": {},
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "ceremonyId": "<redacted>",
+            "options": {
+                "challenge": "<redacted>",
+                "timeout": 0,
+                "rpId": "<redacted>",
+                "allowCredentials": [],
+                "userVerification": "<redacted>"
+            }
+        }
+    }
+}

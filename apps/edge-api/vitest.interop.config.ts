@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { defineConfig } from 'vitest/config';
+import { customerInteropFixture } from './test/customer-fixture';
 import { workersConfig } from './vitest.config';
 
 export default defineConfig(async () => {
@@ -8,6 +9,7 @@ export default defineConfig(async () => {
     env: { ...process.env, APP_ENV: 'testing', DB_CONNECTION: 'sqlite', DB_DATABASE: ':memory:', DB_URL: '' },
     stdio: ['ignore', 'pipe', 'ignore'],
   }).toString());
-  const config = await workersConfig({ LARAVEL_SANCTUM_FIXTURE: fixture });
+  const customerFixture=await customerInteropFixture();
+  const config = await workersConfig({ LARAVEL_SANCTUM_FIXTURE: fixture,LARAVEL_CUSTOMER_FIXTURE:customerFixture });
   return { ...config, test: { ...config.test, include: ['test/*interop.test.ts'], exclude: [] } };
 });

@@ -1,0 +1,30 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/customer/auth/passkey/login",
+        "parameters": {},
+        "query": {},
+        "body": {
+            "ceremonyId": "<redacted>",
+            "credential": {
+                "id": "<redacted>",
+                "rawId": "<redacted>",
+                "type": "<redacted>",
+                "response": {
+                    "clientDataJSON": "<redacted>"
+                }
+            }
+        }
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "credential": [
+                    "<redacted>"
+                ]
+            }
+        }
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "request": {
+        "method": "PUT",
+        "route": "/api/customer/auth/password",
+        "parameters": {},
+        "query": {},
+        "body": {
+            "password": "<redacted>"
+        }
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "currentPassword": [
+                    "<redacted>"
+                ]
+            }
+        }
+    }
+}

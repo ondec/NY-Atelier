@@ -1,0 +1,898 @@
+[
+    {
+        "method": "GET",
+        "route": "/api/customer/consultations",
+        "status": 401,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/customer/auth/verify",
+        "status": 200,
+        "body": {
+            "token": "<redacted>",
+            "expiresAt": "<redacted>",
+            "customer": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "phone": null,
+                "emailVerified": true,
+                "phoneVerified": false,
+                "hasPassword": true,
+                "firstSignedInAt": "<redacted>",
+                "passkey": {
+                    "status": "<redacted>",
+                    "requiredFrom": "<redacted>"
+                }
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/customer/auth/passkeys",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "credential": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "DELETE",
+        "route": "/api/customer/auth/passkeys/{id}",
+        "status": 403,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/customer/auth/start",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "password": [
+                    "<redacted>",
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/customer/auth/me",
+        "status": 200,
+        "body": {
+            "customer": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "phone": null,
+                "emailVerified": true,
+                "phoneVerified": false,
+                "hasPassword": false,
+                "firstSignedInAt": "<redacted>",
+                "passkey": {
+                    "status": "<redacted>",
+                    "requiredFrom": "<redacted>"
+                }
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/customer/auth/verify",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "code": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/customer/auth/logout",
+        "status": 200,
+        "body": {
+            "signedOut": true
+        }
+    },
+    {
+        "method": "PATCH",
+        "route": "/api/customer/consultations/{id}",
+        "status": 404,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/customer/consultations",
+        "status": 201,
+        "body": {
+            "id": "<redacted>",
+            "method": "<redacted>",
+            "purpose": "<redacted>",
+            "preferredDate": "<redacted>",
+            "preferredTime": "<redacted>",
+            "notes": null,
+            "status": "<redacted>",
+            "options": [],
+            "confirmedDate": null,
+            "confirmedTime": null,
+            "version": 0,
+            "created_at": "<redacted>",
+            "updated_at": "<redacted>",
+            "customer_id": 0,
+            "source": "<redacted>",
+            "contact_name": null,
+            "contact_email": null,
+            "contact_phone": null,
+            "order_reference": null,
+            "customer_name": "<redacted>",
+            "customer_email": "<redacted>",
+            "customer_phone": null
+        }
+    },
+    {
+        "method": "PUT",
+        "route": "/api/customer/auth/password",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "currentPassword": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "DELETE",
+        "route": "/api/customer/auth/passkeys/{id}",
+        "status": 404,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/customer/auth/verify",
+        "status": 200,
+        "body": {
+            "token": "<redacted>",
+            "expiresAt": "<redacted>",
+            "customer": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "phone": null,
+                "emailVerified": true,
+                "phoneVerified": false,
+                "hasPassword": false,
+                "firstSignedInAt": "<redacted>",
+                "passkey": {
+                    "status": "<redacted>",
+                    "requiredFrom": "<redacted>"
+                }
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/customer/auth/verify",
+        "status": 200,
+        "body": {
+            "token": "<redacted>",
+            "expiresAt": "<redacted>",
+            "customer": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "phone": null,
+                "emailVerified": true,
+                "phoneVerified": false,
+                "hasPassword": false,
+                "firstSignedInAt": "<redacted>",
+                "passkey": {
+                    "status": "<redacted>",
+                    "requiredFrom": "<redacted>"
+                }
+            }
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/customer/auth/passkeys",
+        "status": 401,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "DELETE",
+        "route": "/api/customer/auth/passkeys/{id}",
+        "status": 200,
+        "body": {
+            "customer": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "phone": null,
+                "emailVerified": false,
+                "phoneVerified": false,
+                "hasPassword": false,
+                "firstSignedInAt": null,
+                "passkey": {
+                    "status": "<redacted>",
+                    "requiredFrom": null
+                }
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/customer/auth/login",
+        "status": 200,
+        "body": {
+            "token": "<redacted>",
+            "expiresAt": "<redacted>",
+            "customer": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "phone": null,
+                "emailVerified": true,
+                "phoneVerified": false,
+                "hasPassword": true,
+                "firstSignedInAt": "<redacted>",
+                "passkey": {
+                    "status": "<redacted>",
+                    "requiredFrom": "<redacted>"
+                }
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/customer/auth/start",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "destination": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/customer/auth/passkeys/options",
+        "status": 200,
+        "body": {
+            "ceremonyId": "<redacted>",
+            "options": {
+                "challenge": "<redacted>",
+                "timeout": 0,
+                "rp": {
+                    "id": "<redacted>",
+                    "name": "<redacted>"
+                },
+                "user": {
+                    "id": "<redacted>",
+                    "name": "<redacted>",
+                    "displayName": "<redacted>"
+                },
+                "pubKeyCredParams": [
+                    {
+                        "type": "<redacted>",
+                        "alg": 0
+                    },
+                    {
+                        "type": "<redacted>",
+                        "alg": 0
+                    }
+                ],
+                "authenticatorSelection": {
+                    "requireResidentKey": true,
+                    "userVerification": "<redacted>",
+                    "residentKey": "<redacted>"
+                },
+                "attestation": "<redacted>",
+                "excludeCredentials": []
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/customer/consultations",
+        "status": 409,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "PUT",
+        "route": "/api/customer/auth/password",
+        "status": 200,
+        "body": {
+            "customer": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "phone": null,
+                "emailVerified": true,
+                "phoneVerified": false,
+                "hasPassword": true,
+                "firstSignedInAt": null,
+                "passkey": {
+                    "status": "<redacted>",
+                    "requiredFrom": null
+                }
+            }
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/customer/orders",
+        "status": 200,
+        "body": {
+            "orders": [
+                {
+                    "reception": null,
+                    "store": {
+                        "key": "<redacted>",
+                        "name": "<redacted>",
+                        "address": "<redacted>",
+                        "plus_code": "<redacted>",
+                        "map": "<redacted>",
+                        "email": null
+                    },
+                    "delivery_status": null,
+                    "delivery_promise": null,
+                    "reference": "<redacted>",
+                    "category": "<redacted>",
+                    "original_category": null,
+                    "customer_name": "<redacted>",
+                    "source": null,
+                    "status": "<redacted>",
+                    "service_offering": null,
+                    "consultation_id": null,
+                    "expected_completion_date": null,
+                    "date_change_explanation": null,
+                    "fulfilment_method": "<redacted>",
+                    "fulfilment_status": null,
+                    "handover_instructions": null,
+                    "courier_name": null,
+                    "tracking_reference": null,
+                    "payment_status": null,
+                    "client_action": null,
+                    "completed_at": null,
+                    "is_complete": false,
+                    "item_count": 0,
+                    "completed_item_count": 0,
+                    "items": [],
+                    "workflow": {
+                        "version": 0,
+                        "current": "<redacted>",
+                        "closed": false,
+                        "legacy": false,
+                        "steps": [
+                            {
+                                "key": "<redacted>",
+                                "label": "<redacted>",
+                                "action": "<redacted>",
+                                "help": "<redacted>",
+                                "auto": true,
+                                "phase": "<redacted>",
+                                "in_production": false,
+                                "notify": true,
+                                "is_current": false,
+                                "recorded_at": "<redacted>",
+                                "state": "<redacted>",
+                                "note": null
+                            },
+                            {
+                                "key": "<redacted>",
+                                "label": "<redacted>",
+                                "action": "<redacted>",
+                                "help": "<redacted>",
+                                "phase": "<redacted>",
+                                "in_production": false,
+                                "notify": false,
+                                "is_current": false,
+                                "recorded_at": null,
+                                "state": "<redacted>",
+                                "note": null
+                            },
+                            {
+                                "key": "<redacted>",
+                                "label": "<redacted>",
+                                "action": "<redacted>",
+                                "help": "<redacted>",
+                                "phase": "<redacted>",
+                                "in_production": false,
+                                "notify": true,
+                                "is_current": false,
+                                "recorded_at": null,
+                                "state": "<redacted>",
+                                "note": null
+                            },
+                            {
+                                "key": "<redacted>",
+                                "label": "<redacted>",
+                                "action": "<redacted>",
+                                "help": "<redacted>",
+                                "terminal": true,
+                                "note_required": true,
+                                "phase": "<redacted>",
+                                "in_production": false,
+                                "notify": true,
+                                "is_current": false,
+                                "recorded_at": null,
+                                "state": "<redacted>",
+                                "note": null
+                            }
+                        ],
+                        "next": null,
+                        "can_manage": false,
+                        "can_advance": false,
+                        "advance_blocked": null,
+                        "can_cancel": false,
+                        "can_edit_handover": false,
+                        "can_change_method": false,
+                        "can_mark_items": false
+                    },
+                    "timeline": [
+                        {
+                            "id": 0,
+                            "title": "<redacted>",
+                            "explanation": null,
+                            "occurred_at": "<redacted>",
+                            "stage_key": null,
+                            "action_type": null,
+                            "notified_at": null
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/customer/auth/start",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "password": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "DELETE",
+        "route": "/api/customer/auth/passkeys/{id}",
+        "status": 401,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/customer/auth/link",
+        "status": 404,
+        "body": null
+    },
+    {
+        "method": "GET",
+        "route": "/api/customer/auth/me",
+        "status": 200,
+        "body": {
+            "customer": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "phone": null,
+                "emailVerified": false,
+                "phoneVerified": false,
+                "hasPassword": false,
+                "firstSignedInAt": null,
+                "passkey": {
+                    "status": "<redacted>",
+                    "requiredFrom": null
+                }
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/customer/auth/passkey/login/options",
+        "status": 200,
+        "body": {
+            "ceremonyId": "<redacted>",
+            "options": {
+                "challenge": "<redacted>",
+                "timeout": 0,
+                "rpId": "<redacted>",
+                "allowCredentials": [],
+                "userVerification": "<redacted>"
+            }
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/customer/auth/passkeys",
+        "status": 200,
+        "body": {
+            "passkeys": [
+                {
+                    "id": 0,
+                    "name": "<redacted>",
+                    "createdAt": "<redacted>",
+                    "lastUsedAt": null
+                }
+            ]
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/customer/auth/passkey/login",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "credential": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/customer/consultations",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "time": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "PATCH",
+        "route": "/api/customer/auth/me",
+        "status": 200,
+        "body": {
+            "customer": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "phone": null,
+                "emailVerified": true,
+                "phoneVerified": false,
+                "hasPassword": false,
+                "firstSignedInAt": "<redacted>",
+                "passkey": {
+                    "status": "<redacted>",
+                    "requiredFrom": "<redacted>"
+                }
+            }
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/customer/consultations",
+        "status": 200,
+        "body": [
+            {
+                "id": "<redacted>",
+                "method": "<redacted>",
+                "purpose": "<redacted>",
+                "preferredDate": "<redacted>",
+                "preferredTime": "<redacted>",
+                "notes": null,
+                "status": "<redacted>",
+                "options": [],
+                "confirmedDate": null,
+                "confirmedTime": null,
+                "version": 0,
+                "created_at": "<redacted>",
+                "updated_at": "<redacted>",
+                "customer_id": 0,
+                "source": "<redacted>",
+                "contact_name": null,
+                "contact_email": null,
+                "contact_phone": null,
+                "order_reference": null,
+                "customer_name": "<redacted>",
+                "customer_email": "<redacted>",
+                "customer_phone": null
+            }
+        ]
+    },
+    {
+        "method": "POST",
+        "route": "/api/customer/auth/start",
+        "status": 201,
+        "body": {
+            "challengeId": "<redacted>",
+            "channel": "<redacted>",
+            "destination": "<redacted>",
+            "expiresAt": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/customer/auth/verify",
+        "status": 200,
+        "body": {
+            "token": "<redacted>",
+            "expiresAt": "<redacted>",
+            "customer": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "phone": null,
+                "emailVerified": true,
+                "phoneVerified": false,
+                "hasPassword": true,
+                "firstSignedInAt": "<redacted>",
+                "passkey": {
+                    "status": "<redacted>",
+                    "requiredFrom": "<redacted>"
+                }
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/customer/auth/verify",
+        "status": 200,
+        "body": {
+            "token": "<redacted>",
+            "expiresAt": "<redacted>",
+            "customer": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "phone": null,
+                "emailVerified": true,
+                "phoneVerified": false,
+                "hasPassword": false,
+                "firstSignedInAt": "<redacted>",
+                "passkey": {
+                    "status": "<redacted>",
+                    "requiredFrom": "<redacted>"
+                }
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/customer/auth/verify",
+        "status": 200,
+        "body": {
+            "token": "<redacted>",
+            "expiresAt": "<redacted>",
+            "customer": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": null,
+                "phone": "<redacted>",
+                "emailVerified": false,
+                "phoneVerified": true,
+                "hasPassword": false,
+                "firstSignedInAt": "<redacted>",
+                "passkey": {
+                    "status": "<redacted>",
+                    "requiredFrom": "<redacted>"
+                }
+            }
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/customer/auth/link",
+        "status": 200,
+        "body": null
+    },
+    {
+        "method": "GET",
+        "route": "/api/customer/auth/me",
+        "status": 401,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "PUT",
+        "route": "/api/customer/auth/password",
+        "status": 200,
+        "body": {
+            "customer": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "phone": null,
+                "emailVerified": true,
+                "phoneVerified": false,
+                "hasPassword": true,
+                "firstSignedInAt": null,
+                "passkey": {
+                    "status": "<redacted>",
+                    "requiredFrom": null
+                }
+            }
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/customer/consultations",
+        "status": 200,
+        "body": []
+    },
+    {
+        "method": "GET",
+        "route": "/api/customer/auth/me",
+        "status": 200,
+        "body": {
+            "customer": {
+                "id": 0,
+                "name": "<redacted>",
+                "email": "<redacted>",
+                "phone": null,
+                "emailVerified": true,
+                "phoneVerified": false,
+                "hasPassword": true,
+                "firstSignedInAt": null,
+                "passkey": {
+                    "status": "<redacted>",
+                    "requiredFrom": null
+                }
+            }
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/customer/auth/start",
+        "status": 201,
+        "body": {
+            "challengeId": "<redacted>",
+            "channel": "<redacted>",
+            "destination": "<redacted>",
+            "expiresAt": "<redacted>"
+        }
+    },
+    {
+        "method": "GET",
+        "route": "/api/customer/orders",
+        "status": 401,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/customer/auth/login",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "password": [
+                    "<redacted>"
+                ]
+            }
+        }
+    },
+    {
+        "method": "PATCH",
+        "route": "/api/customer/consultations/{id}",
+        "status": 200,
+        "body": {
+            "id": "<redacted>",
+            "method": "<redacted>",
+            "purpose": "<redacted>",
+            "preferredDate": "<redacted>",
+            "preferredTime": "<redacted>",
+            "notes": null,
+            "status": "<redacted>",
+            "options": [
+                {
+                    "date": "<redacted>",
+                    "time": "<redacted>"
+                },
+                {
+                    "date": "<redacted>",
+                    "time": "<redacted>"
+                }
+            ],
+            "confirmedDate": "<redacted>",
+            "confirmedTime": "<redacted>",
+            "version": 0,
+            "created_at": "<redacted>",
+            "updated_at": "<redacted>",
+            "customer_id": 0,
+            "source": "<redacted>",
+            "contact_name": null,
+            "contact_email": null,
+            "contact_phone": null,
+            "order_reference": null,
+            "customer_name": "<redacted>",
+            "customer_email": "<redacted>",
+            "customer_phone": null
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/customer/consultations",
+        "status": 200,
+        "body": {
+            "id": "<redacted>",
+            "method": "<redacted>",
+            "purpose": "<redacted>",
+            "preferredDate": "<redacted>",
+            "preferredTime": "<redacted>",
+            "notes": null,
+            "status": "<redacted>",
+            "options": [],
+            "confirmedDate": null,
+            "confirmedTime": null,
+            "version": 0,
+            "created_at": "<redacted>",
+            "updated_at": "<redacted>",
+            "customer_id": 0,
+            "source": "<redacted>",
+            "contact_name": null,
+            "contact_email": null,
+            "contact_phone": null,
+            "order_reference": null,
+            "customer_name": "<redacted>",
+            "customer_email": "<redacted>",
+            "customer_phone": null
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/customer/consultations",
+        "status": 401,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/customer/auth/passkeys/options",
+        "status": 401,
+        "body": {
+            "message": "<redacted>"
+        }
+    },
+    {
+        "method": "POST",
+        "route": "/api/customer/auth/verify",
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "code": [
+                    "<redacted>"
+                ]
+            }
+        }
+    }
+]

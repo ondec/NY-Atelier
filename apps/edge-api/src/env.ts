@@ -10,11 +10,21 @@ export type Principal = {
 };
 
 export type AppointmentNotification = { type: 'appointment.email'; id: string; consultationId: string; version: number; kind: 'confirmed' | 'options' };
-export type NotifyMessage = { type: string; id: string } | AppointmentNotification;
+export type CustomerCodeNotification = { type: 'customer.sign-in-code'; id: string; challengeId: string };
+export type CustomerAlertNotification = { type: 'customer.sign-in-alert'; id: string; eventId: number };
+export type NotifyMessage = { type: string; id: string } | AppointmentNotification | CustomerCodeNotification | CustomerAlertNotification;
 export interface Env {
   NOTIFY_DEAD_LETTER_QUEUE: string;
   NOTIFICATION_ALERT_EMAIL?: string;
   APP_KEY?: string;
+  CUSTOMER_SMS_DRIVER?: string;
+  CUSTOMER_SIGN_IN_PAGE?: string;
+  CUSTOMER_SIGN_IN_LINK_BASE?: string;
+  CUSTOMER_PASSKEY_RP_ID?: string;
+  CUSTOMER_PASSKEY_ORIGINS?: string;
+  PASSKEYS_USER_HANDLE_SECRET?: string;
+  NY_ATELIER_FRONT_DESK_EMAIL?: string;
+  NY_RTW_FRONT_DESK_EMAIL?: string;
   NY_STAFF_PORTAL_URL?: string;
   NY_CUSTOMER_WEBSITE_URL?: string;
   MICROSOFT_GRAPH_TENANT_ID?: string;

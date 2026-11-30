@@ -1,0 +1,21 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/customer/consultations",
+        "parameters": {},
+        "query": {},
+        "body": {
+            "id": "<redacted>",
+            "method": "<redacted>",
+            "purpose": "<redacted>",
+            "preferredDate": "<redacted>",
+            "preferredTime": "<redacted>"
+        }
+    },
+    "response": {
+        "status": 409,
+        "body": {
+            "message": "<redacted>"
+        }
+    }
+}

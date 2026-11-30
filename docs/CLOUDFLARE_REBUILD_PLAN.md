@@ -1,6 +1,6 @@
 # NY Atelier: Cloudflare rebuild plan
 
-Status: **M0 merged; M1 local implementation ready for checks** (29 November 2026). Owner: Benjamin. Builders: Claude and Codex, working from this file, `docs/AI_HANDOFF.md` and `docs/WORK_LOG.md`.
+Status: **M0 and M1 merged; M2 local implementation ready for checks** (30 November 2026). Owner: Benjamin. Builders: Claude and Codex, working from this file, `docs/AI_HANDOFF.md` and `docs/WORK_LOG.md`.
 
 The goal is to move the whole system from Render (Laravel + Next.js + Postgres) to Cloudflare. The back end is rewritten in **TypeScript** as a **separate API Worker**, the data moves to **Cloudflare D1** (SQLite), files to **R2**, and the staff workspace, website and shop run on Workers too. Laravel and Postgres stay live, untouched, until the cut-over, and then stay available as a rollback for at least four weeks.
 
@@ -81,7 +81,7 @@ The goal is to move the whole system from Render (Laravel + Next.js + Postgres) 
 | Validation | `zod` | Laravel validation |
 | Database | `drizzle-orm` + `drizzle-kit` (D1 driver) | Eloquent + migrations |
 | Passkeys | `@simplewebauthn/server` | `laravel/passkeys` |
-| Passwords | `bcryptjs` to check old hashes; new hashes with PBKDF2-SHA256 (Web Crypto, 600k iterations) | `Hash` |
+| Passwords | `bcryptjs 3.0.3`, bcrypt cost 12 with Laravel-compatible `$2y$` hashes (cost 4 in tests only) | `Hash` |
 | Tests | `vitest` + `@cloudflare/vitest-pool-workers` (real D1/R2 in `workerd`) | PHPUnit |
 | Emails | Plain TypeScript template functions (HTML + text) | Blade mail views |
 
@@ -156,7 +156,7 @@ Every ported route must match Laravel on:
    - unauthenticated: `401 {"message": "Unauthenticated."}`;
    - forbidden: `403 {"message": "This action is unauthorized."}`;
    - throttled: `429` with a `Retry-After` header.
-5. **Rate limits**: same numbers per route, counted per route and per user (or per IP when signed out), as `ThrottlePerRoute` does. **Hybrid decision (Benjamin, 29 November 2026):** ordinary per-minute route limits use Cloudflare's approximate per-location binding. Security limits are exact and global: customer start/login/verify/link/passkey login, staff login/activation/activate/forgot-password/reset-password, consultation token view/reply, and identity/challenge lockouts used by CustomerSignIn and staff password reset. M0 uses atomic D1 writes in `rate_limit_counters`; no interactive transaction or read-then-write admission. Both paths use `http/rate-limit.ts` via `limit(c, name, max, perSeconds, { exact })`. Exact counters preserve Laravel's first-hit timer and Retry-After, and support hit/tooManyAttempts/clear; callers needing admission must use the atomic consume path rather than a separate check/hit pair. Lockout numbers and keys are ported with M2/M3.
+5. **Rate limits**: same numbers per route, counted per route and per user (or per IP when signed out), as `ThrottlePerRoute` does. **Hybrid decision (Benjamin, 29 November 2026):** ordinary per-minute route limits use Cloudflare's approximate per-location binding. Security limits are exact and global: customer start/login/verify/link/passkey login, staff login/activation/activate/forgot-password/reset-password, consultation token view/reply, password changes (added with M2 per Benjamin’s bcrypt admission rule), and identity/challenge lockouts used by CustomerSignIn and staff password reset. M0 uses atomic D1 writes in `rate_limit_counters`; no interactive transaction or read-then-write admission. Both paths use `http/rate-limit.ts` via `limit(c, name, max, perSeconds, { exact })`. Exact counters preserve Laravel's first-hit timer and Retry-After, and support hit/tooManyAttempts/clear; callers needing admission must use the atomic consume path rather than a separate check/hit pair. Lockout numbers and keys are ported with M2/M3.
 6. **JSON shape**: the same keys, types, `null`s and ordering of lists. Each module has a `serialize.ts` that mirrors the PHP serializer, and a **contract test** comparing it with a recorded Laravel response (section 8).
 
 ---
@@ -169,7 +169,7 @@ Each module lists the Laravel sources to port and its tests. Estimates assume on
 |---|---|---|---|---|---|
 | **M0** | Foundation | `bootstrap/app.php`, `ThrottlePerRoute`, `StaffAccess`, config/* | n/a | (new) | 3 d |
 | **M1** | Public | `ShopCatalogueController`, `PublicShopCatalogue`, `SizeChartController` (read), `PublicConsultationController`, `ConsultationReplyController`, `ConsultationNotice`, `AppointmentMail` | `GET shop/catalogue`, `GET size-charts`, `POST consultations`, `POST consultations/{id}/view\|reply` | ShopCatalogue*, SizeChart*, PublicConsultation*, AppointmentEmailTest | 2 d |
-| **M2** | Customer accounts | `CustomerSignIn`, `CustomerSms`, `CustomerAuthController`, `CustomerPasskeyController`, `CustomerOrderController`, `CustomerConsultationController`, sign-in mails | `customer/auth/*`, `customer/orders`, `customer/consultations/*` | CustomerAuth*, Passkey*, CustomerOrderTest, CustomerConsultation* | 4 d |
+| **M2** | Customer accounts | `CustomerSignIn`, `CustomerSms`, `CustomerAuthController`, `CustomerPasskeyController`, `CustomerOrderController`, `CustomerConsultationController`, sign-in mails | `customer/auth/*`, `customer/orders`, `customer/consultations/*` | CustomerAuth*, CustomerPassword*, Passkey*, CustomerOrderTest, CustomerConsultation* | 4 d |
 | **M3** | Staff accounts & team | `StaffAuthController`, `StaffPasswordReset*`, `StaffInvitations`, `StaffTeam`, `DemoTeamController`, staff mails | `staff/auth/*`, `demo/staff/team/*` | StaffAuth*, StaffAccessTest, PasswordReset*, Team* | 3 d |
 | **M4** | Customers & fittings | `DemoCustomerController`, `StoredMedia`, `config/fittings.php` | `demo/staff/customers/*` | Customer*, Fitting*, Measurement* | 3 d |
 | **M5** | Orders core | `OrderWorkflow`, `OrderLocation`, `ShortReference`, `DemoStaffOrderController`, `DemoOrderWorkflowController`, `OrderAttachmentController`, `OrderInspiration`, `OrderCustomerNotice`, `OrderAlerts`, order mails, `config/order_workflows.php` | `demo/orders`, `demo/staff/orders*`, attachments | Order*, Workflow*, OrderSourceTest | 5 d |
@@ -206,8 +206,13 @@ Each module lists the Laravel sources to port and its tests. Estimates assume on
 
 **M2 Customer accounts, special care:**
 - Sign-in codes, magic links and lockouts use `RateLimiter` and cache today. In the Worker, store challenges in D1 (`customer_sign_in_challenges` already exists) and use the rate-limit binding for attempt limits.
-- Old bcrypt password hashes are checked with `bcryptjs`, then re-saved as PBKDF2 on successful sign-in. Never log passwords or codes.
+- **Password decision (Benjamin via Claude, 29 November):** keep bcrypt for old and new passwords using pinned bcryptjs 3.0.3, cost 12 (cost 4 only in tests), output `$2y$` for Laravel rollback. Rehash only for a wrong algorithm/cost as Laravel needsRehash does; no algorithm conversion on sign-in. Hash only after exact admission checks and record cost-12 workerd CPU timing in the PR. Native Workers PBKDF2 is capped at 100,000 iterations, so the former native 600,000-iteration design is removed. Never log passwords or codes.
 - Passkeys: port the stored credential format from `laravel/passkeys` so existing passkeys keep working; prove it with a test fixture.
+- M2 adds `0003_customer_accounts` (single-use passkey ceremonies, encrypted delivery payload and verification claim nonce, passkey version guard) and `0004_customer_notifications` (generic opaque failure references). Claims and dependent account writes run as a guarded atomic D1 batch; no interactive transactions or row locks. Existing Laravel HMAC proofs retain the literal APP_KEY format, and Sanctum device tokens retain SHA-256 storage.
+- Queue jobs hold only challenge/event references; code/link material is AES-GCM encrypted in D1 and rendered in consumer memory. Consumed/expired deliveries are skipped, and expired secret envelopes/ceremonies are cleaned by cron. `CUSTOMER_SIGN_IN_PAGE` must be configured to the real HTTPS API link page in staging/production; `CUSTOMER_SIGN_IN_LINK_BASE` defaults to `nyatelier://sign-in`. `CUSTOMER_PASSKEY_RP_ID`, `CUSTOMER_PASSKEY_ORIGINS` and optional `PASSKEYS_USER_HANDLE_SECRET` must preserve the current Laravel values at cut-over. No secrets belong in docs or examples.
+- SMS remains off at launch (§13). New phone-code requests fail closed outside the isolated test array driver; the unsafe source log driver is not ported. Old valid phone proofs can still verify. No SMS provider is invented in M2.
+- Customer order reads use the public serializer and `packages/shared/order-workflows.ts` (public definitions only); M5 owns order mutations and should reuse it. Staff consultation setup is seeded until M9, and staff-side token-boundary routes remain M3/M5. No later module’s write API is implemented here.
+- `node scripts/benchmark-bcrypt.mjs` runs socket-free tests in the pool’s pinned workerd and is part of CI. Local cost-12 measurements on this Mac: about 186 ms CPU per hash and 186 ms per verify, averaged over five operations after subtracting an identical startup/warmup baseline. Includes process/runtime overhead; not a production edge measurement. It also verifies real ES256 registration/authentication and origin rejection in workerd.
 
 **M5 Orders core, special care:**
 - `OrderWorkflow` (408 lines) is the heart of the system. Port it to `modules/orders/workflow.ts` line by line, with the same stage keys and labels from `config/order_workflows.php` moved to `packages/shared/order-workflows.ts`.
@@ -292,8 +297,8 @@ Each module lists the Laravel sources to port and its tests. Estimates assume on
 | # | Module | Status | Builder | Branch / PR | Ported tests | Notes |
 |---|---|---|---|---|---|---|
 | M0 | Foundation | ✅ merged | Codex | [PR #1](https://github.com/ondec/NY-Atelier/pull/1) → `rebuild/main` (50cbde5) | 0 ported; 93 new | Reviewed by Claude; 10/10 checks green. Carried to the cut-over gate (§8): Postgres schema-dump comparison and real staging-token check. |
-| M1 | Public | 🟨 awaiting checks | Codex | `rebuild/m1-public` | 16 scope-adapted; 97 new; 1 M9 todo | Review corrections ready for Claude’s rerun/push/PR: production contracts, reference-only queue jobs, DLQ/staff alerts and production URL checks. Local typecheck/lint/Drizzle/supplemental checks pass; Workers suite remains sandbox-blocked. |
-| M2 | Customer accounts | ⬜ | | | | |
+| M1 | Public | ✅ merged | Codex | [PR #2](https://github.com/ondec/NY-Atelier/pull/2) → `rebuild/main` (27ff3f5) | 16 scope-adapted; 97 new; 1 M9 todo | Reviewed by Claude; 204 tests + 2 interop pass; 10/10 checks green. Demo-customer reply guard stays todo until M9. |
+| M2 | Customer accounts | 🟨 awaiting checks | Codex | `rebuild/m2-customers` | 36 scope-adapted; 41 new | Local implementation ready for Claude’s checks/push/PR. Source/test typecheck, lint, Drizzle, supplemental API tests and native workerd crypto/CPU checks pass. Full Workers pool remains sandbox-blocked. |
 | M3 | Staff accounts & team | ⬜ | | | | |
 | M4 | Customers & fittings | ⬜ | | | | |
 | M5 | Orders core | ⬜ | | | | |

@@ -1,0 +1,25 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/customer/auth/start",
+        "parameters": {},
+        "query": {},
+        "body": {
+            "channel": "<redacted>",
+            "destination": "<redacted>",
+            "password": "<redacted>"
+        }
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "password": [
+                    "<redacted>",
+                    "<redacted>"
+                ]
+            }
+        }
+    }
+}

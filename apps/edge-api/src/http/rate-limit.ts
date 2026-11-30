@@ -61,7 +61,7 @@ export function routeKey(c: Context<AppEnv>, name: string): string {
   if (!principal && !isClientIP(ip) && !local) throw new ApiError(503, 'Client identity unavailable.');
   const identity=principal ? `user:${principal.id}` : `ip:${isClientIP(ip) ? ip : 'local'}`;
   // Name is the stable Laravel route URI, not a path containing a customer's ID/reference.
-  return `${identity}|${c.req.method==='GET' ? 'GET,HEAD' : c.req.method} ${name}`;
+  return `${identity}|${['GET','HEAD'].includes(c.req.method) ? 'GET,HEAD' : c.req.method} ${name}`;
 }
 function binding(env: Env, max: number, perSeconds: number): RateLimit {
   if (perSeconds!==60 || ![5,10,20,30,60].includes(max)) throw new Error('No binding configured for this rate limit');

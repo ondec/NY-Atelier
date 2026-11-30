@@ -22,6 +22,20 @@
       "when": 1795995569896,
       "tag": "0002_notification_failures",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1795997511893,
+      "tag": "0003_customer_accounts",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1795997633807,
+      "tag": "0004_customer_notifications",
+      "breakpoints": true
     }
   ]
 }

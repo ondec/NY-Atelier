@@ -1,0 +1,45 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/customer/auth/passkeys/options",
+        "parameters": {},
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "ceremonyId": "<redacted>",
+            "options": {
+                "challenge": "<redacted>",
+                "timeout": 0,
+                "rp": {
+                    "id": "<redacted>",
+                    "name": "<redacted>"
+                },
+                "user": {
+                    "id": "<redacted>",
+                    "name": "<redacted>",
+                    "displayName": "<redacted>"
+                },
+                "pubKeyCredParams": [
+                    {
+                        "type": "<redacted>",
+                        "alg": 0
+                    },
+                    {
+                        "type": "<redacted>",
+                        "alg": 0
+                    }
+                ],
+                "authenticatorSelection": {
+                    "requireResidentKey": true,
+                    "userVerification": "<redacted>",
+                    "residentKey": "<redacted>"
+                },
+                "attestation": "<redacted>",
+                "excludeCredentials": []
+            }
+        }
+    }
+}
