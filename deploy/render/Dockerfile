@@ -9,7 +9,7 @@ COPY apps/mobile/src/ /build/apps/mobile/src/
 ENV NY_STANDALONE=1 NEXT_TELEMETRY_DISABLED=1
 RUN npm run build -- --webpack
 
-# The public website, with the RTW shop inside it at /shop, served by the portal (src/proxy.ts): on the
+# The public website, with the RTW shop inside it at /shop, served by the portal (src/proxy.render.ts): on the
 # website's own address, or as a preview under /home (shop: /home/shop) when NY_PUBLIC_SITES_PREVIEW_PATHS=1
 # or no address is set. Render passes the service's environment variables in as these build arguments.
 FROM node:22-bookworm-slim AS sites-build

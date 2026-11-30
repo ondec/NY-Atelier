@@ -1,4 +1,5 @@
 import {readStaff, staffBackendHeaders} from '@/lib/staff-session';
+import { apiFetch } from "@/lib/api-fetch";
 
 export async function GET(request: Request) {
   const staff = await readStaff(request);
@@ -9,11 +10,10 @@ export async function GET(request: Request) {
   const finances = ['owner', 'manager'].includes(staff.role);
   const period = new URL(request.url).searchParams.get('period') ?? 'month';
   if (!['month', '30days', 'year'].includes(period)) return Response.json({message: 'Choose a reporting period.'}, {status: 422, headers});
-  const base = process.env.API_BASE_URL ?? 'http://127.0.0.1:8000';
   const auth = await staffBackendHeaders(request);
   const paths = ['orders', 'consultations', 'deliveries', 'production', ...(finances ? [`overview?period=${period}`] : [])];
   const results = await Promise.allSettled(paths.map(async path => {
-    const response = await fetch(`${base}/api/demo/staff/${path}`, {cache: 'no-store', headers: auth, signal: AbortSignal.timeout(20000)});
+    const response = await apiFetch(`/api/demo/staff/${path}`, {cache: 'no-store', headers: auth, signal: AbortSignal.timeout(20000)});
     if (!response.ok) throw new Error('Unavailable');
     return response.json();
   }));

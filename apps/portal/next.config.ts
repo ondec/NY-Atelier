@@ -2,7 +2,14 @@ import path from "node:path";
 import { networkInterfaces } from "node:os";
 import type { NextConfig } from "next";
 
+// The site-routing proxy (src/proxy.render.ts) serves the website and shop on Render and in local dev. On Cloudflare
+// the ny-site Worker does that job, and OpenNext cannot bundle a Node proxy, so the Cloudflare build leaves it out.
+const cloudflareBuild = process.env.NY_CLOUDFLARE_BUILD === "1";
+
 const nextConfig: NextConfig = {
+  pageExtensions: cloudflareBuild ? ["tsx", "ts", "jsx", "js"] : ["tsx", "ts", "jsx", "js", "render.ts"],
+  // OpenNext looks for the standalone server under this app's own folder (its lockfile marks the project root).
+  ...(cloudflareBuild ? { outputFileTracingRoot: __dirname } : {}),
   ...(process.env.NY_STANDALONE === "1" ? {
     output: "standalone",
     outputFileTracingRoot: path.join(__dirname, "../.."),

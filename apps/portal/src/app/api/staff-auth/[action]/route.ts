@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { readStaff, staffBackendHeaders } from '@/lib/staff-session';
 import { studioJson,studioSameOrigin } from '@/lib/studio-access';
 import { staffCookieSettings, workspaceLinks } from '@/lib/workspace-hosts';
+import { apiFetch } from "@/lib/api-fetch";
 export const runtime='nodejs';
 export async function GET(request:Request,{params}:{params:Promise<{action:string}>}) {
   if((await params).action!=='session')return NextResponse.json({message:'Unavailable.'},{status:404});
@@ -16,7 +17,7 @@ export async function POST(request:Request,{params}:{params:Promise<{action:stri
   const clear=(response:NextResponse)=>{response.cookies.set(cookie.name,'',{...cookie.options,maxAge:0});if(cookie.name!=='ny_staff')response.cookies.set('ny_staff','',{httpOnly:true,path:'/',maxAge:0});response.cookies.set('ny_studio','',{httpOnly:true,path:'/',maxAge:0});return response;};
   try {
     const body=action==='logout'?{}:await studioJson(request,8192);
-    const result=await fetch(`${process.env.API_BASE_URL??'http://127.0.0.1:8000'}/api/staff/auth/${action}`,{method:'POST',cache:'no-store',headers:recovery?{Accept:'application/json','Content-Type':'application/json'}:await staffBackendHeaders(request),body:JSON.stringify(body),signal:AbortSignal.timeout(recovery?30000:12000)});
+    const result=await apiFetch(`/api/staff/auth/${action}`,{method:'POST',cache:'no-store',headers:recovery?{Accept:'application/json','Content-Type':'application/json'}:await staffBackendHeaders(request),body:JSON.stringify(body),signal:AbortSignal.timeout(recovery?30000:12000)});
     const data=await result.json();
     if(action==='logout')return clear(NextResponse.json({signedOut:true},{headers:{'Cache-Control':'no-store'}}));
     if(!result.ok)return NextResponse.json({message:data.message??(recovery?'Could not reset your password.':'Could not sign in.')},{status:result.status,headers:responseHeaders});

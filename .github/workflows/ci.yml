@@ -61,6 +61,8 @@ jobs:
         env:
           NY_STANDALONE: "1"
           NEXT_TELEMETRY_DISABLED: "1"
+      # The Cloudflare (OpenNext) bundle, built without the Render-only site proxy (M12). Nothing is deployed here.
+      - run: npm run cf:build
 
   sites:
     name: Website and RTW Store
@@ -82,6 +84,31 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run check
       - run: npm run build
+
+  site:
+    name: Public site Worker (ny-site)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            apps/site/package-lock.json
+            website/package-lock.json
+            rtw-store/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build:sites
+      - run: npm run assemble
+      # Bundles the Worker and checks the config and assets without deploying.
+      - run: npm run check:deploy
 
   edge-api:
     name: API Worker (M0)

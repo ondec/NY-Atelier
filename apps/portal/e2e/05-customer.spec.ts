@@ -1,7 +1,6 @@
 import { expect, test } from "@playwright/test";
-import { api, emailCode, emailReplyLink, password, signedIn, testCustomer } from "./helpers";
+import { api, emailCode, emailReplyLink, password, SHOP, signedIn, testCustomer, WEBSITE } from "./helpers";
 
-const WEBSITE = "http://localhost:5173";
 const stamp = Date.now().toString().slice(-6);
 const customer = { name: `E2E Abena ${stamp}`, email: `e2e.abena.${stamp}@example.test`, phone: `+23324${stamp}0`.slice(0, 13) };
 
@@ -51,7 +50,7 @@ test.describe("Customer on the website", () => {
   });
 
   test("3. Website and store show Sign in in the header", async ({ page }) => {
-    for (const site of [WEBSITE, "http://localhost:5174"]) {
+    for (const site of [WEBSITE, SHOP]) {
       await page.goto(site);
       await expect(page.getByRole("link", { name: /sign in|account/i }).first(), `customer sign-in on ${site}`).toBeVisible({ timeout: 5000 });
     }
@@ -115,7 +114,7 @@ test.describe("Customer on the website", () => {
     await page.getByRole("button", { name: "SIGN IN" }).click();
     await expect(page.getByRole("heading", { name: "Your orders" })).toBeVisible();
     // The store's account icon leads to the same signed-in account.
-    await page.goto("http://localhost:5173/shop/");
+    await page.goto(`${WEBSITE}/shop/`);
     await page.getByRole("link", { name: /account/i }).first().click();
     await expect(page.getByRole("heading", { name: "Your orders" })).toBeVisible();
     await page.getByRole("button", { name: "SIGN OUT" }).click();

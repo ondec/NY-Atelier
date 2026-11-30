@@ -1,9 +1,9 @@
 import { staffRequestError, staffBackendHeaders } from "@/lib/staff-session";
-const base = process.env.API_BASE_URL ?? "http://127.0.0.1:8000";
+import { apiFetch } from "@/lib/api-fetch";
 
 async function forward(request: Request, path = "", init?: RequestInit): Promise<Response> {
   try {
-    const response = await fetch(`${base}/api/demo/${path ? "consultations" : "staff/consultations"}${path}`, {
+    const response = await apiFetch(`/api/demo/${path ? "consultations" : "staff/consultations"}${path}`, {
       ...init,
       cache: "no-store",
       headers: await staffBackendHeaders(request),

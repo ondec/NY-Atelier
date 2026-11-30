@@ -1,7 +1,7 @@
+import { apiFetch } from "./api-fetch";
 // Public pass-through for the customer website and RTW store (Render static sites rewrite
 // /api/shop/catalogue and /api/consultations here). Laravel is internal on Render, so only
 // these named, read-only or anonymous endpoints are exposed; staff routes stay behind sign-in.
-const base = () => process.env.API_BASE_URL ?? "http://127.0.0.1:8000";
 
 /** The visitor's address, so Laravel's per-visitor rate limits do not lump everyone together. */
 export function clientIp(request: Request): string | null {
@@ -14,7 +14,7 @@ export function clientIp(request: Request): string | null {
 export async function forwardPublic(request: Request, path: string, init: { method?: string; body?: string } = {}): Promise<Response> {
   const ip = clientIp(request);
   try {
-    const response = await fetch(`${base()}${path}`, {
+    const response = await apiFetch(path, {
       method: init.method ?? "GET", body: init.body, cache: "no-store", signal: AbortSignal.timeout(15000),
       headers: { Accept: "application/json", ...(init.body ? { "Content-Type": "application/json" } : {}), ...(ip ? { "X-Forwarded-For": ip } : {}) },
     });

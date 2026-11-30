@@ -1,11 +1,11 @@
 import { readFile, rename } from 'node:fs/promises';
 import path from 'node:path';
 import { emptyPublishedSizing, sizingProductId, validatePublishedSizing, validateSizingProfile, validateOverrides, type PublishedSizing } from '../../../mobile/src/lib/sizing';
+import { apiFetch } from "./api-fetch";
 
 // Charts are stored in the Laravel database (table size_chart_publications). The old file is only read
 // to carry charts over: until the first save, its charts are still shown, and that save moves them across.
 const legacyFile = path.join(process.env.NY_SIZE_CHART_DATA_DIR ?? path.join(process.cwd(), '.studio-data'), 'size-charts.json');
-const api = () => process.env.API_BASE_URL ?? 'http://127.0.0.1:8000';
 export class SizingConflict extends Error {}
 
 async function readLegacy(): Promise<PublishedSizing | null> {
@@ -15,7 +15,7 @@ async function readLegacy(): Promise<PublishedSizing | null> {
   } catch (error) { if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null; throw error; }
 }
 async function readStored(): Promise<PublishedSizing> {
-  const response = await fetch(`${api()}/api/size-charts`, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
+  const response = await apiFetch(`/api/size-charts`, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
   if (!response.ok) throw new Error('Size charts are temporarily unavailable.');
   return validatePublishedSizing(await response.json());
 }
@@ -57,7 +57,7 @@ export async function saveSizingAssignment(input: unknown, headers: Record<strin
   const used = new Set([...Object.values(current.products), ...Object.values(current.collections).map(item => item.profile)].flatMap(profile => (profile.parts ?? [profile]).map(part => part.chartId)));
   current.charts = current.charts.filter(chart => used.has(chart.id));
   const next = validatePublishedSizing(current);
-  const response = await fetch(`${api()}/api/demo/staff/size-charts`, {
+  const response = await apiFetch(`/api/demo/staff/size-charts`, {
     method: 'PUT', cache: 'no-store', headers: { Accept: 'application/json', 'Content-Type': 'application/json', ...headers }, signal: AbortSignal.timeout(15000),
     body: JSON.stringify({ revision: stored.revision, publication: next }),
   });

@@ -23,3 +23,7 @@
 # Vite dependency cache and Playwright output
 **/.vite/
 **/test-results/
+
+# Cloudflare: Wrangler local state/logs and OpenNext build output
+**/.wrangler/
+**/.open-next/

@@ -1,6 +1,6 @@
 # NY Atelier: Cloudflare rebuild plan
 
-Status: **M0–M10 merged; M11 in review** (30 November 2026). Owner: Benjamin. Builders: Claude and Codex, working from this file, `docs/AI_HANDOFF.md` and `docs/WORK_LOG.md`.
+Status: **M0–M11 merged; M12 code in review; staging not yet provisioned** (30 November 2026). Owner: Benjamin. Builders: Claude and Codex, working from this file, `docs/AI_HANDOFF.md` and `docs/WORK_LOG.md`.
 
 The goal is to move the whole system from Render (Laravel + Next.js + Postgres) to Cloudflare. The back end is rewritten in **TypeScript** as a **separate API Worker**, the data moves to **Cloudflare D1** (SQLite), files to **R2**, and the staff workspace, website and shop run on Workers too. Laravel and Postgres stay live, untouched, until the cut-over, and then stay available as a rollback for at least four weeks.
 
@@ -304,6 +304,22 @@ Migration `0011_operations` adds `operation_runs` for nonce-guarded leases and t
 - **Domains**: staging on `*.workers.dev` first; at cut-over, `site.`, `workspace.` and a new `api.thenyatelier.com`. Cloudflare already runs the DNS.
 - **Mobile app**: the API base URL changes to `https://api.thenyatelier.com` in the next app build. The old Render address forwards to it for 3 months.
 
+
+**M12 Hosting, as built (Claude, 30 November): code only, nothing deployed.**
+- **Staff workspace on OpenNext:** `@opennextjs/cloudflare` 1.20.17 (supports Next ≥16.4.5; the portal pins 16.4.6) and `wrangler` 4.162.0, pinned. `npm run cf:build` builds with webpack (as CI does) and a portal-local tracing root, because OpenNext finds the project by its lockfile. `apps/portal/wrangler.jsonc` has local, staging and production Workers (`ny-portal-*`) with the `API` service binding to `ny-api-*` entrypoint `InternalApi`. All 20 server-side API calls go through one helper, `src/lib/api-fetch.ts`: on Cloudflare (`NY_CLOUDFLARE=1`) it calls the binding and forwards the visitor IP with `forwardClientRequest`; elsewhere it calls `API_BASE_URL` as before. The health check asks the API Worker's `/healthz` (Laravel's `/up` on Render).
+- **Website and shop (`apps/site`, Worker `ny-site-*`):** static assets with the Worker running first. The website is at `/` and the shop (built with base `/shop/`) under `/shop/`; each app's pages fall back to its own `index.html`. The routing, the public API allow-list (`/api/shop/catalogue`, `/api/size-charts`, `/api/consultations`, appointment replies, `/api/account/*`), customer sign-in cookies, robots.txt/sitemap.xml, cache headers and security headers are ported from the portal's `public-sites.ts`, `customer-session.ts` and `/api/public` routes. API calls use the binding with the visitor IP and fail closed (503) without it. `npm run build:sites && npm run assemble` lays out `dist/`.
+- **CI:** a new "Public site Worker" job (typecheck, 9 tests, both site builds, assemble, `wrangler deploy --dry-run`); the portal job also runs `npm run cf:build`. New manual workflow `deploy-staging.yml` deploys the API (after remote D1 migrations), then the portal, then ny-site to staging. It refuses the placeholder D1 id.
+- **End-to-end tests:** addresses are configurable (`E2E_WORKSPACE_URL`, `E2E_API_URL`, `E2E_SITE_URL`, `E2E_LOGINS_FILE`); the defaults stay local.
+- **Checked locally:** the three Workers ran together under `wrangler dev`, with bindings connected. ny-site served website and shop pages, the catalogue and size charts through the binding, blocked staff API paths and hidden files, and set the headers. The portal signed in a throwaway local owner and loaded the session, owner overview, orders and finance overview through the binding. Customer sign-in start returned the API's own 503 because no email sender is configured locally.
+- **Deliberate differences:** (a) `src/proxy.ts` is now `src/proxy.render.ts`, picked up through `pageExtensions` on Render and in local dev but left out of the Cloudflare build: OpenNext cannot bundle a Node proxy, and ny-site does that routing. (b) Hero photo/video upload answers 503 on Cloudflare ("add a link instead"): Workers have no disk, and these uploads already do not survive on Render. Moving them to R2 is a follow-up. Salary photo scanning stays macOS-only, as before. (c) The legacy carry-over reads of `.studio-data` (size charts, first catalogue) find no file on Workers and fall through to the API's data; M13 imports. (d) ny-site keeps no in-memory catalogue copy: with the trusted visitor IP, the API rate-limits each visitor separately. (e) M11 fix: the local Operations runner now uses Wrangler's `getPlatformProxy`; the Miniflare 5 alpha rejected its old options, so no command could start.
+- **Needs Benjamin before staging works:**
+  1. Create the staging resources: D1 `ny_atelier-staging` (put its id in `apps/edge-api/wrangler.jsonc`), R2 `ny-atelier-media-staging`, queues `ny-notify-staging` and `ny-notify-dead-staging`.
+  2. Add the GitHub environment `staging` with secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+  3. Enter the API's staging settings with `wrangler secret put … --env staging`: at least `APP_KEY`, `PASSKEYS_USER_HANDLE_SECRET`, the Microsoft Graph four, `NOTIFICATION_ALERT_EMAIL`, `NY_STAFF_PORTAL_URL`, `NY_CUSTOMER_WEBSITE_URL`, and the passkey origin settings once the staging addresses are known.
+  4. Decide whether the staging API gets a public `workers.dev` address (needed by the mobile app and the E2E tests that call the API directly), and whether to enable `D1_BACKUPS_ENABLED`.
+  5. Run "Deploy staging", create staging test logins, and run the E2E suite against staging.
+  6. Domains (`site.`, `workspace.`, `api.`) at cut-over.
+
 ---
 
 ## 10. Data move and cut-over (M13)
@@ -351,8 +367,8 @@ Migration `0011_operations` adds `operation_runs` for nonce-guarded leases and t
 | M8 | Studio sales & catalogue | ✅ merged | Claude | [PR #9](https://github.com/ondec/NY-Atelier/pull/9) → `rebuild/main` (72e3587) | 62 recorded pairs, 51 shapes; 3 Laravel files ported (39 tests incl. new race and storage checks) | Approved and merged by Benjamin. Deliberate differences in the as-built notes; nothing deployed. |
 | M9 | Consultations (staff) | ✅ merged | Codex | [PR #10](https://github.com/ondec/NY-Atelier/pull/10) → `rebuild/main` (eb14ee6) | 44 added + M1 todo resolved; 15 pairs, 15 shapes, 21 validation goldens | Approved and merged by Benjamin; Claude ran the full native suite. Nothing deployed. |
 | M10 | Overview, finance, salaries | ✅ merged | Codex | [PR #11](https://github.com/ondec/NY-Atelier/pull/11) → `rebuild/main` (5a75d89) | 74 added; 46 pairs, 41 shapes, 38 validation goldens | Approved and merged by Benjamin; Claude ran the full native suite. Nothing deployed. |
-| M11 | Operations | 🟦 in review | Codex | [PR #12](https://github.com/ondec/NY-Atelier/pull/12), `rebuild/m11-operations` → `rebuild/main` | 44 core + 5 Node cases added; 12 scrubbed records, 10 command shapes | Built by Codex; reviewed by Claude, who fixed two WordPress text/size differences and ran the full native suite (811 + 7 interop + 5 Node). PR opened by Claude. Awaiting "merge M11". |
-| M12 | Hosting | ⬜ | | | | |
+| M11 | Operations | ✅ merged | Codex | [PR #12](https://github.com/ondec/NY-Atelier/pull/12) → `rebuild/main` (1412688) | 44 core + 5 Node cases; 12 scrubbed records, 10 command shapes | Approved and merged by Benjamin. CLI runner fixed in M12 (Miniflare 5 options). Nothing deployed. |
+| M12 | Hosting | 🟦 code in review | Claude | [PR #13](https://github.com/ondec/NY-Atelier/pull/13), `rebuild/m12-hosting` → `rebuild/main` | 9 ny-site tests, portal unit tests 97, Cloudflare bundle built in CI | Code only: portal on OpenNext with the API binding, new `apps/site` (ny-site) Worker, CI checks and a manual staging deploy. Checked locally with all three Workers. Staging needs Benjamin (see the M12 as-built note). Nothing deployed. |
 | M13 | Data move & cut-over | ⬜ | | | | |
 
 Status keys: ⬜ not started · 🟨 in progress · 🟦 in review · ✅ done (CI green, merged into `rebuild/main`).

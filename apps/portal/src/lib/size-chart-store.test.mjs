@@ -4,7 +4,8 @@ import { registerHooks } from 'node:module';
 import { mkdtemp, rm, writeFile, access } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-registerHooks({resolve(specifier,context,nextResolve){return nextResolve(specifier==='../../../mobile/src/lib/sizing'?`${specifier}.ts`:specifier,context);}});
+const typescript=new Set(['../../../mobile/src/lib/sizing','./api-fetch','../../../../packages/shared/api-client']);
+registerHooks({resolve(specifier,context,nextResolve){return nextResolve(typescript.has(specifier)?`${specifier}.ts`:specifier==='next/headers'?'next/headers.js':specifier,context);}});
 const folder=await mkdtemp(path.join(os.tmpdir(),'ny-size-store-'));
 process.env.NY_SIZE_CHART_DATA_DIR=folder;
 // A stand-in for the Laravel size chart API: one stored publication guarded by its revision.

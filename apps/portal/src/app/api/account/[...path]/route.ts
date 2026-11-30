@@ -2,9 +2,9 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { clientIp } from "@/lib/public-api";
 import { accountRoute, customerCookie, startBody } from "@/lib/customer-session";
+import { apiFetch } from "@/lib/api-fetch";
 
 export const runtime = "nodejs";
-const base = () => process.env.API_BASE_URL ?? "http://127.0.0.1:8000";
 
 async function handle(request: Request, { params }: { params: Promise<{ path: string[] }> }) {
   const route = accountRoute((await params).path, request.method);
@@ -26,7 +26,7 @@ async function handle(request: Request, { params }: { params: Promise<{ path: st
   const ip = clientIp(request);
   let response: Response;
   try {
-    response = await fetch(`${base()}${route.path}`, {
+    response = await apiFetch(route.path, {
       method: route.method, body, cache: "no-store", signal: AbortSignal.timeout(15000),
       headers: {
         Accept: "application/json", ...(body ? { "Content-Type": "application/json" } : {}), ...(ip ? { "X-Forwarded-For": ip } : {}),

@@ -1,8 +1,8 @@
 import { staffRequestError, staffBackendHeaders } from "@/lib/staff-session";
 import {fittingRequestBody} from '@/lib/fitting-request';
 import { customerListQuery } from '@/lib/customer-search';
+import { apiFetch } from "@/lib/api-fetch";
 
-const base = process.env.API_BASE_URL ?? "http://127.0.0.1:8000";
 
 async function forward(request: Request, method: "GET" | "POST" | "PATCH") {
   const denied = await staffRequestError(request, "customers"); if (denied) return denied;
@@ -17,7 +17,7 @@ async function forward(request: Request, method: "GET" | "POST" | "PATCH") {
     return Response.json({ message: "Expected JSON." }, { status: 415 });
   }
   try {
-    const response = await fetch(`${base}/api/demo/staff/customers${id ? `/${id}` : ""}${measure ? "/measurements" : ""}${method === "GET" && !id ? customerListQuery(query) : ""}`, {
+    const response = await apiFetch(`/api/demo/staff/customers${id ? `/${id}` : ""}${measure ? "/measurements" : ""}${method === "GET" && !id ? customerListQuery(query) : ""}`, {
       method,
       cache: "no-store",
       headers: {...await staffBackendHeaders(request), ...(multipart ? {'Content-Type': request.headers.get('content-type')!} : {})},

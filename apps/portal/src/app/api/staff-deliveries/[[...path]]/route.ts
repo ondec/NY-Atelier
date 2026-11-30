@@ -1,8 +1,8 @@
 import type { StaffPermission } from "@/lib/staff-permissions";
 import { staffBackendHeaders, staffRequestError } from "@/lib/staff-session";
+import { apiFetch } from "@/lib/api-fetch";
 
 export const runtime = "nodejs";
-const base = process.env.API_BASE_URL ?? "http://127.0.0.1:8000";
 type Context = { params: Promise<{ path?: string[] }> };
 type Method = "GET" | "POST" | "PATCH";
 const reference = /^[A-Z0-9-]{3,40}$/;
@@ -41,7 +41,7 @@ async function forward(request: Request, context: Context, method: Method) {
     body = JSON.stringify(data);
   }
   try {
-    const response = await fetch(`${base}/api/demo/staff${route.url}`, {
+    const response = await apiFetch(`/api/demo/staff${route.url}`, {
       method, body, cache: "no-store", headers: await staffBackendHeaders(request),
       signal: AbortSignal.timeout(route.url.endsWith("/route") ? 20000 : method === "GET" ? 8000 : 15000),
     });
