@@ -1,0 +1,4 @@
+import {open,unlink} from 'node:fs/promises';
+export async function readBounded(path,limit){const file=await open(path,'r');try{const info=await file.stat();if(!info.isFile()||info.size>limit)throw new Error('Input is not a bounded file.');const chunks=[];let size=0;for await(const chunk of file.createReadStream({autoClose:false})){size+=chunk.length;if(size>limit)throw new Error('Input grew beyond the allowed limit.');chunks.push(chunk);}return Buffer.concat(chunks).toString('utf8');}finally{await file.close();}}
+// Reserve first, so an existing file never causes an operation to run or be overwritten.
+export async function writePrivate(path,produce){const file=await open(path,'wx',0o600);try{await file.chmod(0o600);const text=await produce();await file.writeFile(text);await file.sync();}catch(error){await file.close();await unlink(path).catch(()=>{});throw error;}await file.close();}

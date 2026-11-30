@@ -23,6 +23,11 @@ export interface Env {
   NOTIFY_DEAD_LETTER_QUEUE: string;
   NOTIFICATION_ALERT_EMAIL?: string;
   APP_KEY?: string;
+  NY_HOSTED_PREVIEW?: string;
+  D1_BACKUPS_ENABLED?: string;
+  D1_BACKUP_ACCOUNT_ID?: string;
+  D1_BACKUP_DATABASE_ID?: string;
+  D1_BACKUP_API_TOKEN?: string;
   MAIL_MAILER?: string;
   NY_STAFF_INVITATION_HOURS?: string;
   CUSTOMER_SMS_DRIVER?: string;

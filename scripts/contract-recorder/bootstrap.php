@@ -70,6 +70,22 @@ namespace Tests {
                 throw new \RuntimeException('Refusing contract recording against a non-test database.');
             }
             $app->make(\Illuminate\Contracts\Http\Kernel::class)->pushMiddleware(\NyAtelier\Contracts\Recorder::class);
+            if (getenv('NY_RECORD_COMMANDS') === '1') {
+                $app->make(\Illuminate\Contracts\Console\Kernel::class)->rerouteSymfonyCommandEvents();
+                $app['events']->listen(\Illuminate\Console\Events\CommandFinished::class, function ($event): void {
+                    if (! in_array($event->command, ['staff:bootstrap-preview', 'staff:invite', 'staff:restore-preview-customers', 'customers:generate-test', 'catalogue:import-wordpress', 'catalogue:export-wordpress-transfer'], true)) {
+                        return;
+                    }
+                    // Never inspect/capture console output: staff:invite prints a usable secret.
+                    $record = ['kind' => 'command', 'command' => $event->command,
+                        'arguments' => \NyAtelier\Contracts\scrub((object) $event->input->getArguments()),
+                        'options' => \NyAtelier\Contracts\scrub((object) $event->input->getOptions()),
+                        'exitCode' => $event->exitCode];
+                    $json = json_encode($record, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR)."\n";
+                    file_put_contents(getenv('NY_CONTRACT_OUTPUT').'/'.hash('sha256', $json).'.json', $json);
+                });
+            }
+
 
             return $app;
         }

@@ -11,7 +11,8 @@
     "db:migrate:local": "wrangler d1 migrations apply DB --local",
     "db:generate": "drizzle-kit generate",
     "test:interop": "vitest run --config vitest.interop.config.ts",
-    "test:all": "npm test && npm run test:interop"
+    "test:all": "npm test && npm run test:interop && npm run test:operations",
+    "test:operations": "node --test ../../scripts/operations/io.test.mjs"
   },
   "dependencies": {
     "@simplewebauthn/server": "14.1.0",

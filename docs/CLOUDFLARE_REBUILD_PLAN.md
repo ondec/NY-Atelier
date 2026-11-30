@@ -1,6 +1,6 @@
 # NY Atelier: Cloudflare rebuild plan
 
-Status: **M0–M8 merged; M9–M10 built locally, awaiting native checks** (30 November 2026). Owner: Benjamin. Builders: Claude and Codex, working from this file, `docs/AI_HANDOFF.md` and `docs/WORK_LOG.md`.
+Status: **M0–M10 merged; M11 in review** (30 November 2026). Owner: Benjamin. Builders: Claude and Codex, working from this file, `docs/AI_HANDOFF.md` and `docs/WORK_LOG.md`.
 
 The goal is to move the whole system from Render (Laravel + Next.js + Postgres) to Cloudflare. The back end is rewritten in **TypeScript** as a **separate API Worker**, the data moves to **Cloudflare D1** (SQLite), files to **R2**, and the staff workspace, website and shop run on Workers too. Laravel and Postgres stay live, untouched, until the cut-over, and then stay available as a rollback for at least four weeks.
 
@@ -246,6 +246,29 @@ Each module lists the Laravel sources to port and its tests. Estimates assume on
 
 ---
 
+**M11 Operations, as built (Codex, 30 November):** The recorder filter selects exactly `BootstrapPreviewStaffTest`, `RestorePreviewCustomersTest`, `WordPressCatalogueImportTest` and `CatalogueTransferTest::test_export_command`; no M8 route cases are rerecorded. The testing-only console event recorder saves command names, scrubbed argument/option shapes and exit status, never console output (Laravel invitations print a usable setup link). Twelve scrubbed records yield ten command shapes via `operations-shapes.php`; command records/shapes now participate in the privacy checks. Tests were ported before implementation. Runtime code is in `src/modules/operations/`, with the Node entrypoint and private file helpers in `scripts/operations/`; see its README for flags and settings.
+
+| Laravel command / operation | Cloudflare placement | Reason |
+|---|---|---|
+| `staff:bootstrap-preview` | Local script → `operations/staff.ts` | Explicit preview provisioning, never an unauthenticated HTTP setup route. Existing accounts, roles, passwords and sessions are preserved. |
+| `staff:invite` | Local script → `operations/staff.ts` | Supports an initial owner without requiring an existing staff session. Normal authenticated team invitations remain M3. |
+| `staff:restore-preview-customers` | Local script → `operations/customers.ts` | Explicit private input and empty local preview database; the durable marker prevents replay from recreating deleted records. This implements the command, not an actual M13 import. |
+| `customers:generate-test` | Local script → `operations/customers.ts` | Synthetic load-test data must stay out of hosted environments. |
+| `catalogue:import-wordpress` | Local script → `operations/wordpress.ts` | Reviewed local CSV/snapshot, preview before apply, explicit catalogue revision, no live WordPress fetch. |
+| `catalogue:export-wordpress-transfer` | Local script → `operations/wordpress.ts` | Private exclusive file; M8 already owns the authenticated receiving/merge route. |
+| Nightly database backup / retention | Existing `src/cron.ts` → `operations/backup.ts` | Scheduled whole-database export with one daily lease, gzip to private R2 and 90-day retention. |
+| Framework sample `inspire` | Omitted | No application behavior to migrate. |
+
+Migration `0011_operations` adds `operation_runs` for nonce-guarded leases and the durable preview-copy marker. Staff writes reuse `staff_mutation_nonce`; customer inserts, fittings, attachments and the restore marker commit in one guarded D1 batch. Restore verifies media paths, linkage, byte counts and SHA-256 before writing; R2 retries fill missing referenced objects without overwriting edits. Catalogue imports reuse M8 `writeCatalogue`, `loadCatalogue`, `phpArrays`, `visualKey` and `images`; exports are checked with the existing transfer merge. Existing variant IDs/counts/SKUs, movements and collections survive reimport; new uncounted variants remain unsellable. SKU conflict checks are linear. Transfers omit quantities/verification and private history.
+
+**Deliberate differences from Laravel:** (a) all operator scripts target only local Wrangler D1/R2; preview bootstrap/restore also require explicit `NY_HOSTED_PREVIEW`. There is no remote flag or new public/staff Operations route; production provisioning/import execution stays an M12/M13 decision. CLI passwords come from a private file or the existing bootstrap environment setting, and pending setup links go to an exclusive mode-0600 file instead of console output. Active, differently typed and deactivated staff accounts cannot be reactivated or promoted by invitation. (b) A full pre-import catalogue backup goes to R2 with revision metadata in the winning D1 batch, compatible with M8 undo, replacing Laravel’s required filesystem `--backup` path. Losing saves remove their unused R2 backup and return a revision conflict rather than waiting on a row lock. No-op detection compares normalized object keys so split-table reconstruction does not force a redundant save. (c) Dates are canonical UTC; SQLite assigns future IDs without a Postgres sequence reset. The restore-once marker shares the D1 transaction rather than an independent cache. (d) Test generation uses synthetic names and runtime-generated fitting values, 100-row bounded batches, a nonce lease and the highest existing tagged suffix rather than a count, avoiding reference collisions after deletions. No customer measurements are committed. (e) The plan’s backup uses the official D1 polling export API rather than independent table scans, streams equal-sized five-MiB multipart gzip parts to `backups/d1/YYYY-MM-DD.sql.gz`, keeps 90 days and records opaque failures for the existing staff alert flow. It defaults off via `D1_BACKUPS_ENABLED`; private management settings are required. D1 exports can temporarily block queries; enabling and rehearsing backup/restore in a deployed environment needs Benjamin in M12/M13. No management credentials or signed download URLs are stored in failure rows/logs.
+
+**Review fixes (Claude, 30 November):** the WordPress `text()` port now keeps a `<` followed by whitespace as text, as PHP `strip_tags` does (it had dropped text up to the next `>`), and a size or colour of "0" is skipped as empty, as in PHP. Two tests added. Full native suite: 811 core + 7 interop + 5 Node pass.
+
+**Verification and limits:** typecheck, lint, Drizzle check, real workerd bcrypt/WebAuthn benchmark, PHP scrubber (13 checks), Node private-file/CLI tests (5) and Node service-bundle import pass. A temporary transactional SQLite/R2 harness passes 222 cases (42 M11 plus M8/M3/schema/policy regressions); it is supplemental, not native Worker validation, and is removed before commit. Expected native suite is 809 core + 7 interop + 5 Node cases, zero todos; `npm run test:all` was attempted but cannot start because localhost listen is denied (EPERM). Fetch failed DNS. Native D1/R2 multipart behavior, local Miniflare CLI persistence and remote CI must be checked by Claude; nothing has been pushed, deployed, exported/restored from live data or merged. M8’s full-catalogue rewrite and 50,000-variant timing limits remain. Stop after M11; M12 and M13 need Benjamin.
+
+---
+
 ## 7. Steps for porting one module (the same every time)
 
 1. Claim the module in section 12 (name, date, branch `rebuild/mN-name`) and add a `WORK_LOG.md` line.
@@ -326,9 +349,9 @@ Each module lists the Laravel sources to port and its tests. Estimates assume on
 | M6 | Production & front desk | ✅ merged | Claude | [PR #7](https://github.com/ondec/NY-Atelier/pull/7) → `rebuild/main` (bb6a402) | 76 recorded pairs, 48 shapes + 15 new | Approved and merged by Benjamin. Deliberate differences in the as-built notes; nothing deployed. |
 | M7 | Deliveries | ✅ merged | Claude | [PR #8](https://github.com/ondec/NY-Atelier/pull/8) → `rebuild/main` (3945867) | 52 recorded pairs, 41 shapes + 10 new | Approved and merged by Benjamin. Deliberate differences in the as-built notes; nothing deployed. |
 | M8 | Studio sales & catalogue | ✅ merged | Claude | [PR #9](https://github.com/ondec/NY-Atelier/pull/9) → `rebuild/main` (72e3587) | 62 recorded pairs, 51 shapes; 3 Laravel files ported (39 tests incl. new race and storage checks) | Approved and merged by Benjamin. Deliberate differences in the as-built notes; nothing deployed. |
-| M9 | Consultations (staff) | 🟦 in review | Codex | `rebuild/m9-consultations` | 44 added + M1 todo resolved; 15 pairs, 15 shapes, 21 validation goldens | Built by Codex. Full native suite passed locally (767 + 7 interop, run by Claude on the M10 branch); [PR #10](https://github.com/ondec/NY-Atelier/pull/10) opened by Claude. Awaiting \"merge M9\". |
-| M10 | Overview, finance, salaries | 🟦 in review | Codex | `rebuild/m10-finance` (stacked on M9) | 74 added; 46 pairs, 41 shapes, 38 validation goldens | Built by Codex. Full native suite passed locally (767 + 7 interop, run by Claude); [PR #11](https://github.com/ondec/NY-Atelier/pull/11) opened by Claude, stacked on M9. Awaiting \"merge M10\" after M9. |
-| M11 | Operations | ⬜ | | | | |
+| M9 | Consultations (staff) | ✅ merged | Codex | [PR #10](https://github.com/ondec/NY-Atelier/pull/10) → `rebuild/main` (eb14ee6) | 44 added + M1 todo resolved; 15 pairs, 15 shapes, 21 validation goldens | Approved and merged by Benjamin; Claude ran the full native suite. Nothing deployed. |
+| M10 | Overview, finance, salaries | ✅ merged | Codex | [PR #11](https://github.com/ondec/NY-Atelier/pull/11) → `rebuild/main` (5a75d89) | 74 added; 46 pairs, 41 shapes, 38 validation goldens | Approved and merged by Benjamin; Claude ran the full native suite. Nothing deployed. |
+| M11 | Operations | 🟦 in review | Codex | [PR #12](https://github.com/ondec/NY-Atelier/pull/12), `rebuild/m11-operations` → `rebuild/main` | 44 core + 5 Node cases added; 12 scrubbed records, 10 command shapes | Built by Codex; reviewed by Claude, who fixed two WordPress text/size differences and ran the full native suite (811 + 7 interop + 5 Node). PR opened by Claude. Awaiting "merge M11". |
 | M12 | Hosting | ⬜ | | | | |
 | M13 | Data move & cut-over | ⬜ | | | | |
 

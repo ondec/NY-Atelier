@@ -78,6 +78,13 @@
       "when": 1796032383200,
       "tag": "0010_salary_nonce",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1796036071433,
+      "tag": "0011_operations",
+      "breakpoints": true
     }
   ]
 }
