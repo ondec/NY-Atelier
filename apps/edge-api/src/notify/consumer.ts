@@ -1,10 +1,11 @@
-import type { AppointmentNotification,CourierReadyNotification,CustomerAlertNotification,CustomerCodeNotification,Env,NotifyMessage,OrderUpdateNotification,StaffNotification } from '../env';
+import type { AppointmentNotification,CourierReadyNotification,CustomerAlertNotification,CustomerCodeNotification,Env,NotifyMessage,OrderUpdateNotification,StaffAlertKind,StaffAlertNotification,StaffNotification } from '../env';
 import { sha256 } from '../http/auth';
 import { MailDeliveryError,sendGraphMail } from '../mail/graph';
 import { customerMail } from '../mail/customer';
 import { staffMail } from '../mail/staff';
 import { appointmentMail } from '../modules/public/notice';
 import { courierReadyMail,deliverOrderUpdate,failOrderUpdate } from '../mail/order';
+import { staffAlertMail } from '../mail/staff-alert';
 import { UUID_PATTERN } from '../modules/public/validation';
 import { alertNotificationFailure,recordNotificationFailure } from './failures';
 
@@ -22,10 +23,12 @@ function staffJob(value:unknown):StaffNotification|undefined{
  if(!value||typeof value!=='object'||!('type' in value)||!('deliveryId' in value)||(value.type!=='staff.invitation'&&value.type!=='staff.password-reset')||typeof value.deliveryId!=='string'||value.deliveryId.length!==36||!new RegExp(`^${UUID_PATTERN}$`).test(value.deliveryId))return;
  return {type:value.type,id:(value.type==='staff.invitation'?'staff-invitation-':'staff-reset-')+value.deliveryId,deliveryId:value.deliveryId};
 }
+const ALERT_KINDS:StaffAlertKind[]=['sent_to_production','back_to_front_desk','to_package','returned'];
 const positive=(value:unknown):value is number=>typeof value==='number'&&Number.isSafeInteger(value)&&value>0;
-function orderJob(value:unknown):OrderUpdateNotification|CourierReadyNotification|undefined{
+function orderJob(value:unknown):OrderUpdateNotification|CourierReadyNotification|StaffAlertNotification|undefined{
  if(!value||typeof value!=='object'||!('type' in value)||!('eventId' in value)||!positive(value.eventId))return;
  if(value.type==='order.update')return {type:'order.update',id:'order-event-'+value.eventId,eventId:value.eventId};
+ if(value.type==='order.staff-alert'&&'kind' in value&&typeof value.kind==='string'&&ALERT_KINDS.includes(value.kind as StaffAlertKind)&&'userId' in value&&(value.userId===null||positive(value.userId)))return {type:'order.staff-alert',id:`order-alert-${value.eventId}-${value.userId??'desk'}`,kind:value.kind as StaffAlertKind,eventId:value.eventId,userId:value.userId as number|null};
  if(value.type==='order.courier-ready'&&'userId' in value&&positive(value.userId))return {type:'order.courier-ready',id:`order-courier-${value.eventId}-${value.userId}`,eventId:value.eventId,userId:value.userId};
 }
 export async function consumeNotifications(batch:MessageBatch<NotifyMessage>,env:Env):Promise<void> {
@@ -41,7 +44,7 @@ export async function consumeNotifications(batch:MessageBatch<NotifyMessage>,env
         if(!job)throw new MailDeliveryError();
         if(job.type==='order.update')await deliverOrderUpdate(env,job);
         else {
-          const mail=await (job.type==='appointment.email'?appointmentMail(env,job):job.type==='customer.sign-in-code'||job.type==='customer.sign-in-alert'?customerMail(env,job):job.type==='order.courier-ready'?courierReadyMail(env,job):staffMail(env,job));
+          const mail=await (job.type==='appointment.email'?appointmentMail(env,job):job.type==='customer.sign-in-code'||job.type==='customer.sign-in-alert'?customerMail(env,job):job.type==='order.courier-ready'?courierReadyMail(env,job):job.type==='order.staff-alert'?staffAlertMail(env,job):staffMail(env,job));
           if(mail)await sendGraphMail(env,mail);
         }
       }

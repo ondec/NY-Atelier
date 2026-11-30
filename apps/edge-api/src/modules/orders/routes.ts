@@ -10,14 +10,15 @@ import { UUID_PATTERN } from '../public/validation';
 import { MAX_UPLOAD_BYTES } from '../records/service';
 import { staff } from '../staff/service';
 import * as attachments from './attachments';
+import * as production from './production';
 import * as orders from './service';
 import type { Viewer } from './workflow';
 
 const BASE = '/api/demo/staff';
-const noStore: MiddlewareHandler<AppEnv> = async (c, next) => { c.header('Cache-Control', 'no-store, private'); await next(); };
+export const noStore: MiddlewareHandler<AppEnv> = async (c, next) => { c.header('Cache-Control', 'no-store, private'); await next(); };
 const UUID = new RegExp('^' + UUID_PATTERN + '$');
 const uuidAttachment: MiddlewareHandler<AppEnv> = async (c, next) => { if (!UUID.test(c.req.param('attachment') ?? '')) return c.notFound(); await next(); };
-const unauthorized = () => new ApiError(403, 'This action is unauthorized.');
+export const unauthorized = () => new ApiError(403, 'This action is unauthorized.');
 // Laravel's can: gates: staff.desk is NY Office or NY Studio access; each route then checks its own permission.
 const gates = (...permissions: Permission[]): MiddlewareHandler<AppEnv> => async (c, next) => {
   const principal = c.get('principal');
@@ -26,7 +27,7 @@ const gates = (...permissions: Permission[]): MiddlewareHandler<AppEnv> => async
   await next();
 };
 /** StaffAccess::requireStaffToken, then the signed-in member as the workflow checks see them. */
-async function viewer(c: Context<AppEnv>): Promise<Viewer> {
+export async function viewer(c: Context<AppEnv>): Promise<Viewer> {
   const principal = c.get('principal');
   const user = await staff(c.env, principal);
   return { id: user.id, role: user.staff_role, location: user.staff_location ?? null, can: permission => allows(principal, permission) };
@@ -53,6 +54,21 @@ export function registerOrderRoutes(app: Hono<AppEnv>) {
     const who = await viewer(c);
     return c.json(await orders.update(c.env, who, c.req.param('reference'), await laravelInput(c)));
   });
+  // The front desk's side of production (OrderProductionController, FrontDeskController).
+  app.patch(`${BASE}/orders/:reference/brief`, noStore, requireAuth(), throttleRoute('PATCH /api/demo/staff/orders/{reference}/brief'), gates('orders.read'), async c => {
+    const who = await viewer(c);
+    return c.json(await production.brief(c.env, who, c.req.param('reference'), await laravelInput(c)));
+  });
+  app.post(`${BASE}/orders/:reference/send-to-production`, noStore, requireAuth(), throttleRoute('POST /api/demo/staff/orders/{reference}/send-to-production'), gates('orders.read'), async c =>
+    c.json(await production.send(c.env, await viewer(c), c.req.param('reference'))));
+  app.post(`${BASE}/orders/:reference/needs-alteration`, noStore, requireAuth(), throttleRoute('POST /api/demo/staff/orders/{reference}/needs-alteration'), gates('alterations.create'), async c => {
+    const who = await viewer(c);
+    return c.json(await production.needsAlteration(c.env, who, c.req.param('reference'), await laravelInput(c)));
+  });
+  app.get(`${BASE}/front-desk/alerts`, noStore, requireAuth(), gates('orders.read'), async c => c.json(await production.alerts(c.env, await viewer(c))));
+  app.post(`${BASE}/front-desk/seen`, noStore, requireAuth(), throttleRoute('POST /api/demo/staff/front-desk/seen'), gates('orders.read'), async c =>
+    c.json(await production.markSeen(c.env, await viewer(c), 'front_desk_seen_at')));
+
   // Inspiration is shared by Office, Studio and Production, so only a sign-in is required here; the controller decides.
   app.post(`${BASE}/orders/:reference/attachments`, noStore, requireAuth(), throttleRoute('POST /api/demo/staff/orders/{reference}/attachments'), async c => {
     const who = await viewer(c);
@@ -72,6 +88,11 @@ export function registerOrderRoutes(app: Hono<AppEnv>) {
     [`${BASE}/studio/orders`, ['POST'], pass],
     [`${BASE}/orders/:reference`, ['GET', 'HEAD'], pass],
     [`${BASE}/orders/:reference/workflow`, ['PATCH'], pass],
+    [`${BASE}/orders/:reference/brief`, ['PATCH'], pass],
+    [`${BASE}/orders/:reference/send-to-production`, ['POST'], pass],
+    [`${BASE}/orders/:reference/needs-alteration`, ['POST'], pass],
+    [`${BASE}/front-desk/alerts`, ['GET', 'HEAD'], pass],
+    [`${BASE}/front-desk/seen`, ['POST'], pass],
     [`${BASE}/orders/:reference/attachments`, ['POST'], pass],
     [`${BASE}/orders/:reference/attachments/:attachment`, ['GET', 'HEAD', 'DELETE'], uuidAttachment],
   ];

@@ -1,0 +1,16 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/demo/staff/orders/{reference}/attachments/{attachment}",
+        "parameters": {
+            "reference": "<redacted>",
+            "attachment": "<redacted>"
+        },
+        "query": {},
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": null
+    }
+}

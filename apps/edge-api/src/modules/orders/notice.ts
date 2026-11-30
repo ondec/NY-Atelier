@@ -1,7 +1,7 @@
 // OrderCustomerNotice and OrderAlerts::readyForCourier on the Worker. The request claims the update and hands it
 // to the queue; the consumer (mail/order.ts) sends the email or SMS. As in M3, "submitted" means the queue
 // accepted it: a later delivery failure retries, then the dead-letter queue marks the update "failed".
-import type { Env } from '../../env';
+import type { Env, StaffAlertKind } from '../../env';
 import { isoUtc } from '../../db/dates';
 import { envFlag } from '../../http/laravel-input';
 import { isNoticeRecipient } from '../../mail/address';
@@ -51,4 +51,19 @@ export async function notifyCouriers(env: Env, event: EventRow): Promise<void> {
   if (!jobs.length) return;
   // Laravel logs and carries on when this email fails; the order update itself has already been saved.
   try { await env.NOTIFY.sendBatch(jobs); } catch { console.error('Courier ready-for-pick-up alerts could not be queued.'); }
+}
+
+/**
+ * OrderAlerts' production hand-off emails: production managers for a new order in production, otherwise the store's
+ * front desk. Queued one per recipient after the change is saved; like Laravel, a failure here never fails the request.
+ */
+export async function queueStaffAlert(env: Env, kind: StaffAlertKind, eventId: number): Promise<void> {
+  try { if (!delivers(env)) return; } catch { return; }
+  const recipients: (number | null)[] = kind === 'sent_to_production'
+    ? (await env.DB.prepare("SELECT id,email FROM users WHERE staff_role='production' AND staff_active=1 AND email IS NOT NULL ORDER BY id").all<{ id: number; email: string }>())
+      .results.filter(user => isNoticeRecipient(user.email)).map(user => user.id)
+    : [null];
+  const jobs = recipients.map(userId => ({ body: { type: 'order.staff-alert' as const, id: `order-alert-${eventId}-${userId ?? 'desk'}`, kind, eventId, userId } }));
+  if (!jobs.length) return;
+  try { await env.NOTIFY.sendBatch(jobs); } catch { console.error('Order alert emails could not be queued.'); }
 }

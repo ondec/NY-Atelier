@@ -24,6 +24,8 @@ export type Viewer = { id: number; role: string | null; location: string | null;
 /** Where the request came from. NY Production (M6) passes productionDesk: true. */
 export type Desk = { productionDesk: boolean };
 export const OFFICE_DESK: Desk = { productionDesk: false };
+/** Laravel's request()->is('api/demo/staff/production/*'). */
+export const PRODUCTION_DESK: Desk = { productionDesk: true };
 
 type StageKey = keyof typeof config.stages;
 type StageConfig = { label: string; action: string; help: string; auto?: boolean; terminal?: boolean; note_required?: boolean; optional?: boolean };
@@ -40,7 +42,7 @@ export const productionStages = (category: unknown): readonly string[] => lookup
 const handover = (method: unknown): readonly string[] => lookup<readonly string[]>(config.handover, method) ?? [];
 export const stageConfig = (key: string): StageConfig | undefined => lookup<StageConfig>(config.stages, key);
 export const isStage = (key: string): key is StageKey => stageConfig(key) !== undefined;
-const date = (value: unknown) => apiDate(value == null ? null : String(value));
+export const date = (value: unknown) => apiDate(value == null ? null : String(value));
 /** Laravel's date cast then toDateString(). */
 export const dateOnly = (value: unknown) => value == null ? null : String(value).slice(0, 10);
 /** PHP truthiness for a database string: null, "" and "0" are false. */
@@ -49,11 +51,12 @@ const blank = (value: unknown) => value === null || value === undefined || (type
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-/** PHP date() for the few patterns orders use ("D j M", "j M", "D j", "j F Y"), in UTC (Accra). */
+/** PHP date() for the few patterns orders use ("D j M", "j M", "D j", "j F Y", "j F Y, H:i"), in UTC (Accra). */
 export function phpFormat(value: string | number, pattern: string): string {
   const at = new Date(typeof value === 'number' ? value : (/^\d{4}-\d{2}-\d{2}$/.test(value) ? value + 'T00:00:00Z' : value.replace(' ', 'T') + (/[zZ]|[+-]\d{2}:\d{2}$/.test(value) ? '' : 'Z')));
-  return pattern.replace(/[DjMFY]/g, token => ({
+  return pattern.replace(/[DjMFYHi]/g, token => ({
     D: DAYS[at.getUTCDay()], j: String(at.getUTCDate()), M: MONTHS[at.getUTCMonth()].slice(0, 3), F: MONTHS[at.getUTCMonth()], Y: String(at.getUTCFullYear()),
+    H: String(at.getUTCHours()).padStart(2, '0'), i: String(at.getUTCMinutes()).padStart(2, '0'),
   })[token]!);
 }
 

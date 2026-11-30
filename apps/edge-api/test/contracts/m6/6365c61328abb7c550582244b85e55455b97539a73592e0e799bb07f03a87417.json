@@ -1,0 +1,17 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/demo/staff/orders/{reference}/send-to-production",
+        "parameters": {
+            "reference": "<redacted>"
+        },
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "<redacted>"
+        }
+    }
+}

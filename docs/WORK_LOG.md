@@ -13,3 +13,8 @@
 ## 2026-11-30 — M5 Orders core ready for review (Claude, unattended)
 - Tests: 94 order tests (15 workflow, 14 create, 54 validation goldens, 1 contract-shape, 10 access/attachments/races/courier alerts); full suite 584 + 7 interop pass. Typecheck, lint and drizzle-kit check clean.
 - Plan tracker set to 🟦 in review with the deliberate differences. Committed on `rebuild/m5-orders` with the earlier M4-merge doc edits; PR into `rebuild/main` opened. Not merged.
+
+## 2026-11-30 — M6 Production & front desk ready for review (Claude, unattended)
+- Branch `rebuild/m6-production`, stacked on M5. Recorded 76 Laravel contracts (`test/contracts/m6`), 48 shapes (`production-shapes.php`); `record-contracts.sh` m6 filter now names ProductionTest, ReceptionPackagingTest and OrderFlowNotificationsTest.
+- Code: `src/modules/production/` (list, detail, tailor, workflow, return, to-reception, seen), `src/modules/orders/production.ts` (brief, send-to-production, needs-alteration, front-desk alerts/seen, autoAdvance and the guarded save), `src/mail/staff-alert.ts` (hand-off emails and the production brief), queue job `order.staff-alert`, env `NY_OFFICE_ORIGIN`, `NY_FRONT_DESK_EMAIL`.
+- Checks: typecheck, lint, drizzle-kit check clean; 599 tests + 7 interop pass; bcrypt benchmark and contract scrubber pass. PR opened; not merged. Next: M7 Deliveries.

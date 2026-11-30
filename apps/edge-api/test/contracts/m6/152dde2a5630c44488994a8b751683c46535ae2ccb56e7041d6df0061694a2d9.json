@@ -1,0 +1,38 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/demo/staff/production",
+        "parameters": {},
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "orders": [
+                {
+                    "reference": "<redacted>",
+                    "category": "<redacted>",
+                    "customer_name": "<redacted>",
+                    "service_offering": null,
+                    "status": "<redacted>",
+                    "expected_completion_date": null,
+                    "is_complete": false,
+                    "fulfilment_method": null,
+                    "created_at": "<redacted>",
+                    "items": [],
+                    "assigned_tailor": {
+                        "id": 0,
+                        "name": "<redacted>"
+                    },
+                    "has_fitting": false,
+                    "inspiration_count": 0,
+                    "arrived_at": "<redacted>"
+                }
+            ],
+            "tailors": [],
+            "can_manage": false,
+            "seen_at": null
+        }
+    }
+}

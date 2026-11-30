@@ -1,0 +1,19 @@
+{
+    "request": {
+        "method": "PATCH",
+        "route": "/api/demo/staff/production/{reference}/tailor",
+        "parameters": {
+            "reference": "<redacted>"
+        },
+        "query": {},
+        "body": {
+            "tailor_id": null
+        }
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "<redacted>"
+        }
+    }
+}

@@ -1,0 +1,24 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/demo/staff/orders/{reference}/attachments",
+        "parameters": {
+            "reference": "<redacted>"
+        },
+        "query": {},
+        "body": null
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "attachments": [
+                {
+                    "id": "<redacted>",
+                    "name": "<redacted>",
+                    "mime_type": "<redacted>",
+                    "size": 0
+                }
+            ]
+        }
+    }
+}

@@ -14,6 +14,7 @@ import {
   RECEPTION_STEPS, type Desk, type EventRow, type ItemRow, type Loaded, type OrderRow, type Row, type Step, type Viewer,
 } from './workflow';
 
+export { ORDER_SELECT };
 export const ORDER_NOT_FOUND = 'No query results for model [App\\Models\\Order].';
 const ORDER_SELECT = `SELECT o.*, c.name AS _customer_name, c.email AS _customer_email, c.phone AS _customer_phone,
   t.id AS _tailor_id, t.name AS _tailor_name, cr.id AS _courier_id, cr.name AS _courier_name, sb.name AS _sent_by_name, z.name AS _zone_name
@@ -48,7 +49,7 @@ export async function findOrder(env: Env, reference: string, attachments = true)
 export async function findOrderById(env: Env, id: number): Promise<Loaded | null> {
   return (await loadOrders(env, 'SELECT id FROM orders WHERE id=?', [id], 'o.id', false))[0] ?? null;
 }
-const demoCustomerId = async (env: Env) =>
+export const demoCustomerId = async (env: Env) =>
   (await env.DB.prepare('SELECT id FROM customers WHERE name=? ORDER BY id LIMIT 1').bind(DEMO_CUSTOMER_NAME).first<{ id: number }>())?.id ?? null;
 
 /** GET /api/demo/orders: the demo customer's orders as the customer app shows them. Only in demo mode. */
@@ -97,13 +98,13 @@ export const WORKFLOW_RULES: RuleSet = [
   ['handover_instructions', ['nullable', 'string', 'max:1000']], ['courier_name', ['nullable', 'string', 'max:150']], ['tracking_reference', ['nullable', 'string', 'max:150']],
 ];
 /** Laravel's validated(): the ruled keys present in the input, in rule order. */
-function validated(rules: RuleSet, input: InputBag): InputBag {
+export function validated(rules: RuleSet, input: InputBag): InputBag {
   const data: InputBag = {};
   for (const [key] of rules) if (!key.includes('.') && Object.hasOwn(input, key)) data[key] = input[key];
   return data;
 }
-const fail = (field: string, message: string): never => { throw new ValidationError({ [field]: [message] }); };
-const isUnique = (error: unknown, column: string) => error instanceof Error && error.message.includes('UNIQUE constraint failed: ' + column);
+export const fail = (field: string, message: string): never => { throw new ValidationError({ [field]: [message] }); };
+export const isUnique = (error: unknown, column: string) => error instanceof Error && error.message.includes('UNIQUE constraint failed: ' + column);
 
 type Recorded = { event: EventRow; created: boolean };
 async function existingAction(env: Env, orderId: number, requestId: string, hash: string): Promise<EventRow | null> {
@@ -113,7 +114,7 @@ async function existingAction(env: Env, orderId: number, requestId: string, hash
 }
 
 /** OrderWorkflow::record: one guarded batch moves the order, its garments and its history together, or not at all. */
-async function record(env: Env, viewer: Viewer, reference: string, data: InputBag, desk: Desk): Promise<Recorded> {
+export async function record(env: Env, viewer: Viewer, reference: string, data: InputBag, desk: Desk): Promise<Recorded> {
   const loaded = await findOrder(env, reference, false);
   const order = loaded.order;
   const hash = await sha256(phpJsonEncode(data));
