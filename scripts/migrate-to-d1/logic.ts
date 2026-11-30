@@ -714,6 +714,7 @@ export async function rollbackChanges(bundle: Bundle, current: Tables, objects: 
     }
     return delta;
 }
+/** A `json` column keeps its stored key order (catalogue visuals); a jsonb literal would reorder it. */
 function pgLiteral(v: unknown, type: string): string {
     if (v === null) {
         return 'NULL';
@@ -731,7 +732,7 @@ function pgLiteral(v: unknown, type: string): string {
     if (text.includes('\0')) {
         fail('PostgreSQL text cannot contain NUL.');
     }
-    return "'" + text.replace(/'/g, "''") + "'" + ((type === 'json' || type === 'jsonb') ? '::jsonb' : '');
+    return "'" + text.replace(/'/g, "''") + "'" + (type === 'json' || type === 'jsonb' ? '::' + type : '');
 }
 export function postgresRollbackSql(bundle: Bundle, delta: Delta): string {
     const sql = ['BEGIN;', 'SET LOCAL TIME ZONE \'UTC\';', 'SET LOCAL standard_conforming_strings=on;'];

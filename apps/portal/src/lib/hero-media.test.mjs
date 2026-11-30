@@ -86,35 +86,53 @@ test('hosted hero URLs fail closed without a public origin and local defaults re
     assert.equal(hero.heroMediaOrigin({ NY_WEBSITE_ORIGIN: 'https://site.example.test' }, request), 'https://site.example.test');
     assert.equal(hero.heroMediaOrigin({ NY_HERO_MEDIA_LOCAL: '1' }, request), 'http://127.0.0.1:3000');
 });
-test('the actual portal upload handler checks staff permission and same-origin before touching R2', async () => {
-    const bucket = store(), gate = { authorized: false, sameOrigin: true }, oldFixed = globalThis.FixedLengthStream;
-    globalThis.__nyM13HeroRoute = { canManageCatalogue: async () => gate.authorized, studioSameOrigin: () => gate.sameOrigin, onCloudflare: () => true, cloudflareHeroStorage: async () => ({ MEDIA: bucket }), heroOrigin: () => 'https://site.example.test' };
+test('the Cloudflare upload handler checks same-origin and the staff permission before touching R2 or the body', async () => {
+    const load = async file => ts.transpileModule(await readFile(new URL(file, import.meta.url), 'utf8'), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 } }).outputText;
+    const asModule = js => 'data:text/javascript;base64,' + Buffer.from(js).toString('base64');
+    const modules = {
+        '../../../../packages/shared/api-client': asModule(await load('../../../../packages/shared/api-client.ts')),
+        '../../../../packages/shared/hero-media': heroModule,
+        './request-security': asModule(await load('./request-security.ts')),
+        './staff-cookie': asModule(await load('./staff-cookie.ts')),
+        './staff-permissions': asModule(await load('./staff-permissions.ts')),
+    };
+    const js = (await load('./hero-upload.ts')).replace(/from '([^']+)'/g, (_, name) => "from '" + modules[name] + "'");
+    const { heroUpload, isHeroUpload } = await import(asModule(js));
+    const bucket = store(), oldFixed = globalThis.FixedLengthStream, calls = [];
     globalThis.FixedLengthStream = class {
         constructor() {
-            const stream = fixed();
-            this.readable = stream.readable;
-            this.writable = stream.writable;
+            Object.assign(this, fixed());
         }
     };
+    let permissions = [];
+    const API = { fetch: async upstream => {
+        calls.push(upstream);
+        return Response.json({ staff: { id: 1, role: 'catalogue', permissions } });
+    } };
+    const env = { API, MEDIA: bucket, NY_WEBSITE_ORIGIN: 'https://site.example.test' };
+    const cookie = '__Secure-ny_staff=' + Buffer.from('1|' + 'a'.repeat(48)).toString('base64url');
+    const request = (extra = {}) => new Request('https://workspace.example.test/api/studio/media', { method: 'POST', headers: { Host: 'workspace.example.test', Origin: 'https://workspace.example.test', Cookie: cookie, 'CF-Connecting-IP': '203.0.113.9', 'Content-Type': 'image/png', 'Content-Length': String(bytes().length), ...extra }, body: bytes() });
     try {
-        let source = await readFile(new URL('../app/api/studio/media/route.ts', import.meta.url), 'utf8');
-        source = source.replace(/^import \{([^}]+)\} from '@\/lib\/(?:studio-access|api-fetch|hero-storage)';/gm, (_, names) => 'const {' + names + '}=globalThis.__nyM13HeroRoute;').replace(/from '\.\.\/[^']+hero-media';/, "from '" + heroModule + "';");
-        const js = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 } }).outputText, { POST } = await import('data:text/javascript;base64,' + Buffer.from(js).toString('base64'));
-        const request = () => new Request('https://workspace.example.test/api/studio/media', { method: 'POST', headers: { 'Content-Type': 'image/png', 'Content-Length': String(bytes().length) }, body: bytes() });
-        assert.equal((await POST(request())).status, 403);
+        assert.equal(isHeroUpload(request()), true);
+        assert.equal(isHeroUpload(new Request('https://workspace.example.test/api/studio/media')), false);
+        assert.equal((await heroUpload(request({ Origin: 'https://evil.example.test' }), env)).status, 403);
+        assert.equal((await heroUpload(request({ Cookie: '' }), env)).status, 403);
+        assert.equal(calls.length, 0);
+        assert.equal((await heroUpload(request(), env)).status, 403);
         assert.equal(bucket.map.size, 0);
-        gate.authorized = true;
-        gate.sameOrigin = false;
-        assert.equal((await POST(request())).status, 403);
+        permissions = ['catalogue.manage'];
+        assert.equal((await heroUpload(request({ 'CF-Connecting-IP': '' }), env)).status, 403);
+        assert.equal((await heroUpload(request(), { ...env, MEDIA: undefined })).status, 503);
+        assert.equal((await heroUpload(request(), { ...env, NY_WEBSITE_ORIGIN: undefined })).status, 503);
         assert.equal(bucket.map.size, 0);
-        gate.sameOrigin = true;
-        const response = await POST(request());
+        const response = await heroUpload(request(), env);
         assert.equal(response.status, 200);
         assert.match((await response.json()).path, /^https:\/\/site.example.test\/uploads\/heroes\//);
         assert.equal(bucket.map.size, 1);
+        assert.equal(calls.at(-1).headers.get('X-NY-Client-IP'), '203.0.113.9');
+        assert.equal(calls.at(-1).headers.get('Authorization'), 'Bearer 1|' + 'a'.repeat(48));
     }
     finally {
-        delete globalThis.__nyM13HeroRoute;
         if (oldFixed === undefined) {
             delete globalThis.FixedLengthStream;
         }

@@ -236,6 +236,9 @@ test('rollback reconstructs the catalogue live stock and backup JSON; SQL restor
     const sql = m.postgresRollbackSql(b, delta);
     assert.ok(sql.startsWith('BEGIN;'));
     assert.match(sql, /pg_get_serial_sequence/);
+    // json columns keep key order: a jsonb literal would reorder catalogue visuals.
+    assert.match(sql, /"missing.*::json[,)]/);
+    assert.doesNotMatch(sql.split('\n').filter(line => line.startsWith('INSERT')).join('\n'), /::jsonb/);
     assert.match(sql, /Source changed since migration/);
     assert.match(sql, /END IF; END; \$ny_m13\$/);
     assert.ok(sql.trimEnd().endsWith('COMMIT;'));

@@ -3,8 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { canManageCatalogue, studioSameOrigin } from '@/lib/studio-access';
 import { onCloudflare } from '@/lib/api-fetch';
-import { cloudflareHeroStorage, heroOrigin } from '@/lib/hero-storage';
-import { HERO_TYPES, HeroMediaError, heroMime, uploadHero } from '../../../../../../../packages/shared/hero-media';
+import { HERO_TYPES, HeroMediaError, heroMime } from '../../../../../../../packages/shared/hero-media';
 export const runtime = 'nodejs';
 const headers = { 'Cache-Control': 'no-store', 'Vary': 'Cookie' };
 export async function POST(request: Request) {
@@ -12,9 +11,9 @@ export async function POST(request: Request) {
         return Response.json({ message: 'Manage the catalogue in NY Office.' }, { status: 403, headers });
     }
     try {
+        // On Cloudflare worker.ts answers this before Next (src/lib/hero-upload.ts); there is no disk here.
         if (onCloudflare()) {
-            const env = await cloudflareHeroStorage(), origin = heroOrigin(env, request), uploaded = await uploadHero(request, env.MEDIA);
-            return Response.json({ path: origin + uploaded }, { headers });
+            throw new HeroMediaError(503, 'Media storage is unavailable. Try again.');
         }
         // Ordinary local Next.js development keeps the existing public/uploads/heroes disk path.
         let file: File;

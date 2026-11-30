@@ -215,10 +215,11 @@ export async function readD1(flags: Flags): Promise<D1Snapshot> {
     const tables: Tables = {};
     for (const t of MIGRATED_TABLES) {
         tables[t] = [];
-        const pk = primaryKey(t);
+        // Whole-document rows can be large; ordinary rows use bigger pages so the API's request limit is not reached.
+        const pk = primaryKey(t), page = ['studio_catalogues', 'size_chart_publications', 'salary_batches', 'salary_events'].includes(t) ? 10 : 200;
         let last: unknown;
         while (true) {
-            const sql = `SELECT * FROM ${ident(t)}${last === undefined ? '' : ` WHERE ${ident(pk)}>?`} ORDER BY ${ident(pk)} LIMIT 10`, response = await fetch(`https://api.cloudflare.com/client/v4/accounts/${account}/d1/database/${database}/query`, { method: 'POST', redirect: 'error', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify({ sql, params: last === undefined ? [] : [last] }), signal: AbortSignal.timeout(30000) });
+            const sql = `SELECT * FROM ${ident(t)}${last === undefined ? '' : ` WHERE ${ident(pk)}>?`} ORDER BY ${ident(pk)} LIMIT ${page}`, response = await fetch(`https://api.cloudflare.com/client/v4/accounts/${account}/d1/database/${database}/query`, { method: 'POST', redirect: 'error', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify({ sql, params: last === undefined ? [] : [last] }), signal: AbortSignal.timeout(30000) });
             if (!response.ok) {
                 fail('D1 snapshot query failed.');
             }
