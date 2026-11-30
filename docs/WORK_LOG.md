@@ -113,3 +113,8 @@
 - Checked: portal typecheck/lint, 97 portal unit tests, Render build still includes the proxy, OpenNext build; ny-site typecheck, 9 tests, dry-run deploy; operations 5 tests. Ran API, ny-site and portal together under `wrangler dev`: pages, catalogue, size charts, staff sign-in and staff data all went through the bindings.
 - PR #13 opened into `rebuild/main`; not merged.
 - Not done (needs Benjamin): staging resources, D1 id, GitHub and API secrets, first staging deploy, E2E on staging, domains. Hero media upload to R2 is a follow-up.
+
+
+## 2026-11-30 — M13 data-move scripts claimed, code only (Codex)
+- M0–M11 are merged; M12 PR #13 is green and awaiting Benjamin’s merge. Initial git fetch origin failed resolving github.com; created rebuild/m13-data-move from cached origin/rebuild/m12-hosting 72c9a43, which matches the unchanged local M12 branch. First commit is documentation only.
+- Build and test offline migration/export/verification/rollback scripts, then optionally authenticated hero uploads to R2. Nothing deployed or provisioned; no connection to live data/services and no rehearsal or cut-over will run.
