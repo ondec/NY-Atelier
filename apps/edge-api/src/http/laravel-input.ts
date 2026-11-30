@@ -84,3 +84,37 @@ export function phpJson(value: unknown): unknown {
   }
   return value;
 }
+
+/** (bool) env('X', false) in Laravel: "true"/"(true)" are true; "false", "empty", "null", "" and "0" are false; any other text is true. */
+export function envFlag(value: string | undefined): boolean {
+  if (value === undefined) return false;
+  const lower = value.toLowerCase();
+  if (['true', '(true)'].includes(lower)) return true;
+  if (['false', '(false)', 'empty', '(empty)', 'null', '(null)'].includes(lower)) return false;
+  return value !== '' && value !== '0';
+}
+
+/** PHP truthiness, for the `$value ?:` and `! $value` checks Laravel controllers make. */
+export function phpTruthy(value: unknown): boolean {
+  if (value === null || value === undefined || value === false || value === 0 || value === '' || value === '0') return false;
+  if (Array.isArray(value)) return value.length > 0;
+  if (value && typeof value === 'object' && !(value instanceof File)) return Object.keys(value).length > 0;
+  return true;
+}
+
+/** PHP intval, as $request->integer() uses it: "12abc" is 12, "1e3" is 1000, other text is 0. */
+export function phpIntval(value: unknown): number {
+  if (typeof value === 'number') return Number.isFinite(value) ? Math.trunc(value) : 0;
+  if (typeof value === 'boolean') return value ? 1 : 0;
+  if (Array.isArray(value)) return value.length ? 1 : 0;
+  if (value && typeof value === 'object') return Object.keys(value).length ? 1 : 0;
+  if (typeof value !== 'string') return 0;
+  if (/^\s*[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?\s*$/.test(value)) return Math.trunc(Number(value));
+  const lead = /^\s*([+-]?\d+)/.exec(value);
+  return lead ? Number(lead[1]) : 0;
+}
+
+/** PHP json_encode with default flags: "/" and every non-ASCII character escaped, as Laravel hashes request data. */
+export function phpJsonEncode(value: unknown): string {
+  return JSON.stringify(phpJson(value)).replace(/\//g, '\\/').replace(/[\u0080-￿]/g, c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
+}

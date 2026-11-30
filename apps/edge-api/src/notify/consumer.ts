@@ -1,9 +1,10 @@
-import type { AppointmentNotification,CustomerAlertNotification,CustomerCodeNotification,Env,NotifyMessage,StaffNotification } from '../env';
+import type { AppointmentNotification,CourierReadyNotification,CustomerAlertNotification,CustomerCodeNotification,Env,NotifyMessage,OrderUpdateNotification,StaffNotification } from '../env';
 import { sha256 } from '../http/auth';
 import { MailDeliveryError,sendGraphMail } from '../mail/graph';
 import { customerMail } from '../mail/customer';
 import { staffMail } from '../mail/staff';
 import { appointmentMail } from '../modules/public/notice';
+import { courierReadyMail,deliverOrderUpdate,failOrderUpdate } from '../mail/order';
 import { UUID_PATTERN } from '../modules/public/validation';
 import { alertNotificationFailure,recordNotificationFailure } from './failures';
 
@@ -21,18 +22,28 @@ function staffJob(value:unknown):StaffNotification|undefined{
  if(!value||typeof value!=='object'||!('type' in value)||!('deliveryId' in value)||(value.type!=='staff.invitation'&&value.type!=='staff.password-reset')||typeof value.deliveryId!=='string'||value.deliveryId.length!==36||!new RegExp(`^${UUID_PATTERN}$`).test(value.deliveryId))return;
  return {type:value.type,id:(value.type==='staff.invitation'?'staff-invitation-':'staff-reset-')+value.deliveryId,deliveryId:value.deliveryId};
 }
+const positive=(value:unknown):value is number=>typeof value==='number'&&Number.isSafeInteger(value)&&value>0;
+function orderJob(value:unknown):OrderUpdateNotification|CourierReadyNotification|undefined{
+ if(!value||typeof value!=='object'||!('type' in value)||!('eventId' in value)||!positive(value.eventId))return;
+ if(value.type==='order.update')return {type:'order.update',id:'order-event-'+value.eventId,eventId:value.eventId};
+ if(value.type==='order.courier-ready'&&'userId' in value&&positive(value.userId))return {type:'order.courier-ready',id:`order-courier-${value.eventId}-${value.userId}`,eventId:value.eventId,userId:value.userId};
+}
 export async function consumeNotifications(batch:MessageBatch<NotifyMessage>,env:Env):Promise<void> {
   for(const message of batch.messages) {
     try {
-      const job=appointmentJob(message.body)??customerJob(message.body)??staffJob(message.body);
+      const job=appointmentJob(message.body)??customerJob(message.body)??staffJob(message.body)??orderJob(message.body);
       if(batch.queue===env.NOTIFY_DEAD_LETTER_QUEUE){
         const id=await sha256(job?.id??('queue-message|'+message.id));
+        if(job?.type==='order.update')await failOrderUpdate(env,job);
         await recordNotificationFailure(env,id,job);
         if(!await alertNotificationFailure(env,id))throw new MailDeliveryError();
       } else {
         if(!job)throw new MailDeliveryError();
-        const mail=await (job.type==='appointment.email'?appointmentMail(env,job):job.type==='customer.sign-in-code'||job.type==='customer.sign-in-alert'?customerMail(env,job):staffMail(env,job));
-        if(mail)await sendGraphMail(env,mail);
+        if(job.type==='order.update')await deliverOrderUpdate(env,job);
+        else {
+          const mail=await (job.type==='appointment.email'?appointmentMail(env,job):job.type==='customer.sign-in-code'||job.type==='customer.sign-in-alert'?customerMail(env,job):job.type==='order.courier-ready'?courierReadyMail(env,job):staffMail(env,job));
+          if(mail)await sendGraphMail(env,mail);
+        }
       }
       message.ack();
     } catch(error) {

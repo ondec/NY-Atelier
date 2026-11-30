@@ -1,0 +1,15 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/demo/staff/studio/orders",
+        "parameters": {},
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "<redacted>"
+        }
+    }
+}

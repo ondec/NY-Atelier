@@ -1,0 +1,1570 @@
+[
+    {
+        "name": "Order validation 0",
+        "method": "POST",
+        "route": "/demo/staff/orders",
+        "input": {},
+        "body": {
+            "message": "The request id field is required. (and 3 more errors)",
+            "errors": {
+                "request_id": [
+                    "The request id field is required."
+                ],
+                "category": [
+                    "The category field is required."
+                ],
+                "customer_id": [
+                    "The customer id field is required."
+                ],
+                "items": [
+                    "The items field is required."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 1",
+        "method": "POST",
+        "route": "/demo/staff/orders",
+        "input": {
+            "request_id": "x",
+            "category": "Ready-to-Wear",
+            "customer_id": "x",
+            "items": "x"
+        },
+        "body": {
+            "message": "The request id field must be a valid UUID. (and 4 more errors)",
+            "errors": {
+                "request_id": [
+                    "The request id field must be a valid UUID."
+                ],
+                "category": [
+                    "The selected category is invalid."
+                ],
+                "customer_id": [
+                    "The customer id field must be an integer."
+                ],
+                "items": [
+                    "The items field must be an array.",
+                    "The items field must be a list."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 2",
+        "method": "POST",
+        "route": "/demo/staff/orders",
+        "input": {
+            "request_id": [
+                "x"
+            ],
+            "category": [
+                "Custom"
+            ],
+            "customer_id": 1.5,
+            "items": []
+        },
+        "body": {
+            "message": "The request id field must be a valid UUID. (and 3 more errors)",
+            "errors": {
+                "request_id": [
+                    "The request id field must be a valid UUID."
+                ],
+                "category": [
+                    "The selected category is invalid."
+                ],
+                "customer_id": [
+                    "The customer id field must be an integer."
+                ],
+                "items": [
+                    "The items field is required."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 3",
+        "method": "POST",
+        "route": "/demo/staff/orders",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "category": "Alterations",
+            "customer_id": 999,
+            "items": [
+                {
+                    "garment_name": "Hem"
+                }
+            ]
+        },
+        "body": {
+            "message": "The selected customer id is invalid.",
+            "errors": {
+                "customer_id": [
+                    "The selected customer id is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 4",
+        "method": "POST",
+        "route": "/demo/staff/orders",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "category": "Alterations",
+            "customer_id": "2",
+            "items": [
+                {
+                    "garment_name": "Hem"
+                }
+            ],
+            "measurement_id": "abc"
+        },
+        "body": {
+            "message": "The measurement id field must be an integer.",
+            "errors": {
+                "measurement_id": [
+                    "The measurement id field must be an integer."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 5",
+        "method": "POST",
+        "route": "/demo/staff/orders",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "category": "Alterations",
+            "customer_id": 1,
+            "items": [
+                {
+                    "garment_name": "Hem"
+                }
+            ],
+            "measurement_id": 1
+        },
+        "body": {
+            "message": "The selected measurement id is invalid.",
+            "errors": {
+                "measurement_id": [
+                    "The selected measurement id is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 6",
+        "method": "POST",
+        "route": "/demo/staff/orders",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "category": "Alterations",
+            "customer_id": 2,
+            "items": [
+                {
+                    "garment_name": "Hem"
+                }
+            ],
+            "measurement_id": 999
+        },
+        "body": {
+            "message": "The selected measurement id is invalid.",
+            "errors": {
+                "measurement_id": [
+                    "The selected measurement id is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 7",
+        "method": "POST",
+        "route": "/demo/staff/orders",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "category": "Alterations",
+            "customer_id": 2,
+            "items": [
+                {
+                    "garment_name": "Hem"
+                }
+            ],
+            "service_offering": "bespoke",
+            "consultation_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b"
+        },
+        "body": {
+            "message": "The service offering field is prohibited unless category is in Custom. (and 1 more error)",
+            "errors": {
+                "service_offering": [
+                    "The service offering field is prohibited unless category is in Custom."
+                ],
+                "consultation_id": [
+                    "The consultation id field is prohibited unless category is in Custom."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 8",
+        "method": "POST",
+        "route": "/demo/staff/orders",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "category": "Alterations",
+            "customer_id": 2,
+            "items": [
+                {
+                    "garment_name": "Hem"
+                }
+            ],
+            "service_offering": "bad",
+            "consultation_id": "x"
+        },
+        "body": {
+            "message": "The service offering field is prohibited unless category is in Custom. (and 3 more errors)",
+            "errors": {
+                "service_offering": [
+                    "The service offering field is prohibited unless category is in Custom.",
+                    "The selected service offering is invalid."
+                ],
+                "consultation_id": [
+                    "The consultation id field must be a valid UUID.",
+                    "The consultation id field is prohibited unless category is in Custom."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 9",
+        "method": "POST",
+        "route": "/demo/staff/orders",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "category": "Custom",
+            "customer_id": 2,
+            "items": [
+                {
+                    "garment_name": "Hem"
+                }
+            ],
+            "service_offering": null
+        },
+        "body": {
+            "message": "The service offering field is required when category is Custom.",
+            "errors": {
+                "service_offering": [
+                    "The service offering field is required when category is Custom."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 10",
+        "method": "POST",
+        "route": "/demo/staff/orders",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "category": "Custom",
+            "customer_id": 2,
+            "items": [
+                {
+                    "garment_name": "Hem"
+                }
+            ],
+            "service_offering": "bad",
+            "consultation_id": "x"
+        },
+        "body": {
+            "message": "The selected service offering is invalid. (and 1 more error)",
+            "errors": {
+                "service_offering": [
+                    "The selected service offering is invalid."
+                ],
+                "consultation_id": [
+                    "The consultation id field must be a valid UUID."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 11",
+        "method": "POST",
+        "route": "/demo/staff/orders",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "category": "Alterations",
+            "customer_id": 2,
+            "items": [
+                {
+                    "garment_name": "Hem"
+                }
+            ],
+            "expected_completion_date": "2026-02-30",
+            "fulfilment_method": "Courier"
+        },
+        "body": {
+            "message": "The expected completion date field must match the format Y-m-d. (and 1 more error)",
+            "errors": {
+                "expected_completion_date": [
+                    "The expected completion date field must match the format Y-m-d."
+                ],
+                "fulfilment_method": [
+                    "The selected fulfilment method is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 12",
+        "method": "POST",
+        "route": "/demo/staff/orders",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "category": "Alterations",
+            "customer_id": 2,
+            "items": [
+                {
+                    "garment_name": "Hem"
+                }
+            ],
+            "expected_completion_date": "30/11/2026",
+            "notes": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "specifications": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "body": {
+            "message": "The expected completion date field must match the format Y-m-d. (and 2 more errors)",
+            "errors": {
+                "expected_completion_date": [
+                    "The expected completion date field must match the format Y-m-d."
+                ],
+                "notes": [
+                    "The notes field must not be greater than 1000 characters."
+                ],
+                "specifications": [
+                    "The specifications field must not be greater than 3000 characters."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 13",
+        "method": "POST",
+        "route": "/demo/staff/orders",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "category": "Alterations",
+            "customer_id": 2,
+            "items": [
+                {
+                    "garment_name": "Hem"
+                }
+            ],
+            "notes": [
+                "x"
+            ],
+            "specifications": 5
+        },
+        "body": {
+            "message": "The notes field must be a string. (and 1 more error)",
+            "errors": {
+                "notes": [
+                    "The notes field must be a string."
+                ],
+                "specifications": [
+                    "The specifications field must be a string."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 14",
+        "method": "POST",
+        "route": "/demo/staff/orders",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "category": "Alterations",
+            "customer_id": 2,
+            "items": [
+                {
+                    "garment_name": "x"
+                },
+                {
+                    "garment_name": "x"
+                },
+                {
+                    "garment_name": "x"
+                },
+                {
+                    "garment_name": "x"
+                },
+                {
+                    "garment_name": "x"
+                },
+                {
+                    "garment_name": "x"
+                },
+                {
+                    "garment_name": "x"
+                },
+                {
+                    "garment_name": "x"
+                },
+                {
+                    "garment_name": "x"
+                },
+                {
+                    "garment_name": "x"
+                },
+                {
+                    "garment_name": "x"
+                },
+                {
+                    "garment_name": "x"
+                },
+                {
+                    "garment_name": "x"
+                },
+                {
+                    "garment_name": "x"
+                },
+                {
+                    "garment_name": "x"
+                },
+                {
+                    "garment_name": "x"
+                },
+                {
+                    "garment_name": "x"
+                },
+                {
+                    "garment_name": "x"
+                },
+                {
+                    "garment_name": "x"
+                },
+                {
+                    "garment_name": "x"
+                },
+                {
+                    "garment_name": "x"
+                }
+            ]
+        },
+        "body": {
+            "message": "The items field must not have more than 20 items.",
+            "errors": {
+                "items": [
+                    "The items field must not have more than 20 items."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 15",
+        "method": "POST",
+        "route": "/demo/staff/orders",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "category": "Alterations",
+            "customer_id": 2,
+            "items": {
+                "a": {
+                    "garment_name": "x"
+                }
+            }
+        },
+        "body": {
+            "message": "The items field must be a list.",
+            "errors": {
+                "items": [
+                    "The items field must be a list."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 16",
+        "method": "POST",
+        "route": "/demo/staff/orders",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "category": "Alterations",
+            "customer_id": 2,
+            "items": [
+                null,
+                "x",
+                [],
+                {
+                    "garment_name": ""
+                },
+                {
+                    "garment_name": "x",
+                    "extra": 1
+                }
+            ]
+        },
+        "body": {
+            "message": "The items.0 field is required. (and 7 more errors)",
+            "errors": {
+                "items.0": [
+                    "The items.0 field is required."
+                ],
+                "items.1": [
+                    "The items.1 field must be an array."
+                ],
+                "items.2": [
+                    "The items.2 field is required."
+                ],
+                "items.4": [
+                    "The items.4 field must be an array."
+                ],
+                "items.0.garment_name": [
+                    "The items.0.garment_name field is required."
+                ],
+                "items.1.garment_name": [
+                    "The items.1.garment_name field is required."
+                ],
+                "items.2.garment_name": [
+                    "The items.2.garment_name field is required."
+                ],
+                "items.3.garment_name": [
+                    "The items.3.garment_name field is required."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 17",
+        "method": "POST",
+        "route": "/demo/staff/orders",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "category": "Alterations",
+            "customer_id": 2,
+            "items": [
+                {
+                    "garment_name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "wearer_name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                },
+                {
+                    "garment_name": [
+                        "x"
+                    ],
+                    "wearer_name": [
+                        "y"
+                    ]
+                }
+            ]
+        },
+        "body": {
+            "message": "The items.0.garment_name field must not be greater than 150 characters. (and 3 more errors)",
+            "errors": {
+                "items.0.garment_name": [
+                    "The items.0.garment_name field must not be greater than 150 characters."
+                ],
+                "items.1.garment_name": [
+                    "The items.1.garment_name field must be a string."
+                ],
+                "items.0.wearer_name": [
+                    "The items.0.wearer_name field must not be greater than 100 characters."
+                ],
+                "items.1.wearer_name": [
+                    "The items.1.wearer_name field must be a string."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 18",
+        "method": "POST",
+        "route": "/demo/staff/orders",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "category": "Alterations",
+            "customer_id": 2,
+            "items": [
+                {
+                    "garment_name": "Hem"
+                }
+            ],
+            "fulfilment_method": "Collection",
+            "delivery": {
+                "recipient_name": "Ama",
+                "phone": "+233 24 000 0000",
+                "address": "12 Oxford Street",
+                "area": "Osu",
+                "gps_code": "GA-123-4567",
+                "directions": "Blue gate",
+                "latitude": 5.5,
+                "longitude": -0.2
+            }
+        },
+        "body": {
+            "message": "The delivery field is prohibited unless fulfilment method is in Delivery.",
+            "errors": {
+                "delivery": [
+                    "The delivery field is prohibited unless fulfilment method is in Delivery."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 19",
+        "method": "POST",
+        "route": "/demo/staff/orders",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "category": "Alterations",
+            "customer_id": 2,
+            "items": [
+                {
+                    "garment_name": "Hem"
+                }
+            ],
+            "delivery": {
+                "recipient_name": "Ama",
+                "phone": "+233 24 000 0000",
+                "address": "12 Oxford Street",
+                "area": "Osu",
+                "gps_code": "GA-123-4567",
+                "directions": "Blue gate",
+                "latitude": 5.5,
+                "longitude": -0.2
+            }
+        },
+        "body": {
+            "message": "The delivery field is prohibited unless fulfilment method is in Delivery.",
+            "errors": {
+                "delivery": [
+                    "The delivery field is prohibited unless fulfilment method is in Delivery."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 20",
+        "method": "POST",
+        "route": "/demo/staff/orders",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "category": "Alterations",
+            "customer_id": 2,
+            "items": [
+                {
+                    "garment_name": "Hem"
+                }
+            ],
+            "fulfilment_method": "Delivery",
+            "delivery": "x"
+        },
+        "body": {
+            "message": "The delivery field must be an array. (and 1 more error)",
+            "errors": {
+                "delivery": [
+                    "The delivery field must be an array."
+                ],
+                "delivery.address": [
+                    "The delivery.address field is required when delivery is present."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 21",
+        "method": "POST",
+        "route": "/demo/staff/orders",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "category": "Alterations",
+            "customer_id": 2,
+            "items": [
+                {
+                    "garment_name": "Hem"
+                }
+            ],
+            "fulfilment_method": "Delivery",
+            "delivery": {
+                "recipient_name": "Ama",
+                "phone": "+233 24 000 0000",
+                "address": "12 Oxford Street",
+                "area": "Osu",
+                "gps_code": "GA-123-4567",
+                "directions": "Blue gate",
+                "latitude": 5.5,
+                "longitude": -0.2,
+                "extra": 1
+            }
+        },
+        "body": {
+            "message": "The delivery field must be an array.",
+            "errors": {
+                "delivery": [
+                    "The delivery field must be an array."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 22",
+        "method": "POST",
+        "route": "/demo/staff/orders",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "category": "Alterations",
+            "customer_id": 2,
+            "items": [
+                {
+                    "garment_name": "Hem"
+                }
+            ],
+            "fulfilment_method": "Delivery",
+            "delivery": {
+                "recipient_name": "Ama",
+                "phone": "+233 24 000 0000",
+                "address": "",
+                "area": "Osu",
+                "gps_code": "GA-123-4567",
+                "directions": "Blue gate",
+                "latitude": 5.5,
+                "longitude": -0.2
+            }
+        },
+        "body": {
+            "message": "The delivery.address field is required when delivery is present.",
+            "errors": {
+                "delivery.address": [
+                    "The delivery.address field is required when delivery is present."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 23",
+        "method": "POST",
+        "route": "/demo/staff/orders",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "category": "Alterations",
+            "customer_id": 2,
+            "items": [
+                {
+                    "garment_name": "Hem"
+                }
+            ],
+            "fulfilment_method": "Delivery",
+            "delivery": {
+                "recipient_name": "Ama",
+                "phone": "+233 24 000 0000",
+                "address": null,
+                "area": "Osu",
+                "gps_code": "GA-123-4567",
+                "directions": "Blue gate",
+                "latitude": null,
+                "longitude": -0.2
+            }
+        },
+        "body": {
+            "message": "The delivery.address field is required when delivery is present. (and 1 more error)",
+            "errors": {
+                "delivery.address": [
+                    "The delivery.address field is required when delivery is present."
+                ],
+                "delivery.latitude": [
+                    "The delivery.latitude field is required when delivery.longitude is present."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 24",
+        "method": "POST",
+        "route": "/demo/staff/orders",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "category": "Alterations",
+            "customer_id": 2,
+            "items": [
+                {
+                    "garment_name": "Hem"
+                }
+            ],
+            "fulfilment_method": "Delivery",
+            "delivery": {
+                "recipient_name": "Ama",
+                "phone": "+233 24 000 0000",
+                "address": "12 Oxford Street",
+                "area": "Osu",
+                "gps_code": "GA-123-4567",
+                "directions": "Blue gate",
+                "latitude": 5.5,
+                "longitude": null
+            }
+        },
+        "body": {
+            "message": "The delivery.longitude field is required when delivery.latitude is present.",
+            "errors": {
+                "delivery.longitude": [
+                    "The delivery.longitude field is required when delivery.latitude is present."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 25",
+        "method": "POST",
+        "route": "/demo/staff/orders",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "category": "Alterations",
+            "customer_id": 2,
+            "items": [
+                {
+                    "garment_name": "Hem"
+                }
+            ],
+            "fulfilment_method": "Delivery",
+            "delivery": {
+                "recipient_name": "Ama",
+                "phone": "+233 24 000 0000",
+                "address": "12 Oxford Street",
+                "area": "Osu",
+                "gps_code": "GA-123-4567",
+                "directions": "Blue gate",
+                "latitude": 91,
+                "longitude": -181
+            }
+        },
+        "body": {
+            "message": "The delivery.latitude field must be between -90 and 90. (and 1 more error)",
+            "errors": {
+                "delivery.latitude": [
+                    "The delivery.latitude field must be between -90 and 90."
+                ],
+                "delivery.longitude": [
+                    "The delivery.longitude field must be between -180 and 180."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 26",
+        "method": "POST",
+        "route": "/demo/staff/orders",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "category": "Alterations",
+            "customer_id": 2,
+            "items": [
+                {
+                    "garment_name": "Hem"
+                }
+            ],
+            "fulfilment_method": "Delivery",
+            "delivery": {
+                "recipient_name": "Ama",
+                "phone": "+233 24 000 0000",
+                "address": "12 Oxford Street",
+                "area": "Osu",
+                "gps_code": "GA-123-4567",
+                "directions": "Blue gate",
+                "latitude": "abc",
+                "longitude": "1e1"
+            }
+        },
+        "body": {
+            "message": "The delivery.latitude field must be a number.",
+            "errors": {
+                "delivery.latitude": [
+                    "The delivery.latitude field must be a number."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 27",
+        "method": "POST",
+        "route": "/demo/staff/orders",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "category": "Alterations",
+            "customer_id": 2,
+            "items": [
+                {
+                    "garment_name": "Hem"
+                }
+            ],
+            "fulfilment_method": "Delivery",
+            "delivery": {
+                "recipient_name": "Ama",
+                "phone": "call me",
+                "address": "12 Oxford Street",
+                "area": "Osu",
+                "gps_code": "GA12345678",
+                "directions": "Blue gate",
+                "latitude": 5.5,
+                "longitude": -0.2
+            }
+        },
+        "body": {
+            "message": "The delivery.phone field format is invalid.",
+            "errors": {
+                "delivery.phone": [
+                    "The delivery.phone field format is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 28",
+        "method": "POST",
+        "route": "/demo/staff/orders",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "category": "Alterations",
+            "customer_id": 2,
+            "items": [
+                {
+                    "garment_name": "Hem"
+                }
+            ],
+            "fulfilment_method": "Delivery",
+            "delivery": {
+                "recipient_name": "Ama",
+                "phone": "123",
+                "address": "12 Oxford Street",
+                "area": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "gps_code": "G-123-4567",
+                "directions": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "latitude": 5.5,
+                "longitude": -0.2
+            }
+        },
+        "body": {
+            "message": "The delivery.phone field format is invalid. (and 3 more errors)",
+            "errors": {
+                "delivery.phone": [
+                    "The delivery.phone field format is invalid."
+                ],
+                "delivery.area": [
+                    "The delivery.area field must not be greater than 100 characters."
+                ],
+                "delivery.gps_code": [
+                    "The delivery.gps code field format is invalid."
+                ],
+                "delivery.directions": [
+                    "The delivery.directions field must not be greater than 1000 characters."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 29",
+        "method": "POST",
+        "route": "/demo/staff/orders",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "category": "Alterations",
+            "customer_id": 2,
+            "items": [
+                {
+                    "garment_name": "Hem"
+                }
+            ],
+            "fulfilment_method": "Delivery",
+            "delivery": {
+                "recipient_name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "phone": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "address": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "area": "Osu",
+                "gps_code": "GA-123-4567",
+                "directions": "Blue gate",
+                "latitude": 5.5,
+                "longitude": -0.2
+            }
+        },
+        "body": {
+            "message": "The delivery.recipient name field must not be greater than 100 characters. (and 3 more errors)",
+            "errors": {
+                "delivery.recipient_name": [
+                    "The delivery.recipient name field must not be greater than 100 characters."
+                ],
+                "delivery.phone": [
+                    "The delivery.phone field must not be greater than 30 characters.",
+                    "The delivery.phone field format is invalid."
+                ],
+                "delivery.address": [
+                    "The delivery.address field must not be greater than 255 characters."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 30",
+        "method": "POST",
+        "route": "/demo/staff/orders",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "category": "Alterations",
+            "customer_id": 2,
+            "items": [
+                {
+                    "garment_name": "Hem"
+                }
+            ],
+            "fulfilment_method": "Delivery",
+            "delivery": {
+                "recipient_name": [
+                    "x"
+                ],
+                "phone": 233,
+                "address": [
+                    "x"
+                ],
+                "area": "Osu",
+                "gps_code": 5,
+                "directions": "Blue gate",
+                "latitude": 5.5,
+                "longitude": -0.2
+            }
+        },
+        "body": {
+            "message": "The delivery.recipient name field must be a string. (and 5 more errors)",
+            "errors": {
+                "delivery.recipient_name": [
+                    "The delivery.recipient name field must be a string."
+                ],
+                "delivery.phone": [
+                    "The delivery.phone field must be a string.",
+                    "The delivery.phone field format is invalid."
+                ],
+                "delivery.address": [
+                    "The delivery.address field must be a string."
+                ],
+                "delivery.gps_code": [
+                    "The delivery.gps code field must be a string.",
+                    "The delivery.gps code field format is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 31",
+        "method": "POST",
+        "route": "/demo/staff/orders",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "category": "Custom",
+            "customer_id": 2,
+            "items": [
+                {
+                    "garment_name": "Hem"
+                }
+            ],
+            "service_offering": "bespoke",
+            "consultation_id": "22222222-2222-4222-8222-222222222222"
+        },
+        "body": {
+            "message": "Confirm the appointment took place before linking it.",
+            "errors": {
+                "consultation_held": [
+                    "Confirm the appointment took place before linking it."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 32",
+        "method": "POST",
+        "route": "/demo/staff/orders",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "category": "Custom",
+            "customer_id": 2,
+            "items": [
+                {
+                    "garment_name": "Hem"
+                }
+            ],
+            "service_offering": "bespoke",
+            "consultation_id": "22222222-2222-4222-8222-222222222222",
+            "consultation_held": true
+        },
+        "body": {
+            "message": "Choose the consultation’s customer.",
+            "errors": {
+                "consultation_id": [
+                    "Choose the consultation’s customer."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 33",
+        "method": "POST",
+        "route": "/demo/staff/orders",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "category": "Custom",
+            "customer_id": 1,
+            "items": [
+                {
+                    "garment_name": "Hem"
+                }
+            ],
+            "service_offering": "bespoke",
+            "consultation_id": "22222222-2222-4222-8222-222222222222",
+            "consultation_held": "yes"
+        },
+        "body": {
+            "message": "Choose a confirmed consultation.",
+            "errors": {
+                "consultation_id": [
+                    "Choose a confirmed consultation."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 34",
+        "method": "PATCH",
+        "route": "/demo/staff/orders/{reference}/workflow",
+        "input": {},
+        "body": {
+            "message": "The request id field is required. (and 2 more errors)",
+            "errors": {
+                "request_id": [
+                    "The request id field is required."
+                ],
+                "version": [
+                    "The version field is required."
+                ],
+                "action": [
+                    "The action field is required."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 35",
+        "method": "PATCH",
+        "route": "/demo/staff/orders/{reference}/workflow",
+        "input": {
+            "request_id": "x",
+            "version": 0,
+            "action": "move"
+        },
+        "body": {
+            "message": "The request id field must be a valid UUID. (and 2 more errors)",
+            "errors": {
+                "request_id": [
+                    "The request id field must be a valid UUID."
+                ],
+                "version": [
+                    "The version field must be at least 1."
+                ],
+                "action": [
+                    "The selected action is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 36",
+        "method": "PATCH",
+        "route": "/demo/staff/orders/{reference}/workflow",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "version": "x",
+            "action": [
+                "advance"
+            ]
+        },
+        "body": {
+            "message": "The version field must be an integer. (and 1 more error)",
+            "errors": {
+                "version": [
+                    "The version field must be an integer."
+                ],
+                "action": [
+                    "The selected action is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 37",
+        "method": "PATCH",
+        "route": "/demo/staff/orders/{reference}/workflow",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "version": 1.5,
+            "action": "advance"
+        },
+        "body": {
+            "message": "The version field must be an integer. (and 1 more error)",
+            "errors": {
+                "version": [
+                    "The version field must be an integer."
+                ],
+                "stage": [
+                    "The stage field is required when action is advance."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 38",
+        "method": "PATCH",
+        "route": "/demo/staff/orders/{reference}/workflow",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "version": 1,
+            "action": "skip",
+            "stage": null
+        },
+        "body": {
+            "message": "The stage field is required when action is skip.",
+            "errors": {
+                "stage": [
+                    "The stage field is required when action is skip."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 39",
+        "method": "PATCH",
+        "route": "/demo/staff/orders/{reference}/workflow",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "version": 1,
+            "action": "advance",
+            "stage": "cutting"
+        },
+        "body": {
+            "message": "The selected stage is invalid.",
+            "errors": {
+                "stage": [
+                    "The selected stage is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 40",
+        "method": "PATCH",
+        "route": "/demo/staff/orders/{reference}/workflow",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "version": 1,
+            "action": "advance",
+            "stage": [
+                "packaged"
+            ]
+        },
+        "body": {
+            "message": "The stage field must be a string. (and 1 more error)",
+            "errors": {
+                "stage": [
+                    "The stage field must be a string.",
+                    "The selected stage is invalid."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 41",
+        "method": "PATCH",
+        "route": "/demo/staff/orders/{reference}/workflow",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "version": 1,
+            "action": "note",
+            "note": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "notify": "yes",
+            "client_visible": 2,
+            "ready": "x"
+        },
+        "body": {
+            "message": "The note field must not be greater than 1000 characters. (and 3 more errors)",
+            "errors": {
+                "note": [
+                    "The note field must not be greater than 1000 characters."
+                ],
+                "notify": [
+                    "The notify field must be true or false."
+                ],
+                "client_visible": [
+                    "The client visible field must be true or false."
+                ],
+                "ready": [
+                    "The ready field must be true or false."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 42",
+        "method": "PATCH",
+        "route": "/demo/staff/orders/{reference}/workflow",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "version": 1,
+            "action": "note",
+            "note": [
+                "x"
+            ],
+            "notify": null,
+            "client_visible": "true"
+        },
+        "body": {
+            "message": "The note field must be a string. (and 2 more errors)",
+            "errors": {
+                "note": [
+                    "The note field must be a string."
+                ],
+                "notify": [
+                    "The notify field must be true or false."
+                ],
+                "client_visible": [
+                    "The client visible field must be true or false."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 43",
+        "method": "PATCH",
+        "route": "/demo/staff/orders/{reference}/workflow",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "version": 1,
+            "action": "item_ready"
+        },
+        "body": {
+            "message": "The item id field is required when action is item_ready.",
+            "errors": {
+                "item_id": [
+                    "The item id field is required when action is item_ready."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 44",
+        "method": "PATCH",
+        "route": "/demo/staff/orders/{reference}/workflow",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "version": 1,
+            "action": "item_ready",
+            "item_id": "x"
+        },
+        "body": {
+            "message": "The item id field must be an integer.",
+            "errors": {
+                "item_id": [
+                    "The item id field must be an integer."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 45",
+        "method": "PATCH",
+        "route": "/demo/staff/orders/{reference}/workflow",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "version": 1,
+            "action": "handover"
+        },
+        "body": {
+            "message": "The fulfilment method field is required when action is handover.",
+            "errors": {
+                "fulfilment_method": [
+                    "The fulfilment method field is required when action is handover."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 46",
+        "method": "PATCH",
+        "route": "/demo/staff/orders/{reference}/workflow",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "version": 1,
+            "action": "handover",
+            "fulfilment_method": "Courier",
+            "handover_instructions": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "courier_name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "tracking_reference": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "body": {
+            "message": "The selected fulfilment method is invalid. (and 3 more errors)",
+            "errors": {
+                "fulfilment_method": [
+                    "The selected fulfilment method is invalid."
+                ],
+                "handover_instructions": [
+                    "The handover instructions field must not be greater than 1000 characters."
+                ],
+                "courier_name": [
+                    "The courier name field must not be greater than 150 characters."
+                ],
+                "tracking_reference": [
+                    "The tracking reference field must not be greater than 150 characters."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 47",
+        "method": "PATCH",
+        "route": "/demo/staff/orders/{reference}/workflow",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "version": 1,
+            "action": "handover",
+            "fulfilment_method": "Delivery",
+            "handover_instructions": [
+                "x"
+            ],
+            "courier_name": 5,
+            "tracking_reference": [
+                "x"
+            ]
+        },
+        "body": {
+            "message": "The handover instructions field must be a string. (and 2 more errors)",
+            "errors": {
+                "handover_instructions": [
+                    "The handover instructions field must be a string."
+                ],
+                "courier_name": [
+                    "The courier name field must be a string."
+                ],
+                "tracking_reference": [
+                    "The tracking reference field must be a string."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 48",
+        "method": "PATCH",
+        "route": "/demo/staff/orders/{reference}/workflow",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "version": 1,
+            "action": "advance",
+            "stage": "ready_collection"
+        },
+        "body": {
+            "message": "Choose the next stage in this order’s workflow.",
+            "errors": {
+                "stage": [
+                    "Choose the next stage in this order’s workflow."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 49",
+        "method": "PATCH",
+        "route": "/demo/staff/orders/{reference}/workflow",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "version": 1,
+            "action": "skip",
+            "stage": "packaged",
+            "note": "Not needed"
+        },
+        "body": {
+            "message": "Only an optional fitting may be skipped. Record why it is not required.",
+            "errors": {
+                "note": [
+                    "Only an optional fitting may be skipped. Record why it is not required."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 50",
+        "method": "PATCH",
+        "route": "/demo/staff/orders/{reference}/workflow",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "version": 1,
+            "action": "cancel",
+            "note": "   "
+        },
+        "body": {
+            "message": "Record the reason for cancellation.",
+            "errors": {
+                "note": [
+                    "Record the reason for cancellation."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 51",
+        "method": "PATCH",
+        "route": "/demo/staff/orders/{reference}/workflow",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "version": 1,
+            "action": "note"
+        },
+        "body": {
+            "message": "Enter the update to record.",
+            "errors": {
+                "note": [
+                    "Enter the update to record."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 52",
+        "method": "PATCH",
+        "route": "/demo/staff/orders/{reference}/workflow",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "version": 1,
+            "action": "handover",
+            "fulfilment_method": "Delivery"
+        },
+        "body": {
+            "message": "Explain the change to collection or delivery.",
+            "errors": {
+                "note": [
+                    "Explain the change to collection or delivery."
+                ]
+            }
+        }
+    },
+    {
+        "name": "Order validation 53",
+        "method": "PATCH",
+        "route": "/demo/staff/orders/{reference}/workflow",
+        "input": {
+            "request_id": "7f9c2ba4-e88f-4c3a-9d5b-2a1c3e4f5a6b",
+            "version": 1,
+            "action": "item_ready",
+            "item_id": 1,
+            "ready": false
+        },
+        "body": {
+            "message": "Explain the further work required for this garment.",
+            "errors": {
+                "note": [
+                    "Explain the further work required for this garment."
+                ]
+            }
+        }
+    }
+]

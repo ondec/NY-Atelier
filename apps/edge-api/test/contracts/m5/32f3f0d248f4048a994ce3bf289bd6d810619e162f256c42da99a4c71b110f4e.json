@@ -1,0 +1,29 @@
+{
+    "request": {
+        "method": "POST",
+        "route": "/api/demo/staff/orders",
+        "parameters": {},
+        "query": {},
+        "body": {
+            "request_id": "<redacted>",
+            "category": "<redacted>",
+            "customer_id": 0,
+            "items": [
+                {
+                    "garment_name": "<redacted>"
+                }
+            ]
+        }
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "<redacted>",
+            "errors": {
+                "category": [
+                    "<redacted>"
+                ]
+            }
+        }
+    }
+}

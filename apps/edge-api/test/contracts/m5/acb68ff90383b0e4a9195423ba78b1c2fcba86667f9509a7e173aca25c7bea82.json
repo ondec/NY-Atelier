@@ -1,0 +1,17 @@
+{
+    "request": {
+        "method": "GET",
+        "route": "/api/demo/staff/orders/{reference}",
+        "parameters": {
+            "reference": "<redacted>"
+        },
+        "query": {},
+        "body": []
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "<redacted>"
+        }
+    }
+}

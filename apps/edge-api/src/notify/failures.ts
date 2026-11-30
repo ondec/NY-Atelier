@@ -1,11 +1,11 @@
-import type { AppointmentNotification,CustomerAlertNotification,CustomerCodeNotification,Env,StaffNotification } from '../env';
+import type { AppointmentNotification,CourierReadyNotification,CustomerAlertNotification,CustomerCodeNotification,Env,OrderUpdateNotification,StaffNotification } from '../env';
 import { isoUtc } from '../db/dates';
 import { isNoticeRecipient } from '../mail/address';
 import { sendGraphMail } from '../mail/graph';
 
-export async function recordNotificationFailure(env:Env,id:string,job?:AppointmentNotification|CustomerCodeNotification|CustomerAlertNotification|StaffNotification):Promise<void> {
+export async function recordNotificationFailure(env:Env,id:string,job?:AppointmentNotification|CustomerCodeNotification|CustomerAlertNotification|StaffNotification|OrderUpdateNotification|CourierReadyNotification):Promise<void> {
   const appointment=job?.type==='appointment.email'?job:null;
-  const reference=job?.type==='customer.sign-in-code'?job.challengeId:job?.type==='customer.sign-in-alert'?String(job.eventId):job?.type==='staff.invitation'||job?.type==='staff.password-reset'?job.deliveryId:appointment?.consultationId??null;
+  const reference=job?.type==='order.update'||job?.type==='order.courier-ready'?String(job.eventId):job?.type==='customer.sign-in-code'?job.challengeId:job?.type==='customer.sign-in-alert'?String(job.eventId):job?.type==='staff.invitation'||job?.type==='staff.password-reset'?job.deliveryId:appointment?.consultationId??null;
   await env.DB.prepare('INSERT INTO notification_failures (id,consultation_id,version,kind,failed_at,job_type,reference_id) VALUES (?,?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING')
     .bind(id,appointment?.consultationId??null,appointment?.version??null,appointment?.kind??null,isoUtc(),job?.type??null,reference).run();
 }

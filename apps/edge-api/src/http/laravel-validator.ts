@@ -1,13 +1,15 @@
-// A small port of Laravel's Validator for the rules M4 uses, with the same rule-skipping,
+// A small port of Laravel's Validator for the rules M4 and M5 use, with the same rule-skipping,
 // wildcard expansion, message wording and message order. Checked against recorded Laravel
-// responses in test/fixtures/customer-records-validation.json.
+// responses in test/fixtures/customer-records-validation.json and orders-validation.json.
 import { ValidationError } from './errors';
 
 export type Input = Record<string, unknown>;
 export type Rule = string | { name: string; check: (value: unknown, attribute: string, data: Input) => boolean | Promise<boolean>; message: string };
 export type RuleSet = [pattern: string, rules: Rule[]][];
 
-const IMPLICIT = new Set(['required', 'present', 'required_without']);
+const IMPLICIT = new Set(['required', 'present', 'required_without', 'required_if', 'required_with']);
+// Database rules are skipped once the field has failed another rule (Laravel's hasNotFailedPreviousRuleIfPresenceRule).
+const AFTER_OTHERS = new Set(['unique', 'exists']);
 const NUMERIC = new Set(['numeric', 'integer', 'decimal']);
 
 const isObject = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === 'object' && !(v instanceof File);
@@ -44,6 +46,12 @@ export function isList(value: unknown): boolean {
   if (Array.isArray(value)) return true;
   if (!isObject(value)) return false;
   return Object.keys(value).every((key, index) => key === String(index));
+}
+/** Laravel's parseDependentRuleParameters then in_array: loose, so only scalars can match a listed value. */
+function dependentMatches(other: unknown, values: string[]): boolean {
+  if (other === null || other === undefined) return false;
+  if (typeof other === 'boolean') return values.includes(other ? 'true' : 'false');
+  return (typeof other === 'string' || typeof other === 'number') && values.includes(String(other));
 }
 const count = (value: unknown) => Array.isArray(value) ? value.length : Object.keys(value as object).length;
 
@@ -118,6 +126,11 @@ async function passes(rule: Parsed, value: unknown, attribute: string, all: Pars
     case 'required': return requiredPasses(value);
     case 'present': return true; // Checked by key presence before rules run.
     case 'required_without': return rule.params.every(other => requiredPasses(get(ctx.data, other.split('.')))) || requiredPasses(value);
+    case 'required_with': return !rule.params.some(other => requiredPasses(get(ctx.data, other.split('.')))) || requiredPasses(value);
+    case 'required_if': return !dependentMatches(get(ctx.data, rule.params[0].split('.')), rule.params.slice(1)) || requiredPasses(value);
+    case 'prohibited_unless': return dependentMatches(get(ctx.data, rule.params[0].split('.')), rule.params.slice(1)) || !requiredPasses(value);
+    case 'boolean': return [true, false, 0, 1, '0', '1'].includes(value as never);
+    case 'between': { const n = size(value, numeric); return n >= Number(rule.params[0]) && n <= Number(rule.params[1]); }
     case 'string': return typeof value === 'string';
     // PHP FILTER_VALIDATE_INT: optional sign, no leading zeros, surrounding whitespace allowed.
     case 'integer': return (typeof value === 'number' && Number.isInteger(value)) || (typeof value === 'string' && /^\s*[+-]?(0|[1-9]\d*)\s*$/.test(value));
@@ -153,12 +166,18 @@ async function passes(rule: Parsed, value: unknown, attribute: string, all: Pars
 function display(attribute: string, wildcard: boolean): string {
   return wildcard ? attribute : attribute.replace(/_/g, ' ');
 }
-function message(rule: Parsed, attribute: string, value: unknown, all: Parsed[], label: string): string {
+function message(rule: Parsed, attribute: string, value: unknown, all: Parsed[], label: string, data: Input): string {
   const type = kind(value, all);
+  const other = rule.name === 'required_if' ? get(data, rule.params[0].split('.')) : undefined;
   switch (rule.name) {
     case 'required': return `The ${label} field is required.`;
     case 'present': return `The ${label} field must be present.`;
     case 'required_without': return `The ${label} field is required when ${rule.params.map(p => display(p, false)).join(' / ')} is not present.`;
+    case 'required_with': return `The ${label} field is required when ${rule.params.map(p => display(p, false)).join(' / ')} is present.`;
+    case 'required_if': return `The ${label} field is required when ${display(rule.params[0], false)} is ${phpString(other)}.`;
+    case 'prohibited_unless': return `The ${label} field is prohibited unless ${display(rule.params[0], false)} is in ${rule.params.slice(1).join(', ')}.`;
+    case 'boolean': return `The ${label} field must be true or false.`;
+    case 'between': return { numeric: `The ${label} field must be between ${rule.params[0]} and ${rule.params[1]}.`, array: `The ${label} field must have between ${rule.params[0]} and ${rule.params[1]} items.`, file: `The ${label} field must be between ${rule.params[0]} and ${rule.params[1]} kilobytes.`, string: `The ${label} field must be between ${rule.params[0]} and ${rule.params[1]} characters.` }[type];
     case 'string': return `The ${label} field must be a string.`;
     case 'integer': return `The ${label} field must be an integer.`;
     case 'numeric': return `The ${label} field must be a number.`;
@@ -194,11 +213,11 @@ export async function check(rules: RuleSet, ctx: Context): Promise<Record<string
         if (typeof value === 'string' && value.trim() === '' && !implicit) continue;
         if (!present && !implicit) continue;
         if (!implicit && names.has('nullable') && value === null) continue;
-        if (rule.name === 'unique' && failed.size > 0) continue;
+        if (AFTER_OTHERS.has(rule.name) && failed.size > 0) continue;
         const ok = rule.name === 'present' ? present : await passes(rule, value, attribute, parsed, ctx);
         if (ok) continue;
         failed.add(rule.name);
-        const text = message(rule, attribute, value, parsed, display(attribute, wildcard));
+        const text = message(rule, attribute, value, parsed, display(attribute, wildcard), ctx.data);
         const bag = (errors[attribute] ??= []);
         if (!bag.includes(text)) bag.push(text);
         // Laravel stops at a failed implicit rule: there is no point checking an absent value further.
