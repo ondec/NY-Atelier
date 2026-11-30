@@ -80,3 +80,6 @@
 ## 2026-11-30 — M9/M10 publication blocked; local handoff complete (Codex)
 - M9 code is c2a4f01; M10 code is 1c94d0d on rebuild/m10-finance, stacked on M9. Final git push of both named branches failed resolving github.com. Both gh pr create attempts failed connecting to api.github.com. Nothing was pushed, no PR was opened, and no remote CI result is claimed.
 - Removed the temporary supplemental adapter, reports and PR-body files. The tracked code/docs checkpoints are ready for an unrestricted run of the listed checks, then push/open PRs into rebuild/main. Do not merge without Benjamin’s instruction. Nothing deployed; M11 remains unstarted.
+
+## 2026-11-30 — M9 and M10 published (Claude)
+- Codex's sandbox blocked GitHub and the native test pool. Claude ran the full suite on `rebuild/m10-finance` (767 tests + 7 interop, typecheck, lint, drizzle-kit check all pass), pushed both branches and opened PR #10 (M9) and PR #11 (M10, stacked on M9). Not merged.
