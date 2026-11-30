@@ -1,7 +1,7 @@
 import { staffBackendHeaders, staffRequestError } from "@/lib/staff-session";
+import { apiFetch } from "@/lib/api-fetch";
 
 export const runtime = "nodejs";
-const base = process.env.API_BASE_URL ?? "http://127.0.0.1:8000";
 type Context = { params: Promise<{ path?: string[] }> };
 
 /** NY Production: list, order detail, tailor assignment, stage updates and sending an order back to the front desk. The API scopes tailors to their own orders. */
@@ -22,7 +22,7 @@ async function forward(request: Request, context: Context, method: "GET" | "PATC
     body = JSON.stringify(rest);
   }
   try {
-    const response = await fetch(`${base}/api/demo/staff/production${path.length ? `/${path.map(encodeURIComponent).join("/")}` : ""}`, {
+    const response = await apiFetch(`/api/demo/staff/production${path.length ? `/${path.map(encodeURIComponent).join("/")}` : ""}`, {
       method: path[1] === "return" || path[1] === "to-reception" || seen ? "POST" : method, body, cache: "no-store", headers: await staffBackendHeaders(request), signal: AbortSignal.timeout(method === "GET" ? 8000 : 15000),
     });
     return Response.json(await response.json(), { status: response.status, headers: { "Cache-Control": "no-store" } });

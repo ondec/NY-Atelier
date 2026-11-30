@@ -1,0 +1,38 @@
+// The staff workspace (NY Workspace) on Cloudflare, built by OpenNext (`npm run cf:build`).
+// It reaches the API only through the API service binding (entrypoint InternalApi); API_BASE_URL is not used here.
+// LOCAL ONLY at the top level. Staging and production are deployed with --env once Benjamin has provisioned them.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ny-portal-local",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-08-22",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": false,
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "observability": { "enabled": true },
+  "vars": { "NY_CLOUDFLARE": "1" },
+  "services": [
+    { "binding": "WORKER_SELF_REFERENCE", "service": "ny-portal-local" },
+    { "binding": "API", "service": "ny-api-local", "entrypoint": "InternalApi" }
+  ],
+  "env": {
+    "staging": {
+      "name": "ny-portal-staging",
+      "workers_dev": true,
+      "vars": { "NY_CLOUDFLARE": "1" },
+      "services": [
+        { "binding": "WORKER_SELF_REFERENCE", "service": "ny-portal-staging" },
+        { "binding": "API", "service": "ny-api-staging", "entrypoint": "InternalApi" }
+      ]
+    },
+    "production": {
+      "name": "ny-portal-production",
+      "workers_dev": false,
+      "vars": { "NY_CLOUDFLARE": "1" },
+      "services": [
+        { "binding": "WORKER_SELF_REFERENCE", "service": "ny-portal-production" },
+        { "binding": "API", "service": "ny-api-production", "entrypoint": "InternalApi" }
+      ]
+    }
+  }
+}

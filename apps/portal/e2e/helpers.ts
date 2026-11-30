@@ -2,8 +2,8 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { expect, type Browser, type BrowserContext, type Page, request as apiRequest } from "@playwright/test";
 
-/** Local test logins come from LOCAL_TEST_LOGINS.md beside the codebase (never committed). */
-const logins = readFileSync(resolve(__dirname, "../../../../LOCAL_TEST_LOGINS.md"), "utf8");
+/** Test logins come from LOCAL_TEST_LOGINS.md beside the codebase (never committed), or E2E_LOGINS_FILE for staging. */
+const logins = readFileSync(process.env.E2E_LOGINS_FILE ?? resolve(__dirname, "../../../../LOCAL_TEST_LOGINS.md"), "utf8");
 export const password = process.env.E2E_PASSWORD ?? logins.match(/local password: (\S+)/)?.[1] ?? "";
 const emailFor = (label: string) => {
   const row = logins.split("\n").find((line) => line.startsWith(`| ${label} |`));
@@ -19,18 +19,23 @@ export const roles = {
 export type Role = keyof typeof roles;
 /** The local test customer (website account, same local password). */
 export const testCustomer = emailFor("Customer (website)");
-export const API = "http://localhost:8000";
+// Local servers by default. For Cloudflare staging (M12) set E2E_WORKSPACE_URL, E2E_API_URL and E2E_SITE_URL.
+export const WORKSPACE = process.env.E2E_WORKSPACE_URL ?? "http://localhost:3000";
+export const API = process.env.E2E_API_URL ?? "http://localhost:8000";
+/** The website; the shop is at SHOP (on Cloudflare: the same address under /shop). */
+export const WEBSITE = process.env.E2E_SITE_URL ?? "http://localhost:5173";
+export const SHOP = process.env.E2E_SITE_URL ? `${process.env.E2E_SITE_URL.replace(/\/$/, "")}/shop` : "http://localhost:5174";
 
 /** A browser window signed in as one role (its own cookies), like a separate person on their own device. */
 const sessions = new Map<Role, Awaited<ReturnType<BrowserContext["storageState"]>>>();
 export async function signedIn(browser: Browser, role: Role, destination: "office" | "studio" = "office"): Promise<{ context: BrowserContext; page: Page }> {
   // Each role signs in once per run (sign-in is rate limited); later windows reuse its cookies.
   const saved = sessions.get(role);
-  const context = await browser.newContext({ baseURL: "http://localhost:3000", ...(saved ? { storageState: saved } : {}) });
+  const context = await browser.newContext({ baseURL: WORKSPACE, ...(saved ? { storageState: saved } : {}) });
   const page = await context.newPage();
   if (saved) return { context, page };
   const response = await page.request.post("/api/staff-sign-in", {
-    form: { email: roles[role], password, destination }, headers: { Origin: "http://localhost:3000" }, maxRedirects: 0,
+    form: { email: roles[role], password, destination }, headers: { Origin: WORKSPACE }, maxRedirects: 0,
   });
   expect(response.status(), `${role} sign-in`).toBe(303);
   expect(response.headers().location ?? "", `${role} sign-in redirect`).not.toContain("error=");

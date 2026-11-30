@@ -1,5 +1,6 @@
 import { staffBackendHeaders } from "./staff-session";
 import type {OrderSource} from './order-source';
+import { apiFetch } from "./api-fetch";
 export type OrderNotice = {
   in_app: string | null;
   channel: "email" | "sms" | null;
@@ -79,8 +80,7 @@ export type DemoOrder = {
 };
 
 export async function getDemoOrders(staff = false): Promise<DemoOrder[]> {
-  const baseUrl = process.env.API_BASE_URL ?? "http://127.0.0.1:8000";
-  const response = await fetch(`${baseUrl}/api/demo/${staff ? "staff/orders" : "orders"}`, { cache: "no-store", ...(staff ? {headers:await staffBackendHeaders()}: {}) });
+  const response = await apiFetch(`/api/demo/${staff ? "staff/orders" : "orders"}`, { cache: "no-store", ...(staff ? {headers:await staffBackendHeaders()}: {}) });
   if (!response.ok) throw new Error(`Demo orders unavailable (${response.status})`);
 
   const payload: { demo: boolean; orders: DemoOrder[] } = await response.json();

@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { canManageCatalogue, studioSameOrigin } from "@/lib/studio-access";
+import { onCloudflare } from "@/lib/api-fetch";
 export const runtime = "nodejs";
 
 /** What the hero panel may upload: photos up to 15 MB, launch videos up to 100 MB. */
@@ -19,6 +20,8 @@ const kinds: Record<string, { extension: string; limit: number }> = {
  */
 export async function POST(request: Request) {
   if (!await canManageCatalogue(request) || !studioSameOrigin(request)) return Response.json({ message: "Manage the catalogue in NY Office." }, { status: 403 });
+  // Workers have no lasting disk. Until hero media moves to R2, use a link to a photo or video instead.
+  if (onCloudflare()) return Response.json({ message: "Uploading hero photos and videos is not connected here yet. Add a link instead." }, { status: 503 });
   const file = (await request.formData().catch(() => null))?.get("file");
   if (!(file instanceof File)) return Response.json({ message: "Choose a file to upload." }, { status: 422 });
   const kind = kinds[file.type];

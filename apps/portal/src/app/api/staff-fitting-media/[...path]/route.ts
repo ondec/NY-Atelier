@@ -1,4 +1,5 @@
 import {staffBackendHeaders, staffRequestError} from '@/lib/staff-session';
+import { apiFetch } from "@/lib/api-fetch";
 
 export const runtime = 'nodejs';
 
@@ -13,7 +14,7 @@ export async function GET(request: Request, {params}: {params: Promise<{path: st
     const headers = await staffBackendHeaders(request);
     const range = request.headers.get('range');
     if (range) headers.Range = range;
-    const result = await fetch(`${process.env.API_BASE_URL ?? 'http://127.0.0.1:8000'}/api/demo/staff/customers/${path[0]}/measurements/${path[1]}/attachments/${path[2]}`, {
+    const result = await apiFetch(`/api/demo/staff/customers/${path[0]}/measurements/${path[1]}/attachments/${path[2]}`, {
       headers, cache: 'no-store', signal: AbortSignal.timeout(30000),
     });
     if (!result.ok && result.status !== 416) return Response.json({message: 'Attachment unavailable.'}, {status: result.status});

@@ -12,13 +12,14 @@ const help=`NY Atelier local-only operations\nRun: node scripts/operations/run.m
 async function main(){
  const {values,positionals}=parseArgs({allowPositionals:true,options:{help:{type:'boolean'},apply:{type:'boolean'},remove:{type:'boolean'},revision:{type:'string'},report:{type:'string'},name:{type:'string'},portal:{type:'string'},'setup-file':{type:'string'},'password-file':{type:'string'}}});if(values.help){process.stdout.write(help);return;}
  const [command,...args]=positionals;if(!commands.includes(command))throw new Error('Unsupported operation.');
- const require=createRequire(join(edge,'package.json')),{build}=require('esbuild'),{Miniflare,Log,LogLevel}=require('miniflare'),ts=require('typescript');
+ const require=createRequire(join(edge,'package.json')),{build}=require('esbuild'),{getPlatformProxy}=require('wrangler'),ts=require('typescript');
  const parsed=ts.parseConfigFileTextToJson('wrangler.jsonc',await readBounded(join(edge,'wrangler.jsonc'),1000000));if(parsed.error)throw new Error('Invalid local configuration.');const cfg=parsed.config,db=cfg.d1_databases.find(d=>d.binding==='DB'),media=cfg.r2_buckets.find(b=>b.binding==='MEDIA');if(cfg.vars.APP_ENV!=='local'||!db||!media)throw new Error('Local bindings required.');
  const state=join(edge,'.wrangler/state/v3');await mkdir(join(edge,'.wrangler'),{recursive:true});const temp=await mkdtemp(join(edge,'.wrangler/operations-'));let runtime,service;
  try{
   const bundle=join(temp,'services.mjs');await build({absWorkingDir:edge,entryPoints:['src/modules/operations/service.ts'],outfile:bundle,bundle:true,platform:'node',format:'esm',target:'node22',logLevel:'silent'});service=await import(pathToFileURL(bundle).href);
-  runtime=new Miniflare({modules:true,script:'export default {fetch(){return new Response(null,{status:404})}}',compatibilityDate:cfg.compatibility_date,log:new Log(LogLevel.NONE),d1Databases:{DB:db.database_id},d1Persist:join(state,'d1'),r2Buckets:{MEDIA:media.bucket_name},r2Persist:join(state,'r2')});
-  const env={DB:await runtime.getD1Database('DB'),MEDIA:await runtime.getR2Bucket('MEDIA'),APP_ENV:'local',NY_HOSTED_PREVIEW:process.env.NY_HOSTED_PREVIEW,NY_STAFF_PORTAL_URL:process.env.NY_STAFF_PORTAL_URL};
+  // Wrangler's own local bindings: the same D1/R2 state as `wrangler dev`, from wrangler.jsonc (no remote mode).
+  runtime=await getPlatformProxy({configPath:join(edge,'wrangler.jsonc'),persist:{path:state},remoteBindings:false});
+  const env={DB:runtime.env.DB,MEDIA:runtime.env.MEDIA,APP_ENV:'local',NY_HOSTED_PREVIEW:process.env.NY_HOSTED_PREVIEW,NY_STAFF_PORTAL_URL:process.env.NY_STAFF_PORTAL_URL};
   const secret=values['password-file']?(await readBounded(values['password-file'],1000000)).trim():undefined;
   if(command==='staff:bootstrap-preview')await service.bootstrapPreview(env,{owner:process.env.NY_PREVIEW_OWNER_EMAIL,manager:process.env.NY_PREVIEW_MANAGER_EMAIL,receptionist:process.env.NY_PREVIEW_RECEPTIONIST_EMAIL},secret??process.env.NY_PREVIEW_STAFF_PASSWORD??null);
   else if(command==='staff:invite'){

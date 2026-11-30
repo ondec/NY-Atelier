@@ -1,6 +1,6 @@
 import { staffRequestError, staffBackendHeaders } from "@/lib/staff-session";
+import { apiFetch } from "@/lib/api-fetch";
 
-const base = process.env.API_BASE_URL ?? "http://127.0.0.1:8000";
 async function forward(request: Request, method: "GET" | "POST" | "PATCH") {
   const denied = await staffRequestError(request, "finances"); if (denied) return denied;
   const id = new URL(request.url).searchParams.get("id");
@@ -10,7 +10,7 @@ async function forward(request: Request, method: "GET" | "POST" | "PATCH") {
     if ((origin && new URL(origin).host !== request.headers.get("host")) || !request.headers.get("content-type")?.startsWith("application/json")) return Response.json({ message: "Open the salary form in this portal." }, { status: 403 });
   }
   try {
-    const result = await fetch(`${base}/api/demo/staff/salaries${id ? `/${id}` : ""}`, {
+    const result = await apiFetch(`/api/demo/staff/salaries${id ? `/${id}` : ""}`, {
       method, cache: "no-store", headers: await staffBackendHeaders(request),
       body: method === "GET" ? undefined : await request.text(), signal: AbortSignal.timeout(10000),
     });

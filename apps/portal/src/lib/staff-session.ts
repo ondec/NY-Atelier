@@ -5,6 +5,7 @@ import { cache } from 'react';
 import { redirect } from 'next/navigation';
 import { can, staffRoles, type StaffIdentity, type StaffPermission } from './staff-permissions';
 import { workspaceLinks } from './workspace-hosts';
+import { apiFetch } from "./api-fetch";
 export async function staffToken(request?:Request) {return tokenFromCookie(request?request.headers.get('cookie'):(await headers()).get('cookie'));}
 export async function staffBackendHeaders(request?:Request):Promise<Record<string,string>> {
   const token=await staffToken(request);return {Accept:'application/json','Content-Type':'application/json',...(token?{Authorization:`Bearer ${token}`}:{})};
@@ -12,7 +13,7 @@ export async function staffBackendHeaders(request?:Request):Promise<Record<strin
 export async function readStaff(request?:Request):Promise<StaffIdentity|null> {
   if(!await staffToken(request))return null;
   try {
-    const response=await fetch(`${process.env.API_BASE_URL??'http://127.0.0.1:8000'}/api/staff/auth/me`,{cache:'no-store',headers:await staffBackendHeaders(request),signal:AbortSignal.timeout(8000)});
+    const response=await apiFetch(`/api/staff/auth/me`,{cache:'no-store',headers:await staffBackendHeaders(request),signal:AbortSignal.timeout(8000)});
     if(!response.ok)return null;const {staff}=await response.json();
     if(!staff||!staffRoles.includes(staff.role)||!Array.isArray(staff.permissions))return null;
     return {...staff,...workspaceLinks(request?.headers ?? await headers(),staff.role)};

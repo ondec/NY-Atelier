@@ -1,6 +1,6 @@
 # Local Operations (M11)
 
-Run `node scripts/operations/run.mjs --help` from the repository root. The script uses the locked edge-api esbuild/Miniflare toolchain and only the local Wrangler D1/R2 state under `apps/edge-api/.wrangler/state/v3`. There is no remote flag or deployed Operations endpoint. Stop other local Wrangler processes before running it; apply local migrations with `npm run db:migrate:local` in `apps/edge-api` first.
+Run `node scripts/operations/run.mjs --help` from the repository root. The script uses the locked edge-api esbuild and Wrangler toolchain (Wrangler's `getPlatformProxy`) and only the local Wrangler D1/R2 state under `apps/edge-api/.wrangler/state/v3`. There is no remote flag or deployed Operations endpoint. Stop other local Wrangler processes before running it; apply local migrations with `npm run db:migrate:local` in `apps/edge-api` first.
 
 | Laravel command | Worker implementation | Why |
 |---|---|---|

@@ -54,3 +54,7 @@ next-env.d.ts
 # Playwright end-to-end output
 /e2e-report/
 /e2e-results/
+
+# Cloudflare (OpenNext) build output and local Wrangler state
+/.open-next/
+/.wrangler/
