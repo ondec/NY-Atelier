@@ -1,4 +1,4 @@
-// LOCAL ONLY: zero D1 IDs are placeholders, not provisioned resources. No deploy script is provided.
+// The local and production D1 IDs are placeholders. Staging is real (Japseyan account, created 2 December 2026).
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ny-api-local",
@@ -135,7 +135,7 @@
         {
           "binding": "DB",
           "database_name": "ny_atelier-staging",
-          "database_id": "00000000-0000-0000-0000-000000000000",
+          "database_id": "8188ef23-fb8f-4775-9e7c-320660d53b06",
           "migrations_dir": "src/db/migrations"
         }
       ],

@@ -144,3 +144,7 @@
 - Benjamin chose subdomains of thenyatelier.com for staging. Branch `rebuild/staging-config`: Worker custom domains `staging-api.`, `staging-workspace.` and `staging-site.thenyatelier.com`, `workers_dev` off; API address vars (portal and website URLs, sign-in link page, passkey RP ID and origins scoped to the staging site so staging passkeys never mix with live); `NY_WEBSITE_ORIGIN` for the staging portal and site. Production config and the live DNS are untouched. The staging D1 id is still the placeholder (the deploy workflow refuses it).
 - Checked: `wrangler deploy --dry-run --env staging` for all three Workers shows the right bindings and vars.
 - Next: the account owner grants D1/R2 access and switches R2 on; then create the staging resources, put in the D1 id, and enter the secrets.
+
+## 2026-12-02 — Staging resources created (Claude)
+- Benjamin reported access granted; D1 and R2 now open in the Japseyan account. Created, on Benjamin's word: D1 `ny_atelier-staging` (WEUR), R2 `ny-atelier-media-staging` (ENAM, default), queues `ny-notify-staging` and `ny-notify-dead-staging`. Nothing deployed, no secrets set, Workers still on Free; no purchase made.
+- Branch `rebuild/staging-d1`: the real staging D1 id in `apps/edge-api/wrangler.jsonc`. Next: GitHub environment `staging` secrets and the API's staging secrets (Benjamin enters them), then "Deploy staging".
