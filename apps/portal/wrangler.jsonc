@@ -23,7 +23,7 @@
       // Its own staging address; deploying adds only this DNS name to thenyatelier.com.
       "workers_dev": false,
       "routes": [{ "pattern": "staging-workspace.thenyatelier.com", "custom_domain": true }],
-      "vars": { "NY_CLOUDFLARE": "1", "NY_WEBSITE_ORIGIN": "https://staging-site.thenyatelier.com" },
+      "vars": { "NY_CLOUDFLARE": "1", "NY_TEAM_ORIGIN": "https://staging-workspace.thenyatelier.com", "NY_WEBSITE_ORIGIN": "https://staging-site.thenyatelier.com" },
       "services": [
         { "binding": "WORKER_SELF_REFERENCE", "service": "ny-portal-staging" },
         { "binding": "API", "service": "ny-api-staging", "entrypoint": "InternalApi" }
@@ -32,8 +32,10 @@
     "production": {
       "name": "ny-portal-production",
       "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "ny-atelier-media-production" }],
+      // Takes over workspace.thenyatelier.com at cut-over: its Render DNS record must be removed first.
       "workers_dev": false,
-      "vars": { "NY_CLOUDFLARE": "1", "NY_WEBSITE_ORIGIN": "https://site.thenyatelier.com" },
+      "routes": [{ "pattern": "workspace.thenyatelier.com", "custom_domain": true }],
+      "vars": { "NY_CLOUDFLARE": "1", "NY_TEAM_ORIGIN": "https://workspace.thenyatelier.com", "NY_WEBSITE_ORIGIN": "https://site.thenyatelier.com" },
       "services": [
         { "binding": "WORKER_SELF_REFERENCE", "service": "ny-portal-production" },
         { "binding": "API", "service": "ny-api-production", "entrypoint": "InternalApi" }

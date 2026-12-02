@@ -144,3 +144,20 @@ test('public hero media is read from only the hero prefix, with ranges and witho
  response=await send(env,'/uploads/heroes/private/../../fittings/data.png');assert.equal(response.status,404);assert.equal(keys.length,1);
  response=await send(env,'/uploads/heroes/'+name,{method:'POST'});assert.equal(response.status,405);
 });
+
+test('customer API calls pass through unchanged with the bearer token and visitor IP, without cookies', async () => {
+  const { env, calls } = environment(call => new Response(JSON.stringify({ path: new URL(call.url).pathname + new URL(call.url).search }), { status: 201, headers: { 'Content-Type': 'application/json', 'Set-Cookie': 'x=1' } }));
+  const response = await send(env, '/api/customer/consultations?page=2', { method: 'POST', body: '{"note":"hem"}', headers: { Authorization: 'Bearer 5|token', 'Content-Type': 'application/json', Cookie: '__Host-ny_customer=abc', 'X-NY-Client-IP': '198.51.100.1' } });
+  assert.equal(response.status, 201);
+  assert.deepEqual(await response.json(), { path: '/api/customer/consultations?page=2' });
+  assert.equal(response.headers.get('Set-Cookie'), null);
+  assert.equal(response.headers.get('Cache-Control'), 'no-store');
+  assert.equal(calls[0].method, 'POST');
+  assert.equal(calls[0].body, '{"note":"hem"}');
+  assert.equal(calls[0].headers.get('Authorization'), 'Bearer 5|token');
+  assert.equal(calls[0].headers.get('Cookie'), null);
+  assert.equal(calls[0].headers.get('X-NY-Client-IP'), '203.0.113.9');
+  assert.equal((await send(env, '/api/customer/auth/me', { method: 'OPTIONS' })).status, 405);
+  assert.equal((await send(env, '/api/customer/auth/me', { method: 'POST', body: 'x'.repeat(65 * 1024) })).status, 413);
+  assert.equal(calls.length, 1);
+});
