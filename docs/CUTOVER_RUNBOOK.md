@@ -11,6 +11,7 @@ The goal: Cloudflare becomes the only running system, on two addresses, and Rend
 | `site.thenyatelier.com` | `ny-site-production` (website, shop at `/shop`, and `/api/customer/*` for the mobile app and sign-in link) | Render |
 | `workspace.thenyatelier.com` | `ny-portal-production` (staff workspace) | Render |
 | `thenyatelier.com`, `www.` | Unchanged (the existing WordPress site) | Unchanged |
+| `office.thenyatelier.com` | Removed at the switch (old staff address) | Render |
 
 The API Worker `ny-api-production` has **no public address**. The site and workspace reach it through service bindings. The mobile app's API address (`EXPO_PUBLIC_API_BASE_URL`) is `https://site.thenyatelier.com`. Staging keeps `staging-api.thenyatelier.com` for test tools only.
 
@@ -18,7 +19,8 @@ The API Worker `ny-api-production` has **no public address**. The site and works
 
 - Japseyan account: production D1 `ny_atelier-production` (Western Europe), R2 `ny-atelier-media-production` (Western Europe), queues `ny-notify-production` and `ny-notify-dead-production`.
 - Production config in the three `wrangler.jsonc` files: addresses, the real D1 id, and the non-secret settings copied from Render (`render.yaml`, `apps/api/config`).
-- Staging is deployed and rehearsal 1 passed (see the work log).
+- Staging is deployed. Rehearsal 1, rehearsal 2 (`--production`) and the rollback rehearsal passed (see the work log).
+- Media check: Render has no R2 settings, so uploaded files sat on its free-plan disk, which is wiped on every restart. The only file (one fitting photo, 20 November) is almost certainly gone. Its record moves across without the file; staff can upload it again. Nothing to copy at the switch.
 
 ## Before the switch (any day, nothing visible changes)
 
@@ -30,27 +32,25 @@ The API Worker `ny-api-production` has **no public address**. The site and works
    - Do **not** set `PASSKEYS_USER_HANDLE_SECRET` (Render does not; passkeys fall back to `APP_KEY`).
 3. **Production database tables:** `npx wrangler d1 migrations apply DB --env production --remote`.
 4. **Deploy the API only:** `npx wrangler deploy --env production`. It has no address, so nothing is reachable yet.
-5. **Rehearsal 2 on staging**, with `--production` (test customers filtered out), then the **rollback rehearsal** (`scripts/migrate-to-d1/README.md`).
-6. **Media check:** find out whether Render stores fitting/order files in R2 (`FITTINGS_STORAGE`, `R2_*` on Render) or on its disk (lost on restart on the free plan). Plan the copy into `ny-atelier-media-production` under `fittings/`.
-7. **Mobile app:** set `EXPO_PUBLIC_API_BASE_URL=https://site.thenyatelier.com` for the release build.
-8. Pick a quiet time for the switch and tell staff (about one hour without the workspace).
+5. **Mobile app:** set `EXPO_PUBLIC_API_BASE_URL=https://site.thenyatelier.com` for the release build.
+6. Pick a quiet time for the switch and tell staff (about one hour without the workspace).
 
 ## Switch-over day
 
 1. **Pause Render:** suspend the `ny-atelier-preview` web service in the Render dashboard, so nothing writes to the database.
 2. **Copy live data:** allow the Mac's IP on `ny-atelier-preview-db` (Networking → PostgreSQL Inbound IP Rules), `pg_dump` read-only, then remove the rule. Same steps as rehearsal 1 (work log, 2 December).
-3. **Export:** restore into a throwaway TLS Postgres (strip Render's `SET (pg_attver=…)` lines from the schema), then `export --read-postgres --production` into a new private folder under `apps/edge-api/.wrangler/`.
+3. **Export:** restore into a throwaway TLS Postgres whose database is **UTF-8** (`createdb -E UTF8 -T template0 --locale=C …`; a plain-ASCII database cannot hold the catalogue and the rollback fails) (strip Render's `SET (pg_attver=…)` lines from the schema), then `export --read-postgres --production` into a new private folder under `apps/edge-api/.wrangler/`.
 4. **Import** into `ny_atelier-production`, which must be empty (only migrations applied). Stop on the first error.
 5. **Verify:** database checks plus the API comparison. The comparison needs the API reachable: switch on `workers_dev` for `ny-api-production` for this step only, then switch it off. Every check must pass. If not, stop: resume Render and try another day.
-6. **Media:** copy the files found in step 6 above.
-7. **DNS:** in Cloudflare DNS for thenyatelier.com, delete the `site` and `workspace` records that point to Render. Then deploy `ny-site-production` and `ny-portal-production` (`wrangler deploy --env production`; for the portal, `npm run cf:build` then `npx opennextjs-cloudflare deploy --env production`). Their custom domains create the new records.
+6. **Media:** nothing to copy (see the media check above).
+7. **DNS:** in Cloudflare DNS for thenyatelier.com, delete the `site`, `workspace` and `office` records that point to Render. Then deploy `ny-site-production` and `ny-portal-production` (`wrangler deploy --env production`; for the portal, `npm run cf:build` then `npx opennextjs-cloudflare deploy --env production`). Their custom domains create the new records.
 8. **Smoke test:** the website, shop, staff sign-in for each role, an order, the catalogue, an appointment booking, and a customer email sign-in (email is live from now on).
 9. Keep Render suspended, not deleted, as the fallback.
 
 ## If something goes wrong after the switch
 
 1. Delete the `site` and `workspace` custom domains from the two Cloudflare Workers.
-2. Recreate the two DNS records pointing at Render (`ny-atelier-preview.onrender.com`) and resume the Render service.
+2. Recreate the `site` and `workspace` DNS records pointing at Render (`ny-atelier-preview.onrender.com`) and resume the Render service.
 3. Copy back any changes made on Cloudflare with `export-back` (README, "Staging rollback rehearsal").
 
 This only works until 23 December, when Render deletes the database.
