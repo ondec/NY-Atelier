@@ -18,9 +18,11 @@
     "staging": {
       "name": "ny-site-staging",
       "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "ny-atelier-media-staging" }],
-      "workers_dev": true,
-      // Staging stays out of search engines. Set NY_WEBSITE_ORIGIN when it has its own address.
-      "vars": { "NY_PUBLIC_SITES_NOINDEX": "1" },
+      // Its own staging address; deploying adds only this DNS name to thenyatelier.com.
+      "workers_dev": false,
+      "routes": [{ "pattern": "staging-site.thenyatelier.com", "custom_domain": true }],
+      // Staging stays out of search engines (robots.txt disallows all, every page sends noindex).
+      "vars": { "NY_WEBSITE_ORIGIN": "https://staging-site.thenyatelier.com", "NY_PUBLIC_SITES_NOINDEX": "1" },
       "services": [{ "binding": "API", "service": "ny-api-staging", "entrypoint": "InternalApi" }]
     },
     "production": {
