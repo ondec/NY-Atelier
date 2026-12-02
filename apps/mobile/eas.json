@@ -6,7 +6,8 @@
     "testflight": {
       "distribution": "store",
       "environment": "preview",
-      "autoIncrement": true
+      "autoIncrement": true,
+      "env": { "EXPO_PUBLIC_API_BASE_URL": "https://site.thenyatelier.com" }
     }
   },
   "submit": {
