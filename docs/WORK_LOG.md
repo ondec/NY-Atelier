@@ -180,3 +180,11 @@
 - `office.thenyatelier.com` also points at Render: delete it at the switch (runbook).
 - Cleaned up: local Laravel and the throwaway Postgres stopped, the 8-hour staff token and debug runner deleted. Private artifacts stay under ignored `apps/edge-api/.wrangler/m13-rehearsal-1/`. Staging holds the rehearsal-2 data plus the test booking.
 - Still needed from Benjamin: Workers Paid, production secrets, then a switch-over date before 23 December.
+
+## 2026-12-02 — Live API set up on Cloudflare, nothing switched (Claude)
+- Production D1 `ny_atelier-production`: 12 migrations applied, 39 tables, no data.
+- `ny-api-production` deployed from the Mac (version 1659b215), no public address, nightly housekeeping cron on. Still on the Workers Free plan.
+- Benjamin entered the production secrets: `APP_KEY` (base64: + Render's NY_RENDER_KEY, entered twice; the first try lacked the prefix and was replaced), and the three Microsoft Graph values. `PASSKEYS_USER_HANDLE_SECRET` left unset. The key was once pasted at a shell prompt in the app's terminal tab; that tab was closed and the app's tabs did not write it to `~/.zsh_history`.
+- Mobile: `apps/mobile/eas.json` profile `testflight` sets `EXPO_PUBLIC_API_BASE_URL=https://site.thenyatelier.com`. Its `/api/demo/*` calls (demo mode only) are not served on the live site.
+- Not verified: that `APP_KEY` matches Render's exactly. Check at the switch: an appointment reply link sent before the switch must still open.
+- Remaining before the switch: Workers Paid, then a switch-over date before 23 December.
