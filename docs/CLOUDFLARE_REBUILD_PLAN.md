@@ -1,6 +1,6 @@
 # NY Atelier: Cloudflare rebuild plan
 
-Status: **M0–M13 code merged; staging not yet provisioned** (30 November 2026). Owner: Benjamin. Builders: Claude and Codex, working from this file, `docs/AI_HANDOFF.md` and `docs/WORK_LOG.md`.
+Status: **M0–M13 code merged; staging deployed (empty)** (2 December 2026). Owner: Benjamin. Builders: Claude and Codex, working from this file, `docs/AI_HANDOFF.md` and `docs/WORK_LOG.md`.
 
 The goal is to move the whole system from Render (Laravel + Next.js + Postgres) to Cloudflare. The back end is rewritten in **TypeScript** as a **separate API Worker**, the data moves to **Cloudflare D1** (SQLite), files to **R2**, and the staff workspace, website and shop run on Workers too. Laravel and Postgres stay live, untouched, until the cut-over, and then stay available as a rollback for at least four weeks.
 
@@ -315,7 +315,7 @@ Migration `0011_operations` adds `operation_runs` for nonce-guarded leases and t
 - **Needs Benjamin before staging works:**
   0. **Account (Benjamin, 30 November):** staging and production both go in the Japseyan Cloudflare account, where the domain was bought (a Worker's custom domain must be in the same account; bindings do not cross accounts). Its owner must give Benjamin's Cloudflare user access, switch on R2 and Workers Paid, and confirm thenyatelier.com is managed there. Nothing created yet.
   1. ✅ Done 2 December in the Japseyan account: D1 `ny_atelier-staging` (Western Europe; its id is in `apps/edge-api/wrangler.jsonc`), R2 `ny-atelier-media-staging` (eastern North America, the default; fine for staging, set a location for production), queues `ny-notify-staging` and `ny-notify-dead-staging`. Workers is still on the Free plan (10 ms CPU per request); the first staging deploy will show whether that is enough, and live needs Paid.
-  2. Add the GitHub environment `staging` with secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+  2. Add the GitHub environment `staging` with secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. **Blocked 2 December:** Benjamin's role cannot grant Workers Scripts in a token; the owner must raise his role or make the token. Staging was deployed from Benjamin's Mac meanwhile.
   3. Enter the API's staging secrets with `wrangler secret put … --env staging`: at least `APP_KEY`, `PASSKEYS_USER_HANDLE_SECRET`, the Microsoft Graph four and `NOTIFICATION_ALERT_EMAIL`. The address settings (`NY_STAFF_PORTAL_URL`, `NY_CUSTOMER_WEBSITE_URL`, `CUSTOMER_SIGN_IN_PAGE`, the passkey RP ID and origins) are now plain vars in `apps/edge-api/wrangler.jsonc`.
   4. ~~Public staging API address~~ decided 2 December: staging uses its own subdomains of thenyatelier.com (below). Still open: whether to enable `D1_BACKUPS_ENABLED`.
   5. Run "Deploy staging", create staging test logins, and run the E2E suite against staging.
