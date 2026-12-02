@@ -93,6 +93,29 @@ async function account(request: Request, env: Env, path: string[]): Promise<Resp
   return json(data, response.status, clear);
 }
 
+/** Passes a customer API call through unchanged (method, query, bearer token, body up to 64 KB), with the visitor's IP. */
+async function customerApi(request: Request, env: Env): Promise<Response> {
+  const url = new URL(request.url);
+  let body: ArrayBuffer | undefined;
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    body = await request.arrayBuffer();
+    if (body.byteLength > 64 * 1024) return json({ message: 'The request is too large.' }, 413);
+  }
+  const headers = new Headers();
+  for (const name of ['Accept', 'Authorization', 'Content-Type', 'User-Agent']) {
+    const value = request.headers.get(name);
+    if (value) headers.set(name, value);
+  }
+  const upstream = new Request(`https://api.internal${url.pathname}${url.search}`, { method: request.method, headers, body, redirect: 'manual' });
+  let response: Response;
+  try { response = await env.API.fetch(forwardClientRequest(request, upstream)); }
+  catch { return json({ message: UNAVAILABLE }, 503); }
+  const out = new Headers(response.headers);
+  out.set('Cache-Control', 'no-store');
+  out.delete('Set-Cookie');
+  return new Response(request.method === 'HEAD' ? null : response.body, { status: response.status, headers: out });
+}
+
 // robots.txt and sitemap.xml. While NY_PUBLIC_SITES_NOINDEX=1, or with no website address, search engines are kept out.
 const PAGES = ['/', '/services', '/our-story', '/appointment', '/contact', '/shop', '/shop/new', '/shop/men', '/shop/women', '/shop/accessories', '/shop/collections', '/shop/all'];
 const PRIVATE = ['/api/', '/account', '/appointment/reply', '/shop/saved', '/staff'];
@@ -141,6 +164,7 @@ export async function handle(request: Request, env: Env): Promise<Response> {
     case 'block': return json({ message: target.status === 404 ? 'Not found.' : 'Method not allowed.' }, target.status);
     case 'api': return publicApi(request, env, target.path, target.method, target.maxBody);
     case 'account': return account(request, env, target.path);
+    case 'customer': return customerApi(request, env);
     case 'robots': return robots(env);
     case 'sitemap': return sitemap(request, env);
     case 'file': return asset(request, env, target.path);

@@ -1,4 +1,4 @@
-// The local and production D1 IDs are placeholders. Staging is real (Japseyan account, created 2 December 2026).
+// The local D1 ID is a placeholder. Staging and production are real (Japseyan account, created 2 December 2026).
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ny-api-local",
@@ -127,7 +127,7 @@
         "NOTIFY_DEAD_LETTER_QUEUE": "ny-notify-dead-staging",
         "NY_STAFF_PORTAL_URL": "https://staging-workspace.thenyatelier.com",
         "NY_CUSTOMER_WEBSITE_URL": "https://staging-site.thenyatelier.com",
-        "CUSTOMER_SIGN_IN_PAGE": "https://staging-api.thenyatelier.com/api/customer/auth/link",
+        "CUSTOMER_SIGN_IN_PAGE": "https://staging-site.thenyatelier.com/api/customer/auth/link",
         "CUSTOMER_PASSKEY_RP_ID": "staging-site.thenyatelier.com",
         "CUSTOMER_PASSKEY_ORIGINS": "https://staging-site.thenyatelier.com"
       },
@@ -222,15 +222,32 @@
     },
     "production": {
       "name": "ny-api-production",
+      // Live has two addresses only, site. and workspace.thenyatelier.com. The API has no public address of its own:
+      // the workspace and site reach it through service bindings, and the site passes /api/customer/* through for the
+      // mobile app and the emailed sign-in link. For the cut-over check only, workers.dev can be switched on briefly.
+      "workers_dev": false,
+      // Non-secret settings, matching Laravel on Render today (render.yaml and apps/api/config). Secrets go in with
+      // `wrangler secret put … --env production`: APP_KEY (the literal Laravel key, "base64:" + Render's NY_RENDER_KEY),
+      // MICROSOFT_GRAPH_TENANT_ID, MICROSOFT_GRAPH_CLIENT_ID, MICROSOFT_GRAPH_CLIENT_SECRET, optional
+      // NOTIFICATION_ALERT_EMAIL. PASSKEYS_USER_HANDLE_SECRET stays unset, as on Render, so passkeys keep using APP_KEY.
       "vars": {
         "APP_ENV": "production",
-        "NOTIFY_DEAD_LETTER_QUEUE": "ny-notify-dead-production"
+        "NOTIFY_DEAD_LETTER_QUEUE": "ny-notify-dead-production",
+        "NY_STAFF_PORTAL_URL": "https://workspace.thenyatelier.com",
+        "NY_CUSTOMER_WEBSITE_URL": "https://site.thenyatelier.com",
+        "CUSTOMER_SIGN_IN_PAGE": "https://site.thenyatelier.com/api/customer/auth/link",
+        "CUSTOMER_PASSKEY_RP_ID": "thenyatelier.com",
+        "CUSTOMER_PASSKEY_ORIGINS": "https://thenyatelier.com",
+        "MAIL_MAILER": "microsoft-graph",
+        "MICROSOFT_GRAPH_SENDER": "noreply@thenyatelier.com",
+        "ORDER_UPDATE_EMAIL_ENABLED": "true",
+        "NY_FRONT_DESK_EMAIL": "ny@thenyatelier.com"
       },
       "d1_databases": [
         {
           "binding": "DB",
           "database_name": "ny_atelier-production",
-          "database_id": "00000000-0000-0000-0000-000000000000",
+          "database_id": "f58215b7-bc07-4bf1-a945-87ed725b4aad",
           "migrations_dir": "src/db/migrations"
         }
       ],

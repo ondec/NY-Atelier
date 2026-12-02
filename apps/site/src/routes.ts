@@ -8,6 +8,7 @@ export type Route =
   | { kind: 'page'; site: Site }
   | { kind: 'api'; path: string; method: string; maxBody?: number }
   | { kind: 'account'; path: string[] }
+  | { kind: 'customer' }
   | { kind: 'robots' }
   | { kind: 'sitemap' }
   | { kind: 'block'; status: 404 | 405 };
@@ -26,6 +27,11 @@ function apiRoute(pathname: string, method: string): Route {
   // Customer sign-in and account calls: checked one by one in account.ts.
   if (pathname.startsWith('/api/account/')) {
     return ['GET', 'POST', 'PATCH'].includes(method) ? { kind: 'account', path: pathname.slice('/api/account/'.length).split('/') } : { kind: 'block', status: 405 };
+  }
+  // The customer API itself (mobile app sign-in, account and bookings, and the emailed sign-in link). Live has no
+  // separate API address: the app and the link use the site's address, and the API checks every call itself.
+  if (pathname.startsWith('/api/customer/')) {
+    return ['GET', 'HEAD', 'POST', 'PATCH', 'PUT', 'DELETE'].includes(method) ? { kind: 'customer' } : { kind: 'block', status: 405 };
   }
   // Appointment replies from the email link.
   const reply = pathname.match(/^\/api\/consultations\/([^/]+)\/(view|reply)$/);

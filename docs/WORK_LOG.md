@@ -164,3 +164,10 @@
 - Not done: media (the 1 fitting attachment's file was not copied; Render's free service has no persistent disk, so it may not exist), the `--production` rehearsal, the rollback rehearsal and E2E. Private artifacts stay under ignored `apps/edge-api/.wrangler/m13-rehearsal-1/` (dump, export, report); keep them private.
 - Render warns the free live database is deleted on 23 December 2026 unless upgraded: cut over or upgrade before then.
 - Staging now holds real staff accounts (their live passwords) and real customer data; the test logins are gone.
+
+## 2026-12-02 — Live Cloudflare setup prepared, nothing switched (Claude)
+- Goal confirmed by Benjamin: switch fully to Cloudflare and retire Render, on two addresses only (site. and workspace.thenyatelier.com). Render deletes its free live database on 23 December 2026.
+- Created in the Japseyan account: D1 `ny_atelier-production` (WEUR), R2 `ny-atelier-media-production` (WEUR), queues `ny-notify-production` and `ny-notify-dead-production`. Empty; nothing deployed to production; no purchase.
+- Branch `rebuild/production-config`: production config (custom domains site./workspace., real D1 id, non-secret settings copied from Render: portal/website URLs, passkey RP `thenyatelier.com`, Graph sender, order emails on, front-desk address); the live API has no address. ny-site now passes `/api/customer/*` (method, query, bearer token, body up to 64 KB, trusted visitor IP; no cookies) to the API for the mobile app and the sign-in link, with a new test (site 11/11). `NY_TEAM_ORIGIN` added for the workspace (staging and production); without it catalogue publishing is refused. New `docs/CUTOVER_RUNBOOK.md`.
+- Staging redeployed (API, site, workspace) with these changes: customer calls through staging-site reach the API (401 without a token), staff paths through the site stay 404.
+- Still needed from Benjamin before the switch: Workers Paid, production secrets (APP_KEY = "base64:" + Render's NY_RENDER_KEY; Graph tenant/client/secret), rehearsal 2 and rollback, the media check, then a switch-over date.
