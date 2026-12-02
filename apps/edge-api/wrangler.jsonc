@@ -111,9 +111,25 @@
   "env": {
     "staging": {
       "name": "ny-api-staging",
+      // Public at its own staging address (mobile app and E2E tests call it directly). Deploying adds only this DNS
+      // name to thenyatelier.com; the live records are untouched.
+      "workers_dev": false,
+      "routes": [
+        {
+          "pattern": "staging-api.thenyatelier.com",
+          "custom_domain": true
+        }
+      ],
+      // Addresses only; secrets go in with `wrangler secret put … --env staging`.
+      // Passkeys use the staging site as their own relying party, so staging passkeys never mix with live ones.
       "vars": {
         "APP_ENV": "staging",
-        "NOTIFY_DEAD_LETTER_QUEUE": "ny-notify-dead-staging"
+        "NOTIFY_DEAD_LETTER_QUEUE": "ny-notify-dead-staging",
+        "NY_STAFF_PORTAL_URL": "https://staging-workspace.thenyatelier.com",
+        "NY_CUSTOMER_WEBSITE_URL": "https://staging-site.thenyatelier.com",
+        "CUSTOMER_SIGN_IN_PAGE": "https://staging-api.thenyatelier.com/api/customer/auth/link",
+        "CUSTOMER_PASSKEY_RP_ID": "staging-site.thenyatelier.com",
+        "CUSTOMER_PASSKEY_ORIGINS": "https://staging-site.thenyatelier.com"
       },
       "d1_databases": [
         {

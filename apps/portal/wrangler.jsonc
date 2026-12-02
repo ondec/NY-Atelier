@@ -20,8 +20,10 @@
     "staging": {
       "name": "ny-portal-staging",
       "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "ny-atelier-media-staging" }],
-      "workers_dev": true,
-      "vars": { "NY_CLOUDFLARE": "1" },
+      // Its own staging address; deploying adds only this DNS name to thenyatelier.com.
+      "workers_dev": false,
+      "routes": [{ "pattern": "staging-workspace.thenyatelier.com", "custom_domain": true }],
+      "vars": { "NY_CLOUDFLARE": "1", "NY_WEBSITE_ORIGIN": "https://staging-site.thenyatelier.com" },
       "services": [
         { "binding": "WORKER_SELF_REFERENCE", "service": "ny-portal-staging" },
         { "binding": "API", "service": "ny-api-staging", "entrypoint": "InternalApi" }

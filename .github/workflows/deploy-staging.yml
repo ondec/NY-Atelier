@@ -5,6 +5,8 @@
 #   2. added the GitHub environment "staging" with secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID;
 #   3. entered the API's runtime secrets in Cloudflare (wrangler secret put … --env staging), as listed in
 #      docs/CLOUDFLARE_REBUILD_PLAN.md (M12 as built).
+# Each Worker gets its own staging custom domain (staging-api., staging-workspace., staging-site.thenyatelier.com);
+# the deploy adds only those DNS names and leaves the live records alone.
 # Production is deployed at cut-over (M13), not from here. Render and main are untouched.
 name: Deploy staging
 
