@@ -202,3 +202,19 @@
 - New `apps/edge-api/src/mail/layout.ts` ports that theme with inline styles: logo header (`/email/ny-mark.png` from the staff workspace), alabaster page, white rounded card, petrol buttons, kicker, code box, panel, details table, order timeline, signature and footer.
 - Used by every email: staff invitation and password reset, customer sign-in code and sign-in alert, appointment, order update, courier ready-for-pick-up, and the staff production alerts. Plain-text versions unchanged.
 - Checks: typecheck, lint, 817 API tests (4 new in `test/mail-layout.test.ts`). Samples checked in the browser. Not yet deployed.
+
+
+## 2026-12-07 — RTW section submenu centred locally (Codex)
+- Centred the second navigation row (Featured Collection through All Pieces) in rtw-store/src/styles.css; narrow screens retain start-aligned horizontal scrolling so every link remains reachable. Updated its App.jsx comment.
+- npm run build in rtw-store passed. Headless browser verification was attempted but Chromium could not launch in this sandbox; no visual-pass claim. Existing branded-email changes were preserved. No commit, push or deployment performed.
+
+
+## 2026-12-07 — App promotional card in both public footers (Codex)
+- Added matching AppPromoCard.jsx/.css to website/src and rtw-store/src, displayed between the footer links and copyright. Petrol card, brass accents, responsive decorative phone preview with existing NY imagery/mark, and the headline “NY, in your pocket.”
+- Benjamin selected Coming soon: the card says “Coming soon on iOS & Android” and links “Ask about the app” to the existing contact page. No download URLs or subscription feature are claimed. Mobile layout stacks the copy and phone artwork; decorative elements are hidden from assistive technology and the contact link has keyboard focus styling.
+- npm run check and npm run build pass in both website and rtw-store. Verified both component/CSS copies match and all referenced assets exist. No browser visual pass claimed; Chromium launch remains blocked in this sandbox. Earlier submenu centring changes retained. No commit, push or deployment performed.
+
+## 2026-12-07 — Codex public-site changes verified (Claude)
+- Reviewed the RTW submenu centring and the AppPromoCard in both footers. One fix: "Ask about the app" goes to the Contact page on the same site, so it now uses `ArrowRight` from `NyIcons.jsx` (was lucide `ArrowUpRight`, which is for external sites only); `Heart` also comes from `NyIcons.jsx`. Both copies still match.
+- Checks: `npm run check` and `npm run build` pass in website and rtw-store. Browser check (desktop and 375px phone): card renders on both sites with images; shop image paths build to `/shop/...`; shop menu centred on desktop (equal side gaps) and scrolls on phones; no sideways page overflow.
+- Benjamin: the app card covered the footer photo. It is now its own section rendered by `Footer()` directly before `<footer>` on both sites (so on every page), on the page background with equal space above and below. Footer photo no longer covered. Checked in the browser on the website (home, contact; desktop and phone) and the shop; checks and builds pass.

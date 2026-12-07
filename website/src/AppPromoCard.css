@@ -1,0 +1,30 @@
+/* App launch invitation: its own section, directly above the footer on both public sites. */
+.app-promo{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(240px,1fr);align-items:center;gap:32px;min-height:326px;margin-top:clamp(48px,6vw,88px);margin-bottom:clamp(48px,6vw,88px);overflow:hidden;border:1px solid #c5a05940;border-radius:32px;background:radial-gradient(ellipse at 85% 30%,#325960 0,transparent 62%),#123c45;color:#f6f3ec}
+.app-promo-copy{position:relative;z-index:2;padding:38px 0 38px clamp(26px,4.5vw,64px)}
+.app-promo-eyebrow{margin:0 0 17px;color:#d7bb7e;font-size:10px;font-weight:600;letter-spacing:.22em;line-height:1.5}
+.app-promo h2{margin:0 0 18px;color:#f6f3ec;font-family:var(--serif);font-size:clamp(30px,3.3vw,48px);font-weight:400;line-height:1.15;letter-spacing:-.035em;text-wrap:balance}
+.app-promo h2 em{color:#d7bb7e;font-style:normal}
+.app-promo-description{max-width:390px;margin:0 0 22px;color:#e0e7e2;font-size:16px;font-weight:300;line-height:1.65}
+.app-promo-status{display:flex;align-items:center;gap:8px;margin-bottom:21px;color:#e7d6ae;font-size:12px;font-weight:500;line-height:1.5}
+.app-promo-link{display:inline-flex;align-items:center;gap:22px;min-height:44px;padding:12px 20px;border:1px solid #f6f3ec5c;border-radius:999px;color:#f6f3ec;font-size:11px;font-weight:600;letter-spacing:.05em;transition:background .2s,color .2s,border-color .2s}
+.app-promo-link:hover{border-color:#f6f3ec;background:#f6f3ec;color:#123c45}
+.app-promo-link:focus-visible{outline:2px solid #d7bb7e;outline-offset:4px}
+.app-promo-visual{position:relative;align-self:stretch;display:flex;justify-content:center;align-items:flex-end;min-height:346px;pointer-events:none}
+.app-promo-orbit{position:absolute;top:50%;left:50%;border:1px solid #c5a05933;border-radius:50%;transform:translate(-50%,-50%)}
+.app-promo-orbit--outer{width:430px;height:430px}
+.app-promo-orbit--inner{width:330px;height:330px}
+.app-promo-phone{position:relative;z-index:1;width:200px;margin-bottom:-30px;padding:24px 9px 22px;border:5px solid #d5c29d;border-radius:32px;background:#f6f3ec;box-shadow:0 16px 40px #00181f66,inset 0 0 0 1px #0b2831;transform:rotate(9deg);color:#123c45}
+.app-promo-island{position:absolute;top:8px;left:50%;width:55px;height:10px;border-radius:999px;background:#123c45;transform:translateX(-50%)}
+.app-promo-phone-brand{display:flex;align-items:center;justify-content:center;gap:7px;padding:6px 0 12px;font-size:9px;font-weight:600;letter-spacing:.15em}
+.app-promo-phone-brand img{width:23px;height:23px;object-fit:contain}
+.app-promo-phone-photo{position:relative;overflow:hidden;height:196px;border-radius:18px;background:#e1d9c9}
+.app-promo-phone-photo>img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.app-promo-phone-save{position:absolute;top:9px;right:9px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#f6f3ecee;color:#123c45}
+.app-promo-phone-caption{display:flex;flex-direction:column;gap:7px;padding:13px 4px 10px}
+.app-promo-phone-caption>span{color:#7c6b4c;font-size:6px;letter-spacing:.12em;font-weight:600}
+.app-promo-phone-caption strong{font-family:var(--serif);font-size:14px;font-weight:400;line-height:1.3}
+.app-promo-home-bar{position:absolute;bottom:9px;left:50%;width:57px;height:3px;transform:translateX(-50%);border-radius:999px;background:#123c45}
+.app-promo-seal{position:absolute;z-index:2;left:calc(50% - 153px);top:42%;display:grid;align-content:center;justify-items:center;width:94px;height:94px;border:1px solid #e4c88b;border-radius:50%;background:#c5a059;box-shadow:0 5px 18px #001b2426;color:#123c45;font-size:10px;font-weight:700;letter-spacing:.13em;line-height:1.6;text-align:center;transform:rotate(-12deg)}
+@media(max-width:900px){.app-promo{grid-template-columns:minmax(0,1.2fr) minmax(200px,1fr);gap:10px}.app-promo-copy{padding-left:28px}.app-promo-seal{left:calc(50% - 126px);width:78px;height:78px;font-size:8px}}
+@media(max-width:640px){.app-promo{grid-template-columns:minmax(0,1fr);gap:0;border-radius:26px}.app-promo-copy{padding:30px 25px 8px}.app-promo h2{font-size:34px;max-width:300px}.app-promo-description{font-size:15px;max-width:330px;margin-bottom:18px}.app-promo-status{font-size:11px;margin-bottom:18px}.app-promo-visual{min-height:232px;max-height:232px}.app-promo-phone{width:169px;margin-bottom:-100px;transform:translateX(22px) rotate(9deg)}.app-promo-phone-photo{height:165px}.app-promo-seal{top:40%;left:calc(50% - 116px);width:78px;height:78px}.app-promo-orbit--outer{width:340px;height:340px}.app-promo-orbit--inner{width:240px;height:240px}}
+@media(prefers-reduced-motion:reduce){.app-promo-link{transition:none}}
