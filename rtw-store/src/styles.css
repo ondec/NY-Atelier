@@ -960,8 +960,8 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
 .mega-tile:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#091e21b3,transparent 55%)}
 .mega-tile span{position:absolute;left:20px;bottom:16px;z-index:1;font-size:30px;letter-spacing:-.04em}
 @media(max-width:900px){.mega-panel{display:none}}
-/* Store sections, top left under the header on every store page except the store home. */
-.store-sections{display:flex;flex-wrap:wrap;gap:6px;padding-top:18px;margin-bottom:-6px}
+/* Store sections, centred below the header; overlaid on the store-home hero. */
+.store-sections{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding-top:18px;margin-bottom:-6px}
 .store-sections a{padding:8px 14px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#4d5b5c;white-space:nowrap}
 .store-sections a:hover{color:var(--cognac)}
 .store-sections a.active{background:var(--petrol);color:#fff}
@@ -973,7 +973,7 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
 @media(max-width:1200px){.store-sections.is-over-hero{top:82px}}
 @media(max-width:900px){.store-sections.is-over-hero{top:74px}}
 @media(max-width:640px){.store-sections.is-over-hero{top:69px}}
-@media(max-width:640px){.store-sections{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-top:14px}.store-sections::-webkit-scrollbar{display:none}}
+@media(max-width:640px){.store-sections{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding-top:14px}.store-sections::-webkit-scrollbar{display:none}}
 /* Collection story: chapters, each text beside its close-up shots, alternating sides. */
 video.rtw-hero-image{width:100%;height:100%;object-fit:cover}
 .rtw-story{display:flex;flex-direction:column;gap:clamp(56px,8vw,120px);padding-top:clamp(60px,8vw,120px);padding-bottom:clamp(60px,8vw,120px)}
