@@ -4,6 +4,8 @@ Last verified: **23 November 2026**, Africa/Accra. Maintained jointly by the ass
 
 This is the current implementation guide for continuing work in Claude, Codex or another coding assistant. It describes an actively developed local application, not a production launch. Read the newest [work log](WORK_LOG.md) entry after this guide. The older [project plan](PROJECT_PLAN.md) preserves business requirements and historical proposals; its early implementation claims are superseded by this guide where they conflict.
 
+> **Current state (7 December 2026):** everything runs on Cloudflare (Japseyan account) at `site.thenyatelier.com` and `workspace.thenyatelier.com`, from branch `rebuild/main`. Render (web service, database, Blueprint) and staging are deleted; `studio.` and `office.` no longer exist. Statements below about Render, the free preview and those addresses are history. See `docs/CUTOVER_RUNBOOK.md` and the newest work log entry.
+
 ## 1. Quick orientation
 
 - Project folder: `/Users/benjaminanane/Documents/Stacks/Ny Atelier`.
