@@ -352,11 +352,39 @@
           "task": "Test with a real phone, then switch on sign-in codes and order-update texts."
         }
       ]
+    },
+    {
+      "id": "google-search-console",
+      "area": "Google Search Console for the public website (later)",
+      "current_status": "deferred_by_owner",
+      "working_now": "Since 7 December 2026 every page on site.thenyatelier.com has its own title, description, canonical address, link-preview tags and schema.org data (Product on product pages). robots.txt and sitemap.xml are live, and the sitemap lists products automatically. Google hasn't been told about the site yet.",
+      "remaining": [
+        {
+          "done": false,
+          "task": "Benjamin signs in to Google Search Console (search.google.com/search-console) with the account that should own the site, and adds site.thenyatelier.com (Domain property, or URL prefix https://site.thenyatelier.com/)."
+        },
+        {
+          "done": false,
+          "task": "Verify ownership with the DNS TXT record Google gives, added in Cloudflare DNS for thenyatelier.com (an assistant can add the record once Benjamin pastes the value)."
+        },
+        {
+          "done": false,
+          "task": "Submit https://site.thenyatelier.com/sitemap.xml under Sitemaps, then use URL inspection on the home page and one product page and request indexing."
+        },
+        {
+          "done": false,
+          "task": "After a few days, check Pages and Merchant listings / Product snippets reports for errors, and fix any it reports."
+        },
+        {
+          "done": false,
+          "task": "Optional: make the app update the browser-tab title when moving between pages without a reload."
+        }
+      ]
     }
   ],
   "suggested_next_milestone": "Run controlled NY team acceptance on the free Render staff preview, including physical phone/tablet/PWA checks. Review/count the locally imported WordPress catalogue, then authorize safe hosted publishing; staff subdomains and password reset are live per Claude/user acceptance. Arrange durable database/media/chart storage and backups before permanent use. Customer app release remains separate.",
   "completion_rule": "Mark a checklist task done only after implementation and appropriate verification. Record evidence and any remaining limitations rather than assuming that a working interface means an integration is live.",
-  "updated_on": "2026-11-23",
+  "updated_on": "2026-12-07",
   "shared_handoff": {
     "guide": "AI_HANDOFF.md",
     "work_log": "WORK_LOG.md",
