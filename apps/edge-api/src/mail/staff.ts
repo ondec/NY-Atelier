@@ -5,7 +5,7 @@ import { isNoticeRecipient } from './address';
 import { openDelivery } from '../modules/customers/crypto';
 import { knownRole } from '../modules/staff/serialize';
 import { ROLE_LABELS } from '../../../../packages/shared/permissions';
-const escape=(value:string)=>value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
+import { block,brand,layout } from './layout';
 export async function staffMail(env:Env,job:StaffNotification){
  const kind=job.type==='staff.invitation'?'invitation':'password-reset';
  const row=await env.DB.prepare(`SELECT d.*,u.name,u.email,u.staff_role,u.staff_active,u.staff_deactivated_at FROM staff_mail_deliveries d JOIN users u ON u.id=d.user_id WHERE d.id=? AND d.kind=?`).bind(job.deliveryId,kind).first<{user_id:number;token_hash:string;payload:string;expires_at:string;destination:string;name:string;email:string;staff_role:string|null;staff_active:number;staff_deactivated_at:string|null}>();
@@ -20,6 +20,12 @@ export async function staffMail(env:Env,job:StaffNotification){
  const title=kind==='invitation'?'Welcome to NY Atelier, '+row.name+'.':'Reset your password';
  const detail=kind==='invitation'?`You’ve been given a staff account with ${ROLE_LABELS[row.staff_role]} access. Choose your own password to finish setting it up.`:`We received a request to reset the staff password for ${row.email}.`;
  const button=kind==='invitation'?'Set up my account':'Choose a new password';
- const note=kind==='invitation'?`This link works once and expires ${new Date(parseUtcTimestamp(row.expires_at)).toLocaleString('en-GB',{timeZone:'Africa/Accra'})} (Accra). If it has expired, ask the owner for a new invitation. If you weren’t expecting this email, you can ignore it and no account will be activated.`:'This link works once and expires in 60 minutes. If you didn’t ask for a reset, ignore this email: your password won’t change. After resetting, sign in again on each device with your new password.';
- return {to:row.email,subject,text:`NY ATELIER\n\n${title}\n\n${detail}\n\n${button}\n${url}\n\n${note}\n\nWith care, NY Atelier`,html:`<main><p>NY ATELIER</p><h1>${escape(title)}</h1><p>${escape(detail)}</p><p><a href="${escape(url)}">${button}</a></p><p>${escape(note)}</p><p>With care, NY Atelier</p></main>`};
+ const expires=new Date(parseUtcTimestamp(row.expires_at)).toLocaleString('en-GB',{timeZone:'Africa/Accra'});
+ const note=kind==='invitation'?`This link works once and expires ${expires} (Accra). If it has expired, ask the owner for a new invitation. If you weren’t expecting this email, you can ignore it and no account will be activated.`:'This link works once and expires in 60 minutes. If you didn’t ask for a reset, ignore this email: your password won’t change. After resetting, sign in again on each device with your new password.';
+ const body=kind==='invitation'
+  ?block.kicker('Your staff account')+block.title(title)+block.html(`You’ve been given a staff account with ${block.strong(ROLE_LABELS[row.staff_role])} access. Choose your own password to finish setting it up.`)+block.button(url,button)
+   +block.details([['Access',ROLE_LABELS[row.staff_role]],['Link expires',expires+' (Accra)']])+block.note('This link works once. If it has expired, ask the owner for a new invitation. If you weren’t expecting this email, you can ignore it and no account will be activated.')
+  :block.kicker('Staff account security')+block.title(title)+block.html(`We received a request to reset the staff password for ${block.strong(row.email)}. Choose a new password with the button below.`)+block.button(url,button)
+   +block.note('This link works once and expires in 60 minutes. If you didn’t ask for a reset, ignore this email: your password won’t change.')+block.text('After resetting, sign in again on each device with your new password.');
+ return {to:row.email,subject,text:`NY ATELIER\n\n${title}\n\n${detail}\n\n${button}\n${url}\n\n${note}\n\nWith care, NY Atelier`,html:layout(brand(env),body+block.signature())};
 }
