@@ -196,3 +196,9 @@
 - Smoke tests passed: website, `/shop`, `/api/shop/catalogue` (9 products), staff sign-in (Benjamin), password-reset email delivered.
 - Deleted: staging Workers, D1 `ny_atelier-staging`, R2 `ny-atelier-media-staging`, staging queues. Then Render: Blueprint disconnected, `ny-atelier-preview` and `ny-atelier-preview-db` deleted (Benjamin said yes). Throwaway Postgres stopped.
 - Still on Workers Free. Next: Workers Paid (account owner), mobile Orders endpoint (`/api/demo/orders` → `/api/customer/orders`), security review items, merge `rebuild/main` into `main` and remove the Laravel/Render code. Runbook rewritten to match.
+
+## 2026-12-07 — NY branding back on Cloudflare emails (Claude)
+- Benjamin noticed the password-reset email from Cloudflare was plain. All Cloudflare emails were bare HTML; Laravel wrapped them in the "ny" mail theme.
+- New `apps/edge-api/src/mail/layout.ts` ports that theme with inline styles: logo header (`/email/ny-mark.png` from the staff workspace), alabaster page, white rounded card, petrol buttons, kicker, code box, panel, details table, order timeline, signature and footer.
+- Used by every email: staff invitation and password reset, customer sign-in code and sign-in alert, appointment, order update, courier ready-for-pick-up, and the staff production alerts. Plain-text versions unchanged.
+- Checks: typecheck, lint, 817 API tests (4 new in `test/mail-layout.test.ts`). Samples checked in the browser. Not yet deployed.

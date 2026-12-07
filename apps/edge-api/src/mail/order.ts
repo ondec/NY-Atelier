@@ -10,7 +10,7 @@ import { isNoticeRecipient } from './address';
 import { MailDeliveryError, sendGraphMail } from './graph';
 import type { MailMessage } from './types';
 
-const escape = (value: string) => value.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+import { block, brand, escape, layout, type Brand } from './layout';
 const paragraphs = (value: string) => escape(value).replace(/\n/g, '<br>');
 
 /** The order's progress for the email: every customer stage, ticked when done, the current one marked, the rest to come. */
@@ -41,16 +41,16 @@ export function updateMessage(env: Env, event: Event, loaded: Loaded): string {
   }
   return message;
 }
-export function orderUpdateMail(to: string, reference: string, update: string, instructions: string | null, steps: ReturnType<typeof timeline>, expected: string | null): MailMessage {
+export function orderUpdateMail(to: string, reference: string, update: string, instructions: string | null, steps: ReturnType<typeof timeline>, expected: string | null, mailBrand: Brand = { logo: null, website: 'https://thenyatelier.com' }): MailMessage {
   const marks: Record<string, string> = { done: '✓', current: '●', skipped: '–', upcoming: ' ' };
   const lines = steps.map(step => `${marks[step.state]} ${step.label}${step.state === 'current' ? ' (now)' : ''}${step.note ?? step.date ? ' · ' + (step.note ?? step.date) : ''}`);
   const text = [`Order ${reference}`, 'An update on your order', update, expected, instructions ? 'Handover information\n' + instructions : null,
     steps.length ? 'Your order so far\n' + lines.join('\n') : null, 'Open the NY Atelier app to see your order and its progress at any time.', 'With care, NY Atelier'].filter(Boolean).join('\n\n');
-  const rows = steps.map(step => `<tr><td>${step.state === 'done' ? '&#10003;' : step.state === 'current' ? '&#9679;' : step.state === 'skipped' ? '&#8211;' : '&nbsp;'}</td><td>${escape(step.label)}${step.state === 'current' ? ' <strong>Now</strong>' : ''}${step.note ?? step.date ? '<br>' + escape(step.note ?? step.date ?? '') : ''}</td></tr>`).join('');
-  const html = `<main><p>Order ${escape(reference)}</p><h1>An update on your order</h1><p>${paragraphs(update)}</p>${expected ? `<p><strong>${escape(expected)}</strong></p>` : ''}`
-    + (instructions ? `<div><p><strong>Handover information</strong></p><p>${paragraphs(instructions)}</p></div>` : '')
-    + (steps.length ? `<table role="presentation"><tr><td colspan="2">Your order so far</td></tr>${rows}</table>` : '')
-    + '<p>Open the NY Atelier app to see your order and its progress at any time.</p><p>With care, NY Atelier</p></main>';
+  const html = layout(mailBrand, block.kicker(`Order ${reference}`) + block.title('An update on your order') + block.text(update)
+    + (expected ? block.html(block.strong(expected)) : '')
+    + (instructions ? block.panel(`${block.strong('Handover information')}<br><br>${paragraphs(instructions)}`) : '')
+    + (steps.length ? block.timeline(steps) : '')
+    + block.note('Open the NY Atelier app to see your order and its progress at any time.') + block.signature());
   return { to, subject: `NY Atelier · Order ${reference} update`, text, html };
 }
 
@@ -63,7 +63,7 @@ export async function deliverOrderUpdate(env: Env, job: OrderUpdateNotification)
   const o = loaded.order, message = updateMessage(env, event, loaded), expected = expectedDelivery(loaded);
   if (event.external_channel === 'email') {
     if (!o._customer_email || !isNoticeRecipient(o._customer_email)) return;
-    await sendGraphMail(env, orderUpdateMail(o._customer_email, o.reference, message, (o.handover_instructions as string | null) ?? null, timeline(loaded), expected));
+    await sendGraphMail(env, orderUpdateMail(o._customer_email, o.reference, message, (o.handover_instructions as string | null) ?? null, timeline(loaded), expected, brand(env)));
   } else if (event.external_channel === 'sms') {
     if (!o._customer_phone || !env.ORDER_UPDATE_SMS_ENDPOINT || !env.ORDER_UPDATE_SMS_TOKEN) throw new MailDeliveryError();
     const text = 'NY Atelier · ' + o.reference + ' · ' + message + (o.handover_instructions ? '\n' + o.handover_instructions : '') + (expected ? '\n' + expected : '');
@@ -96,6 +96,6 @@ export async function courierReadyMail(env: Env, job: CourierReadyNotification):
   const heading = `Waiting at the ${s.name}.`, body = `This order is packed and ready. Collect it from the ${s.name} (${s.address}) and deliver it.`;
   const url = publicUrl(env, 'NY_STAFF_PORTAL_URL') + '/deliveries';
   const text = ['Ready for pick-up', heading, body, details.map(([k, v]) => `${k}: ${v}`).join('\n'), `Open Deliveries\n${url}`, 'With care, NY Atelier'].join('\n\n');
-  const html = `<main><p>Ready for pick-up</p><h1>${escape(heading)}</h1><p>${escape(body)}</p><table role="presentation">${details.map(([k, v]) => `<tr><td>${escape(k)}</td><td>${escape(v)}</td></tr>`).join('')}</table><p><a href="${escape(url)}">Open Deliveries</a></p><p>With care, NY Atelier</p></main>`;
+  const html = layout(brand(env), block.kicker('Ready for pick-up') + block.title(heading) + block.text(body) + block.details(details) + block.button(url, 'Open Deliveries') + block.signature());
   return { to: user.email, subject: `NY Atelier · Ready for pick-up · ${o.reference}`, text, html };
 }

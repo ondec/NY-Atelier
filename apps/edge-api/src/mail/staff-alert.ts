@@ -9,9 +9,9 @@ import { dateOnly, phpFormat, storeKey, type Loaded } from '../modules/orders/wo
 import { MEASUREMENTS, TEMPLATES } from '../modules/records/fittings';
 import { isNoticeRecipient } from './address';
 import type { MailMessage } from './types';
+import { block, brand, escape, layout } from './layout';
 
 export type Section = { title: string; rows?: [string, string][]; text?: string };
-const escape = (value: string) => value.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 /** Laravel's filled(): null and blank text are empty; "0" and 0 are filled. */
 const filled = (value: unknown) => value !== null && value !== undefined && !(typeof value === 'string' && value.trim() === '');
 const rows = (entries: [string, unknown][]): [string, string][] => entries.filter(([, value]) => filled(value)).map(([key, value]) => [key, String(value)]);
@@ -142,12 +142,11 @@ export async function staffAlertMail(env: Env, job: StaffAlertNotification): Pro
     ['Expected', o.expected_completion_date ? phpFormat(dateOnly(o.expected_completion_date)!, 'j F Y') : null], ['Handover', o.fulfilment_method],
   ]).filter(([, value]) => value !== '0');
   const sections = job.kind === 'sent_to_production' ? await productionBrief(env, loaded) : [];
-  const table = (entries: [string, string][]) => `<table role="presentation">${entries.map(([k, v]) => `<tr><td>${escape(k)}</td><td>${escape(v)}</td></tr>`).join('')}</table>`;
   const text = [kicker, heading, body, details.map(([k, v]) => `${k}: ${v}`).join('\n'),
     ...sections.map(s => [s.title, s.text ?? '', (s.rows ?? []).map(([k, v]) => `${k}: ${v}`).join('\n')].filter(Boolean).join('\n')),
     `${button}\n${url}`, 'With care, NY Atelier'].join('\n\n');
-  const html = `<main><p>${escape(kicker)}</p><h1>${escape(heading)}</h1><p>${escape(body)}</p>${table(details)}`
-    + sections.map(s => `<h2>${escape(s.title)}</h2>${s.text ? `<blockquote>${escape(s.text).replace(/\n/g, '<br>')}</blockquote>` : ''}${s.rows?.length ? table(s.rows) : ''}`).join('')
-    + `<p><a href="${escape(url)}">${escape(button)}</a></p><p>With care, NY Atelier</p></main>`;
+  const html = layout(brand(env), block.kicker(kicker) + block.title(heading) + block.text(body) + block.details(details)
+    + sections.map(s => block.heading(s.title) + (s.text ? block.panel(escape(s.text).replace(/\n/g, '<br>')) : '') + (s.rows?.length ? block.details(s.rows) : '')).join('')
+    + block.button(url, button) + block.signature());
   return { to, subject: `NY Atelier · ${kicker} · ${o.reference}`, text, html };
 }

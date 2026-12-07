@@ -4,6 +4,7 @@ import { ApiError } from '../../http/errors';
 import { publicUrl } from '../../http/public-url';
 import { isNoticeRecipient } from '../../mail/address';
 import { renderAppointment } from '../../mail/appointment';
+import { brand } from '../../mail/layout';
 import { recordNotificationFailure } from '../../notify/failures';
 import type { AppointmentRow } from './data';
 
@@ -34,7 +35,7 @@ export async function appointmentMail(env:Env,job:AppointmentNotification) {
   const link=website+'/appointment/reply?'+new URLSearchParams({id:row.id,token:await replyToken(row.id,env.APP_KEY)});
   return {to:row.email,...renderAppointment({kind:job.kind,name:first!==''&&first!=='New'?first:null,purpose:row.purpose,meeting:row.method==='virtual'?'Video call':'In person',
     when:job.kind==='confirmed'?readable(row.confirmedDate!,row.confirmedTime!):null,
-    options:job.kind==='options'?(row.options?JSON.parse(row.options):[]).map((o:{date:string;time:string})=>readable(o.date,o.time)):[],link})};
+    options:job.kind==='options'?(row.options?JSON.parse(row.options):[]).map((o:{date:string;time:string})=>readable(o.date,o.time)):[],link},brand(env))};
 }
 export async function queueAppointmentNotice(env:Env,id:string,kind:'confirmed'|'options',expectedVersion?:number):Promise<void> {
   let job:AppointmentNotification|undefined;
