@@ -216,7 +216,8 @@ function SectionLinks() {
 }
 
 function Footer() {
-  return <footer className="site-footer"><div className="footer-content">
+  // The app card is its own section, always directly above the footer.
+  return <><AppPromoCard imageSrc="/products/product-amani.webp" markSrc="/ny-mark.svg" contactHref={mainSite('/contact')}/><footer className="site-footer"><div className="footer-content">
     <div className="container footer-main">
       <div className="footer-lead">
         <Link to="/" className="footer-logo" aria-label="NY Atelier shop home"><span className="brand-mark" aria-hidden="true"><span className="brand-wreath"/><span className="brand-letters"/></span><span className="footer-logo-line" aria-hidden="true"/><span className="footer-logo-name">NY ATELIER</span></Link>
@@ -240,9 +241,8 @@ function Footer() {
         </div>
       </div>
     </div>
-    <AppPromoCard imageSrc="/products/product-amani.webp" markSrc="/ny-mark.svg" contactHref={mainSite('/contact')}/>
     <div className="container footer-bottom"><span>© {new Date().getFullYear()} NY ATELIER</span><span>Powered by Work on dec.</span></div>
-  </div></footer>;
+  </div></footer></>;
 }
 
 /** Product card, as in the app: one round label, saved heart, and the colour swatches stacked in a pill. */

@@ -1,5 +1,5 @@
-/* App launch invitation, shared by the website and RTW footer. */
-.app-promo{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(240px,1fr);align-items:center;gap:32px;min-height:326px;margin-top:clamp(32px,5vw,64px);overflow:hidden;border:1px solid #c5a05940;border-radius:32px;background:radial-gradient(ellipse at 85% 30%,#325960 0,transparent 62%),#123c45;color:#f6f3ec}
+/* App launch invitation: its own section, directly above the footer on both public sites. */
+.app-promo{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(240px,1fr);align-items:center;gap:32px;min-height:326px;margin-top:clamp(48px,6vw,88px);margin-bottom:clamp(48px,6vw,88px);overflow:hidden;border:1px solid #c5a05940;border-radius:32px;background:radial-gradient(ellipse at 85% 30%,#325960 0,transparent 62%),#123c45;color:#f6f3ec}
 .app-promo-copy{position:relative;z-index:2;padding:38px 0 38px clamp(26px,4.5vw,64px)}
 .app-promo-eyebrow{margin:0 0 17px;color:#d7bb7e;font-size:10px;font-weight:600;letter-spacing:.22em;line-height:1.5}
 .app-promo h2{margin:0 0 18px;color:#f6f3ec;font-family:var(--serif);font-size:clamp(30px,3.3vw,48px);font-weight:400;line-height:1.15;letter-spacing:-.035em;text-wrap:balance}

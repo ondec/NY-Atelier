@@ -393,7 +393,7 @@ The user now reports Cloudflare domain access. WordPress admin access is also re
 
 ### Public website prototype — UI design handed to Codex (23 November)
 
-- **App promotion (7 December, local):** both public footers include matching AppPromoCard.jsx/.css cards, with a petrol/silk/brass design, decorative phone preview, “Coming soon on iOS & Android” (Benjamin’s choice), and an “Ask about the app” contact link. Keep the two component/style copies in sync. Both site checks/builds pass; not deployed.
+- **App promotion (7 December, local):** both public sites show matching AppPromoCard.jsx/.css cards as their own section directly above the footer (not inside it), with a petrol/silk/brass design, decorative phone preview, “Coming soon on iOS & Android” (Benjamin’s choice), and an “Ask about the app” contact link. Keep the two component/style copies in sync. Both site checks/builds pass; not deployed.
 
 - **RTW submenu (7 December, local):** section links beneath the main header are centred on desktop; mobile keeps horizontal scrolling from the first item. Build passed; not deployed.
 
