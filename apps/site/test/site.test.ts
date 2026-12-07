@@ -28,7 +28,7 @@ const send = (env: Env, path: string, init: RequestInit = {}, origin = 'https://
   worker.fetch(new Request(`${origin}${path}`, { ...init, headers: { ...visitor, ...(init.headers as Record<string, string> | undefined) } }), env);
 
 test('pages of each app get that app’s index.html, uncached', async () => {
-  const { env } = environment();
+  const { env } = environment(() => Response.json({ currency: 'GHS', products: [{ id: 'aegis', name: 'Aegis', description: null, type: null, section: null, priceMinor: 100, offerPriceMinor: null, photos: [] }] }));
   for (const [path, title] of [['/', 'Website'], ['/our-story', 'Website'], ['/shop', 'Shop'], ['/shop/product/aegis', 'Shop']]) {
     const response = await send(env, path);
     assert.equal(response.status, 200, path);
