@@ -5,6 +5,7 @@ import { serveHero, type HeroBucket } from '../../../packages/shared/hero-media.
 import { forwardClientRequest } from '../../../packages/shared/api-client.ts';
 import { accountRoute, customerCookie, encodeToken, fromBase64Url, readCookie, startBody } from './account.ts';
 import { cacheControl, route, type Site } from './routes.ts';
+import { applyMeta, needsCatalogue, pageMeta, type Catalogue } from './seo.ts';
 
 export interface Env {
   ASSETS: Fetcher;
@@ -155,6 +156,29 @@ async function asset(request: Request, env: Env, path: string): Promise<Response
 
 const pageFile = (site: Site) => (site === 'store' ? '/shop/index.html' : '/index.html');
 
+/** The catalogue for a product or collection page's details; null when it can't be read (the page still loads). */
+async function catalogueFor(request: Request, env: Env): Promise<Catalogue | null> {
+  try {
+    const response = await callApi(request, env, '/api/shop/catalogue', { method: 'GET' });
+    return response.ok ? await response.json() as Catalogue : null;
+  } catch { return null; }
+}
+
+/** A page of either app: its index.html with this page's own title, description, preview and structured data. */
+async function page(request: Request, env: Env, site: Site): Promise<Response> {
+  const file = await asset(request, env, pageFile(site));
+  const headers = new Headers(file.headers);
+  headers.set('Cache-Control', 'no-cache');
+  if (file.status !== 200 || request.method !== 'GET') return new Response(file.body, { status: file.status, headers });
+  const url = new URL(request.url);
+  const base = hidden(env) ? url.origin : origin(env);
+  const meta = pageMeta(url.pathname, base, needsCatalogue(url.pathname) ? await catalogueFor(request, env) : null);
+  headers.delete('Content-Length');
+  headers.set('Content-Type', 'text/html; charset=utf-8');
+  // A product or collection that no longer exists answers 404, so search engines drop it; the app still shows its page.
+  return new Response(applyMeta(await file.text(), meta, base, !hidden(env)), { status: meta.notFound ? 404 : 200, headers });
+}
+
 export async function handle(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
   if (url.pathname.startsWith('/uploads/heroes/')) return env.MEDIA
@@ -168,12 +192,7 @@ export async function handle(request: Request, env: Env): Promise<Response> {
     case 'robots': return robots(env);
     case 'sitemap': return sitemap(request, env);
     case 'file': return asset(request, env, target.path);
-    case 'page': {
-      const page = await asset(request, env, pageFile(target.site));
-      const headers = new Headers(page.headers);
-      headers.set('Cache-Control', 'no-cache');
-      return new Response(page.body, { status: page.status, headers });
-    }
+    case 'page': return page(request, env, target.site);
   }
 }
 
