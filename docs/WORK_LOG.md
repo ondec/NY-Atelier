@@ -188,3 +188,11 @@
 - Mobile: `apps/mobile/eas.json` profile `testflight` sets `EXPO_PUBLIC_API_BASE_URL=https://site.thenyatelier.com`. Its `/api/demo/*` calls (demo mode only) are not served on the live site.
 - Not verified: that `APP_KEY` matches Render's exactly. Check at the switch: an appointment reply link sent before the switch must still open.
 - Remaining before the switch: Workers Paid, then a switch-over date before 23 December.
+
+## 2026-12-07 — Switched to Cloudflare; staging and Render deleted (Claude)
+- Benjamin's call: the team isn't using the system yet, so no staging stage and no fallback. Copy Render's data, delete staging, then delete Render on his yes.
+- Data: Render's live database copied read-only (temporary IP rule, then removed), restored into a throwaway UTF-8 Postgres, exported with `--production` and imported into `ny_atelier-production`. Offline checks passed; API comparison not run (smoke tests instead). Private files under ignored `apps/edge-api/.wrangler/cutover-2026-12-07/`.
+- DNS: deleted the Render `site`, `workspace`, `office` and `studio` records; deployed `ny-site-production` (version 4c52ca30) and `ny-portal-production` (9b5144c8), which attached `site.` and `workspace.thenyatelier.com`.
+- Smoke tests passed: website, `/shop`, `/api/shop/catalogue` (9 products), staff sign-in (Benjamin), password-reset email delivered.
+- Deleted: staging Workers, D1 `ny_atelier-staging`, R2 `ny-atelier-media-staging`, staging queues. Then Render: Blueprint disconnected, `ny-atelier-preview` and `ny-atelier-preview-db` deleted (Benjamin said yes). Throwaway Postgres stopped.
+- Still on Workers Free. Next: Workers Paid (account owner), mobile Orders endpoint (`/api/demo/orders` → `/api/customer/orders`), security review items, merge `rebuild/main` into `main` and remove the Laravel/Render code. Runbook rewritten to match.
