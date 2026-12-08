@@ -4,6 +4,7 @@ import {useEffect, useRef} from 'react';
 import {roleLabels, type StaffIdentity} from '@/lib/staff-permissions';
 import {InstallWebApp} from './web-app';
 import StaffSignOut from './staff-sign-out';
+import StaffTwoStep from './staff-two-step';
 
 export default function StaffAccountMenu({staff}: {staff: StaffIdentity}) {
   const menu = useRef<HTMLDetailsElement>(null);
@@ -31,6 +32,7 @@ export default function StaffAccountMenu({staff}: {staff: StaffIdentity}) {
     </summary>
     <div className="staff-account-popover">
       <div className="staff-account-identity"><strong>{staff.name}</strong><span>{staff.email}</span></div>
+      <StaffTwoStep/>
       <InstallWebApp compact menuItem/>
       <StaffSignOut/>
     </div>

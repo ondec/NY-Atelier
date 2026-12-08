@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
 import type { Env } from '../../env';
-import { ApiError } from '../../http/errors';
+import { ApiError,ValidationError } from '../../http/errors';
 
 export function equal(left:string,right:string){if(left.length!==right.length)return false;let diff=0;for(let i=0;i<left.length;i++)diff|=left.charCodeAt(i)^right.charCodeAt(i);return diff===0;}
 export const bytes=(value:string)=>new TextEncoder().encode(value);
@@ -16,6 +16,22 @@ export function dummyHash(env:Env){const cost=env.APP_ENV==='test'?4:12;let valu
 // Every password check goes through this one object, so tests can count bcrypt work.
 export const bcryptChecks={compare:(password:string,hash:string)=>bcrypt.compare(password,hash)};
 export async function passwordMatches(password:string,hash:string){try{return await bcryptChecks.compare(password,hash);}catch{return false;}}
+// Leaked-password check (NIST SP 800-63B, OWASP ASVS 2.1.7) through Have I Been Pwned's range API.
+// Only the first 5 characters of the password's SHA-1 leave the Worker (k-anonymity); padding hides the
+// response size. If the service is slow or down the check is skipped, so sign-up never depends on it.
+export const LEAKED_PASSWORD='This password has appeared in a known data breach. Choose a different one.';
+export const breachLookup={fetch:(url:string,init:RequestInit)=>fetch(url,init)};
+export async function passwordLeaked(env:Env,password:string){
+ if(env.APP_ENV==='test'&&env.NY_PASSWORD_BREACH_CHECK!=='on')return false;
+ const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-1',bytes(password))),b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
+ try{
+  const response=await breachLookup.fetch('https://api.pwnedpasswords.com/range/'+digest.slice(0,5),{headers:{'Add-Padding':'true','User-Agent':'NY-Atelier-password-check'},signal:AbortSignal.timeout(3000)});
+  if(!response.ok)return false;const suffix=digest.slice(5);
+  for(const line of (await response.text()).split('\n')){const [candidate,count]=line.trim().split(':');if(candidate===suffix&&Number(count)>0)return true;}
+  return false;
+ }catch{return false;}
+}
+export async function rejectLeakedPassword(env:Env,password:string){if(await passwordLeaked(env,password))throw new ValidationError({password:[LEAKED_PASSWORD]});}
 export function signingKey(env:Env){if(!env.APP_KEY)throw new ApiError(503,'Service Unavailable');return env.APP_KEY;}
 export async function hmac(env:Env,value:string,key=signingKey(env)){
  const material=await crypto.subtle.importKey('raw',bytes(key),{name:'HMAC',hash:'SHA-256'},false,['sign']);

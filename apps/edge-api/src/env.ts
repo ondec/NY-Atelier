@@ -61,5 +61,7 @@ export interface Env {
   RATE_LIMIT_30: RateLimit;
   RATE_LIMIT_60: RateLimit;
   APP_ENV: 'local' | 'test' | 'staging' | 'production';
+  /** 'on' runs the leaked-password check inside tests; outside tests it always runs. */
+  NY_PASSWORD_BREACH_CHECK?: string;
 }
 export type AppEnv = { Bindings: Env; Variables: { principal: Principal } };

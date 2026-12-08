@@ -5,9 +5,10 @@ import { ExactLimiter } from '../../http/rate-limit';
 import { isoUtc,parseUtcTimestamp } from '../../db/dates';
 import { publicUrl } from '../../http/public-url';
 import { canAssign,INVITABLE_ROLES,permissionsFor,ROLE_LABELS } from '../../../../../packages/shared/permissions';
-import { dummyHash,equal,passwordHash,passwordMatches,randomHex,sealDelivery,signingKey } from '../customers/crypto';
+import { dummyHash,equal,passwordHash,passwordMatches,randomHex,rejectLeakedPassword,sealDelivery,signingKey } from '../customers/crypto';
 import { recordNotificationFailure } from '../../notify/failures';
 import { apiDate,knownRole,members,profile,type StaffUser } from './serialize';
+import { challenge as twoStepChallenge,enabled as twoStepEnabled } from './two-factor';
 
 export const REQUEST_MESSAGE='If this email belongs to an active staff account, a password reset link will arrive shortly. Check your inbox and spam folder.';
 export const INVALID_MESSAGE='This password reset link is invalid or expired. Request a new link.';
@@ -16,7 +17,7 @@ const invalidReset=()=>new ApiError(422,INVALID_MESSAGE);
 // Per-email sign-in limit across all networks: 10 attempts in 15 minutes (plan §5).
 export const STAFF_EMAIL_LIMIT=10,STAFF_EMAIL_WINDOW=900;
 export const staffEmailKey=(emailHash:string)=>'staff-login-email:'+emailHash;
-const userType='App\\Models\\User';
+export const userType='App\\Models\\User';
 const roles=Object.keys(ROLE_LABELS).map(r=>"'"+r+"'").join(',');
 const invitable=INVITABLE_ROLES.map(r=>"'"+r+"'").join(',');
 export function delivers(env:Env){const driver=env.MAIL_MAILER??(['local','test'].includes(env.APP_ENV)?'array':'microsoft-graph');if(!['array','log','microsoft-graph'].includes(driver))throw new ApiError(503,'Service Unavailable');return driver==='microsoft-graph';}
@@ -25,7 +26,7 @@ export async function user(env:Env,id:number){return env.DB.prepare('SELECT * FR
 export async function staff(env:Env,p:Principal){const u=p.kind==='staff'?await user(env,p.id):null;if(!u||!u.staff_active||!knownRole(u.staff_role)||!tokenCan(p,'staff'))throw new ApiError(403,'Sign in with your staff account.');return u;}
 async function teamStaff(env:Env,p:Principal){const actor=await staff(env,p);if(!permissionsFor(actor.staff_role).includes('team'))throw new ApiError(403,'This action is unauthorized.');return actor;}
 const marker=(nonce:string)=>({sql:'EXISTS (SELECT 1 FROM users WHERE staff_mutation_nonce=?)',args:[nonce]});
-type Guard={sql:string;args:unknown[]};
+export type Guard={sql:string;args:unknown[]};
 function actorGuard(actor:StaffUser,p:Principal):Guard{return {sql:`EXISTS (SELECT 1 FROM users a JOIN personal_access_tokens s ON s.tokenable_id=a.id AND s.tokenable_type=? WHERE a.id=? AND a.staff_auth_version=? AND a.staff_active=1 AND s.id=? AND (s.expires_at IS NULL OR julianday(s.expires_at)>=julianday(?)))`,args:[userType,actor.id,actor.staff_auth_version,p.tokenId,isoUtc()]};}
 async function mutation(env:Env,u:StaffUser,set:string,values:unknown[],guard:Guard,dependents:(g:Guard)=>D1PreparedStatement[]){
  const nonce=crypto.randomUUID(),g=marker(nonce);
@@ -34,8 +35,8 @@ async function mutation(env:Env,u:StaffUser,set:string,values:unknown[],guard:Gu
  return env.DB.batch([env.DB.prepare(`UPDATE users SET ${set},staff_auth_version=staff_auth_version+1,staff_mutation_nonce=? WHERE id=? AND staff_auth_version=? AND (${guard.sql})`).bind(...values,nonce,u.id,u.staff_auth_version,...guard.args),...dependents(g),env.DB.prepare('SELECT id FROM users WHERE staff_mutation_nonce=?').bind(nonce)]);
 }
 const succeeded=(batch:D1Result[])=>batch[batch.length-1].results.length>0;
-function session(env:Env,u:StaffUser,hash:string,guard:Guard){const now=isoUtc();return env.DB.prepare(`INSERT INTO personal_access_tokens (tokenable_type,tokenable_id,name,token,abilities,expires_at,created_at,updated_at) SELECT ?,?,?,?,?,?,?,? WHERE ${guard.sql} RETURNING id`).bind(userType,u.id,'NY staff session',hash,'["staff"]',isoUtc(Date.now()+8*3600000),now,now,...guard.args);}
-function sessionBody(u:StaffUser,id:number,secret:string){return {token:id+'|'+secret,staff:profile(u),expiresIn:28800};}
+export function session(env:Env,u:StaffUser,hash:string,guard:Guard){const now=isoUtc();return env.DB.prepare(`INSERT INTO personal_access_tokens (tokenable_type,tokenable_id,name,token,abilities,expires_at,created_at,updated_at) SELECT ?,?,?,?,?,?,?,? WHERE ${guard.sql} RETURNING id`).bind(userType,u.id,'NY staff session',hash,'["staff"]',isoUtc(Date.now()+8*3600000),now,now,...guard.args);}
+export function sessionBody(u:StaffUser,id:number,secret:string){return {token:id+'|'+secret,staff:profile(u),expiresIn:28800};}
 export async function login(env:Env,email:string,password:string,ip:string|null,bearer?:string){
  const limiter=new ExactLimiter(env.DB),key='staff-login:'+await sha256(email.toLowerCase()+'|'+(ip??''));
  if(!(await limiter.consume(key,5,60)).success)throw new ApiError(429,'Too many sign-in attempts. Please try again in a minute.');
@@ -49,6 +50,8 @@ export async function login(env:Env,email:string,password:string,ip:string|null,
  // Unknown, inactive and invited accounts still pay one real bcrypt check, so timing reveals nothing.
  const correct=await passwordMatches(password,usable?u!.password:await dummyHash(env));
  if(!u||!usable||!correct)throw denied();
+ // Two-step accounts get a short-lived challenge here; the session is issued only after the code (two-factor.ts).
+ if(await twoStepEnabled(env,u.id))return twoStepChallenge(env,u);
  const secret=randomHex(),hash=await sha256(secret),guard={sql:'EXISTS (SELECT 1 FROM users WHERE id=? AND staff_auth_version=? AND password=? AND staff_active=1)',args:[u.id,u.staff_auth_version,u.password]};
  const statements=[session(env,u,hash,guard)];
  if(bearer){const pipe=bearer.indexOf('|'),validId=pipe<0||/^\d+$/.test(bearer.slice(0,pipe));if(validId){const oldHash=await sha256(pipe<0?bearer:bearer.slice(pipe+1));statements.push(env.DB.prepare(`DELETE FROM personal_access_tokens WHERE token=? ${pipe<0?'':'AND id=?'} AND EXISTS (SELECT 1 FROM personal_access_tokens WHERE token=?)`).bind(oldHash,...(pipe<0?[]:[bearer.slice(0,pipe)]),hash));}}
@@ -57,7 +60,7 @@ export async function login(env:Env,email:string,password:string,ip:string|null,
 async function activation(env:Env,token:string){const hash=await sha256(token),row=await env.DB.prepare('SELECT user_id,expires_at FROM staff_activation_tokens WHERE hash=?').bind(hash).first<{user_id:number;expires_at:string}>();if(!row||parseUtcTimestamp(row.expires_at)<=Date.now())throw invalidSetup();const u=await user(env,row.user_id);if(!u)throw new ApiError(404,'No query results for model [App\\Models\\User].');if(!knownRole(u.staff_role)||u.staff_active||u.staff_deactivated_at!==null)throw new ApiError(422,'This setup link is no longer available.');return {u,hash};}
 export async function preview(env:Env,token:string){const {u}=await activation(env,token);return {name:u.name,email:u.email,role:u.staff_role};}
 export async function activate(env:Env,token:string,password:string){
- const {u,hash}=await activation(env,token),newHash=await passwordHash(env,password),secret=randomHex(),sessionHash=await sha256(secret),now=isoUtc();
+ const {u,hash}=await activation(env,token);await rejectLeakedPassword(env,password);const newHash=await passwordHash(env,password),secret=randomHex(),sessionHash=await sha256(secret),now=isoUtc();
  const result=await mutation(env,u,'password=?,staff_active=1,email_verified_at=?,updated_at=?',[newHash,now,now],{sql:'staff_active=0 AND staff_deactivated_at IS NULL AND EXISTS (SELECT 1 FROM staff_activation_tokens WHERE user_id=users.id AND hash=? AND julianday(expires_at)>julianday(?))',args:[hash,now]},g=>[
   env.DB.prepare(`DELETE FROM personal_access_tokens WHERE tokenable_type=? AND tokenable_id=? AND ${g.sql}`).bind(userType,u.id,...g.args),
   env.DB.prepare(`DELETE FROM staff_activation_tokens WHERE user_id=? AND ${g.sql}`).bind(u.id,...g.args),
@@ -87,6 +90,7 @@ export async function forgot(env:Env,email:string,destination:string){
 export async function reset(env:Env,email:string,token:string,password:string){
  const u=await env.DB.prepare(`SELECT * FROM users WHERE LOWER(email)=? AND staff_active=1 AND staff_deactivated_at IS NULL AND staff_role IN (${roles}) ORDER BY id LIMIT 1`).bind(email.toLowerCase()).first<StaffUser>();if(!u)throw invalidReset();
  const proof=await env.DB.prepare('SELECT hash,expires_at FROM staff_password_resets WHERE user_id=?').bind(u.id).first<{hash:string;expires_at:string}>(),hash=await sha256(token);if(!proof||parseUtcTimestamp(proof.expires_at)<=Date.now()||!equal(hash,proof.hash))throw invalidReset();
+ await rejectLeakedPassword(env,password);
  const newHash=await passwordHash(env,password),now=isoUtc();
  const result=await mutation(env,u,'password=?,remember_token=?,updated_at=?',[newHash,randomHex(30),now],{sql:`staff_active=1 AND staff_deactivated_at IS NULL AND staff_role IN (${roles}) AND EXISTS (SELECT 1 FROM staff_password_resets WHERE user_id=users.id AND hash=? AND julianday(expires_at)>julianday(?))`,args:[hash,now]},g=>[
  env.DB.prepare(`DELETE FROM personal_access_tokens WHERE tokenable_type=? AND tokenable_id=? AND ${g.sql}`).bind(userType,u.id,...g.args),env.DB.prepare(`DELETE FROM staff_activation_tokens WHERE user_id=? AND ${g.sql}`).bind(u.id,...g.args),env.DB.prepare(`DELETE FROM staff_password_resets WHERE user_id=? AND ${g.sql}`).bind(u.id,...g.args),env.DB.prepare(`DELETE FROM staff_mail_deliveries WHERE user_id=? AND ${g.sql}`).bind(u.id,...g.args)]);
@@ -133,3 +137,15 @@ export async function resend(env:Env,p:Principal,memberId:number){
  if(!succeeded(result))throw new ApiError(409,'This account changed. Refresh and try again.');return invitationResult(env,actor,u.id,token,padded.id,expires,base);
 }
 async function invitationResult(env:Env,actor:StaffUser,userId:number,token:string,deliveryId:string,expires:string,base:string){let delivery='not_configured';if(delivers(env))delivery=await enqueue(env,{type:'staff.invitation',id:'staff-invitation-'+deliveryId,deliveryId})?'sent':'failed';return {member:(await members(env,actor)).find(m=>m.user_id===userId)!,delivery,setupUrl:delivery==='sent'?null:base+'/staff/activate#token='+token,expiresAt:apiDate(expires)};}
+
+// A manager can turn off two-step sign-in for someone who lost their phone and recovery codes. It signs them out
+// everywhere; they sign in with their password and can set two-step up again. Same authority rules as other changes.
+export async function resetTwoStep(env:Env,p:Principal,memberId:number){
+ const actor=await teamStaff(env,p),u=await target(env,memberId);
+ if(!u)throw new ApiError(404,'This team member has no staff account.');if(u.id===actor.id)throw new ApiError(409,'Turn off your own two-step sign-in from your account menu.');if(!INVITABLE_ROLES.includes(u.staff_role as typeof INVITABLE_ROLES[number]))throw new ApiError(409,'Owner accounts can’t be changed from NY Office.');if(!canAssign(actor.staff_role,u.staff_role))throw new ApiError(403,'You can’t change an account with more access than your own.');
+ if(!await env.DB.prepare('SELECT 1 FROM staff_two_factor WHERE user_id=?').bind(u.id).first())throw new ApiError(409,'Two-step sign-in is already off for this account.');
+ const result=await mutation(env,u,'updated_at=?',[isoUtc()],actorGuard(actor,p),g=>[
+  env.DB.prepare(`DELETE FROM personal_access_tokens WHERE tokenable_type=? AND tokenable_id=? AND ${g.sql}`).bind(userType,u.id,...g.args),
+  ...['staff_recovery_codes','staff_sign_in_challenges','staff_two_factor'].map(table=>env.DB.prepare(`DELETE FROM ${table} WHERE user_id=? AND ${g.sql}`).bind(u.id,...g.args))]);
+ if(!succeeded(result))throw new ApiError(409,'This account changed. Refresh and try again.');return {member:(await members(env,actor)).find(m=>m.user_id===u.id)!};
+}

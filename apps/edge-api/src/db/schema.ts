@@ -538,3 +538,21 @@ export const customerPasskeyCeremonies = sqliteTable('customer_passkey_ceremonie
   options: text('options', { mode: 'json' }).notNull(),
   expires_at: text('expires_at').notNull(),
 }, t => [check('customer_ceremonies_options_json', sql`json_valid(${t.options})`), index('customer_ceremonies_expiry').on(t.expires_at)]);
+
+// Staff two-step sign-in (authenticator app, RFC 6238). The secret is sealed with AES-GCM under a key
+// derived from APP_KEY; recovery codes and sign-in challenges are stored only as hashes.
+export const staffTwoFactor=sqliteTable('staff_two_factor',{
+ user_id:integer('user_id').primaryKey().notNull().references(()=>users.id,{onDelete:'cascade'}),
+ secret:text('secret').notNull(),confirmed_at:text('confirmed_at'),last_step:integer('last_step').notNull().default(0),
+ created_at:text('created_at').notNull(),updated_at:text('updated_at').notNull(),
+});
+export const staffRecoveryCodes=sqliteTable('staff_recovery_codes',{
+ id:integer('id').primaryKey({autoIncrement:true}).notNull(),
+ user_id:integer('user_id').notNull().references(()=>users.id,{onDelete:'cascade'}),
+ hash:text('hash').notNull(),used_at:text('used_at'),
+},(t)=>[uniqueIndex('staff_recovery_codes_hash_unique').on(t.hash),index('staff_recovery_codes_user_id_index').on(t.user_id)]);
+export const staffSignInChallenges=sqliteTable('staff_sign_in_challenges',{
+ hash:text('hash').primaryKey().notNull(),
+ user_id:integer('user_id').notNull().references(()=>users.id,{onDelete:'cascade'}),
+ auth_version:integer('auth_version').notNull(),attempts:integer('attempts').notNull().default(0),expires_at:text('expires_at').notNull(),
+},(t)=>[index('staff_sign_in_challenges_user_id_index').on(t.user_id)]);

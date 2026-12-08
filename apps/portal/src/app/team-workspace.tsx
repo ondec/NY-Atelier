@@ -3,7 +3,7 @@
 import { type FormEvent, useEffect, useState } from "react";
 import { Check, ClipboardCheck, LockKeyhole, Plus, RefreshCw, Search, Send, UserRoundCog, X } from "@/components/icons";
 import { InventoryDrawer } from "./catalogue-editor";
-import { changeTeamRole, getTeam, inviteTeamMember, reinviteTeamMember, roleSummaries, setTeamAccess, storeLabels, type InvitableRole, type InvitationResult, type StoreLocation, type TeamMember } from "@/lib/team";
+import { changeTeamRole, getTeam, inviteTeamMember, reinviteTeamMember, roleSummaries, setTeamAccess, resetTwoStep, storeLabels, type InvitableRole, type InvitationResult, type StoreLocation, type TeamMember } from "@/lib/team";
 import type { StaffRole } from "@/lib/staff-permissions";
 
 const statusLabels: Record<TeamMember["status"], string> = { active: "Active", invited: "Invitation sent", expired: "Invitation expired", deactivated: "Deactivated", none: "Not set up" };
@@ -31,13 +31,14 @@ function InvitationNotice({ result, onClose }: { result: InvitationResult; onClo
 function ManageMember({ member, roles, onClose, onChanged, onReinvite }: { member: TeamMember; roles: InvitableRole[]; onClose: () => void; onChanged: (member: TeamMember, notice: string) => void; onReinvite: (member: TeamMember) => Promise<void> }) {
   const [role, setRole] = useState<StaffRole>(member.role ?? "records");
   const [store, setStore] = useState<StoreLocation>(member.location ?? "atelier");
-  const [busy, setBusy] = useState<"role" | "access" | "invite">();
+  const [busy, setBusy] = useState<"role" | "access" | "invite" | "two-step">();
+  const [confirmingReset, setConfirmingReset] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [error, setError] = useState("");
   const deactivated = member.status === "deactivated";
   const firstName = member.name.split(/\s+/)[0];
 
-  async function run(kind: "role" | "access" | "invite", action: () => Promise<void>) {
+  async function run(kind: "role" | "access" | "invite" | "two-step", action: () => Promise<void>) {
     if (busy) return;
     setBusy(kind); setError("");
     try { await action(); } catch (failure) { setError(failure instanceof Error ? failure.message : "That change could not be saved."); }
@@ -54,6 +55,12 @@ function ManageMember({ member, roles, onClose, onChanged, onReinvite }: { membe
     onChanged(updated, deactivated
       ? updated.status === "active" ? `${member.name} can sign in again.` : `${member.name}’s account is reactivated. Send a new invitation so they can finish setting it up.`
       : `${member.name} is deactivated and has been signed out.`);
+  });
+
+  const clearTwoStep = () => run("two-step", async () => {
+    const { member: updated } = await resetTwoStep(member.id);
+    setConfirmingReset(false);
+    onChanged(updated, `Two-step sign-in is off for ${member.name}, and they’ve been signed out. They can sign in with their password and set it up again.`);
   });
 
   return <InventoryDrawer label={`Manage ${member.name}`} onClose={onClose}>
@@ -74,6 +81,15 @@ function ManageMember({ member, roles, onClose, onChanged, onReinvite }: { membe
         <h3>Invitation</h3>
         <p>{member.status === "invited" ? `${firstName} hasn’t set up their account yet.` : `${firstName}’s setup link has expired.`} A new invitation replaces any earlier link.</p>
         <button type="button" className="inventory-quiet-button team-manage-inline" disabled={Boolean(busy)} onClick={() => run("invite", () => onReinvite(member))}><Send size={15} />{busy === "invite" ? "Sending…" : member.status === "expired" ? "Send new invitation" : "Resend invitation"}</button>
+      </section>}
+
+      {member.two_step && !deactivated && <section className="team-manage-section">
+        <h3>Two-step sign-in</h3>
+        {confirmingReset
+          ? <div className="team-manage-confirm" role="alertdialog" aria-label={`Turn off two-step sign-in for ${member.name}`}><p><strong>Turn off two-step sign-in for {member.name}?</strong> Only do this if you’ve confirmed it’s really them and they’ve lost their phone and recovery codes. They’ll be signed out everywhere.</p>
+            <div><button type="button" className="inventory-quiet-button team-manage-inline" disabled={Boolean(busy)} onClick={() => setConfirmingReset(false)}>Cancel</button><button type="button" className="team-manage-danger" disabled={Boolean(busy)} onClick={clearTwoStep}>{busy === "two-step" ? "Turning off…" : "Turn off"}</button></div></div>
+          : <><p>{firstName} signs in with a password and a code from their phone. If they lose their phone and recovery codes, you can turn it off so they can sign in and set it up again.</p>
+            <button type="button" className="team-manage-danger-quiet" disabled={Boolean(busy)} onClick={() => setConfirmingReset(true)}>Turn off two-step sign-in</button></>}
       </section>}
 
       <section className="team-manage-section">
@@ -164,7 +180,7 @@ export default function TeamWorkspace() {
       {!loaded ? <div className="empty-state" role="status">Loading team members…</div> : visible.length ? <div className="table-wrap"><table className="order-table"><thead><tr><th>Name</th><th>Role</th><th>Sign-in account</th><th><span className="sr-only">Actions</span></th></tr></thead><tbody>{visible.map(member => <tr key={member.id}>
         <td><strong>{member.name}</strong>{member.email && <small className="team-member-email">{member.email}</small>}</td>
         <td>{member.role_label ?? member.job_title}{member.location && <small className="team-store-label">{storeLabels[member.location]}</small>}</td>
-        <td><span className={`team-account-note is-${member.status}`}>{statusLabels[member.status]}</span>{member.status === "invited" && member.invitation_expires_at && <small className="team-member-email">Expires {expiry(member.invitation_expires_at)}</small>}</td>
+        <td><span className={`team-account-note is-${member.status}`}>{statusLabels[member.status]}</span>{member.status === "invited" && member.invitation_expires_at && <small className="team-member-email">Expires {expiry(member.invitation_expires_at)}</small>}{member.two_step && <small className="team-member-email">Two-step sign-in on</small>}</td>
         <td>{member.manageable ? <button type="button" className="inventory-quiet-button team-reinvite" onClick={() => { setManaging(member); setNotice(""); }}><UserRoundCog size={15} />Manage</button> : member.is_self ? <span className="team-account-note">You</span> : null}</td>
       </tr>)}</tbody></table></div> : !error && <div className="empty-state">{members.length ? "No team members match this search." : "No team members recorded yet."}</div>}
     </section>

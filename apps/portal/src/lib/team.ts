@@ -4,7 +4,7 @@ export type TeamStatus = "active" | "invited" | "expired" | "deactivated" | "non
 export type TeamMember = {
   id: number; name: string; job_title: string; salary_eligible: boolean; has_account: boolean;
   email: string | null; role: StaffRole | null; role_label: string | null; status: TeamStatus;
-  location?: StoreLocation | null; invitation_expires_at: string | null; can_reinvite: boolean; is_self: boolean; manageable: boolean;
+  location?: StoreLocation | null; invitation_expires_at: string | null; can_reinvite: boolean; is_self: boolean; manageable: boolean; two_step?: boolean;
 };
 export type InvitableRole = { id: StaffRole; label: string };
 export type TeamDirectory = { members: TeamMember[]; emailDelivery: boolean; invitableRoles: InvitableRole[] };
@@ -46,3 +46,6 @@ export const changeTeamRole = (memberId: number, role: StaffRole, location?: Sto
 
 export const setTeamAccess = (memberId: number, action: "deactivate" | "reactivate") =>
   teamJson<{ member: TeamMember }>(`/api/staff-team/${memberId}/${action}`, { method: "POST" });
+
+export const resetTwoStep = (memberId: number) =>
+  teamJson<{ member: TeamMember }>(`/api/staff-team/${memberId}/two-factor-reset`, { method: "POST" });
