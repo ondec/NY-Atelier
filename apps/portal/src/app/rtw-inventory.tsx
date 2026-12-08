@@ -14,7 +14,7 @@ import { shopCatalogue } from "@/lib/shop-catalogue";
 import { Fragment, FormEvent, useEffect, useState } from "react";
 import { ArrowLeft, ArrowDownLeft, ArrowUpRight, Minus, PackagePlus, Plus, Search, X } from "@/components/icons";
 
-import { GalleryFields, InventoryDrawer, preparePhoto, readGallery } from "./catalogue-editor";
+import { GalleryFields, InventoryDrawer, readGallery, uploadPhoto } from "./catalogue-editor";
 import CatalogueImport from "./catalogue-import";
 
 export type InventoryView = "overview" | "products" | "activity";
@@ -280,7 +280,7 @@ export default function ReadyToWearInventory({ view, productId, canImport = fals
     setSavingVariant(true);
     try {
       if (swatch) visual.swatch = swatch;
-      if (hasPhoto) visual.photo = await preparePhoto(file, 240);
+      if (hasPhoto) visual.photo = await uploadPhoto(file, 480);
       if (!sizeVariant) visual.gallery = await readGallery(data, inventory.visuals?.[key]?.gallery ?? []);
       if (!form.isConnected) return;
       save({
@@ -292,7 +292,7 @@ export default function ReadyToWearInventory({ view, productId, canImport = fals
     } catch (error) {
       showMessage(error instanceof DOMException && error.name === "QuotaExceededError"
         ? "This browser is out of storage. Try saving without a photo."
-        : hasPhoto ? "Could not save the fabric photo. Choose a valid JPG, PNG or WebP image up to 15 MB." : "Could not save the variant in this browser.", "danger");
+        : hasPhoto ? (error instanceof Error && error.message ? error.message : "Could not save the fabric photo. Choose a valid JPG, PNG or WebP image up to 15 MB.") : "Could not save the variant in this browser.", "danger");
       return;
     } finally {
       setSavingVariant(false);

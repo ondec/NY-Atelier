@@ -4,7 +4,8 @@ import Image from "next/image";
 import { type ReactNode, useEffect, useRef } from "react";
 import {useStudioDialogHistory} from './showroom/use-studio-dialog-history';
 
-export async function preparePhoto(file: File, maxDimension: number) {
+/** Shrinks a chosen photo on the device (white behind transparency) to a JPEG no larger than maxDimension. */
+export async function preparePhoto(file: File, maxDimension: number): Promise<Blob> {
   if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 15 * 1024 * 1024) {
     throw new Error("Choose a JPG, PNG or WebP image up to 15 MB.");
   }
@@ -20,10 +21,28 @@ export async function preparePhoto(file: File, maxDimension: number) {
     context.fillStyle = "#fff";
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.drawImage(image, 0, 0, canvas.width, canvas.height);
-    return canvas.toDataURL("image/jpeg", 0.82);
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.85));
+    if (!blob) throw new Error("Could not prepare the photo.");
+    return blob;
   } finally {
     image.close();
   }
+}
+
+/** Prepares a catalogue photo and stores it in R2; returns its public address for the catalogue. */
+export async function uploadPhoto(file: File, maxDimension: number): Promise<string> {
+  const photo = await preparePhoto(file, maxDimension);
+  let response: Response;
+  try {
+    response = await fetch("/api/studio/media?folder=catalogue", { method: "POST", headers: { "Content-Type": "image/jpeg" }, body: photo });
+  } catch {
+    throw new Error("The photo could not be uploaded. Check the connection and try again.");
+  }
+  const result = await response.json().catch(() => ({})) as { path?: unknown; message?: unknown };
+  if (!response.ok || typeof result.path !== "string") {
+    throw new Error(typeof result.message === "string" ? result.message : "The photo could not be uploaded. Try again.");
+  }
+  return result.path;
 }
 
 /** `name` keeps two galleries in one form apart (e.g. campaign photos and close-ups). */
@@ -32,7 +51,8 @@ export async function readGallery(data: FormData, existing: string[], name = "ga
   const retained = existing.filter((_, index) => !removed.has(index));
   const files = data.getAll(`${name}Photos`).filter((file): file is File => file instanceof File && file.size > 0);
   if (retained.length + files.length > 6) throw new Error("A gallery can hold up to six photos.");
-  for (const file of files) retained.push(await preparePhoto(file, 720));
+  // Photos go to R2 one at a time; the catalogue keeps only their addresses.
+  for (const file of files) retained.push(await uploadPhoto(file, 1600));
   return retained;
 }
 

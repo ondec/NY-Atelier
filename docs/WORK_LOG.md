@@ -225,3 +225,10 @@
 - Private pages (account, appointment reply, saved) and unknown pages get `noindex`. A product or collection that is not in the catalogue answers 404 (the app still shows its not-found page). If the catalogue cannot be read, product pages load with the shop details. Staging keeps `noindex` everywhere.
 - Checks: typecheck, 19 site tests (8 new in `test/seo.test.ts`), both site builds, deploy dry run. Ran the Worker remotely against the live catalogue (no deploy): product, collection, 404 and private pages correct, product page renders normally.
 - Not done: the app does not change the browser-tab title when moving between pages without a reload; Google Search Console (needs Benjamin).
+
+## 2026-12-08 — Catalogue photos move to R2 (Claude)
+- Problem: NY Office saved product, colour and collection photos as data URLs inside the catalogue; the public catalogue drops those, so new photos never reached the shop.
+- Branch `rebuild/catalogue-photos-r2`: NY Office now shrinks each photo on the device (1600px; fabric swatches 480px, JPEG 85%) and uploads it to `/api/studio/media?folder=catalogue` (same `catalogue.manage` check as hero uploads). The catalogue stores only `/uploads/catalogue/<uuid>.jpg`.
+- `packages/shared/hero-media.ts`: `heroes` and `catalogue` folders; catalogue accepts photos only (no video); any other folder is refused with 422. Site and workspace serve `/uploads/catalogue/…` from R2 with a one-year immutable cache.
+- Checks: portal tsc, lint, 106 node tests, standalone and Cloudflare builds; site typecheck and 20 tests. Local Cloudflare run: photo served 200 with the immutable cache, missing photo 404, upload without sign-in 403. Signed-in upload not clicked through (no local password available).
+- Next after merge and deploy: copy the 34 bundled photos (`portal/public/catalogue`, `public/collections`) into R2 and repoint the live catalogue rows, after a backup and Benjamin's yes. WordPress images stay for the WordPress import.

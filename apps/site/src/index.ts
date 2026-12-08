@@ -181,7 +181,8 @@ async function page(request: Request, env: Env, site: Site): Promise<Response> {
 
 export async function handle(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
-  if (url.pathname.startsWith('/uploads/heroes/')) return env.MEDIA
+  // Public media in R2: website heroes and catalogue photos (serveHero allows only these two folders).
+  if (url.pathname.startsWith('/uploads/heroes/') || url.pathname.startsWith('/uploads/catalogue/')) return env.MEDIA
     ? serveHero(request, env.MEDIA) : new Response(null, { status: 503, headers: { 'Cache-Control': 'no-store' } });
   const target = route(url.pathname, request.method);
   switch (target.kind) {
