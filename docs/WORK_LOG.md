@@ -232,3 +232,10 @@
 - `packages/shared/hero-media.ts`: `heroes` and `catalogue` folders; catalogue accepts photos only (no video); any other folder is refused with 422. Site and workspace serve `/uploads/catalogue/…` from R2 with a one-year immutable cache.
 - Checks: portal tsc, lint, 106 node tests, standalone and Cloudflare builds; site typecheck and 20 tests. Local Cloudflare run: photo served 200 with the immutable cache, missing photo 404, upload without sign-in 403. Signed-in upload not clicked through (no local password available).
 - Next after merge and deploy: copy the 34 bundled photos (`portal/public/catalogue`, `public/collections`) into R2 and repoint the live catalogue rows, after a backup and Benjamin's yes. WordPress images stay for the WordPress import.
+
+## 2026-12-08 — Catalogue photos live on R2 (Claude)
+- PR #27 merged (cb1f3b4); ny-portal-production and ny-site-production deployed. Live: missing photo 404 on both hosts, upload without sign-in 403.
+- With Benjamin's yes, moved the 29 bundled photos the live catalogue uses (9 `/catalogue/*.jpg`, 20 `/collections/*`) to R2 `ny-atelier-media-production/catalogue/<uuid>.<ext>`; each served 200 with the same byte size.
+- Repointed 33 addresses in `catalogue_products`, `catalogue_colours` and `catalogue_collections` to `/uploads/catalogue/<uuid>.<ext>`; no old addresses left, same 39 rows. Backup (before/after SQL, old→new mapping, the update script) is outside the repo in `backups/catalogue-photos-2026-12-08/`.
+- Checked: public catalogue lists 29 photo URLs, all 200; the shop shows them with none broken.
+- Later: remove the bundled copies in `apps/portal/public/catalogue` and `public/collections` once nothing else uses them; WordPress images go with the WordPress import.
