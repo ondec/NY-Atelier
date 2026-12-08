@@ -5,6 +5,12 @@ export function signInError(status: number) {
   return 'Staff sign-in is temporarily unavailable. Please try again.';
 }
 
+export function codeError(status: number) {
+  if (status === 422) return 'That code isn’t right, or this sign-in has expired. Try again.';
+  if (status === 429) return 'Too many tries. Please wait a minute and try again.';
+  return 'Staff sign-in is temporarily unavailable. Please try again.';
+}
+
 export async function readSignInForm(request: Request) {
   if (!request.headers.get('content-type')?.startsWith('application/x-www-form-urlencoded')) {
     throw new Error('Expected a sign-in form.');
@@ -27,6 +33,7 @@ export async function readSignInForm(request: Request) {
   return {
     email: form.get('email') ?? '',
     password: form.get('password') ?? '',
+    code: form.get('code'),
     destination: form.get('next') === 'studio' ? 'studio' as const : 'office' as const,
   };
 }

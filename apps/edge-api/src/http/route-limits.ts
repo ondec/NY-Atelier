@@ -332,6 +332,31 @@ export const ROUTE_LIMITS = {
     "max": 10,
     "perSeconds": 60,
     "exact": true
+  },
+  "POST /api/staff/auth/two-factor/verify": {
+    "max": 10,
+    "perSeconds": 60,
+    "exact": true
+  },
+  "POST /api/staff/auth/two-factor/setup": {
+    "max": 10,
+    "perSeconds": 60,
+    "exact": true
+  },
+  "POST /api/staff/auth/two-factor/confirm": {
+    "max": 10,
+    "perSeconds": 60,
+    "exact": true
+  },
+  "POST /api/staff/auth/two-factor/disable": {
+    "max": 10,
+    "perSeconds": 60,
+    "exact": true
+  },
+  "POST /api/demo/staff/team/{member}/two-factor/reset": {
+    "max": 30,
+    "perSeconds": 60,
+    "exact": false
   }
 } as const;
 

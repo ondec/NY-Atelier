@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {readSignInForm, signInError} from './staff-sign-in-form.ts';
+import {codeError, readSignInForm, signInError} from './staff-sign-in-form.ts';
 
 const formRequest = fields => new Request('http://localhost/api/staff-sign-in', {
   method: 'POST', body: new URLSearchParams(fields),
@@ -9,8 +9,9 @@ const formRequest = fields => new Request('http://localhost/api/staff-sign-in', 
 test('native form preserves password characters and allows only Office or Studio destinations', async () => {
   const fields = {email: 'staff@example.test', password: 'example+ &!=secret', next: 'studio'};
   assert.deepEqual(await readSignInForm(formRequest(fields)), {
-    email: fields.email, password: fields.password, destination: 'studio',
+    email: fields.email, password: fields.password, code: null, destination: 'studio',
   });
+  assert.equal((await readSignInForm(formRequest({code: '123 456', next: 'office'}))).code, '123 456');
   assert.equal((await readSignInForm(formRequest({...fields, next: 'https://untrusted.example'}))).destination, 'office');
 });
 
@@ -24,4 +25,10 @@ test('redirect errors expose fixed messages rather than credentials or arbitrary
   assert.match(signInError(429), /Too many/);
   assert.match(signInError(422), /valid staff email/);
   assert.equal(signInError(NaN), signInError(503));
+});
+
+test('two-step code errors are fixed messages', () => {
+  assert.match(codeError(422), /code isn’t right/);
+  assert.match(codeError(429), /Too many/);
+  assert.equal(codeError(NaN), codeError(503));
 });

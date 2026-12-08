@@ -35,6 +35,8 @@ Everything runs on the **Workers Free plan**. Staff sign-in uses bcrypt (about 2
 
 In `codebase/apps/edge-api`, with `CLOUDFLARE_ACCOUNT_ID=769879622a9952ecd9b23d77c2997e52` set, run `npx wrangler secret put NAME --env production` and paste the value at its prompt (never at the command line or in chat). Never set `PASSKEYS_USER_HANDLE_SECRET`.
 
+Don't change `APP_KEY`: it also seals each staff member's two-step sign-in key (and passkeys and pending emails use it). Changing it would make every two-step sign-in stop working until a manager turns it off for each person in Team.
+
 ## Deploying
 
 From the Mac (Wrangler OAuth login; Benjamin's role can't create an API token):
@@ -44,6 +46,12 @@ From the Mac (Wrangler OAuth login; Benjamin's role can't create an API token):
 - Workspace: `apps/portal`, `rm -rf .open-next && npm run cf:build`, then `npx opennextjs-cloudflare deploy --env production`.
 
 New D1 migrations go in before the API deploy: `npx wrangler d1 migrations apply DB --env production --remote`.
+
+## Passwords and two-step sign-in
+
+- Passwords are stored with bcrypt (cost 12). New passwords (staff setup and reset, customer sign-up and change) are checked against Have I Been Pwned; only the first 5 characters of the password's SHA-1 are sent. If that service is down, the check is skipped.
+- Any staff member can turn on two-step sign-in from the account menu (authenticator app code plus 10 single-use recovery codes). It's optional for now.
+- Someone who loses their phone and codes: a manager turns it off in NY Office → Team. Owner accounts can't be changed there; an owner who loses both needs a developer to remove their row from `staff_two_factor` in D1.
 
 ## Still to do
 

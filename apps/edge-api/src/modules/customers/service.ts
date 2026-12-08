@@ -5,7 +5,7 @@ import { sha256 } from '../../http/auth';
 import { isoUtc,parseUtcTimestamp } from '../../db/dates';
 import { isNoticeRecipient } from '../../mail/address';
 import { recordNotificationFailure } from '../../notify/failures';
-import { dummyHash,equal,hmac,needsRehash,passwordHash,passwordMatches,randomHex,randomCode,sealDelivery,signingKey } from './crypto';
+import { dummyHash,equal,hmac,needsRehash,passwordHash,passwordMatches,randomHex,randomCode,rejectLeakedPassword,sealDelivery,signingKey } from './crypto';
 
 export type Customer={id:number;name:string;email:string|null;phone:string|null;password:string|null;email_verified_at:string|null;phone_verified_at:string|null;first_signed_in_at:string|null};
 type Challenge={id:string;channel:string;destination:string;code_hash:string;link_hash:string|null;attempts:number;expires_at:string;consumed_at:string|null;password_hash:string|null};
@@ -47,6 +47,7 @@ export async function start(env:Env,channel:string,destination:string,ip:string|
  // No SMS provider at launch. The array driver is confined to isolated tests, never a logging backdoor.
  if(channel==='phone' && !(env.APP_ENV==='test'&&env.CUSTOMER_SMS_DRIVER==='array'))throw new ApiError(503,'Service Unavailable');
  const id=crypto.randomUUID(),code=randomCode(),token=channel==='email'?randomHex():null;
+ if(password!==null)await rejectLeakedPassword(env,password);
  const now=isoUtc(),expires=isoUtc(Date.now()+15*60000),hash=password!==null?await passwordHash(env,password):null;
  await env.DB.batch([
   env.DB.prepare('UPDATE customer_sign_in_challenges SET consumed_at=?,delivery_payload=NULL WHERE destination=? AND consumed_at IS NULL').bind(now,normalized),
@@ -101,6 +102,7 @@ export async function changePassword(env:Env,id:number,tokenId:number,current:st
  const c=await customer(env,id);
  if(c.password && (current===null||!await passwordMatches(current,c.password)))throw error('currentPassword','Your current password is not right.');
  if(!c.email?.trim()||c.email_verified_at===null)throw error('password','Confirm your email address first, then add a password.');
+ await rejectLeakedPassword(env,password);
  const hash=await passwordHash(env,password),now=isoUtc();
  // The freshly salted hash gates dependent writes in this atomic batch.
  const results=await env.DB.batch([

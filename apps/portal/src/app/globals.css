@@ -911,3 +911,23 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .team-store-select select{min-height:44px;border:1px solid #d9d3c6;border-radius:999px;padding:0 16px;background:#fff;color:#123c45}
 .team-store-label{display:block;color:#72817c;font-size:12px;margin-top:2px}
 .order-delivery-status{display:block;margin-top:3px;font-size:12px;color:#8a6d2b}.order-delivery-status.is-out,.order-delivery-status.is-collecting{color:#2f5f8a}.order-delivery-status.is-delivered{color:#2e6b4a}
+/* Two-step sign-in dialog (account menu) */
+.two-step-dialog p{margin:14px 0 0;line-height:1.5;font-size:14px}
+.two-step-dialog form{display:grid;gap:12px;margin-top:16px}
+.two-step-dialog label{display:grid;gap:6px;font-size:13px;font-weight:600}
+.two-step-dialog input{min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:16px;color:var(--petrol)}
+.two-step-dialog input[name=code]{letter-spacing:.18em;font-variant-numeric:tabular-nums}
+.two-step-primary,.two-step-secondary,.two-step-actions>button,.two-step-actions>a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none}
+.two-step-primary{border:0;background:var(--petrol);color:#fffdf8}
+.two-step-secondary,.two-step-actions>button:not(.two-step-primary),.two-step-actions>a{border:1px solid var(--line);background:transparent;color:var(--petrol)}
+.two-step-primary:disabled,.two-step-secondary:disabled{opacity:.6;cursor:default}
+.two-step-qr{display:block;width:min(220px,70vw);height:auto;margin:14px auto 0;border:1px solid var(--line);border-radius:16px}
+.two-step-key code{display:inline-block;margin-top:4px;padding:4px 8px;border-radius:8px;background:#edf0e9;font-size:14px;letter-spacing:.06em;word-break:break-all}
+.two-step-link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:14px;font-weight:600;color:var(--petrol);text-underline-offset:4px}
+.two-step-done{display:flex;align-items:center;gap:8px;font-weight:600}
+.two-step-codes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 0;padding:14px 14px 14px 34px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.two-step-codes code{font-size:15px;letter-spacing:.06em}
+.two-step-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.two-step-actions .two-step-primary{margin-left:auto}
+.two-step-dialog :is(button,a,input):focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+@media(max-width:600px){.two-step-codes{grid-template-columns:1fr}.two-step-actions .two-step-primary{margin-left:0;width:100%}}

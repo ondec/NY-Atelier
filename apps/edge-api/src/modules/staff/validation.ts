@@ -29,3 +29,8 @@ const role=field('role',{oneOf:[...INVITABLE_ROLES]});
 export const roleSchema=z.object({role,location});
 const name=z.unknown().optional().superRefine((v,ctx)=>{const add=(message:string)=>ctx.addIssue({code:'custom',message});if(missing(v)){add('The name field is required.');return;}if(typeof v!=='string')add('The name field must be a string.');if(size(v)<2)add('The name field must be at least 2 characters.');if(size(v)>120)add('The name field must not be greater than 120 characters.');}).transform(String);
 export const inviteSchema=z.object({name,email,role,location});
+const code=field('code',{string:true,max:32});
+export const twoStepVerifySchema=z.object({challenge:field('challenge',{string:true,max:128}),code});
+export const twoStepSetupSchema=z.object({password});
+export const twoStepConfirmSchema=z.object({code});
+export const twoStepDisableSchema=z.object({password,code});
