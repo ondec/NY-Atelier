@@ -131,6 +131,21 @@ test('the Cloudflare upload handler checks same-origin and the staff permission 
         assert.equal(bucket.map.size, 1);
         assert.equal(calls.at(-1).headers.get('X-NY-Client-IP'), '203.0.113.9');
         assert.equal(calls.at(-1).headers.get('Authorization'), 'Bearer 1|' + 'a'.repeat(48));
+        // Catalogue photos: their own folder; any other folder is refused before R2 is touched.
+        const catalogue = (folder, extra = {}) => new Request('https://workspace.example.test/api/studio/media?folder=' + folder, { method: 'POST', headers: { Host: 'workspace.example.test', Origin: 'https://workspace.example.test', Cookie: cookie, 'CF-Connecting-IP': '203.0.113.9', 'Content-Type': 'image/png', 'Content-Length': String(bytes().length), ...extra }, body: bytes() });
+        assert.equal(isHeroUpload(catalogue('catalogue')), true);
+        const photo = await heroUpload(catalogue('catalogue'), env);
+        assert.equal(photo.status, 200);
+        assert.match((await photo.json()).path, /^https:\/\/site.example.test\/uploads\/catalogue\/[a-f0-9-]{36}\.png$/);
+        assert.equal([...bucket.map.keys()].filter(key => key.startsWith('catalogue/')).length, 1);
+        for (const folder of ['fittings', 'backups', '..%2Ffittings', '']) {
+            const refused = await heroUpload(catalogue(folder), env);
+            assert.equal(refused.status, 422, folder);
+        }
+        assert.equal(bucket.map.size, 2);
+        permissions = [];
+        assert.equal((await heroUpload(catalogue('catalogue'), env)).status, 403);
+        assert.equal(bucket.map.size, 2);
     }
     finally {
         if (oldFixed === undefined) {
@@ -150,4 +165,27 @@ test('a conditional R2 collision never deletes an existing object', async () => 
     };
     await assert.rejects(() => hero.uploadHero(new Request('https://example.test', { method: 'POST', headers: { 'Content-Type': 'image/png', 'Content-Length': String(bytes().length) }, body: bytes() }), bucket, fixed));
     assert.equal(deletions, 0);
+});
+test('catalogue photos go to their own folder, are photos only, and are served from that folder alone', async () => {
+    const bucket = store(), data = bytes();
+    const upload = (type, body, folder) => hero.uploadHero(new Request('https://example.test', { method: 'POST', headers: { 'Content-Type': type, 'Content-Length': String(body.length) }, body }), bucket, fixed, folder);
+    const path = await upload('image/png', data, 'catalogue');
+    assert.match(path, /^\/uploads\/catalogue\/[a-f0-9-]{36}\.png$/);
+    assert.deepEqual([...bucket.map.keys()], ['catalogue/' + path.split('/').pop()]);
+    const video = new Uint8Array([0, 0, 0, 0x18, 0x66, 0x74, 0x79, 0x70, 0x69, 0x73, 0x6f, 0x6d, 0, 0, 0, 0]);
+    await assert.rejects(() => upload('video/mp4', video, 'catalogue'), /JPG, PNG or WebP photo/);
+    assert.equal(bucket.map.size, 1);
+    let response = await hero.serveHero(new Request('https://site.example.test' + path), bucket);
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('Content-Type'), 'image/png');
+    assert.equal(response.headers.get('Cache-Control'), 'public, max-age=31536000, immutable');
+    assert.deepEqual(new Uint8Array(await response.arrayBuffer()), data);
+    // The same file name under the hero folder, another folder, or as a catalogue video is not found.
+    const name = path.split('/').pop();
+    for (const other of ['/uploads/heroes/' + name, '/uploads/fittings/' + name, '/uploads/catalogue/' + name.replace('.png', '.mp4'), '/uploads/catalogue/../fittings/' + name]) {
+        assert.equal((await hero.serveHero(new Request('https://site.example.test' + other), bucket)).status, 404, other);
+    }
+    assert.equal(hero.mediaFolder(null), 'heroes');
+    assert.equal(hero.mediaFolder('catalogue'), 'catalogue');
+    assert.equal(hero.mediaFolder('fittings'), null);
 });

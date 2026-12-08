@@ -3,7 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { canManageCatalogue, studioSameOrigin } from '@/lib/studio-access';
 import { onCloudflare } from '@/lib/api-fetch';
-import { HERO_TYPES, HeroMediaError, heroMime } from '../../../../../../../packages/shared/hero-media';
+import { HERO_TYPES, HeroMediaError, heroMime, mediaFolder } from '../../../../../../../packages/shared/hero-media';
 export const runtime = 'nodejs';
 const headers = { 'Cache-Control': 'no-store', 'Vary': 'Cookie' };
 export async function POST(request: Request) {
@@ -15,7 +15,11 @@ export async function POST(request: Request) {
         if (onCloudflare()) {
             throw new HeroMediaError(503, 'Media storage is unavailable. Try again.');
         }
-        // Ordinary local Next.js development keeps the existing public/uploads/heroes disk path.
+        // Ordinary local Next.js development keeps the existing public/uploads/<folder> disk path.
+        const target = mediaFolder(new URL(request.url).searchParams.get('folder'));
+        if (!target) {
+            throw new HeroMediaError(422, 'Choose where the upload belongs.');
+        }
         let file: File;
         if (request.headers.get('content-type')?.startsWith('multipart/form-data')) {
             const value = (await request.formData().catch(() => null))?.get('file');
@@ -36,16 +40,16 @@ export async function POST(request: Request) {
             file = new File([bytes], 'upload', { type: mime });
         }
         const mime = heroMime(new Uint8Array(await file.slice(0, 64).arrayBuffer())), kind = mime ? HERO_TYPES[mime] : undefined;
-        if (!kind || mime !== file.type) {
-            throw new HeroMediaError(422, 'Choose a JPG, PNG or WebP photo, or an MP4 or WebM video.');
+        if (!kind || mime !== file.type || target === 'catalogue' && mime.startsWith('video/')) {
+            throw new HeroMediaError(422, target === 'catalogue' ? 'Choose a JPG, PNG or WebP photo.' : 'Choose a JPG, PNG or WebP photo, or an MP4 or WebM video.');
         }
         if (file.size > kind.limit) {
             throw new HeroMediaError(422, file.type.startsWith('video/') ? 'Videos can be up to 100 MB.' : 'Photos can be up to 15 MB.');
         }
-        const folder = path.join(process.cwd(), 'public', 'uploads', 'heroes'), name = randomUUID() + '.' + kind.extension;
+        const folder = path.join(process.cwd(), 'public', 'uploads', target), name = randomUUID() + '.' + kind.extension;
         await mkdir(folder, { recursive: true });
         await writeFile(path.join(folder, name), Buffer.from(await file.arrayBuffer()), { flag: 'wx' });
-        return Response.json({ path: '/uploads/heroes/' + name }, { headers });
+        return Response.json({ path: '/uploads/' + target + '/' + name }, { headers });
     }
     catch (error) {
         return Response.json({ message: error instanceof HeroMediaError ? error.message : 'Media storage is unavailable. Try again.' }, { status: error instanceof HeroMediaError ? error.status : 503, headers });

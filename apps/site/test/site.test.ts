@@ -145,6 +145,15 @@ test('public hero media is read from only the hero prefix, with ranges and witho
  response=await send(env,'/uploads/heroes/'+name,{method:'POST'});assert.equal(response.status,405);
 });
 
+test('public catalogue photos are read from only the catalogue prefix, photos only',async()=>{
+ const name=crypto.randomUUID()+'.jpg',data=new Uint8Array([9,8,7]),keys:string[]=[];
+ const {env,calls}=environment(undefined,{MEDIA:{head:async key=>{keys.push(key);return {size:data.length,httpEtag:'"synthetic"'};},get:async()=>({body:new Response(data).body!}),put:async()=>{throw new Error('Read-only test');},delete:async()=>{throw new Error('Read-only test');}}});
+ let response=await send(env,'/uploads/catalogue/'+name);assert.equal(response.status,200);assert.equal(response.headers.get('Content-Type'),'image/jpeg');assert.deepEqual(new Uint8Array(await response.arrayBuffer()),data);assert.deepEqual(keys,['catalogue/'+name]);assert.equal(calls.length,0);
+ response=await send(env,'/uploads/catalogue/'+crypto.randomUUID()+'.mp4');assert.equal(response.status,404);
+ response=await send(env,'/uploads/fittings/'+name);assert.notEqual(response.status,200);
+ assert.equal(keys.length,1);
+});
+
 test('customer API calls pass through unchanged with the bearer token and visitor IP, without cookies', async () => {
   const { env, calls } = environment(call => new Response(JSON.stringify({ path: new URL(call.url).pathname + new URL(call.url).search }), { status: 201, headers: { 'Content-Type': 'application/json', 'Set-Cookie': 'x=1' } }));
   const response = await send(env, '/api/customer/consultations?page=2', { method: 'POST', body: '{"note":"hem"}', headers: { Authorization: 'Bearer 5|token', 'Content-Type': 'application/json', Cookie: '__Host-ny_customer=abc', 'X-NY-Client-IP': '198.51.100.1' } });

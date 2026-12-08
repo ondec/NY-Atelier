@@ -1,4 +1,4 @@
-/** Public marketing media only. This module never accepts a caller-supplied R2 key. */
+/** Public media only: website heroes and catalogue photos. This module never accepts a caller-supplied R2 key. */
 export const HERO_TYPES: Record<string, {
     extension: string;
     limit: number;
@@ -33,6 +33,12 @@ export interface HeroBucket {
         body: ReadableStream<Uint8Array>;
     } | null>;
 }
+/** R2 folders for public media. Catalogue photos (products, colours, collections) are photos only, never video. */
+export type MediaFolder = 'heroes' | 'catalogue';
+/** The folder an upload asks for (?folder=…); hero uploads name none. Anything else is refused. */
+export function mediaFolder(value: string | null): MediaFolder | null {
+    return value === null || value === 'heroes' ? 'heroes' : value === 'catalogue' ? 'catalogue' : null;
+}
 export class HeroMediaError extends Error {
     status: number;
     constructor(status: number, message: string) {
@@ -43,7 +49,7 @@ export class HeroMediaError extends Error {
 const reject = (status: number, message: string): never => {
     throw new HeroMediaError(status, message);
 };
-const PUBLIC = /^\/uploads\/heroes\/([a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}\.(jpg|png|webp|mp4|webm))$/i;
+const PUBLIC = /^\/uploads\/(heroes|catalogue)\/([a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}\.(jpg|png|webp|mp4|webm))$/i;
 const ascii = (b: Uint8Array, a: number, z: number) => String.fromCharCode(...b.subarray(a, z));
 export function heroMime(bytes: Uint8Array): string | null {
     if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) {
@@ -77,10 +83,10 @@ function fixedLength(length: number): Fixed {
     return new ctor(length);
 }
 /** Raw File request bodies stream through a known-length buffer, so 100-MiB videos are never buffered as formData. */
-export async function uploadHero(request: Request, bucket: HeroBucket, makeFixed: (n: number) => Fixed = fixedLength): Promise<string> {
+export async function uploadHero(request: Request, bucket: HeroBucket, makeFixed: (n: number) => Fixed = fixedLength, folder: MediaFolder = 'heroes'): Promise<string> {
     const mime = (request.headers.get('content-type') ?? '').split(';')[0].toLowerCase(), kind = HERO_TYPES[mime];
-    if (!kind) {
-        reject(422, 'Choose a JPG, PNG or WebP photo, or an MP4 or WebM video.');
+    if (!kind || folder === 'catalogue' && mime.startsWith('video/')) {
+        reject(422, folder === 'catalogue' ? 'Choose a JPG, PNG or WebP photo.' : 'Choose a JPG, PNG or WebP photo, or an MP4 or WebM video.');
     }
     const header = request.headers.get('content-length');
     if (!header || !/^\d+$/.test(header)) {
@@ -121,7 +127,7 @@ export async function uploadHero(request: Request, bucket: HeroBucket, makeFixed
         if (heroMime(prefix) !== mime) {
             reject(422, 'The file contents do not match the selected photo or video type.');
         }
-        const name = crypto.randomUUID() + '.' + kind.extension, key = 'heroes/' + name, stream = makeFixed(length), writer = stream.writable.getWriter();
+        const name = crypto.randomUUID() + '.' + kind.extension, key = folder + '/' + name, stream = makeFixed(length), writer = stream.writable.getWriter();
         let created = false;
         const upload = bucket.put(key, stream.readable, { httpMetadata: { contentType: mime }, onlyIf: { etagDoesNotMatch: '*' } }).then(object => {
             if (!object) {
@@ -162,7 +168,7 @@ export async function uploadHero(request: Request, bucket: HeroBucket, makeFixed
             if (!object) {
                 throw new HeroMediaError(503, 'Media storage is unavailable. Try again.');
             }
-            return '/uploads/heroes/' + name;
+            return '/uploads/' + folder + '/' + name;
         }
         catch (e) {
             await reader.cancel().catch(() => {
@@ -194,11 +200,15 @@ export async function serveHero(request: Request, bucket: Pick<HeroBucket, 'head
     if (request.method !== 'GET' && request.method !== 'HEAD') {
         return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
     }
-    const key = 'heroes/' + match[1], head = await bucket.head(key);
+    const folder = match[1].toLowerCase();
+    if (folder === 'catalogue' && /^(mp4|webm)$/i.test(match[3])) {
+        return new Response(null, { status: 404 });
+    }
+    const key = folder + '/' + match[2], head = await bucket.head(key);
     if (!head) {
         return new Response(null, { status: 404 });
     }
-    const mime = Object.entries(HERO_TYPES).find(([, kind]) => kind.extension === match[2].toLowerCase())![0], etag = head.httpEtag ?? '"' + head.etag + '"', headers = new Headers({ 'Content-Type': mime, 'Content-Length': String(head.size), 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'public, max-age=31536000, immutable', 'Accept-Ranges': 'bytes', 'ETag': etag, 'Content-Disposition': 'inline' });
+    const mime = Object.entries(HERO_TYPES).find(([, kind]) => kind.extension === match[3].toLowerCase())![0], etag = head.httpEtag ?? '"' + head.etag + '"', headers = new Headers({ 'Content-Type': mime, 'Content-Length': String(head.size), 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'public, max-age=31536000, immutable', 'Accept-Ranges': 'bytes', 'ETag': etag, 'Content-Disposition': 'inline' });
     if (request.headers.get('if-none-match')?.split(',').map(s => s.trim()).some(s => s === etag || s === '*')) {
         headers.delete('Content-Length');
         return new Response(null, { status: 304, headers });
