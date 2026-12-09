@@ -53,6 +53,20 @@ export class ExactLimiter {
 function assertLimit(max: number, perSeconds: number): void {
   if (!Number.isSafeInteger(max) || max<1 || !Number.isSafeInteger(perSeconds) || perSeconds<1) throw new Error('Invalid rate limit');
 }
+/** IPv4 as is; IPv6 as its /64 (one home or server line), so rotating addresses inside one block shares one allowance. */
+export function rateIdentity(ip: string): string {
+  if (!ip.includes(':')) return ip;
+  const host = new URL(`http://[${ip}]/`).hostname.slice(1, -1).toLowerCase();
+  const [head, tail = ''] = host.split('::');
+  const left = head ? head.split(':') : [], right = host.includes('::') && tail ? tail.split(':') : [];
+  const groups = [...left, ...Array(8 - left.length - right.length).fill('0'), ...right];
+  // IPv4-mapped (::ffff:a.b.c.d) is one IPv4 visitor, not a share of the mapped block.
+  if (groups.slice(0, 5).every(g => g === '0') && groups[5] === 'ffff') {
+    const [hi, lo] = [parseInt(groups[6], 16), parseInt(groups[7], 16)];
+    return [hi >> 8, hi & 255, lo >> 8, lo & 255].join('.');
+  }
+  return groups.slice(0, 4).map(g => parseInt(g, 16).toString(16)).join(':') + '::/64';
+}
 export function routeKey(c: Context<AppEnv>, name: string): string {
   const principal=c.get('principal');
   // CF-Connecting-IP is set by Cloudflare, including for public mobile clients. Never trust XFF.
@@ -60,7 +74,7 @@ export function routeKey(c: Context<AppEnv>, name: string): string {
   const local = c.env.APP_ENV === 'local' || c.env.APP_ENV === 'test';
   if (!principal && !isClientIP(ip) && !local) throw new ApiError(503, 'Client identity unavailable.');
   // Staff and customer ids come from different tables and can be equal, so customers get their own bucket.
-  const identity=principal ? `${principal.kind==='customer' ? 'customer' : 'user'}:${principal.id}` : `ip:${isClientIP(ip) ? ip : 'local'}`;
+  const identity=principal ? `${principal.kind==='customer' ? 'customer' : 'user'}:${principal.id}` : `ip:${isClientIP(ip) ? rateIdentity(ip) : 'local'}`;
   // Name is the stable Laravel route URI, not a path containing a customer's ID/reference.
   return `${identity}|${['GET','HEAD'].includes(c.req.method) ? 'GET,HEAD' : c.req.method} ${name}`;
 }

@@ -285,3 +285,13 @@
   - `edge-api/src/http/rate-limit.ts` routeKey(): customers are keyed `customer:<id>`, so a customer can no longer use up the limits of the staff member with the same id. Staff keys (`user:<id>`) are unchanged.
   - Tests: new SEO and routeKey regression tests (both fail on the old code). API 838/838, site 22/22, typecheck clean.
   - All 5 confirmed audit findings are now fixed on this branch. Still open: the 2 needs-validation leads (Cloudflare IPv6 setting; whether a GitHub `staging` environment token still exists) and `npm audit` with network access.
+
+- 2026-12-09 (Claude): **PR #31 merged** (b16a816) after all 6 CI checks passed, and **deployed to production**. No migration. The Japseyan account needed `CLOUDFLARE_ACCOUNT_ID` set for wrangler.
+  - ny-api-production f533d9ff, ny-site-production bbb95812, ny-portal-production 10029ce6.
+  - Live checks: site and shop 200; customer start with an empty body 422; verify with a bad id 422; workspace sign-in 200, root 307 to sign-in. The first workspace request after deploy returned a single 503, likely a Workers Free cold-start CPU limit; repeated requests were fine.
+  - The mobile part of the fix ships with the next app build.
+
+- 2026-12-09 (Claude): **Closed the audit follow-ups** on branch `fix/audit-follow-ups`. Not merged or deployed.
+  - GitHub: there is no `staging` environment and no secrets anywhere (0 repo secrets; the two old Render `main - ny-atelier-preview*` environments hold 0). `.github/workflows/deploy-staging.yml` was removed, since staging is gone and it could expose a token if one were added.
+  - IPv6: site and workspace publish AAAA records, so the lead was real. `routeKey()` now keys an IPv6 visitor by its /64 (IPv4 and IPv4-mapped addresses stay per address). New `rateIdentity()` tests; API 839/839.
+  - npm audit (with network): nothing exploitable in deployed or shipped code. API runtime zod is 4.6.7 (patched). Flagged items are dev and build tools only: wrangler/miniflare/ws/undici/sharp in edge-api, portal and site (fix: wrangler 4.172.1, plus vitest-pool-workers major in edge-api); cross-spawn (Windows-only) and ws in the mobile Expo CLI and Metro dev server, not the app bundle. Package updates were not installed; they need Benjamin's go-ahead.
