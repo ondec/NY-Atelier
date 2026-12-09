@@ -4,7 +4,7 @@ import { isoUtc } from '../../db/dates';
 import { ApiError, ValidationError } from '../../http/errors';
 import type { InputBag } from '../../http/laravel-input';
 import { validateOrThrow } from '../../http/laravel-validator';
-import { clientName, extension, MEDIA_ROOT, MEDIA_TYPES, respond, sniff } from '../records/media';
+import { clientName, extension, MEDIA_ROOT, MEDIA_TYPES, assertCompleteImages, respond, sniff } from '../records/media';
 import { MAX_UPLOAD_BYTES } from '../records/service';
 import { findOrder } from './service';
 import { canChangeInspiration, canViewInspiration, type Viewer } from './workflow';
@@ -27,6 +27,7 @@ export async function add(env: Env, viewer: Viewer, reference: string, input: In
   if ((count?.n ?? 0) + files.length > MAX_FILES) throw tooMany();
 
   // Files go to R2 first; the rows then appear together, and only while the order stays within 12 files.
+  await assertCompleteImages(files);
   const uploads: { id: string; path: string; name: string; mime: string; size: number }[] = [];
   const now = isoUtc();
   try {

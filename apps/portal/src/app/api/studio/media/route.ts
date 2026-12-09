@@ -3,7 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { canManageCatalogue, studioSameOrigin } from '@/lib/studio-access';
 import { onCloudflare } from '@/lib/api-fetch';
-import { HERO_TYPES, HeroMediaError, heroMime, mediaFolder } from '../../../../../../../packages/shared/hero-media';
+import { DAMAGED_IMAGE, HERO_TYPES, HeroMediaError, heroMime, imageStructureOk, mediaFolder } from '../../../../../../../packages/shared/hero-media';
 export const runtime = 'nodejs';
 const headers = { 'Cache-Control': 'no-store', 'Vary': 'Cookie' };
 export async function POST(request: Request) {
@@ -46,9 +46,13 @@ export async function POST(request: Request) {
         if (file.size > kind.limit) {
             throw new HeroMediaError(422, file.type.startsWith('video/') ? 'Videos can be up to 100 MB.' : 'Photos can be up to 15 MB.');
         }
+        const bytes = new Uint8Array(await file.arrayBuffer());
+        if (mime.startsWith('image/') && !imageStructureOk(bytes, mime)) {
+            throw new HeroMediaError(422, DAMAGED_IMAGE);
+        }
         const folder = path.join(process.cwd(), 'public', 'uploads', target), name = randomUUID() + '.' + kind.extension;
         await mkdir(folder, { recursive: true });
-        await writeFile(path.join(folder, name), Buffer.from(await file.arrayBuffer()), { flag: 'wx' });
+        await writeFile(path.join(folder, name), Buffer.from(bytes), { flag: 'wx' });
         return Response.json({ path: '/uploads/' + target + '/' + name }, { headers });
     }
     catch (error) {

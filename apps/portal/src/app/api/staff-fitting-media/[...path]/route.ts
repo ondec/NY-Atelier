@@ -1,5 +1,6 @@
 import {staffBackendHeaders, staffRequestError} from '@/lib/staff-session';
 import { apiFetch } from "@/lib/api-fetch";
+import { MEDIA_CSP } from '../../../../../../../packages/shared/hero-media';
 
 export const runtime = 'nodejs';
 
@@ -18,7 +19,7 @@ export async function GET(request: Request, {params}: {params: Promise<{path: st
       headers, cache: 'no-store', signal: AbortSignal.timeout(30000),
     });
     if (!result.ok && result.status !== 416) return Response.json({message: 'Attachment unavailable.'}, {status: result.status});
-    const outgoing = new Headers({'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff', 'Vary': 'Cookie'});
+    const outgoing = new Headers({'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': MEDIA_CSP, 'Vary': 'Cookie'});
     for (const name of ['content-type', 'content-length', 'content-range', 'accept-ranges', 'content-disposition']) {
       const value = result.headers.get(name);
       if (value) outgoing.set(name, value);

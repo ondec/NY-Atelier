@@ -20,6 +20,7 @@ describe('Order inspiration (ProductionTest)', () => {
     const served = await api(`${ATTACH}/${photo}`, { config: c, token: manager.token });
     expect(served.status).toBe(200);
     expect(served.headers.get('Content-Type')).toBe('image/jpeg');
+    expect(served.headers.get('Content-Security-Policy')).toMatch(/default-src 'none'.*sandbox/);
     expect((await json<{ order: { attachments: { name: string }[] } }>(await api('/demo/staff/orders/NY-TEST-1', { config: c, token: manager.token }))).order.attachments[0].name).toBe('look.jpg');
 
     const tailor = await staffToken(c, 'tailor');
@@ -60,6 +61,12 @@ describe('Order inspiration (ProductionTest)', () => {
     expect(fake.status).toBe(422);
     expect(Object.keys((await json<{ errors: object }>(fake)).errors)).toEqual(['attachments.0']);
     expect((await api(ATTACH, { config: c, token: reception.token, form: new FormData() })).status).toBe(422);
+    // A real photo with a page hidden after it is refused, and nothing is stored, even alongside a good photo.
+    const before = (await env.MEDIA.list({ prefix: `fittings/orders/${id}/` })).objects.length;
+    const disguised = await api(ATTACH, { config: c, token: reception.token, form: upload(file(PNG, 'good.png'), file(Uint8Array.from([...JPEG, ...new TextEncoder().encode('<script>alert(1)</script>')]), 'look.jpg', 'image/jpeg')) });
+    expect(disguised.status).toBe(422);
+    expect((await json<{ errors: object }>(disguised)).errors).toEqual({ attachments: ['This photo looks damaged or has extra data attached. Save it again as a JPG and try again.'] });
+    expect((await env.MEDIA.list({ prefix: `fittings/orders/${id}/` })).objects.length).toBe(before);
     const two = await api(ATTACH, { config: c, token: reception.token, form: upload(file(mp4(), 'clip.mp4'), file(PNG, 'b.png')) });
     expect(two.status).toBe(201);
     expect((await json<{ attachments: unknown[] }>(two)).attachments).toHaveLength(12);

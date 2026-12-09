@@ -3,7 +3,9 @@ export const photoMaxEdge = 3000;
 /** JPEG quality for re-encoded photos; 0.85 is visually indistinguishable from the original for photographs. */
 export const photoQuality = 0.85;
 
-const compressible = /^image\/(jpeg|png|webp|heic|heif)$/;
+const compressible = /^image\/(jpeg|png|webp|gif|heic|heif)$/;
+/** Longest side kept for website hero photos: sharp on large screens. */
+export const heroMaxEdge = 2560;
 
 /** Target size for a photo: never enlarged, scaled down so its longest side is at most maxEdge. */
 export function photoTargetSize(width: number, height: number, maxEdge = photoMaxEdge) {
@@ -17,22 +19,19 @@ export function compressedPhotoName(name: string) {
   return `${base}.jpg`;
 }
 
-/** Keep the compressed copy only when it is meaningfully smaller, or when the photo had to be scaled down. */
-export function keepCompressed(originalBytes: number, compressedBytes: number, resized: boolean) {
-  return resized || compressedBytes < originalBytes * 0.9;
-}
 
 /**
- * Re-encodes a photo in the browser before upload: scales it down to photoMaxEdge and saves a high-quality JPEG.
- * Orientation is applied from the camera data, and location and other metadata are dropped.
- * Videos, GIFs and photos the browser cannot decode (for example HEIC outside Safari) are returned unchanged.
+ * Re-encodes every photo in the browser before upload: redraws it, scales it down to maxEdge and saves a fresh
+ * high-quality JPEG, so only clean pixels are stored. Orientation is applied from the camera data; location, other
+ * metadata and anything hidden in the original file are dropped. Videos, and photos the browser cannot decode
+ * (for example HEIC outside Safari), are sent as they are; the server then checks their whole structure.
  */
-export async function compressPhoto(file: File): Promise<File> {
+export async function compressPhoto(file: File, maxEdge = photoMaxEdge): Promise<File> {
   if (!compressible.test(file.type) || typeof createImageBitmap !== 'function') return file;
   let bitmap: ImageBitmap;
   try { bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch { return file; }
   try {
-    const target = photoTargetSize(bitmap.width, bitmap.height);
+    const target = photoTargetSize(bitmap.width, bitmap.height, maxEdge);
     const canvas = document.createElement('canvas');
     canvas.width = target.width; canvas.height = target.height;
     const context = canvas.getContext('2d');
@@ -42,7 +41,7 @@ export async function compressPhoto(file: File): Promise<File> {
     context.imageSmoothingQuality = 'high';
     context.drawImage(bitmap, 0, 0, target.width, target.height);
     const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/jpeg', photoQuality));
-    if (!blob || !keepCompressed(file.size, blob.size, target.resized)) return file;
+    if (!blob) return file;
     return new File([blob], compressedPhotoName(file.name), { type: 'image/jpeg', lastModified: file.lastModified });
   } finally {
     bitmap.close();

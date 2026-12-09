@@ -49,6 +49,8 @@ export class HeroMediaError extends Error {
 const reject = (status: number, message: string): never => {
     throw new HeroMediaError(status, message);
 };
+/** Served media is never treated as a page: no scripts, no requests, no forms, even if a file were disguised. */
+export const MEDIA_CSP = "default-src 'none'; img-src 'self'; media-src 'self'; style-src 'unsafe-inline'; sandbox";
 const PUBLIC = /^\/uploads\/(heroes|catalogue)\/([a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}\.(jpg|png|webp|mp4|webm))$/i;
 const ascii = (b: Uint8Array, a: number, z: number) => String.fromCharCode(...b.subarray(a, z));
 export function heroMime(bytes: Uint8Array): string | null {
@@ -126,6 +128,32 @@ export async function uploadHero(request: Request, bucket: HeroBucket, makeFixed
         }
         if (heroMime(prefix) !== mime) {
             reject(422, 'The file contents do not match the selected photo or video type.');
+        }
+        if (mime.startsWith('image/')) {
+            // Photos (15 MB at most) are read whole and must be structurally complete with nothing appended.
+            while (seen < length) {
+                const { done, value } = await reader.read();
+                if (done) {
+                    break;
+                }
+                initial.push(value);
+                seen += value.length;
+                if (seen > length) {
+                    reject(422, 'The uploaded file size changed.');
+                }
+            }
+            if (seen !== length) {
+                reject(422, 'The uploaded file size changed.');
+            }
+            const whole = new Uint8Array(length);
+            let at = 0;
+            for (const part of initial) {
+                whole.set(part, at);
+                at += part.length;
+            }
+            if (!imageStructureOk(whole, mime)) {
+                reject(422, DAMAGED_IMAGE);
+            }
         }
         const name = crypto.randomUUID() + '.' + kind.extension, key = folder + '/' + name, stream = makeFixed(length), writer = stream.writable.getWriter();
         let created = false;
@@ -208,7 +236,7 @@ export async function serveHero(request: Request, bucket: Pick<HeroBucket, 'head
     if (!head) {
         return new Response(null, { status: 404 });
     }
-    const mime = Object.entries(HERO_TYPES).find(([, kind]) => kind.extension === match[3].toLowerCase())![0], etag = head.httpEtag ?? '"' + head.etag + '"', headers = new Headers({ 'Content-Type': mime, 'Content-Length': String(head.size), 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'public, max-age=31536000, immutable', 'Accept-Ranges': 'bytes', 'ETag': etag, 'Content-Disposition': 'inline' });
+    const mime = Object.entries(HERO_TYPES).find(([, kind]) => kind.extension === match[3].toLowerCase())![0], etag = head.httpEtag ?? '"' + head.etag + '"', headers = new Headers({ 'Content-Type': mime, 'Content-Length': String(head.size), 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'public, max-age=31536000, immutable', 'Accept-Ranges': 'bytes', 'ETag': etag, 'Content-Disposition': 'inline', 'Content-Security-Policy': MEDIA_CSP });
     if (request.headers.get('if-none-match')?.split(',').map(s => s.trim()).some(s => s === etag || s === '*')) {
         headers.delete('Content-Length');
         return new Response(null, { status: 304, headers });
@@ -257,3 +285,129 @@ export function heroMediaOrigin(env: {
     }
     return url.origin;
 }
+
+// Whole-file structure check for uploaded images. A file passes only if its format's own structure
+// (segments, chunks or boxes) runs cleanly from the first byte to the last, with nothing appended,
+// so a valid image header can't smuggle a script, archive or page after it ("polyglot" files).
+// It walks lengths and markers only: cheap enough for a Worker, no decoding. Videos are not checked here.
+
+export type ImageType = 'image/jpeg' | 'image/png' | 'image/webp' | 'image/gif' | 'image/heic' | 'image/heif';
+export const IMAGE_TYPES: readonly string[] = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/heic', 'image/heif'];
+
+const u16 = (b: Uint8Array, i: number) => (b[i] << 8) | b[i + 1];
+const u32 = (b: Uint8Array, i: number) => ((b[i] << 24) >>> 0) + (b[i + 1] << 16) + (b[i + 2] << 8) + b[i + 3];
+const u32le = (b: Uint8Array, i: number) => b[i] + (b[i + 1] << 8) + (b[i + 2] << 16) + ((b[i + 3] << 24) >>> 0);
+const text = (b: Uint8Array, i: number, n: number) => String.fromCharCode(...b.subarray(i, i + n));
+const fourcc = (b: Uint8Array, i: number) => i + 4 <= b.length && /^[\x20-\x7e]{4}$/.test(text(b, i, 4));
+
+function jpeg(b: Uint8Array) {
+  if (b.length < 4 || b[0] !== 0xff || b[1] !== 0xd8) return false;
+  let i = 2, frame = false;
+  while (i < b.length) {
+    if (b[i] !== 0xff) return false;
+    while (i < b.length && b[i] === 0xff) i++; // fill bytes
+    if (i >= b.length) return false;
+    const marker = b[i++];
+    if (marker === 0xd9) return frame && i === b.length; // EOI must be the last byte
+    if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7) || marker === 0x00) return false; // not valid outside scan data
+    if (i + 2 > b.length) return false;
+    const length = u16(b, i);
+    if (length < 2 || i + length > b.length) return false;
+    if ((marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc)) frame = true;
+    i += length;
+    if (marker === 0xda) {
+      if (!frame) return false;
+      // Entropy-coded data runs until a marker that isn't a stuffed 0x00, a restart marker or fill.
+      while (i < b.length) {
+        if (b[i] === 0xff && i + 1 < b.length) {
+          const next = b[i + 1];
+          if (next === 0x00 || (next >= 0xd0 && next <= 0xd7)) { i += 2; continue; }
+          if (next === 0xff) { i++; continue; }
+          break;
+        }
+        i++;
+      }
+    }
+  }
+  return false;
+}
+
+const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+function png(b: Uint8Array) {
+  if (b.length < 8 || PNG_SIGNATURE.some((v, i) => b[i] !== v)) return false;
+  let i = 8, first = true;
+  while (i + 12 <= b.length) {
+    const length = u32(b, i), type = text(b, i + 4, 4);
+    if (!/^[A-Za-z]{4}$/.test(type) || length > 0x7fffffff || i + 12 + length > b.length) return false;
+    if (first && (type !== 'IHDR' || length !== 13)) return false;
+    first = false;
+    i += 12 + length;
+    if (type === 'IEND') return length === 0 && i === b.length;
+  }
+  return false;
+}
+
+function webp(b: Uint8Array) {
+  if (b.length < 20 || text(b, 0, 4) !== 'RIFF' || text(b, 8, 4) !== 'WEBP' || u32le(b, 4) !== b.length - 8) return false;
+  let i = 12, first = true;
+  while (i + 8 <= b.length) {
+    if (!fourcc(b, i)) return false;
+    const type = text(b, i, 4), size = u32le(b, i + 4), end = i + 8 + size + (size & 1);
+    if (first && !['VP8 ', 'VP8L', 'VP8X'].includes(type)) return false;
+    first = false;
+    if (end > b.length) return false;
+    i = end;
+  }
+  return !first && i === b.length;
+}
+
+function gif(b: Uint8Array) {
+  if (b.length < 14 || !['GIF87a', 'GIF89a'].includes(text(b, 0, 6))) return false;
+  let i = 13;
+  if (b[10] & 0x80) i += 3 * (1 << ((b[10] & 7) + 1)); // global colour table
+  const subBlocks = () => { while (i < b.length) { const size = b[i++]; if (size === 0) return true; i += size; } return false; };
+  let images = 0;
+  while (i < b.length) {
+    const block = b[i++];
+    if (block === 0x3b) return images > 0 && i === b.length; // trailer must be the last byte
+    if (block === 0x21) { if (i >= b.length) return false; i++; if (!subBlocks()) return false; continue; }
+    if (block !== 0x2c || i + 9 > b.length) return false;
+    const packed = b[i + 8]; i += 9;
+    if (packed & 0x80) i += 3 * (1 << ((packed & 7) + 1)); // local colour table
+    if (i >= b.length) return false;
+    i++; // LZW minimum code size
+    if (!subBlocks()) return false;
+    images++;
+  }
+  return false;
+}
+
+/** HEIC/HEIF (ISO base media file): top-level boxes must tile the file exactly, starting with ftyp and holding meta. */
+function heif(b: Uint8Array) {
+  let i = 0, first = true, meta = false;
+  while (i < b.length) {
+    if (i + 8 > b.length || !fourcc(b, i + 4)) return false;
+    let size = u32(b, i), header = 8;
+    const type = text(b, i + 4, 4);
+    if (size === 1) {
+      if (i + 16 > b.length || u32(b, i + 8) !== 0) return false; // over 4 GB is never a photo
+      size = u32(b, i + 12); header = 16;
+    } else if (size === 0) size = b.length - i;
+    if (size < header || i + size > b.length) return false;
+    if (first && type !== 'ftyp') return false;
+    first = false;
+    if (type === 'meta') meta = true;
+    i += size;
+  }
+  return !first && meta;
+}
+
+const CHECKS: Record<ImageType, (b: Uint8Array) => boolean> = { 'image/jpeg': jpeg, 'image/png': png, 'image/webp': webp, 'image/gif': gif, 'image/heic': heif, 'image/heif': heif };
+
+/** True when the bytes are a structurally complete image of the given (already sniffed) type. */
+export function imageStructureOk(bytes: Uint8Array, type: string): boolean {
+  const check = CHECKS[type as ImageType];
+  try { return Boolean(check && check(bytes)); } catch { return false; }
+}
+
+export const DAMAGED_IMAGE = 'This photo looks damaged or has extra data attached. Save it again as a JPG and try again.';
