@@ -11,4 +11,5 @@ beforeEach(async () => {
     'studio_catalogues', 'rate_limit_counters', 'notification_failures', 'delivery_zones', 'delivery_start_points', 'users', 'customers'];
   await env.DB.batch(tables.map(table => env.DB.prepare(`DELETE FROM ${table}`)));
   await env.DB.prepare('DELETE FROM sqlite_sequence').run();
+  await env.DB.prepare('UPDATE order_reference_counters SET last_number=1000').run();
 });
