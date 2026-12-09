@@ -12,6 +12,7 @@ export type InvitationResult = { member: TeamMember; delivery: "sent" | "not_con
 
 /** What each assignable role can reach, in plain words for the owner choosing it. */
 export const roleSummaries: Partial<Record<StaffRole, string>> = {
+  owner: "Everything, including finances, team and making or removing other owners. Only give this to people who run the business.",
   records: "Customer records only: names, contact details, measurements and fitting history in NY Studio. No sales, finances, orders or NY Office.",
   receptionist: "NY Office and NY Studio: customers, fittings, appointments, Ready-to-Wear sales and alterations. No finances or production management.",
   manager: "NY Office and NY Studio, including orders, production, catalogue and finances. No team management.",
@@ -49,3 +50,6 @@ export const setTeamAccess = (memberId: number, action: "deactivate" | "reactiva
 
 export const resetTwoStep = (memberId: number) =>
   teamJson<{ member: TeamMember }>(`/api/staff-team/${memberId}/two-factor-reset`, { method: "POST" });
+
+export const removeTeamMember = (memberId: number) =>
+  teamJson<{ removed: true }>(`/api/staff-team/${memberId}/remove`, { method: "POST" });

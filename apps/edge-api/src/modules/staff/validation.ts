@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { INVITABLE_ROLES } from '../../../../../packages/shared/permissions';
+import { TEAM_ROLES } from '../../../../../packages/shared/permissions';
 import { field } from '../public/validation';
 const email=field('email',{email:true,max:255});
 const missing=(v:unknown)=>v==null||v===''||(typeof v==='object'&&Object.keys(v).length===0);
@@ -25,7 +25,7 @@ export const activateSchema=z.object({token,...passwordInputs}).superRefine(conf
 export const resetSchema=z.object({email,token,...passwordInputs}).superRefine(confirmed).transform(v=>({...v,password:String(v.password)}));
 export const forgotSchema=z.object({email,next:z.unknown().optional().superRefine((v,ctx)=>{if(v===undefined)return;if(typeof v!=='string')ctx.addIssue({code:'custom',message:'The next field must be a string.'});if(!['office','studio'].includes(v as string))ctx.addIssue({code:'custom',message:'The selected next is invalid.'});}).transform(v=>v===undefined?'office':String(v))});
 const location=z.unknown().optional().superRefine((v,ctx)=>{if(v!=null&&!['atelier','rtw_store'].includes(v as string))ctx.addIssue({code:'custom',message:'The selected location is invalid.'});}).transform(v=>v==null?null:String(v));
-const role=field('role',{oneOf:[...INVITABLE_ROLES]});
+const role=field('role',{oneOf:[...TEAM_ROLES]});
 export const roleSchema=z.object({role,location});
 const name=z.unknown().optional().superRefine((v,ctx)=>{const add=(message:string)=>ctx.addIssue({code:'custom',message});if(missing(v)){add('The name field is required.');return;}if(typeof v!=='string')add('The name field must be a string.');if(size(v)<2)add('The name field must be at least 2 characters.');if(size(v)>120)add('The name field must not be greater than 120 characters.');}).transform(String);
 export const inviteSchema=z.object({name,email,role,location});

@@ -1,9 +1,9 @@
 "use client";
 
 import { type FormEvent, useEffect, useState } from "react";
-import { Check, ClipboardCheck, LockKeyhole, Plus, RefreshCw, Search, Send, UserRoundCog, X } from "@/components/icons";
+import { Check, ClipboardCheck, LockKeyhole, Plus, RefreshCw, Search, Send, Trash2, UserRoundCog, X } from "@/components/icons";
 import { InventoryDrawer } from "./catalogue-editor";
-import { changeTeamRole, getTeam, inviteTeamMember, reinviteTeamMember, roleSummaries, setTeamAccess, resetTwoStep, storeLabels, type InvitableRole, type InvitationResult, type StoreLocation, type TeamMember } from "@/lib/team";
+import { changeTeamRole, getTeam, inviteTeamMember, reinviteTeamMember, removeTeamMember, roleSummaries, setTeamAccess, resetTwoStep, storeLabels, type InvitableRole, type InvitationResult, type StoreLocation, type TeamMember } from "@/lib/team";
 import type { StaffRole } from "@/lib/staff-permissions";
 
 const statusLabels: Record<TeamMember["status"], string> = { active: "Active", invited: "Invitation sent", expired: "Invitation expired", deactivated: "Deactivated", none: "Not set up" };
@@ -28,17 +28,18 @@ function InvitationNotice({ result, onClose }: { result: InvitationResult; onClo
   </section>;
 }
 
-function ManageMember({ member, roles, onClose, onChanged, onReinvite }: { member: TeamMember; roles: InvitableRole[]; onClose: () => void; onChanged: (member: TeamMember, notice: string) => void; onReinvite: (member: TeamMember) => Promise<void> }) {
+function ManageMember({ member, roles, onClose, onChanged, onRemoved, onReinvite }: { member: TeamMember; roles: InvitableRole[]; onClose: () => void; onChanged: (member: TeamMember, notice: string) => void; onRemoved: (member: TeamMember, notice: string) => void; onReinvite: (member: TeamMember) => Promise<void> }) {
   const [role, setRole] = useState<StaffRole>(member.role ?? "records");
   const [store, setStore] = useState<StoreLocation>(member.location ?? "atelier");
-  const [busy, setBusy] = useState<"role" | "access" | "invite" | "two-step">();
+  const [busy, setBusy] = useState<"role" | "access" | "invite" | "two-step" | "remove">();
+  const [confirmingRemove, setConfirmingRemove] = useState(false);
   const [confirmingReset, setConfirmingReset] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [error, setError] = useState("");
   const deactivated = member.status === "deactivated";
   const firstName = member.name.split(/\s+/)[0];
 
-  async function run(kind: "role" | "access" | "invite" | "two-step", action: () => Promise<void>) {
+  async function run(kind: "role" | "access" | "invite" | "two-step" | "remove", action: () => Promise<void>) {
     if (busy) return;
     setBusy(kind); setError("");
     try { await action(); } catch (failure) { setError(failure instanceof Error ? failure.message : "That change could not be saved."); }
@@ -55,6 +56,11 @@ function ManageMember({ member, roles, onClose, onChanged, onReinvite }: { membe
     onChanged(updated, deactivated
       ? updated.status === "active" ? `${member.name} can sign in again.` : `${member.name}’s account is reactivated. Send a new invitation so they can finish setting it up.`
       : `${member.name} is deactivated and has been signed out.`);
+  });
+
+  const removeMember = () => run("remove", async () => {
+    await removeTeamMember(member.id);
+    onRemoved(member, `${member.name} has been removed from Team. Their name stays on past orders and payments.`);
   });
 
   const clearTwoStep = () => run("two-step", async () => {
@@ -96,7 +102,11 @@ function ManageMember({ member, roles, onClose, onChanged, onReinvite }: { membe
         <h3>Account</h3>
         {deactivated
           ? <><p>{firstName} can’t sign in. Reactivating restores their access with their existing password. If they never finished setting up, send them a new invitation afterwards.</p>
-            <button type="button" className="team-manage-primary" disabled={Boolean(busy)} onClick={toggleAccess}><LockKeyhole size={15} />{busy === "access" ? "Reactivating…" : "Reactivate account"}</button></>
+            <button type="button" className="team-manage-primary" disabled={Boolean(busy)} onClick={toggleAccess}><LockKeyhole size={15} />{busy === "access" ? "Reactivating…" : "Reactivate account"}</button>
+            {confirmingRemove
+              ? <div className="team-manage-confirm" role="alertdialog" aria-label={`Remove ${member.name}`}><p><strong>Remove {member.name} for good?</strong> They’ll disappear from Team and their sign-in details will be erased. This can’t be undone, but their name stays on the orders and payments they handled, and you can invite their email again later.</p>
+                <div><button type="button" className="inventory-quiet-button team-manage-inline" disabled={Boolean(busy)} onClick={() => setConfirmingRemove(false)}>Cancel</button><button type="button" className="team-manage-danger" disabled={Boolean(busy)} onClick={removeMember}>{busy === "remove" ? "Removing…" : "Remove"}</button></div></div>
+              : <button type="button" className="team-manage-danger-quiet" disabled={Boolean(busy)} onClick={() => setConfirmingRemove(true)}><Trash2 size={15} />Remove from Team</button>}</>
           : confirming
             ? <div className="team-manage-confirm" role="alertdialog" aria-label={`Deactivate ${member.name}`}><p><strong>Deactivate {member.name}?</strong> They’ll be signed out straight away and won’t be able to sign in until you reactivate them. Their records and history are kept.</p>
               <div><button type="button" className="inventory-quiet-button team-manage-inline" disabled={Boolean(busy)} onClick={() => setConfirming(false)}>Cancel</button><button type="button" className="team-manage-danger" disabled={Boolean(busy)} onClick={toggleAccess}>{busy === "access" ? "Deactivating…" : "Deactivate"}</button></div></div>
@@ -184,6 +194,6 @@ export default function TeamWorkspace() {
         <td>{member.manageable ? <button type="button" className="inventory-quiet-button team-reinvite" onClick={() => { setManaging(member); setNotice(""); }}><UserRoundCog size={15} />Manage</button> : member.is_self ? <span className="team-account-note">You</span> : null}</td>
       </tr>)}</tbody></table></div> : !error && <div className="empty-state">{members.length ? "No team members match this search." : "No team members recorded yet."}</div>}
     </section>
-    {managing && <ManageMember key={managing.id} member={managing} roles={roles} onClose={() => setManaging(undefined)} onReinvite={reinvite} onChanged={(updated, message) => { replaced(updated); setNotice(message); setResult(undefined); setManaging(undefined); }} />}
+    {managing && <ManageMember key={managing.id} member={managing} roles={roles} onClose={() => setManaging(undefined)} onReinvite={reinvite} onChanged={(updated, message) => { replaced(updated); setNotice(message); setResult(undefined); setManaging(undefined); }} onRemoved={(gone, message) => { setMembers(current => current.filter(item => item.id !== gone.id)); setNotice(message); setResult(undefined); setManaging(undefined); }} />}
   </>;
 }
