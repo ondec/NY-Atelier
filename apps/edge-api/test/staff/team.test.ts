@@ -57,4 +57,11 @@ describe('Staff invitations and team management',()=>{
   const records=await account(c,'records'),rBearer=await token(records.id);expect((await request(action(other.memberId,'remove'),{}, {config:c,token:rBearer})).status).toBe(403);
   expect((await request(action(other.memberId,'remove'),{}, {config:c,token:ownerBearer})).status).toBe(200);
  });
+ it('inviting with a name already on Team gives a clear message and changes nothing',async()=>{
+  const c=config(),o=await owner(c),m=await member(c,'manager');const before=(await env.DB.prepare('SELECT count(*) AS n FROM users').first<{n:number}>())!.n;
+  const r=await invite(c,o.token,{name:m.name,role:'owner'});expect(r.response.status).toBe(409);expect((r.body as unknown as {message:string}).message).toContain('already called');
+  expect((await env.DB.prepare('SELECT count(*) AS n FROM users').first<{n:number}>())!.n).toBe(before);
+  expect((await request(action(m.memberId,'deactivate'),{}, {config:c,token:o.token})).status).toBe(200);expect((await request(action(m.memberId,'remove'),{}, {config:c,token:o.token})).status).toBe(200);
+  expect((await invite(c,o.token,{name:m.name,role:'owner'})).response.status).toBe(201);
+ });
 });
