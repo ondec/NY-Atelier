@@ -17,7 +17,7 @@ function useChartSize() {
     observer.observe(element);
     return () => observer.disconnect();
   }, []);
-  return { ref, style: { "--finance-axis-size": `${Math.max(11, Math.min(36, 12 * 700 / width))}px` } as CSSProperties };
+  return { ref, style: { "--finance-axis-size": `${Math.max(13, Math.min(36, 14 * 700 / width))}px` } as CSSProperties };
 }
 
 export function CashFlowChart({ series, period, empty }: { series: FinancePoint[]; period: FinancePeriod; empty: boolean }) {
