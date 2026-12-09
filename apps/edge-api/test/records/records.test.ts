@@ -164,6 +164,9 @@ describe('Fitting photos and videos (Laravel FittingDetailsTest and FittingStora
   for(const bad of [file(new TextEncoder().encode('<script>bad</script>'),'fake.png','image/png'),file(mp4(20481*1024),'large.mp4','video/mp4'),file(new Uint8Array(5120),'zeros.mp4','video/mp4')]){
    const r=await call(`/${id}/measurements`,{config:c,token,form:upload(fitting(),[bad])});expect(r.status).toBe(422);expect(Object.keys((await json<{errors:object}>(r)).errors)).toEqual(['attachments.0']);
   }
+  // A real photo with a page hidden after it passes the type check but not the whole-file check.
+  const hidden=await call(`/${id}/measurements`,{config:c,token,form:upload(fitting(),[file(PNG,'ok.png','image/png'),file(Uint8Array.from([...JPEG,...new TextEncoder().encode('<script>bad</script>')]),'look.jpg','image/jpeg')])});
+  expect(hidden.status).toBe(422);expect((await json<{errors:object}>(hidden)).errors).toEqual({attachments:['This photo looks damaged or has extra data attached. Save it again as a JPG and try again.']});
   expect(await env.DB.prepare('SELECT (SELECT COUNT(*) FROM customer_measurements)+(SELECT COUNT(*) FROM fitting_attachments) n').first()).toEqual({n:0});expect(await objects()).toEqual([]);
  });
  it('keeps uploads under 60 MB in total',async()=>{

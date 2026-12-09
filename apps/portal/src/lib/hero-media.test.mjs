@@ -9,7 +9,8 @@ before(async () => {
     heroModule = 'data:text/javascript;base64,' + Buffer.from(js).toString('base64');
     hero = await import(heroModule);
 });
-const bytes = () => new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 1, 2, 3]);
+// A real 1×1 PNG: uploads must now be structurally complete images.
+const bytes = () => Uint8Array.from(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64'));
 const fixed = () => {
     const stream = new TransformStream();
     return { readable: stream.readable, writable: stream.writable };
@@ -188,4 +189,16 @@ test('catalogue photos go to their own folder, are photos only, and are served f
     assert.equal(hero.mediaFolder(null), 'heroes');
     assert.equal(hero.mediaFolder('catalogue'), 'catalogue');
     assert.equal(hero.mediaFolder('fittings'), null);
+});
+
+test('photos must be complete images with nothing appended, and served media is sandboxed', async () => {
+    const upload = (data, type = 'image/png') => hero.uploadHero(new Request('https://example.test', { method: 'POST', headers: { 'Content-Type': type, 'Content-Length': String(data.length) }, body: data, duplex: 'half' }), store(), () => new TransformStream());
+    const page = new TextEncoder().encode('<html><script>alert(1)</script></html>');
+    for (const data of [Uint8Array.from([...bytes(), ...page]), bytes().subarray(0, 40), Uint8Array.from([...bytes().subarray(0, 8), ...page])]) {
+        await assert.rejects(() => upload(data), (error) => error.status === 422 && /damaged or has extra data/.test(error.message));
+    }
+    assert.equal(hero.imageStructureOk(bytes(), 'image/png'), true);
+    const bucket = store(), path = await hero.uploadHero(new Request('https://example.test', { method: 'POST', headers: { 'Content-Type': 'image/png', 'Content-Length': String(bytes().length) }, body: bytes(), duplex: 'half' }), bucket, () => new TransformStream());
+    const response = await hero.serveHero(new Request('https://example.test' + path), bucket);
+    assert.match(response.headers.get('Content-Security-Policy'), /default-src 'none'.*sandbox/);
 });

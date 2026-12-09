@@ -1,5 +1,6 @@
 import type { Env } from '../../env';
-import { ApiError } from '../../http/errors';
+import { ApiError,ValidationError } from '../../http/errors';
+import { DAMAGED_IMAGE,IMAGE_TYPES,imageStructureOk,MEDIA_CSP } from '../../../../../packages/shared/hero-media';
 
 // Laravel's private "fittings" disk keeps files under this R2 prefix; database paths are relative to it.
 export const MEDIA_ROOT = 'fittings/';
@@ -64,7 +65,7 @@ export async function respond(env: Env, path: string, mime: string, rangeHeader:
   const key = MEDIA_ROOT + path;
   const head = await env.MEDIA.head(key);
   if (!head) throw new ApiError(404, '');
-  const headers = new Headers({ 'Content-Type': mime, 'Cache-Control': 'no-store, private', 'X-Content-Type-Options': 'nosniff', 'Content-Disposition': 'inline', 'Accept-Ranges': 'bytes' });
+  const headers = new Headers({ 'Content-Type': mime, 'Cache-Control': 'no-store, private', 'X-Content-Type-Options': 'nosniff', 'Content-Disposition': 'inline', 'Content-Security-Policy': MEDIA_CSP, 'Accept-Ranges': 'bytes' });
   const range = parseRange(rangeHeader, head.size);
   if (range === 'unsatisfiable') {
     headers.set('Content-Range', `bytes */${head.size}`);
@@ -79,4 +80,12 @@ export async function respond(env: Env, path: string, mime: string, rangeHeader:
   }
   headers.set('Content-Length', String(head.size));
   return new Response(object.body, { status: 200, headers });
+}
+
+/** Every photo must be structurally complete with nothing appended; checked for all files before any is stored. */
+export async function assertCompleteImages(files: File[]) {
+  for (const file of files) {
+    const mime = await sniff(file);
+    if (mime && IMAGE_TYPES.includes(mime) && !imageStructureOk(new Uint8Array(await file.arrayBuffer()), mime)) throw new ValidationError({ attachments: [DAMAGED_IMAGE] });
+  }
 }

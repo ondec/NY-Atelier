@@ -7,7 +7,7 @@ import { validateOrThrow, type RuleSet } from '../../http/laravel-validator';
 import { email as rfcEmail } from '../public/validation';
 import { normalizePhone } from '../customers/service';
 import { MEASUREMENTS, PIECES, TEMPLATES } from './fittings';
-import { clientName, extension, MEDIA_ROOT, MEDIA_TYPES, sniff } from './media';
+import { clientName, extension, MEDIA_ROOT, MEDIA_TYPES, assertCompleteImages, sniff } from './media';
 
 export const DEMO_CUSTOMER_NAME = 'Ama Mensah (demo)';
 const PAGE = 50, MAX_PAGE = 100;
@@ -241,6 +241,7 @@ export async function measure(env: Env, customer: CustomerRow, raw: InputBag): P
   if (existing) return settle(existing);
 
   // Files go to R2 first; the database rows then appear together in one atomic batch, or not at all.
+  await assertCompleteImages(files);
   const uploads: { id: string; path: string; name: string; mime: string; size: number }[] = [];
   const nonce = crypto.randomUUID(), now = isoUtc();
   try {

@@ -2,8 +2,16 @@ import { env } from 'cloudflare:test';
 import { expect, it } from 'vitest';
 import { serveHero, uploadHero } from '../../../packages/shared/hero-media';
 it('streams a hero to native R2 and serves public byte ranges without exposing fitting keys', async () => {
-    const bytes = crypto.getRandomValues(new Uint8Array(1024));
-    bytes.set([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+    // A complete PNG padded to about 1 KB with a private ancillary chunk of random bytes.
+    const png = Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=='), c => c.charCodeAt(0)), filler = crypto.getRandomValues(new Uint8Array(950));
+    const chunk = new Uint8Array(12 + filler.length);
+    new DataView(chunk.buffer).setUint32(0, filler.length);
+    chunk.set([0x72, 0x61, 0x4e, 0x64], 4);
+    chunk.set(filler, 8);
+    const bytes = new Uint8Array(png.length + chunk.length);
+    bytes.set(png.subarray(0, 33));
+    bytes.set(chunk, 33);
+    bytes.set(png.subarray(33), 33 + chunk.length);
     const request = new Request('https://workspace.example.test/api/studio/media', { method: 'POST', headers: { 'Content-Type': 'image/png', 'Content-Length': String(bytes.length) }, body: bytes });
     const path = await uploadHero(request, env.MEDIA), key = path.slice('/uploads/'.length);
     try {

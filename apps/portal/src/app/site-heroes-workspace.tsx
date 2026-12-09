@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ChevronDown, Trash2, Upload } from "@/components/icons";
 import type { SiteHero, SiteHeroes } from "@/lib/studio-catalogue-store";
 import { collectionStorageKey, readCollections, type Collection } from "./collections-workspace";
+import { compressPhoto, heroMaxEdge } from "@/lib/image-compression";
 
 export const heroesKey = "ny-atelier-site-heroes-v1";
 /** Fired after the hero settings change, so the catalogue sync shares them. */
@@ -114,7 +115,9 @@ export default function SiteHeroesWorkspace({ websiteBase }: { websiteBase: stri
     setUploading(true); setError("");
     try {
       const added: string[] = [];
-      for (const file of files) {
+      for (const chosen of files) {
+        // Photos are redrawn as a fresh JPEG before upload; videos go as they are.
+        const file = chosen.type.startsWith("image/") ? await compressPhoto(chosen, heroMaxEdge) : chosen;
         const response = await fetch("/api/studio/media", { method: "POST", headers: { "Content-Type": file.type }, body: file });
         const result = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(result.message ?? "Couldn’t upload the file.");
