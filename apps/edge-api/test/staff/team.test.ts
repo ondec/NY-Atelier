@@ -59,7 +59,7 @@ describe('Staff invitations and team management',()=>{
  });
  it('inviting with a name already on Team gives a clear message and changes nothing',async()=>{
   const c=config(),o=await owner(c),m=await member(c,'manager');const before=(await env.DB.prepare('SELECT count(*) AS n FROM users').first<{n:number}>())!.n;
-  const r=await invite(c,o.token,{name:m.name,role:'owner'});expect(r.response.status).toBe(409);expect(r.body.message).toContain('already called');
+  const r=await invite(c,o.token,{name:m.name,role:'owner'});expect(r.response.status).toBe(409);expect((r.body as unknown as {message:string}).message).toContain('already called');
   expect((await env.DB.prepare('SELECT count(*) AS n FROM users').first<{n:number}>())!.n).toBe(before);
   expect((await request(action(m.memberId,'deactivate'),{}, {config:c,token:o.token})).status).toBe(200);expect((await request(action(m.memberId,'remove'),{}, {config:c,token:o.token})).status).toBe(200);
   expect((await invite(c,o.token,{name:m.name,role:'owner'})).response.status).toBe(201);
