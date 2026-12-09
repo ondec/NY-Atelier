@@ -6,7 +6,7 @@ This is the current implementation guide for continuing work in Claude, Codex or
 
 > **Current state (7 December 2026):** everything runs on Cloudflare (Japseyan account) at `site.thenyatelier.com` and `workspace.thenyatelier.com`, from branch `rebuild/main`. Render (web service, database, Blueprint) and staging are deleted; `studio.` and `office.` no longer exist. Statements below about Render, the free preview and those addresses are history. See `docs/CUTOVER_RUNBOOK.md` and the newest work log entry.
 
-> **9 December update:** PR #36 (workspace text at original sizes plus 2px) is merged and deployed; workspace Worker version `8d0caf87-6d49-447b-a46c-06068e90fc2d`. PR #37 prepares running order references: separate CUS/ALT/RTW counters starting at 1001, existing references kept. Migration 0013 must run before its API deployment; see the newest work log entry.
+> **9 December update:** PR #36 (workspace text at original sizes plus 2px) is merged and deployed; workspace Worker version `8d0caf87-6d49-447b-a46c-06068e90fc2d`. PR #37 is merged and deployed as API Worker version `eac7672d-594a-4af2-8fc7-ec779e17cac1`, after production migration 0013. New CUS/ALT/RTW references use separate counters starting at 1001; existing references stay unchanged. See the newest work log entry.
 
 ## 1. Quick orientation
 
