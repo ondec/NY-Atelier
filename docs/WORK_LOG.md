@@ -307,3 +307,7 @@
 - 2026-12-09 (Claude): **Larger workspace text** on branch `feat/workspace-larger-text`. Every workspace font size of 15px or below is now 2px larger (328 rules in globals.css, finance-overview.css and fitting-media-viewer.css; --font-label 14 to 16; finance chart axis +2). Headings, big numbers and the 16px mobile form-field rule are unchanged. Team names and emails go from 11px to 13px. Only the sign-in page was checked locally (signed-in pages need a staff login); typecheck and lint clean. Not merged or deployed.
 
 - 2026-12-09 (Claude): At Benjamin's request the workspace body text is now **16px**: every size that was 13–15px after the +2 change (11–13px before it) is 16px, on `feat/workspace-larger-text` (PR #35). Small all-capitals labels stay 11–12px; headings are unchanged.
+
+- 2026-12-09 (Claude): **PRs #34 and #35 merged** (6581c51, c00534e) after all checks passed. Deployed ny-api-production 414a9f72 (clear taken-name message) and ny-portal-production 78172480 (16px body text). Live sign-in 200.
+
+- 2026-12-09 (Claude): **Text back to original +2px** on branch `feat/workspace-text-plus-two`. Benjamin found 16px everywhere too much, so the three workspace stylesheets are restored to commit fbb6f9c: each size of 15px or below is its original size plus 2px (10 to 12, 11 to 13 and so on).
