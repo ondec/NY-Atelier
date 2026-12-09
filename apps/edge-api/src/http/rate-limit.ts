@@ -59,7 +59,8 @@ export function routeKey(c: Context<AppEnv>, name: string): string {
   const ip = c.req.header('CF-Connecting-IP') ?? null;
   const local = c.env.APP_ENV === 'local' || c.env.APP_ENV === 'test';
   if (!principal && !isClientIP(ip) && !local) throw new ApiError(503, 'Client identity unavailable.');
-  const identity=principal ? `user:${principal.id}` : `ip:${isClientIP(ip) ? ip : 'local'}`;
+  // Staff and customer ids come from different tables and can be equal, so customers get their own bucket.
+  const identity=principal ? `${principal.kind==='customer' ? 'customer' : 'user'}:${principal.id}` : `ip:${isClientIP(ip) ? ip : 'local'}`;
   // Name is the stable Laravel route URI, not a path containing a customer's ID/reference.
   return `${identity}|${['GET','HEAD'].includes(c.req.method) ? 'GET,HEAD' : c.req.method} ${name}`;
 }

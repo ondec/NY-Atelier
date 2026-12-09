@@ -279,3 +279,9 @@
   - `http/laravel-input.ts`: form and query fields whose bracket path names `__proto__`, `constructor` or `prototype` are dropped, and nested assignment follows only own properties, so one request can no longer pollute Object.prototype for the isolate.
   - `records/service.ts` save(): staff can no longer change the email of a customer who has signed in (verified email, first sign-in, password, passkey or token). They get a 422 on the email field. Never-signed-in studio records stay editable, and phone and name edits are unaffected. There is no customer-side "change my email" flow yet, so signed-in customers cannot change their email for now.
   - Tests: new `test/laravel-input-safety.test.ts` and a records regression test (both fail on the old code). API 837/837, typecheck clean.
+
+- 2026-12-09 (Claude): **Fixed the two low audit findings** on branch `fix/customer-start-password-binding`. Not merged or deployed.
+  - `apps/site/src/seo.ts` applyMeta() uses replacement functions, so `$&`, `` $` `` and `$'` in paths or catalogue text stay literal.
+  - `edge-api/src/http/rate-limit.ts` routeKey(): customers are keyed `customer:<id>`, so a customer can no longer use up the limits of the staff member with the same id. Staff keys (`user:<id>`) are unchanged.
+  - Tests: new SEO and routeKey regression tests (both fail on the old code). API 838/838, site 22/22, typecheck clean.
+  - All 5 confirmed audit findings are now fixed on this branch. Still open: the 2 needs-validation leads (Cloudflare IPv6 setting; whether a GitHub `staging` environment token still exists) and `npm audit` with network access.

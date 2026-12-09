@@ -14,6 +14,19 @@ function keys() {
   return app;
 }
 
+describe('rate-limit identity', () => {
+  it('keeps a customer and the staff member with the same id in separate buckets', async () => {
+    const keyFor = async (kind: 'staff' | 'customer') => {
+      const app = new Hono<AppEnv>();
+      app.use(async (c, next) => { c.set('principal', { id: 7, kind } as AppEnv['Variables']['principal']); await next(); });
+      app.get('/', c => c.json({ key: routeKey(c, 'api/staff/auth/two-factor/disable') }));
+      return (await (await app.request('/', {}, { ...env, APP_ENV: 'production' })).json() as { key: string }).key;
+    };
+    expect(await keyFor('staff')).toBe('user:7|GET,HEAD api/staff/auth/two-factor/disable');
+    expect(await keyFor('customer')).toBe('customer:7|GET,HEAD api/staff/auth/two-factor/disable');
+  });
+});
+
 describe('trusted service-binding client IP', () => {
   it('fails closed in staging and production when the visitor address is missing', async () => {
     for (const APP_ENV of ['staging', 'production'] as const) {

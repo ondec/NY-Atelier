@@ -158,7 +158,8 @@ export function applyMeta(html: string, meta: PageMeta, origin: string, indexabl
     ...meta.data.map(item => `<script type="application/ld+json">${scriptJson(item)}</script>`),
   ];
   return html
-    .replace(/<title>[^<]*<\/title>/, `<title>${attr(meta.title)}</title>`)
-    .replace(/<meta name="description" content="[^"]*"\s*\/?>/, `<meta name="description" content="${attr(meta.description)}" />`)
-    .replace('</head>', `    ${tags.join('\n    ')}\n  </head>`);
+    // Replacement functions: a string replacement would expand $&, $` and $' found in paths or catalogue text.
+    .replace(/<title>[^<]*<\/title>/, () => `<title>${attr(meta.title)}</title>`)
+    .replace(/<meta name="description" content="[^"]*"\s*\/?>/, () => `<meta name="description" content="${attr(meta.description)}" />`)
+    .replace('</head>', () => `    ${tags.join('\n    ')}\n  </head>`);
 }
