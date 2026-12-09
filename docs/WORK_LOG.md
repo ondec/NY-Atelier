@@ -34,10 +34,9 @@
 - Benjamin chose the D1 batch. M8 continued.
 
 ## 2026-11-30 — M8 Studio sales & catalogue built (Claude, unattended)
-- Branch `rebuild/m8-studio`, stacked on M7. Recorded 62 Laravel contracts (`test/contracts/m8`), 51 shapes (`studio-shapes.php`); m8 recorder filter is DemoStudioSaleTest, CatalogueTransferTest, SizeChartPublicationTest.
-- Code: `src/modules/studio/` (catalogue on the split tables, sales, transfer with R2 backups and undo, size charts, routes); migration `0008_studio_catalogue`; validator rules `required_unless`, `required_if_accepted`, `accepted`, `gt`, `starts_with`, `url`, `distinct:ignore_case`; `shortReference` exported from orders.
+- Branch `rebuild/m8-studio`, stacked on M7. 62 Laravel contracts recorded, 51 shapes. Code in `apps/edge-api/src/modules/studio/`; migration `0008_studio_catalogue`.
 - Stock: one guarded D1 batch per sale (`quantity>=?`), rolled back whole if any line's stock was not taken. StockLedger binding unused.
-- Checks: typecheck, lint, drizzle-kit check clean; 648 tests + 7 interop pass; bcrypt benchmark and contract scrubber pass. PR opened; not merged. Next: M9 Consultations.
+- Checks: 648 tests + 7 interop, typecheck, lint, drizzle-kit check, bcrypt benchmark, scrubber all pass. PR opened; not merged. Next: M9 Consultations.
 
 ## 2026-11-30 — Handed to Codex after M8 (Claude)
 - PRs #6 M5, #7 M6, #8 M7, #9 M8 are open, stacked in that order, all 10/10 checks green; none merged. Merges need Benjamin's "merge Mx".
@@ -189,6 +188,12 @@
 - Not verified: that `APP_KEY` matches Render's exactly. Check at the switch: an appointment reply link sent before the switch must still open.
 - Remaining before the switch: Workers Paid, then a switch-over date before 23 December.
 
+## 2026-12-02 — Security and scalability review of the Cloudflare stack (Claude)
+- Read-only review of `rebuild/main` 28541b9 plus the live Japseyan account. No code, config or data changed. Full report: `docs/SECURITY_SCALABILITY_REVIEW.md`.
+- No auth bypass, injection or IDOR found; npm audit clean; R2 not public; production API has no address.
+- Top items: staging is a public copy of live data with live staff passwords and no Cloudflare Access (S1); Workers Paid required, since bcrypt costs ~200 ms CPU (S2); D1 backups off and `NOTIFICATION_ALERT_EMAIL` unset, so failures are silent (S3/S4); missing indexes on `order_items.order_id`, `order_events.order_id`, `orders.customer_id`, `consultations.customer_id` and `LOWER(email)` (P1, confirmed with EXPLAIN on staging); unbounded staff lists (P2); no Smart Placement, D1 is in WEUR (P3).
+- Next: Benjamin to choose which fixes to make before the switch (recommended order is in the report).
+
 ## 2026-12-07 — Switched to Cloudflare; staging and Render deleted (Claude)
 - Benjamin's call: the team isn't using the system yet, so no staging stage and no fallback. Copy Render's data, delete staging, then delete Render on his yes.
 - Data: Render's live database copied read-only (temporary IP rule, then removed), restored into a throwaway UTF-8 Postgres, exported with `--production` and imported into `ny_atelier-production`. Offline checks passed; API comparison not run (smoke tests instead). Private files under ignored `apps/edge-api/.wrangler/cutover-2026-12-07/`.
@@ -296,6 +301,12 @@
   - IPv6: site and workspace publish AAAA records, so the lead was real. `routeKey()` now keys an IPv6 visitor by its /64 (IPv4 and IPv4-mapped addresses stay per address). New `rateIdentity()` tests; API 839/839.
   - npm audit (with network): nothing exploitable in deployed or shipped code. API runtime zod is 4.6.7 (patched). Flagged items are dev and build tools only: wrangler/miniflare/ws/undici/sharp in edge-api, portal and site (fix: wrangler 4.172.1, plus vitest-pool-workers major in edge-api); cross-spawn (Windows-only) and ws in the mobile Expo CLI and Metro dev server, not the app bundle. Package updates were not installed; they need Benjamin's go-ahead.
 
+- 2026-12-09 (Claude): **PR #32 merged** (c4d8d14) after all 6 CI checks passed. Only the API was deployed (ny-api-production 68673652); site and workspace are unchanged. Live checks: site, shop and workspace sign-in 200; customer start with an empty body 422; size charts 200.
+
+- 2026-12-09 (Claude): Mobile follow-up. The sign-up password fix (`apps/mobile/src/lib/customer-auth.tsx`) is already on `rebuild/main` via PR #31. The app has never been built with EAS: no EAS project is linked (`eas build:list` says "EAS project not configured"; Expo accounts `ondec`, `ondecs-team`) and there are no over-the-air updates. No older app build is in customers' hands, so the "older builds don't save the sign-up password" caveat does not apply; the first build will include the fix. A first TestFlight release needs `eas init` (creates the Expo project, needs Benjamin's yes) and Benjamin's Apple Developer sign-in.
+
+- 2026-12-09 (Claude): **Mobile release paused** at Benjamin's request. Expo project `@ondec/ny-atelier` was created (ID 9863dba8-8606-4113-b345-91e918d70b21). The link is committed on local branch `chore/mobile-eas-setup` (9f3a898; not pushed). The first `eas build --platform ios --profile testflight` was stopped at the encryption question, before any upload, Apple sign-in or certificate creation. To resume: rerun that command in `apps/mobile`, answer Y to standard/exempt encryption, sign in to Apple, let EAS create the certificates, then `eas submit`.
+
 - 2026-12-09 (Claude): **Team: owners and removal** on branch `feat/team-owners-and-removal`. Not merged or deployed.
   - Owners can now invite someone as Owner and promote, demote or deactivate other owners (`packages/shared/permissions.ts` canAssign: only an owner can give or manage the owner role; managers still cannot). An owner cannot change themselves, so at least one owner always remains. This is how the owner account moves to admin@thenyatelier.com: invite admin@ as Owner, then deactivate and remove the old account.
   - New "Remove from Team" for deactivated members (`POST /api/demo/staff/team/{member}/remove`, 30/min). It deletes their staff_members row, sessions, invitations, resets, two-step data and password, and sets the email to `removed-<id>@removed.invalid` so the real address can be invited again. Their users row and name stay, so past orders and payments still show who handled them. No migration.
@@ -304,6 +315,7 @@
 - 2026-12-09 (Claude): **PR #33 merged** (2962bf0) after all 6 CI checks passed. Deployed ny-api-production 896d2656 and ny-portal-production 05c2feff; the site is unchanged. Live: workspace sign-in 200; team list and remove without sign-in are refused.
 
 - 2026-12-09 (Claude): **Invite "Server Error" fixed** on branch `fix/team-duplicate-name`. Cause: staff_members.name is unique, and inviting with a name already on Team (live Team has "NY Owner" and a deactivated "NY Admin") failed in the database as a 500. Invite now checks first and returns a 409: "Someone on Team is already called …". Test added; API 843/843. Not merged or deployed yet.
+
 - 2026-12-09 (Claude): **Larger workspace text** on branch `feat/workspace-larger-text`. Every workspace font size of 15px or below is now 2px larger (328 rules in globals.css, finance-overview.css and fitting-media-viewer.css; --font-label 14 to 16; finance chart axis +2). Headings, big numbers and the 16px mobile form-field rule are unchanged. Team names and emails go from 11px to 13px. Only the sign-in page was checked locally (signed-in pages need a staff login); typecheck and lint clean. Not merged or deployed.
 
 - 2026-12-09 (Claude): At Benjamin's request the workspace body text is now **16px**: every size that was 13–15px after the +2 change (11–13px before it) is 16px, on `feat/workspace-larger-text` (PR #35). Small all-capitals labels stay 11–12px; headings are unchanged.
