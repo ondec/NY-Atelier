@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import type { AppEnv } from '../src/env';
 import { CLIENT_IP_HEADER, forwardClientRequest, isClientIP } from '../../../packages/shared/api-client';
 import { registerErrors } from '../src/http/errors';
-import { routeKey } from '../src/http/rate-limit';
+import { rateIdentity, routeKey } from '../src/http/rate-limit';
 import { trustedBindingRequest } from '../src/http/client-ip';
 
 function keys() {
@@ -15,6 +15,16 @@ function keys() {
 }
 
 describe('rate-limit identity', () => {
+  it('groups IPv6 visitors by /64 and keeps IPv4 (including mapped) per address', () => {
+    expect(rateIdentity('192.0.2.10')).toBe('192.0.2.10');
+    expect(rateIdentity('2001:db8:aa:bb::1')).toBe('2001:db8:aa:bb::/64');
+    expect(rateIdentity('2001:0DB8:00AA:00BB:1234:5678:9abc:def0')).toBe('2001:db8:aa:bb::/64');
+    expect(rateIdentity('2001:db8::1')).toBe('2001:db8:0:0::/64');
+    expect(rateIdentity('::1')).toBe('0:0:0:0::/64');
+    expect(rateIdentity('::ffff:192.0.2.10')).toBe('192.0.2.10');
+    expect(rateIdentity('::ffff:c000:20b')).toBe('192.0.2.11');
+    expect(rateIdentity('2001:db8:aa:bc::1')).not.toBe(rateIdentity('2001:db8:aa:bb::1'));
+  });
   it('keeps a customer and the staff member with the same id in separate buckets', async () => {
     const keyFor = async (kind: 'staff' | 'customer') => {
       const app = new Hono<AppEnv>();
