@@ -55,10 +55,16 @@ export async function start(env:Env,channel:string,destination:string,ip:string|
  ]);
  if(channel==='email'){const job={type:'customer.sign-in-code' as const,id:'customer-code-'+id,challengeId:id};try{await env.NOTIFY.send(job);}catch{await recordNotificationFailure(env,await sha256(job.id),job);throw new ApiError(503,'Service Unavailable');}}
  const at=normalized.indexOf('@');const mask=channel==='phone'?normalized.slice(0,4)+'•'.repeat(Math.max(0,normalized.length-7))+normalized.slice(-3):Array.from(normalized.slice(0,at))[0]+'•'.repeat(Math.max(1,Array.from(normalized.slice(0,at)).length-1))+normalized.slice(at);
- return {challengeId:id,channel,destination:mask,expiresAt:apiDate(expires)};
+ // The password is bound to this client: verify() installs it only when the same binding comes back, so a
+ // stranger who starts a sign-in for someone else's email cannot plant a password via the owner's emailed link.
+ return {challengeId:id,channel,destination:mask,expiresAt:apiDate(expires),...(hash?{passwordBinding:await passwordBinding(env,id)}:{})};
 }
-export async function verify(env:Env,data:{challengeId:string;code:string|null;token:string|null;name:string|null},ip:string|null){
- const row=await env.DB.prepare('SELECT * FROM customer_sign_in_challenges WHERE id=?').bind(data.challengeId).first<Challenge>();
+const passwordBinding=(env:Env,challengeId:string)=>hmac(env,challengeId+'|password-binding');
+export async function verify(env:Env,data:{challengeId:string;code:string|null;token:string|null;name:string|null;passwordBinding?:string|null},ip:string|null){
+ const found=await env.DB.prepare('SELECT * FROM customer_sign_in_challenges WHERE id=?').bind(data.challengeId).first<Challenge>();
+ // A start-time password applies only for the client that started this challenge (see start()).
+ const bound=found?.password_hash!=null&&typeof data.passwordBinding==='string'&&equal(await passwordBinding(env,found.id),data.passwordBinding);
+ const row=found?{...found,password_hash:bound?found.password_hash:null}:null;
  const expired=()=>error('code','This code has expired or was already used. Request a new one.');
  const locked=()=>error('code','Too many incorrect attempts. Request a new code.');
  if(!row||row.consumed_at||parseUtcTimestamp(row.expires_at)<Date.now())throw expired();

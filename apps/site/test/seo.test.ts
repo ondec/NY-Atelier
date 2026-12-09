@@ -70,6 +70,15 @@ test('offer prices, sold-out pieces and unsafe text', () => {
   assert.match(html, /content="Sold out &quot;everywhere&quot;\."/);
 });
 
+test('dollar patterns in paths and catalogue text stay literal', () => {
+  const meta = pageMeta('/shop/product/gone', 'https://site.example.com', catalogue);
+  const html = applyMeta(shell('Shop'), { ...meta, title: "Price $& $` $' $$", description: "Desc $'", path: "/shop/$'x" }, 'https://site.example.com', true);
+  assert.match(html, /<title>Price \$&amp; \$` \$' \$\$<\/title>/);
+  assert.ok(html.includes('content="Desc $\'"'));
+  assert.ok(html.includes(`<link rel="canonical" href="https://site.example.com/shop/$'x" />`));
+  assert.equal(html.match(/<\/head>/g)?.length, 1);
+});
+
 test('collections list their pieces', async () => {
   const { env } = environment();
   const { html } = await get(env, '/shop/collections/red-clover-set');

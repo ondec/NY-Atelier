@@ -94,6 +94,8 @@ export function CustomerAuthProvider({ children }: { children: ReactNode }) {
   const [sheet, setSheet] = useState<{ reason: SignInReason; link?: { challengeId: string; token: string } } | null>(null);
   const waiting = useRef<((signedIn: boolean) => void)[]>([]);
   const token = useRef<string | null>(null);
+  // The API saves a start-time password only when this binding comes back on verify (it stays in memory here).
+  const bindings = useRef(new Map<string, string>());
 
   const settle = useCallback((signedIn: boolean) => {
     waiting.current.splice(0).forEach(resolve => resolve(signedIn));
@@ -140,7 +142,11 @@ export function CustomerAuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const startSignIn = useCallback((channel: SignInChannel, destination: string, password?: string) =>
-    authApi<SignInChallenge>('/start', { method: 'POST', body: JSON.stringify({ channel, destination, password }) }), []);
+    authApi<SignInChallenge & { passwordBinding?: string }>('/start', { method: 'POST', body: JSON.stringify({ channel, destination, password }) })
+      .then(({ passwordBinding, ...challenge }) => {
+        if (passwordBinding) bindings.current.set(challenge.challengeId, passwordBinding);
+        return challenge;
+      }), []);
 
   const keepSession = useCallback(async (result: SignedIn) => {
     token.current = result.token;
@@ -150,7 +156,7 @@ export function CustomerAuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const verifySignIn = useCallback(async (challengeId: string, proof: { code: string } | { token: string }, name?: string) =>
-    keepSession(await authApi<SignedIn>('/verify', { method: 'POST', body: JSON.stringify({ challengeId, ...proof, name: name?.trim() || undefined }) })), [keepSession]);
+    keepSession(await authApi<SignedIn>('/verify', { method: 'POST', body: JSON.stringify({ challengeId, ...proof, name: name?.trim() || undefined, passwordBinding: bindings.current.get(challengeId) }) })), [keepSession]);
 
   const signInWithPassword = useCallback(async (email: string, password: string) =>
     keepSession(await authApi<SignedIn>('/login', { method: 'POST', body: JSON.stringify({ email, password }) })), [keepSession]);

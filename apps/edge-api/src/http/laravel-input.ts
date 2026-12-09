@@ -18,8 +18,11 @@ function segments(name: string): string[] {
   if (consumed === 0) return [name.replace(/[. [ ]/g, '_')];
   return parts;
 }
+// Names that would reach Object.prototype (or a constructor) through plain property access are dropped.
+const UNSAFE = new Set(['__proto__', 'constructor', 'prototype']);
 function assign(target: InputBag, name: string, value: unknown): void {
   const path = segments(name);
+  if (path.some(segment => UNSAFE.has(segment))) return;
   let current: InputBag = target;
   path.forEach((segment, index) => {
     let key = segment;
@@ -28,7 +31,7 @@ function assign(target: InputBag, name: string, value: unknown): void {
       key = String(numbers.length ? Math.max(...numbers) + 1 : 0);
     }
     if (index === path.length - 1) { current[key] = value; return; }
-    const next = current[key];
+    const next = Object.hasOwn(current, key) ? current[key] : undefined;
     if (next === null || typeof next !== 'object' || next instanceof File) current[key] = {};
     current = current[key] as InputBag;
   });

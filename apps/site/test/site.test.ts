@@ -98,6 +98,24 @@ test('size charts are public with CORS; consultations need small JSON bodies', a
   assert.equal(calls.at(-1)!.url, `https://api.internal/api/consultations/${id}/reply`);
 });
 
+test('a start-time password binding stays in an httpOnly cookie and only returns for the same challenge', async () => {
+  const id = '0b6f7e7c-6d9c-4bd8-9bd0-2f8a1a6b2c11', binding = 'a'.repeat(64);
+  const { env, calls } = environment(call => call.url.endsWith('/auth/start')
+    ? Response.json({ challengeId: id, passwordBinding: binding }, { status: 201 })
+    : Response.json({ token: '12|t', customer: { name: 'Ama' } }));
+  const json = { 'Content-Type': 'application/json' };
+  const started = await send(env, '/api/account/start', { method: 'POST', body: '{"email":"ama@example.com","password":"secret-pass-1"}', headers: json });
+  assert.deepEqual(await started.json(), { challengeId: id });
+  const cookie = started.headers.get('Set-Cookie')!;
+  assert.match(cookie, new RegExp(`^__Host-ny_signin_bind=${id}\\.${binding}; Path=/; HttpOnly; SameSite=Lax; Secure; Max-Age=900$`));
+  const value = cookie.split(';')[0];
+  await send(env, '/api/account/verify', { method: 'POST', body: JSON.stringify({ challengeId: id, code: '123456', passwordBinding: 'b'.repeat(64) }), headers: { ...json, Cookie: value } });
+  assert.equal(JSON.parse(calls.at(-1)!.body).passwordBinding, binding);
+  // A page-supplied binding is dropped, and another challenge gets none.
+  await send(env, '/api/account/verify', { method: 'POST', body: JSON.stringify({ challengeId: '1b6f7e7c-6d9c-4bd8-9bd0-2f8a1a6b2c11', code: '123456', passwordBinding: binding }), headers: { ...json, Cookie: value } });
+  assert.equal('passwordBinding' in JSON.parse(calls.at(-1)!.body), false);
+});
+
 test('customer sign-in keeps the token in an httpOnly cookie and sends it as a bearer token', async () => {
   const { env, calls } = environment(call => {
     if (call.url.endsWith('/auth/verify')) return Response.json({ token: '12|secret-token', expiresAt: '2027-01-01T00:00:00Z', customer: { name: 'Ama' } });

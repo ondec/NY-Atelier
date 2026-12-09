@@ -116,6 +116,11 @@ export async function save(env: Env, customer: CustomerRow | null, input: InputB
   const changes: Record<string, unknown> = {};
   for (const field of CUSTOMER_FIELDS) if (Object.hasOwn(input, field) && (!customer || customer[field] !== input[field])) changes[field] = input[field];
   if (Object.hasOwn(changes, 'phone')) changes.phone_e164 = normalizePhone(changes.phone as string | null);
+  // Email sign-in finds the account by this address, so a staff edit must not move a customer's sign-in identity.
+  if (customer && Object.hasOwn(changes, 'email')) {
+    const signsIn = await env.DB.prepare("SELECT 1 FROM customers c WHERE c.id=? AND (c.first_signed_in_at IS NOT NULL OR c.email_verified_at IS NOT NULL OR (c.password IS NOT NULL AND c.password<>'') OR EXISTS (SELECT 1 FROM passkeys WHERE user_id=c.id) OR EXISTS (SELECT 1 FROM personal_access_tokens WHERE tokenable_type='App\\Models\\Customer' AND tokenable_id=c.id))").bind(customer.id).first();
+    if (signsIn) fail('email', 'This customer signs in with this email address, so only they can change it.');
+  }
   try {
     if (!customer) {
       const now = isoUtc(), columns = [...Object.keys(changes), 'created_at', 'updated_at'];
