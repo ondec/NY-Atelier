@@ -91,8 +91,8 @@ describe('OrderSourceTest', () => {
     const created = await api(STUDIO, { config: c, token: manager.token, json: { request_id: requestId, ...payload } });
     expect(created.status).toBe(201);
     const ref = await reference(created);
-    // A short code (CUS + 4 characters without look-alikes), and a repeated tap returns the same order.
-    expect(ref).toMatch(/^CUS-[2-9A-HJKMNP-Z]{4}$/);
+    // A per-type running number, and a repeated tap returns the same order.
+    expect(ref).toBe('CUS-1001');
     expect(await reference(await api(STUDIO, { config: c, token: manager.token, json: { request_id: requestId, ...payload } }))).toBe(ref);
     expect(await count('orders')).toBe(1);
     expect(await orderRow(ref)).toMatchObject({ category: 'Custom', source: 'studio', customer_id: client, store: 'atelier', created_by_id: manager.id });

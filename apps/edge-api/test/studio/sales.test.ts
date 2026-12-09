@@ -18,6 +18,7 @@ describe('Studio sales', () => {
     const response = await sell(till, data);
     expect(response.status).toBe(201);
     const { receipt } = await json<Body>(response);
+    expect(receipt.reference).toBe('RTW-1001');
     expect([receipt.change_minor, receipt.lines[0].sku]).toEqual([3, 'RC-OL-M']);
     const again = await sell(till, data);
     expect([again.status, (await json<Body>(again)).replayed, (await json<Body>(again)).receipt.reference]).toEqual([200, true, receipt.reference]);

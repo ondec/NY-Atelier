@@ -6,6 +6,13 @@ export const operationRuns=sqliteTable('operation_runs',{
  key:text('key').primaryKey().notNull(),nonce:text('nonce').notNull(),state:text('state',{enum:['running','complete','failed']}).notNull(),expires_at:text('expires_at').notNull(),created_at:text('created_at').notNull(),completed_at:text('completed_at'),
 });
 
+export const orderReferenceCounters = sqliteTable('order_reference_counters', {
+  prefix: text('prefix').primaryKey().notNull(),
+  last_number: integer('last_number').notNull().default(1000),
+}, (t) => [
+  check('order_reference_counters_last_number_check', sql`${t.last_number} >= 1000`),
+]);
+
 export const users = sqliteTable('users', {
   id: integer('id').primaryKey({ autoIncrement: true }).notNull(),
   name: text('name').notNull(),

@@ -8,7 +8,7 @@ import { sha256 } from '../../http/auth';
 import { ApiError } from '../../http/errors';
 import { phpIntval, phpJsonEncode, phpTruthy, type InputBag } from '../../http/laravel-input';
 import { validateOrThrow, type Rule, type RuleSet } from '../../http/laravel-validator';
-import { fail, isUnique, shortReference } from '../orders/service';
+import { fail, isUnique, nextReference } from '../orders/service';
 import type { Viewer } from '../orders/workflow';
 import { isObj, notReady, OWNED, type Obj } from './catalogue';
 
@@ -143,7 +143,7 @@ export async function store(env: Env, viewer: Viewer, input: InputBag): Promise<
     const actor = (await env.DB.prepare('SELECT id,name,staff_role FROM users WHERE id=?').bind(viewer.id).first<{ id: number; name: string; staff_role: string }>())!;
 
     const now = isoUtc(), nonce = crypto.randomUUID(), collected = data.handover === 'take-away';
-    const orderReference = await shortReference(env, 'Ready-to-Wear');
+    const orderReference = await nextReference(env, 'Ready-to-Wear');
     const brief = alterations(requested, priced_.lines);
     const status = collected ? 'Collected' : 'Order created';
     const order: Record<string, unknown> = {

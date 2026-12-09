@@ -266,26 +266,15 @@ export async function update(env: Env, viewer: Viewer, reference: string, input:
 
 // ---------------------------------------------------------------- creating orders
 
-const ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
 const PREFIXES: Record<string, string> = { Custom: 'CUS', Alterations: 'ALT', 'Ready-to-Wear': 'RTW' };
-/** ShortReference::random: uniform characters without look-alikes. */
-export function randomCode(length: number): string {
-  const out: string[] = [];
-  while (out.length < length) {
-    for (const byte of crypto.getRandomValues(new Uint8Array(length * 2))) {
-      if (byte < 248 && out.length < length) out.push(ALPHABET[byte % 31]); // 248 = 8 × 31, so no character is favoured.
-    }
-  }
-  return out.join('');
-}
-/** ShortReference::forOrder: CUS-4K7P, growing to 5 characters after a run of clashes. */
-export async function shortReference(env: Env, category: string): Promise<string> {
-  const prefix = PREFIXES[category] ?? 'ORD';
-  for (let attempt = 0; attempt < 40; attempt++) {
-    const code = prefix + '-' + randomCode(attempt < 20 ? 4 : 5);
-    if (!await env.DB.prepare('SELECT 1 FROM orders WHERE reference=?').bind(code).first()) return code;
-  }
-  return prefix + '-' + randomCode(8);
+/** D1 serializes this write, so concurrent requests never receive the same number. */
+export async function nextReference(env: Env, category: string): Promise<string> {
+  const prefix = PREFIXES[category];
+  if (!prefix) throw new Error(`Unsupported order category: ${category}`);
+  const row = await env.DB.prepare('UPDATE order_reference_counters SET last_number=last_number+1 WHERE prefix=? RETURNING last_number')
+    .bind(prefix).first<{ last_number: number }>();
+  if (!row) throw new Error(`Missing order reference counter: ${prefix}`);
+  return `${prefix}-${row.last_number}`;
 }
 
 const exists = (env: Env, sql: string, extra: () => unknown[] = () => []) => ({
@@ -369,7 +358,7 @@ export async function create(env: Env, viewer: Viewer, input: InputBag, source: 
   for (let attempt = 0; attempt < 5; attempt++) {
     const now = isoUtc(), nonce = crypto.randomUUID();
     const row: Record<string, unknown> = {
-      reference: await shortReference(env, category), customer_id: phpIntval(data.customer_id), category, store, source, created_by_id: viewer.id,
+      reference: await nextReference(env, category), customer_id: phpIntval(data.customer_id), category, store, source, created_by_id: viewer.id,
       status, workflow_stage: measured ? 'measurements' : 'received', workflow_version: measured ? 2 : 1,
       service_offering: data.service_offering ?? null, consultation_id: consultationId, measurement_id: measurementId,
       expected_completion_date: data.expected_completion_date ?? null, fulfilment_method: data.fulfilment_method ?? null,
