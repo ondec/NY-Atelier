@@ -24,10 +24,14 @@ export const PERMISSIONS = {
 export type StaffRole = keyof typeof PERMISSIONS;
 export type Permission = (typeof PERMISSIONS)[StaffRole][number];
 
-// StaffAccess::INVITABLE_ROLES and ROLE_LABELS; owners cannot be created from Team.
+// StaffAccess::INVITABLE_ROLES and ROLE_LABELS. Owner is a team role too, but only an owner can give it (see canAssign).
 export const INVITABLE_ROLES = ['manager', 'operations', 'receptionist', 'records', 'production', 'tailor', 'courier', 'catalogue'] as const;
+export const TEAM_ROLES = ['owner', ...INVITABLE_ROLES] as const;
+export const isTeamRole = (role: string | null): role is typeof TEAM_ROLES[number] => TEAM_ROLES.includes(role as typeof TEAM_ROLES[number]);
 export const ROLE_LABELS: Record<StaffRole,string> = {owner:'Owner',manager:'General manager',operations:'Operations manager',receptionist:'Receptionist',records:'Customer records',production:'Production manager',tailor:'Tailor',courier:'Delivery courier',catalogue:'Catalogue manager'};
+/** Whether actorRole may give this role, or manage an account that has it. Only owners can make or manage owners. */
 export function canAssign(actorRole:string|null,role:string|null):boolean {
+  if (role === 'owner') return actorRole === 'owner';
   return INVITABLE_ROLES.includes(role as typeof INVITABLE_ROLES[number]) && permissionsFor(role).every(p=>permissionsFor(actorRole).includes(p));
 }
 export function homeHref(role:string|null):string {

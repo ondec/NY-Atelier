@@ -461,7 +461,7 @@
         "input": {
             "name": "X",
             "email": "bad",
-            "role": "owner",
+            "role": "chief",
             "location": "bad"
         },
         "body": {
@@ -540,7 +540,7 @@
         "route": "/demo/staff/team/1/role",
         "method": "PATCH",
         "input": {
-            "role": "owner",
+            "role": "chief",
             "location": []
         },
         "body": {

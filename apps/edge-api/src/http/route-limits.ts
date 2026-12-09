@@ -293,6 +293,11 @@ export const ROUTE_LIMITS = {
     "perSeconds": 60,
     "exact": false
   },
+  "POST /api/demo/staff/team/{member}/remove": {
+    "max": 30,
+    "perSeconds": 60,
+    "exact": false
+  },
   "POST /api/demo/staff/team/{member}/reactivate": {
     "max": 30,
     "perSeconds": 60,

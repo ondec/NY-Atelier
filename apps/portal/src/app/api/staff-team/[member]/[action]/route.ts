@@ -2,7 +2,7 @@ import { teamBackend } from "../../backend";
 export const runtime = "nodejs";
 type Context = { params: Promise<{ member: string; action: string }> };
 
-const postActions = ["invitation", "deactivate", "reactivate", "two-factor-reset"];
+const postActions = ["invitation", "deactivate", "reactivate", "two-factor-reset", "remove"];
 
 async function target(context: Context) {
   const { member, action } = await context.params;

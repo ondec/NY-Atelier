@@ -4,7 +4,7 @@ import { ApiError } from '../../http/errors';
 import { ExactLimiter } from '../../http/rate-limit';
 import { isoUtc,parseUtcTimestamp } from '../../db/dates';
 import { publicUrl } from '../../http/public-url';
-import { canAssign,INVITABLE_ROLES,permissionsFor,ROLE_LABELS } from '../../../../../packages/shared/permissions';
+import { canAssign,isTeamRole,permissionsFor,ROLE_LABELS,TEAM_ROLES } from '../../../../../packages/shared/permissions';
 import { dummyHash,equal,passwordHash,passwordMatches,randomHex,rejectLeakedPassword,sealDelivery,signingKey } from '../customers/crypto';
 import { recordNotificationFailure } from '../../notify/failures';
 import { apiDate,knownRole,members,profile,type StaffUser } from './serialize';
@@ -19,7 +19,7 @@ export const STAFF_EMAIL_LIMIT=10,STAFF_EMAIL_WINDOW=900;
 export const staffEmailKey=(emailHash:string)=>'staff-login-email:'+emailHash;
 export const userType='App\\Models\\User';
 const roles=Object.keys(ROLE_LABELS).map(r=>"'"+r+"'").join(',');
-const invitable=INVITABLE_ROLES.map(r=>"'"+r+"'").join(',');
+const invitable=TEAM_ROLES.map(r=>"'"+r+"'").join(',');
 export function delivers(env:Env){const driver=env.MAIL_MAILER??(['local','test'].includes(env.APP_ENV)?'array':'microsoft-graph');if(!['array','log','microsoft-graph'].includes(driver))throw new ApiError(503,'Service Unavailable');return driver==='microsoft-graph';}
 function invitationExpiry(env:Env){const hours=env.NY_STAFF_INVITATION_HOURS===undefined?72:Number(env.NY_STAFF_INVITATION_HOURS);if(!Number.isSafeInteger(hours)||hours<1||!Number.isFinite(Date.now()+hours*3600000)||hours*3600000>8e15-Date.now())throw new ApiError(503,'Service Unavailable');return isoUtc(Date.now()+hours*3600000);}
 export async function user(env:Env,id:number){return env.DB.prepare('SELECT * FROM users WHERE id=?').bind(id).first<StaffUser>();}
@@ -100,11 +100,11 @@ export async function reset(env:Env,email:string,token:string,password:string){
  return {message:'Your password has been reset. Sign in with your new password.'};
 }
 
-export async function directory(env:Env,p:Principal){const actor=await teamStaff(env,p);return {members:await members(env,actor),emailDelivery:delivers(env),invitableRoles:INVITABLE_ROLES.filter(r=>canAssign(actor.staff_role,r)).map(id=>({id,label:ROLE_LABELS[id]}))};}
+export async function directory(env:Env,p:Principal){const actor=await teamStaff(env,p);return {members:await members(env,actor),emailDelivery:delivers(env),invitableRoles:TEAM_ROLES.filter(r=>canAssign(actor.staff_role,r)).map(id=>({id,label:ROLE_LABELS[id]}))};}
 async function target(env:Env,id:number){return env.DB.prepare('SELECT u.* FROM staff_members m JOIN users u ON u.id=m.user_id WHERE m.id=?').bind(id).first<StaffUser>();}
 export async function change(env:Env,p:Principal,memberId:number,action:'role'|'deactivate'|'reactivate',role?:string,location?:string|null){
  const actor=await teamStaff(env,p);if(role&&!canAssign(actor.staff_role,role))throw new ApiError(403,'You can only assign roles with no more access than your own.');const u=await target(env,memberId);
- if(!u)throw new ApiError(404,'This team member has no staff account.');if(u.id===actor.id)throw new ApiError(409,'You can’t change your own access.');if(!INVITABLE_ROLES.includes(u.staff_role as typeof INVITABLE_ROLES[number]))throw new ApiError(409,'Owner accounts can’t be changed from NY Office.');if(!canAssign(actor.staff_role,u.staff_role))throw new ApiError(403,'You can’t change an account with more access than your own.');
+ if(!u)throw new ApiError(404,'This team member has no staff account.');if(u.id===actor.id)throw new ApiError(409,'You can’t change your own access.');if(!isTeamRole(u.staff_role))throw new ApiError(409,'This account can’t be changed from NY Office.');if(!canAssign(actor.staff_role,u.staff_role))throw new ApiError(403,'You can’t change an account with more access than your own.');
  if(action==='deactivate'&&u.staff_deactivated_at!==null)throw new ApiError(409,'This account is already deactivated.');if(action==='reactivate'&&u.staff_deactivated_at===null)throw new ApiError(409,'This account is not deactivated.');
  const now=isoUtc(),set=action==='role'?'staff_role=?,staff_location=?,updated_at=?':action==='deactivate'?'email_verified_at=CASE WHEN staff_active=1 AND email_verified_at IS NULL THEN ? ELSE email_verified_at END,staff_active=0,staff_deactivated_at=?,updated_at=?':'staff_deactivated_at=NULL,staff_active=CASE WHEN email_verified_at IS NOT NULL THEN 1 ELSE 0 END,updated_at=?';
  const values=action==='role'?[role,role==='receptionist'?(location??u.staff_location??'atelier'):null,now]:action==='deactivate'?[now,now,now]:[now];
@@ -115,8 +115,8 @@ export async function change(env:Env,p:Principal,memberId:number,action:'role'|'
 export async function invite(env:Env,p:Principal,data:{name:string;email:string;role:string;location:string|null}){
  const actor=await teamStaff(env,p);if(!canAssign(actor.staff_role,data.role))throw new ApiError(403,'You can only invite roles with no more access than your own.');
  const email=data.email.toLowerCase().trim(),existing=await env.DB.prepare('SELECT * FROM users WHERE LOWER(email)=? ORDER BY id LIMIT 1').bind(email).first<StaffUser>();
- if(existing&&!existing.staff_active&&INVITABLE_ROLES.includes(existing.staff_role as typeof INVITABLE_ROLES[number])&&!canAssign(actor.staff_role,existing.staff_role))throw new ApiError(403,'You can’t change this account.');
- if(existing?.staff_deactivated_at!==null&&existing)throw new ApiError(409,'This person’s account is deactivated. Reactivate it from Team instead.');if(existing?.staff_active)throw new ApiError(409,'Someone with this email already has an active staff account. Their access was not changed.');if(existing&&!INVITABLE_ROLES.includes(existing.staff_role as typeof INVITABLE_ROLES[number]))throw new ApiError(409,'This email belongs to another kind of account. No access was changed.');
+ if(existing&&!existing.staff_active&&isTeamRole(existing.staff_role)&&!canAssign(actor.staff_role,existing.staff_role))throw new ApiError(403,'You can’t change this account.');
+ if(existing?.staff_deactivated_at!==null&&existing)throw new ApiError(409,'This person’s account is deactivated. Reactivate it from Team instead.');if(existing?.staff_active)throw new ApiError(409,'Someone with this email already has an active staff account. Their access was not changed.');if(existing&&!isTeamRole(existing.staff_role))throw new ApiError(409,'This email belongs to another kind of account. No access was changed.');
  const base=publicUrl(env,'NY_STAFF_PORTAL_URL');if(delivers(env))signingKey(env);
  const token=randomHex(),hash=await sha256(token),expires=invitationExpiry(env),now=isoUtc(),nonce=crypto.randomUUID(),g=marker(nonce),a=actorGuard(actor,p),id=crypto.randomUUID(),sealed=delivers(env)?await sealDelivery(env,id,{code:'',token}):null;
  const statements:D1PreparedStatement[]=[];
@@ -130,19 +130,31 @@ export async function invite(env:Env,p:Principal,data:{name:string;email:string;
  return invitationResult(env,actor,userId,token,id,expires,base);
 }
 export async function resend(env:Env,p:Principal,memberId:number){
- const actor=await teamStaff(env,p),u=await target(env,memberId);if(u&&INVITABLE_ROLES.includes(u.staff_role as typeof INVITABLE_ROLES[number])&&!canAssign(actor.staff_role,u.staff_role))throw new ApiError(403,'You can’t change this account.');
- if(!u)throw new ApiError(404,'This team member has no staff account to invite.');if(u.staff_active)throw new ApiError(409,'This account is already active. Their access was not changed.');if(u.staff_deactivated_at!==null)throw new ApiError(409,'Reactivate this account before sending a new invitation.');if(!INVITABLE_ROLES.includes(u.staff_role as typeof INVITABLE_ROLES[number]))throw new ApiError(409,'This account cannot be invited from NY Office.');
+ const actor=await teamStaff(env,p),u=await target(env,memberId);if(u&&isTeamRole(u.staff_role)&&!canAssign(actor.staff_role,u.staff_role))throw new ApiError(403,'You can’t change this account.');
+ if(!u)throw new ApiError(404,'This team member has no staff account to invite.');if(u.staff_active)throw new ApiError(409,'This account is already active. Their access was not changed.');if(u.staff_deactivated_at!==null)throw new ApiError(409,'Reactivate this account before sending a new invitation.');if(!isTeamRole(u.staff_role))throw new ApiError(409,'This account cannot be invited from NY Office.');
  const base=publicUrl(env,'NY_STAFF_PORTAL_URL');if(delivers(env))signingKey(env);const token=randomHex(),expires=invitationExpiry(env),padded=await payload(env,token);
  const result=await mutation(env,u,'updated_at=?',[isoUtc()],actorGuard(actor,p),g=>[env.DB.prepare(`INSERT INTO staff_activation_tokens (user_id,hash,expires_at) SELECT ?,?,? WHERE ${g.sql} ON CONFLICT(user_id) DO UPDATE SET hash=excluded.hash,expires_at=excluded.expires_at`).bind(u.id,padded.hash,expires,...g.args),env.DB.prepare(`DELETE FROM staff_mail_deliveries WHERE user_id=? AND kind='invitation' AND ${g.sql}`).bind(u.id,...g.args),...(padded.sealed?[deliveryStatement(env,padded,u.id,'invitation',expires,g)]:[])]);
  if(!succeeded(result))throw new ApiError(409,'This account changed. Refresh and try again.');return invitationResult(env,actor,u.id,token,padded.id,expires,base);
 }
 async function invitationResult(env:Env,actor:StaffUser,userId:number,token:string,deliveryId:string,expires:string,base:string){let delivery='not_configured';if(delivers(env))delivery=await enqueue(env,{type:'staff.invitation',id:'staff-invitation-'+deliveryId,deliveryId})?'sent':'failed';return {member:(await members(env,actor)).find(m=>m.user_id===userId)!,delivery,setupUrl:delivery==='sent'?null:base+'/staff/activate#token='+token,expiresAt:apiDate(expires)};}
 
+// Removing a deactivated member takes them off Team for good: their sign-in email, password, sessions and two-step
+// data are erased (the email can be invited again), while their name stays on the orders and payments they handled.
+export async function remove(env:Env,p:Principal,memberId:number){
+ const actor=await teamStaff(env,p),u=await target(env,memberId);
+ if(!u)throw new ApiError(404,'This team member has no staff account.');if(u.id===actor.id)throw new ApiError(409,'You can’t change your own access.');if(!isTeamRole(u.staff_role))throw new ApiError(409,'This account can’t be changed from NY Office.');if(!canAssign(actor.staff_role,u.staff_role))throw new ApiError(403,'You can’t change an account with more access than your own.');
+ if(u.staff_deactivated_at===null)throw new ApiError(409,'Deactivate this account before removing it.');
+ const now=isoUtc(),result=await mutation(env,u,"email=?,password='!',remember_token=NULL,email_verified_at=NULL,staff_active=0,updated_at=?",[`removed-${u.id}@removed.invalid`,now],{sql:`staff_deactivated_at IS NOT NULL AND ${actorGuard(actor,p).sql}`,args:actorGuard(actor,p).args},g=>[
+  env.DB.prepare(`DELETE FROM personal_access_tokens WHERE tokenable_type=? AND tokenable_id=? AND ${g.sql}`).bind(userType,u.id,...g.args),
+  ...['staff_activation_tokens','staff_password_resets','staff_mail_deliveries','staff_recovery_codes','staff_sign_in_challenges','staff_two_factor','staff_members'].map(table=>env.DB.prepare(`DELETE FROM ${table} WHERE user_id=? AND ${g.sql}`).bind(u.id,...g.args))]);
+ if(!succeeded(result))throw new ApiError(409,'This account changed. Refresh and try again.');return {removed:true};
+}
+
 // A manager can turn off two-step sign-in for someone who lost their phone and recovery codes. It signs them out
 // everywhere; they sign in with their password and can set two-step up again. Same authority rules as other changes.
 export async function resetTwoStep(env:Env,p:Principal,memberId:number){
  const actor=await teamStaff(env,p),u=await target(env,memberId);
- if(!u)throw new ApiError(404,'This team member has no staff account.');if(u.id===actor.id)throw new ApiError(409,'Turn off your own two-step sign-in from your account menu.');if(!INVITABLE_ROLES.includes(u.staff_role as typeof INVITABLE_ROLES[number]))throw new ApiError(409,'Owner accounts can’t be changed from NY Office.');if(!canAssign(actor.staff_role,u.staff_role))throw new ApiError(403,'You can’t change an account with more access than your own.');
+ if(!u)throw new ApiError(404,'This team member has no staff account.');if(u.id===actor.id)throw new ApiError(409,'Turn off your own two-step sign-in from your account menu.');if(!isTeamRole(u.staff_role))throw new ApiError(409,'This account can’t be changed from NY Office.');if(!canAssign(actor.staff_role,u.staff_role))throw new ApiError(403,'You can’t change an account with more access than your own.');
  if(!await env.DB.prepare('SELECT 1 FROM staff_two_factor WHERE user_id=?').bind(u.id).first())throw new ApiError(409,'Two-step sign-in is already off for this account.');
  const result=await mutation(env,u,'updated_at=?',[isoUtc()],actorGuard(actor,p),g=>[
   env.DB.prepare(`DELETE FROM personal_access_tokens WHERE tokenable_type=? AND tokenable_id=? AND ${g.sql}`).bind(userType,u.id,...g.args),
