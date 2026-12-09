@@ -3,7 +3,7 @@
 // On Render the portal did this job (src/proxy.render.ts and its /api/public routes); see docs/CLOUDFLARE_REBUILD_PLAN.md §9.
 import { serveHero, type HeroBucket } from '../../../packages/shared/hero-media.ts';
 import { forwardClientRequest } from '../../../packages/shared/api-client.ts';
-import { accountRoute, customerCookie, encodeToken, fromBase64Url, readCookie, startBody } from './account.ts';
+import { accountRoute, bindingCookie, customerCookie, encodeToken, fromBase64Url, packBinding, readCookie, startBody, unpackBinding } from './account.ts';
 import { cacheControl, route, type Site } from './routes.ts';
 import { applyMeta, needsCatalogue, pageMeta, type Catalogue } from './seo.ts';
 
@@ -65,7 +65,8 @@ async function publicApi(request: Request, env: Env, path: string, method: strin
 async function account(request: Request, env: Env, path: string[]): Promise<Response> {
   const target = accountRoute(path, request.method);
   if (!target) return json({ message: 'Not found.' }, 404);
-  const cookie = customerCookie(new URL(request.url).protocol === 'https:');
+  const secure = new URL(request.url).protocol === 'https:';
+  const cookie = customerCookie(secure), bind = bindingCookie(secure);
   const stored = readCookie(request.headers.get('cookie'), cookie.name);
   const token = stored ? fromBase64Url(stored) : null;
   if (target.signedIn && !token) return json({ message: 'Please sign in.' }, 401);
@@ -77,6 +78,13 @@ async function account(request: Request, env: Env, path: string[]): Promise<Resp
     let parsed: Record<string, unknown>;
     try { parsed = read.text ? JSON.parse(read.text) as Record<string, unknown> : {}; }
     catch { return json({ message: 'Expected JSON.' }, 400); }
+    if (target.path.endsWith('/auth/verify')) {
+      // Only this browser's own start can carry a password into the sign-in.
+      const rest = { ...parsed };
+      delete rest.passwordBinding;
+      const binding = unpackBinding(readCookie(request.headers.get('cookie'), bind.name), parsed.challengeId);
+      parsed = binding ? { ...rest, passwordBinding: binding } : rest;
+    }
     body = JSON.stringify(target.path.endsWith('/auth/start') ? startBody(parsed) : parsed);
   }
 
@@ -85,6 +93,11 @@ async function account(request: Request, env: Env, path: string[]): Promise<Resp
   catch { return json({ message: UNAVAILABLE }, 503); }
   const data = await response.json().catch(() => ({})) as Record<string, unknown>;
 
+  if (target.path.endsWith('/auth/start')) {
+    const packed = response.ok ? packBinding(data) : null;
+    delete data.passwordBinding;
+    if (packed) return json(data, response.status, { 'Set-Cookie': `${bind.name}=${packed}; ${bind.attributes}; Max-Age=900` });
+  }
   if (target.signsIn && response.ok && typeof data.token === 'string') {
     const expires = typeof data.expiresAt === 'string' && !Number.isNaN(Date.parse(data.expiresAt)) ? `; Expires=${new Date(data.expiresAt).toUTCString()}` : '';
     return json({ customer: data.customer }, 200, { 'Set-Cookie': `${cookie.name}=${encodeToken(data.token)}; ${cookie.attributes}${expires}` });

@@ -255,3 +255,22 @@
 - NY Office always re-encodes photos to a fresh JPEG in the browser (fittings and orders no longer keep the original when compression saves little; website hero photos now re-encoded at 2560 px). HEIC the browser can't decode still goes as-is and is checked by the server.
 - Checks: validator accepts all 612 real images in the project and a Chrome canvas JPEG; rejects them with anything appended. API 831 tests (6 new), lint, typecheck; portal tsc, lint, 109 node tests, standalone and Cloudflare builds; site typecheck and 20 tests. Not clicked through in NY Office (no local sign-in account).
 - Deploy after merge: API, workspace and site (no migration).
+
+
+## 2026-12-09 — Deep security audit in progress, handed to Codex (Claude)
+- Benjamin asked for a full security audit using the Cloudflare security-audit skill (deep profile; scope: edge-api, portal, site, packages, website, rtw-store, CI/config; apps/api and apps/mobile excluded).
+- All audit state lives OUTSIDE the repo: `~/security-audit-skill/ny-atelier/run-1/`. Start with its `HANDOFF.md`. No target code was changed.
+- Done: reconnaissance, coverage plan (40 units), hunting waves 1–3. Eight candidates await independent validation, including a proposed HIGH customer account takeover via `POST /api/customer/auth/start` carrying a password. Remaining: final coverage critics, validation, findings.json, verification, reports.
+- Fix nothing until the report is written and Benjamin has read it.
+
+- 2026-12-09 (later, Claude): **Audit finished** (run_status complete). Reports are in `~/security-audit-skill/ny-atelier/run-1/`: REPORT.md, FINDINGS-DETAIL.md and NEEDS-VALIDATION.md. Each was independently verified twice.
+  - Confirmed: 1 high (customer password pre-set via POST /api/customer/auth/start), 2 medium (staff customer email edit rebinds sign-in; `__proto__` field in laravelInput pollutes Object.prototype), 2 low (SEO `$` replacement; rate-limit key ignores principal kind).
+  - Needs validation: 2 (IPv6 per-address rate key; staging workflow token).
+  - Rejected: 1 (demo consultation routes; kept as hardening).
+  - No code changed; fixes await Benjamin's go-ahead.
+
+- 2026-12-09 (Claude): **Fixed the high audit finding** (customer password pre-set) on branch `fix/customer-start-password-binding`. Not merged or deployed.
+  - `customers/service.ts` start() now returns a `passwordBinding` (HMAC of the challenge id) when a password is given. verify() saves the start-time password only when the same binding comes back. A stranger who starts a sign-in for someone else's email can no longer plant a password through the owner's emailed link or code. Email reset and sign-up still work for the client that started.
+  - Site and portal `/api/account` proxies keep the binding in an httpOnly `__Host-ny_signin_bind` cookie (15 min) and add it on verify only for the matching challenge. The mobile app keeps it in memory.
+  - Mobile builds older than this change still sign in, but a password chosen at sign-up will not be saved; the customer can add one from the account screen.
+  - Tests: 3 new API regression tests (2 fail on the old code) and a site proxy test. API 834/834, site 21/21; portal, site, API and mobile typecheck and lint are clean.

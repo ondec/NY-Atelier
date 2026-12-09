@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { clientIp } from "@/lib/public-api";
-import { accountRoute, customerCookie, startBody } from "@/lib/customer-session";
+import { accountRoute, bindingCookie, customerCookie, packBinding, startBody, unpackBinding } from "@/lib/customer-session";
 import { apiFetch } from "@/lib/api-fetch";
 
 export const runtime = "nodejs";
@@ -19,7 +19,14 @@ async function handle(request: Request, { params }: { params: Promise<{ path: st
     if (!request.headers.get("content-type")?.startsWith("application/json")) return Response.json({ message: "Expected JSON." }, { status: 415 });
     const text = await request.text();
     if (text.length > 16 * 1024) return Response.json({ message: "The request is too large." }, { status: 413 });
-    const parsed = text ? JSON.parse(text) as Record<string, unknown> : {};
+    let parsed = text ? JSON.parse(text) as Record<string, unknown> : {};
+    if (route.path.endsWith("/auth/verify")) {
+      // Only this browser's own start can carry a password into the sign-in.
+      const rest = { ...parsed };
+      delete rest.passwordBinding;
+      const binding = unpackBinding(jar.get(bindingCookie.name)?.value, parsed.challengeId);
+      parsed = binding ? { ...rest, passwordBinding: binding } : rest;
+    }
     body = JSON.stringify(route.path.endsWith("/auth/start") ? startBody(parsed) : parsed);
   }
 
@@ -37,6 +44,8 @@ async function handle(request: Request, { params }: { params: Promise<{ path: st
     return Response.json({ message: "The atelier is unavailable right now. Try again shortly." }, { status: 503 });
   }
   const data = await response.json().catch(() => ({})) as Record<string, unknown>;
+  const packed = route.path.endsWith("/auth/start") && response.ok ? packBinding(data) : null;
+  delete data.passwordBinding;
 
   if (route.signsIn && response.ok && typeof data.token === "string") {
     const expires = typeof data.expiresAt === "string" ? new Date(data.expiresAt) : undefined;
@@ -45,6 +54,7 @@ async function handle(request: Request, { params }: { params: Promise<{ path: st
     return reply;
   }
   const reply = NextResponse.json(data, { status: response.status, headers: { "Cache-Control": "no-store" } });
+  if (packed) reply.cookies.set(bindingCookie.name, packed, bindingCookie.options);
   // Signed out, or the session ended: drop the cookie.
   if (route.signsOut || response.status === 401) reply.cookies.set(customerCookie.name, "", { ...customerCookie.options, maxAge: 0 });
   return reply;

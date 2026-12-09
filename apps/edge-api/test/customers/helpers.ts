@@ -25,13 +25,13 @@ export async function token(id:number,channel='email'){
 }
 export async function start(c:Env,email='Ama@Example.test',extra:Record<string,unknown>={}){
   const response=await request('/customer/auth/start',{channel:'email',destination:email,...extra},{config:c});expect(response.status).toBe(201);
-  const challenge=await response.json() as {challengeId:string;destination:string};
+  const challenge=await response.json() as {challengeId:string;destination:string;passwordBinding?:string};
   const row=await env.DB.prepare('SELECT delivery_payload FROM customer_sign_in_challenges WHERE id=?').bind(challenge.challengeId).first<{delivery_payload:string}>();
   const delivery=await openDelivery(c,challenge.challengeId,row!.delivery_payload);return {challenge,...delivery};
 }
 export async function account(c:Env,secret?:string){
   const begun=await start(c,'ama@example.test',secret?{password:secret}:{});
-  const response=await request('/customer/auth/verify',{challengeId:begun.challenge.challengeId,code:begun.code,name:'Ama Owusu'},{config:c});expect(response.status).toBe(200);
+  const response=await request('/customer/auth/verify',{challengeId:begun.challenge.challengeId,code:begun.code,name:'Ama Owusu',passwordBinding:begun.challenge.passwordBinding},{config:c});expect(response.status).toBe(200);
   return response.json() as Promise<{token:string;customer:{id:number;name:string;hasPassword:boolean;passkey:{status:string}}}>;
 }
 export const garbage={id:'abc',rawId:'abc',type:'public-key',response:{clientDataJSON:'not-json'}};

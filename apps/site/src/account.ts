@@ -49,3 +49,19 @@ export function fromBase64Url(value: string): string | null {
   } catch { return null; }
 }
 export const encodeToken = toBase64Url;
+
+/** Keeps the start-time password binding (see the API's customers/service.ts start()) on this browser only. */
+export function bindingCookie(secure: boolean) {
+  return { name: secure ? '__Host-ny_signin_bind' : 'ny_signin_bind', attributes: `Path=/; HttpOnly; SameSite=Lax${secure ? '; Secure' : ''}` };
+}
+const hex64 = /^[a-f0-9]{64}$/;
+/** `challengeId.binding` for the cookie, or null. */
+export function packBinding(data: Record<string, unknown>): string | null {
+  return typeof data.challengeId === 'string' && uuid.test(data.challengeId) && typeof data.passwordBinding === 'string' && hex64.test(data.passwordBinding) ? `${data.challengeId}.${data.passwordBinding}` : null;
+}
+/** The binding stored for this challenge, if any. */
+export function unpackBinding(stored: string | null | undefined, challengeId: unknown): string | null {
+  if (!stored || typeof challengeId !== 'string') return null;
+  const [id, binding] = stored.split('.');
+  return id === challengeId && hex64.test(binding ?? '') ? binding : null;
+}
