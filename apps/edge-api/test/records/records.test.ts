@@ -220,4 +220,17 @@ describe('Access, routing and limits',()=>{
   const blocked=await call('',{config:c,token,json:{name:'Walk-in'}});expect(blocked.status).toBe(429);expect(await blocked.json()).toEqual({message:'Too Many Attempts.'});
   expect((await call('',{config:c,token})).status).toBe(200);
  });
+ it('staff cannot move a signed-in customer\'s sign-in email, but can edit everything else',async()=>{
+  const {c,token}=await signIn('records');
+  const verified=await customer({email_verified_at:new Date().toISOString()});
+  const withToken=await customer();await env.DB.prepare("INSERT INTO personal_access_tokens (tokenable_type,tokenable_id,name,token,abilities) VALUES ('App\\Models\\Customer',?,'t',?,'[\"customer\"]')").bind(withToken.id,crypto.randomUUID()).run();
+  for(const [row,phone] of [[verified,'0241234561'],[withToken,'0241234562']] as const){
+   const moved=await call(`/${row.id}`,{config:c,token,method:'PATCH',json:{name:row.name,email:'insider@example.test'}});
+   expect(moved.status).toBe(422);expect(await json(moved)).toMatchObject({errors:{email:['This customer signs in with this email address, so only they can change it.']}});
+   expect((await env.DB.prepare('SELECT email FROM customers WHERE id=?').bind(row.id).first())!.email).toBe(row.email);
+   expect((await call(`/${row.id}`,{config:c,token,method:'PATCH',json:{name:'Renamed',email:row.email,phone}})).status).toBe(200);
+  }
+  const studioOnly=await customer();
+  expect((await call(`/${studioOnly.id}`,{config:c,token,method:'PATCH',json:{name:studioOnly.name,email:'fixed@example.test'}})).status).toBe(200);
+ });
 });

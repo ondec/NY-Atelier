@@ -274,3 +274,8 @@
   - Site and portal `/api/account` proxies keep the binding in an httpOnly `__Host-ny_signin_bind` cookie (15 min) and add it on verify only for the matching challenge. The mobile app keeps it in memory.
   - Mobile builds older than this change still sign in, but a password chosen at sign-up will not be saved; the customer can add one from the account screen.
   - Tests: 3 new API regression tests (2 fail on the old code) and a site proxy test. API 834/834, site 21/21; portal, site, API and mobile typecheck and lint are clean.
+
+- 2026-12-09 (Claude): **Fixed the two medium audit findings** on the same branch `fix/customer-start-password-binding`. Not merged or deployed.
+  - `http/laravel-input.ts`: form and query fields whose bracket path names `__proto__`, `constructor` or `prototype` are dropped, and nested assignment follows only own properties, so one request can no longer pollute Object.prototype for the isolate.
+  - `records/service.ts` save(): staff can no longer change the email of a customer who has signed in (verified email, first sign-in, password, passkey or token). They get a 422 on the email field. Never-signed-in studio records stay editable, and phone and name edits are unaffected. There is no customer-side "change my email" flow yet, so signed-in customers cannot change their email for now.
+  - Tests: new `test/laravel-input-safety.test.ts` and a records regression test (both fail on the old code). API 837/837, typecheck clean.
