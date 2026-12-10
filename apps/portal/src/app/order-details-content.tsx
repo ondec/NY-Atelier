@@ -15,6 +15,7 @@ import type { DemoOrder, OrderNotice } from "@/lib/orders";
 import { createRequestId } from "@/lib/request-id";
 import { orderAttention, statusTone, type StatusTone } from "@/lib/status";
 import StatusBadge from "./status-badge";
+import OrderPayments from "./order-payments";
 import OrderFittingPreview from "./order-fitting-preview";
 import { orderDate as date, serviceName } from "./order-table";
 import {orderSourceLabel} from '@/lib/order-source';
@@ -126,6 +127,7 @@ export default function OrderDetailsContent({ order: source, showWorkspaceLinks 
       {order.specifications && <div className="order-specifications"><h3>Specifications</h3><p>{order.specifications}</p></div>}
       {order.attachments && <OrderInspiration key={order.reference} reference={order.reference} attachments={order.attachments} canEdit={(canManage || Boolean(order.production?.can_prepare)) && !workflow?.closed} onChange={(attachments) => { const next = { ...order, attachments }; setLatest(next); onUpdated?.(next); }} />}
       {order.delivery && <DeliveryDetails delivery={order.delivery} />}
+      {!productionDesk && order.category !== "Ready-to-Wear" && "payment_status" in order && <OrderPayments reference={order.reference}/>}
       {!endpoints && order.measurement_id && order.customer_id && <OrderFittingPreview key={`${order.customer_id}-${order.measurement_id}`} customerId={order.customer_id} fittingId={order.measurement_id} showWorkspaceLinks={showWorkspaceLinks} />}
     </section>
 
