@@ -8,6 +8,20 @@ This is the current implementation guide for continuing work in Claude, Codex or
 
 > **9 December update:** PR #36 (workspace text at original sizes plus 2px) is merged and deployed; workspace Worker version `8d0caf87-6d49-447b-a46c-06068e90fc2d`. PR #37 is merged and deployed as API Worker version `eac7672d-594a-4af2-8fc7-ec779e17cac1`, after production migration 0013. New CUS/ALT/RTW references use separate counters starting at 1001; existing references stay unchanged. See the newest work log entry.
 
+> **10 December — waiting to go live (not mock data).** All of this is in PR #39 (`feat/compact-amounts-and-order-desk`), checks run locally but **not merged or deployed**. Ship the API and workspace together once Benjamin says go:
+> 1. Short amounts on summaries: GHS 950, 1.2k, 118.1k, 2.5m (`apps/portal/src/lib/money.ts` compactMoney). Exact amounts stay on receipts, the till, salary details, payment forms and the chart data table.
+> 2. Order desk opens on **New and active** orders, newest first. Completed, Cancelled and All are in the Status filter. The API's staff order list sorts by `created_at DESC` (completed last).
+> 3. Finance overview: the **Chart data** table is always shown (no "View chart data" toggle).
+> 4. Finance overview: **Alterations** is no longer listed under "Where money comes from". An alteration from a Ready-to-Wear sale is already paid at the till. The API still returns the item (contract tests pin its shape); the workspace filters it out.
+>
+> **Known gaps and limitations (10 December):**
+> - **Only Ready-to-Wear brings in money.** The till is the only place payments are recorded. Custom and alteration orders have a payment status (Paid / Deposit paid / Awaiting payment) but no amount, so "Atelier & bespoke" stays empty. Proposed next feature: record deposits and balances (amount, method, date) on custom and paid alteration orders, and count them under "Atelier & bespoke". Paid alterations on garments bought elsewhere would count there too. Not agreed or started.
+> - **"Other income" is only a placeholder.** Nothing feeds it. It's meant for money that isn't a sale or an order, for example fabric sold on its own or consultancy fees. Decide whether to keep it or hide it until it can be recorded.
+> - **Bills & expenses live only in the browser** (localStorage key `ny-atelier-recurring-bills-draft-v1`). They are not in the database, not shared between people or devices, and **not counted in finance spending**, which is tailor salaries only. Moving bills into D1 and counting them in spending is a separate feature.
+> - **No staging site.** It was deleted, so the team can only see mock data on a local machine, or by looking at the screen of whoever runs it.
+> - **Local mock data stays local.** `apps/edge-api/scripts/seed-mock-month.mjs` (+ `local-seed-lib.mjs`) are excluded via `.git/info/exclude` and never committed. They refuse non-local APIs. Mock bills were added only to the in-app browser pane's localStorage.
+> - **Signed-in screens on live aren't checked by assistants.** Assistants can't sign in to the live workspace, so after each deploy Benjamin checks the signed-in screens.
+
 ## 1. Quick orientation
 
 - Project folder: `/Users/benjaminanane/Documents/Stacks/Ny Atelier`.
