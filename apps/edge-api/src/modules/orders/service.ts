@@ -55,7 +55,7 @@ export const demoCustomerId = async (env: Env) =>
 /** GET /api/demo/orders: the demo customer's orders as the customer app shows them. Only in demo mode. */
 export async function demoOrders(env: Env) {
   if (!envFlag(env.NY_DEMO_API_ENABLED)) throw new ApiError(404, '');
-  const loaded = await loadOrders(env, 'SELECT id FROM orders WHERE customer_id IS ?', [await demoCustomerId(env)], 'o.completed_at IS NOT NULL, o.reference', false);
+  const loaded = await loadOrders(env, 'SELECT id FROM orders WHERE customer_id IS ?', [await demoCustomerId(env)], 'o.completed_at IS NOT NULL, julianday(o.created_at) DESC, o.id DESC', false);
   return { demo: true, orders: loaded.map(order => serialize(env, order, false)) };
 }
 /** GET /api/demo/staff/orders. Order managers get the staff view; other order readers see the customer view. */
@@ -63,8 +63,8 @@ export async function staffOrders(env: Env, viewer: Viewer, input: InputBag) {
   const manage = viewer.can('orders.manage');
   const filter = phpTruthy(typeof input.customer === 'string' ? input.customer.trim() : input.customer) || input.customer === 0;
   const loaded = filter
-    ? await loadOrders(env, 'SELECT id FROM orders WHERE customer_id=?', [phpIntval(input.customer)], 'o.completed_at IS NOT NULL, o.reference', manage)
-    : await loadOrders(env, 'SELECT id FROM orders', [], 'o.completed_at IS NOT NULL, o.reference', manage);
+    ? await loadOrders(env, 'SELECT id FROM orders WHERE customer_id=?', [phpIntval(input.customer)], 'o.completed_at IS NOT NULL, julianday(o.created_at) DESC, o.id DESC', manage)
+    : await loadOrders(env, 'SELECT id FROM orders', [], 'o.completed_at IS NOT NULL, julianday(o.created_at) DESC, o.id DESC', manage);
   return { demo: true, orders: loaded.map(order => serialize(env, order, manage, manage, viewer)) };
 }
 export async function show(env: Env, viewer: Viewer, reference: string) {

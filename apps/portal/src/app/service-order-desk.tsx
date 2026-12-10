@@ -27,7 +27,7 @@ export default function ServiceOrderDesk({ section, orders, unavailable, onOpenO
 }) {
   const [view, setView] = useState<(typeof views)[number]["id"]>("list");
   const [search, setSearch] = useState("");
-  const [status, setStatus] = useState("all");
+  const [status, setStatus] = useState("active");
   const [stage, setStage] = useState("");
   const [category, setCategory] = useState<DemoOrder["category"] | "">(initialType);
   const [fulfilment, setFulfilment] = useState("");
@@ -37,13 +37,13 @@ export default function ServiceOrderDesk({ section, orders, unavailable, onOpenO
   const stages = stagesFor(statusOrders);
   const fulfilmentMethods = [...new Set(orders.flatMap((order) => order.fulfilment_method ? [order.fulfilment_method] : []))];
   const visible = filterOrderDesk(orders, { category, status, query, stage, fulfilment, source });
-  const filtered = Boolean(query || status !== "all" || stage || fulfilment || category || source);
+  const filtered = Boolean(query || status !== "active" || stage || fulfilment || category || source);
   /** How many filters in the drop-down are set (search is separate). */
-  const activeFilters = [status !== "all", section === "orders" && category, source, stage, fulfilment].filter(Boolean).length;
+  const activeFilters = [status !== "active", section === "orders" && category, source, stage, fulfilment].filter(Boolean).length;
 
   function clearFilters() {
     setSearch("");
-    setStatus("all");
+    setStatus("active");
     setStage("");
     setFulfilment("");
     setCategory("");
@@ -61,7 +61,7 @@ export default function ServiceOrderDesk({ section, orders, unavailable, onOpenO
       <label className="inventory-search"><Search size={17} aria-hidden="true" /><span className="sr-only">Search orders</span><input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search order, customer or garment" /></label>
       <FilterMenu count={activeFilters} canClear={filtered} onClear={clearFilters}>
         <label>Status<select aria-label="Filter order status" value={status} onChange={(event) => { setStatus(event.target.value); setStage(""); }}>
-          <option value="all">All statuses</option><option value="active">Active</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option>
+          <option value="all">All statuses</option><option value="active">New and active</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option>
         </select></label>
         {section === "orders" && <label>Order type<select aria-label="Filter order type" value={category} onChange={(event) => { setCategory(parseOrderType(event.target.value)); setStage(""); }}>
           <option value="">All order types</option>{orderTypes.map(type => <option key={type.value} value={type.value}>{type.label}</option>)}
