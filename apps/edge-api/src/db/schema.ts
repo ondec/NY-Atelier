@@ -563,3 +563,57 @@ export const staffSignInChallenges=sqliteTable('staff_sign_in_challenges',{
  user_id:integer('user_id').notNull().references(()=>users.id,{onDelete:'cascade'}),
  auth_version:integer('auth_version').notNull(),attempts:integer('attempts').notNull().default(0),expires_at:text('expires_at').notNull(),
 },(t)=>[index('staff_sign_in_challenges_user_id_index').on(t.user_id)]);
+
+// Finance ledger (2026-12): bills and expenses, other income and payments on custom and alteration orders.
+// Till sales (studio_sales) and tailor pay (salary_payments) stay in their own tables and join the ledger in queries.
+export const financeBills = sqliteTable('finance_bills', {
+  id: text('id').primaryKey().notNull(),
+  name: text('name').notNull(),
+  category: text('category').notNull(),
+  payee: text('payee'),
+  amount_minor: integer('amount_minor').notNull(),
+  frequency: text('frequency').notNull(),
+  next_due_on: text('next_due_on').notNull(),
+  active: integer('active', { mode: 'boolean' }).notNull().default(true),
+  note: text('note'),
+  version: integer('version').notNull().default(1),
+  created_by: text('created_by').notNull(),
+  created_at: text('created_at').notNull(),
+  updated_at: text('updated_at').notNull(),
+}, (t) => [
+  check('finance_bills_frequency_check', sql`${t.frequency} IN ('weekly','monthly','quarterly','yearly')`),
+  check('finance_bills_amount_check', sql`${t.amount_minor} > 0`),
+  index('finance_bills_next_due_on_index').on(t.active, t.next_due_on),
+]);
+
+export const financeEntries = sqliteTable('finance_entries', {
+  id: text('id').primaryKey().notNull(),
+  request_id: text('request_id').notNull(),
+  direction: text('direction').notNull(),
+  category: text('category').notNull(),
+  description: text('description').notNull(),
+  counterparty: text('counterparty'),
+  amount_minor: integer('amount_minor').notNull(),
+  occurred_on: text('occurred_on').notNull(),
+  method: text('method').notNull(),
+  reference: text('reference'),
+  note: text('note'),
+  order_id: integer('order_id').references(() => orders.id, { onDelete: 'restrict' }),
+  bill_id: text('bill_id').references(() => financeBills.id, { onDelete: 'restrict' }),
+  bill_due_on: text('bill_due_on'),
+  recorded_by: text('recorded_by').notNull(),
+  recorded_by_user_id: integer('recorded_by_user_id').references(() => users.id, { onDelete: 'restrict' }),
+  voided_at: text('voided_at'),
+  voided_by: text('voided_by'),
+  void_reason: text('void_reason'),
+  version: integer('version').notNull().default(1),
+  created_at: text('created_at').notNull(),
+  updated_at: text('updated_at').notNull(),
+}, (t) => [
+  check('finance_entries_direction_check', sql`${t.direction} IN ('in','out')`),
+  check('finance_entries_amount_check', sql`${t.amount_minor} > 0`),
+  uniqueIndex('finance_entries_request_id_unique').on(t.request_id),
+  uniqueIndex('finance_entries_bill_period_unique').on(t.bill_id, t.bill_due_on).where(sql`${t.bill_id} IS NOT NULL AND ${t.voided_at} IS NULL`),
+  index('finance_entries_occurred_on_index').on(t.occurred_on, t.id),
+  index('finance_entries_order_id_index').on(t.order_id),
+]);

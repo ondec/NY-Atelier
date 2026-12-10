@@ -243,6 +243,41 @@ export const ROUTE_LIMITS = {
     "perSeconds": 60,
     "exact": false
   },
+  "POST /api/demo/staff/finances/entries": {
+    "max": 30,
+    "perSeconds": 60,
+    "exact": false
+  },
+  "PATCH /api/demo/staff/finances/entries/{id}": {
+    "max": 60,
+    "perSeconds": 60,
+    "exact": false
+  },
+  "POST /api/demo/staff/finances/entries/{id}/void": {
+    "max": 30,
+    "perSeconds": 60,
+    "exact": false
+  },
+  "POST /api/demo/staff/finances/bills": {
+    "max": 30,
+    "perSeconds": 60,
+    "exact": false
+  },
+  "PATCH /api/demo/staff/finances/bills/{id}": {
+    "max": 60,
+    "perSeconds": 60,
+    "exact": false
+  },
+  "POST /api/demo/staff/finances/bills/{id}/pay": {
+    "max": 30,
+    "perSeconds": 60,
+    "exact": false
+  },
+  "POST /api/demo/staff/orders/{reference}/payments": {
+    "max": 30,
+    "perSeconds": 60,
+    "exact": false
+  },
   "POST /api/demo/staff/salaries": {
     "max": 30,
     "perSeconds": 60,
