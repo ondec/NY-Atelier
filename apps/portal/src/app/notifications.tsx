@@ -10,7 +10,8 @@ import { useConsultations } from "./consultations";
 import { inventoryChanged, isLowStock, parseInventory, storageKey, variantLabel } from "@/lib/inventory";
 import type { StatusTone } from "@/lib/status";
 import StatusBadge from "./status-badge";
-import { salaryApi, salaryChanged, salaryHref, salaryMoney, type SalaryBatch } from "@/lib/salaries";
+import { salaryApi, salaryChanged, salaryHref, type SalaryBatch } from "@/lib/salaries";
+import { compactMoney } from "@/lib/money";
 
 export type PortalNotification = { id: string; title: string; detail: string; href: string; tone?: StatusTone };
 
@@ -31,7 +32,7 @@ export default function Notifications({ items, unavailable }: { items: PortalNot
       salaryApi<{ batches: SalaryBatch[] }>().then(({ batches }) => {
         if (active) setSalaryAlerts(batches.filter(row => row.status === "submitted" || row.status === "returned").map(row => ({
           id: row.id, title: row.status === "submitted" ? "Salary approval needed" : "Salary batch returned",
-          detail: `${row.label} · ${row.entries.length} tailors · ${salaryMoney(row.total_minor)}`,
+          detail: `${row.label} · ${row.entries.length} tailors · ${compactMoney(row.total_minor)}`,
           tone: row.status === "submitted" ? "warning" as const : "danger" as const, href: salaryHref(row.id),
         })));
       }).catch(() => { if (active) setSalaryAlerts([]); });

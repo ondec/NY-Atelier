@@ -140,7 +140,8 @@ describe('OrderSourceTest', () => {
     const sources = ['customer_app', 'studio', 'office', null];
     for (const [index, source] of sources.entries()) await insert('orders', { customer_id: client, reference: 'SOURCE-' + index, category: 'Ready-to-Wear', status: 'Order received', source });
     const { orders } = await json<{ orders: Record<string, unknown>[] }>(await api(OFFICE, { config: c, token }));
-    expect(orders.map(o => o.source)).toEqual(sources);
+    // Newest first.
+    expect(orders.map(o => o.source)).toEqual([...sources].reverse());
     // A receptionist without order management sees the customer view of each order.
     expect(orders[0]).not.toHaveProperty('delivery');
     expect((await json<{ order: { source: string } }>(await api(OFFICE + '/SOURCE-0', { config: c, token }))).order.source).toBe('customer_app');
