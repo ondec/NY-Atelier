@@ -119,3 +119,9 @@ tr.is-void td,tr.is-paused td{opacity:.6}
   .report-month strong{display:none}
   .ledger-table thead{display:none}
 }
+
+/* Overview: panels keep their own height; source and spending panels show the chart above its list. */
+.finance-dashboard .finance-chart-grid-layout{align-items:start}
+.ledger-stacked .finance-breakdown{flex-direction:column;align-items:stretch;gap:20px}
+.ledger-stacked .finance-donut{align-self:center;width:170px;max-width:170px;flex-basis:auto}
+.ledger-stacked .finance-category-list li>strong{margin-left:auto}
