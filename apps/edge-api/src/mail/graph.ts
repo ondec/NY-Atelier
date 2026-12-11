@@ -10,7 +10,7 @@ function wrapped(value:string):string {return base64(value).match(/.{1,76}/g)?.j
 export async function sendGraphMail(env:Env,mail:MailMessage):Promise<void> {
   const tenant=env.MICROSOFT_GRAPH_TENANT_ID,client=env.MICROSOFT_GRAPH_CLIENT_ID,secret=env.MICROSOFT_GRAPH_CLIENT_SECRET,sender=env.MICROSOFT_GRAPH_SENDER;
   if(!tenant||!client||!secret||!sender)throw new MailDeliveryError();
-  if(/[\r\n]/.test(mail.to+sender) || !mail.to.includes('@') || !sender.includes('@'))throw new MailDeliveryError();
+  if(/[\r\n]/.test(mail.to+sender+(mail.replyTo??'')) || !mail.to.includes('@') || !sender.includes('@'))throw new MailDeliveryError();
   const cacheKey=await sha256(tenant+'|'+client+'|'+secret);
   let token=tokens.get(cacheKey)?.expires && tokens.get(cacheKey)!.expires>Date.now()?tokens.get(cacheKey)!.value:null;
   if(!token) {
@@ -25,7 +25,7 @@ export async function sendGraphMail(env:Env,mail:MailMessage):Promise<void> {
     tokens.set(cacheKey,{value,expires:Date.now()+lifetime*1000});
   }
   const boundary='ny-'+crypto.randomUUID();
-  const mime=[`From: ${sender}`,`To: ${mail.to}`,`Subject: =?UTF-8?B?${base64(mail.subject)}?=`,'MIME-Version: 1.0',`Content-Type: multipart/alternative; boundary="${boundary}"`,'',
+  const mime=[`From: ${sender}`,`To: ${mail.to}`,...(mail.replyTo&&mail.replyTo.includes('@')?[`Reply-To: ${mail.replyTo}`]:[]),`Subject: =?UTF-8?B?${base64(mail.subject)}?=`,'MIME-Version: 1.0',`Content-Type: multipart/alternative; boundary="${boundary}"`,'',
     `--${boundary}`,'Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',wrapped(mail.text),
     `--${boundary}`,'Content-Type: text/html; charset=UTF-8','Content-Transfer-Encoding: base64','',wrapped(mail.html),`--${boundary}--`,''].join('\r\n');
   const result=await fetch('https://graph.microsoft.com/v1.0/users/'+encodeURIComponent(sender)+'/sendMail',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'text/plain'},body:base64(mime),signal:AbortSignal.timeout(15_000)});

@@ -42,6 +42,12 @@ export const block = {
     + rows.map(([label, value]) => `<tr><td width="38%" style="border-bottom:1px solid #E7E1D6;color:#687773;font-family:${SANS};font-size:12px;font-weight:bold;letter-spacing:0.08em;padding:11px 12px 11px 0;text-transform:uppercase;vertical-align:top">${escape(label)}</td>`
       + `<td style="border-bottom:1px solid #E7E1D6;color:#1C2326;font-family:${SANS};font-size:15px;padding:11px 0;vertical-align:top">${lines(value)}</td></tr>`).join('')
     + '</table>',
+  /** Bought items: the item on the left in normal text, its price on the right, then the total. */
+  items: (rows: [string, string][], total: [string, string]) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #E7E1D6;margin:6px 0 24px">`
+    + rows.map(([item, price]) => `<tr><td style="border-bottom:1px solid #E7E1D6;color:#1C2326;font-family:${SANS};font-size:15px;padding:11px 12px 11px 0;vertical-align:top">${escape(item)}</td>`
+      + `<td align="right" style="border-bottom:1px solid #E7E1D6;color:#1C2326;font-family:${SANS};font-size:15px;padding:11px 0;vertical-align:top;white-space:nowrap">${escape(price)}</td></tr>`).join('')
+    + `<tr><td style="color:#123C45;font-family:${SANS};font-size:15px;font-weight:bold;padding:12px 12px 0 0">${escape(total[0])}</td><td align="right" style="color:#123C45;font-family:${SANS};font-size:15px;font-weight:bold;padding:12px 0 0;white-space:nowrap">${escape(total[1])}</td></tr>`
+    + '</table>',
   /** Order progress: done stages ticked, the current one in cognac with "Now", later ones greyed. */
   timeline: (steps: { label: string; state: string; date: string | null; note: string | null }[]) => {
     const dot = (state: string) => {

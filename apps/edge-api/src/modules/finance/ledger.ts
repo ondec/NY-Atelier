@@ -3,6 +3,7 @@
 // Recurring bills are reminders: paying one records an expense entry and moves the bill to its next due date.
 import type { Env } from '../../env';
 import { isoUtc } from '../../db/dates';
+import { queueReceipt } from '../../mail/receipt';
 import { ApiError,ValidationError } from '../../http/errors';
 import type { InputBag } from '../../http/laravel-input';
 import { validateOrThrow,type RuleSet } from '../../http/laravel-validator';
@@ -148,6 +149,7 @@ export async function createEntry(env:Env,actor:Actor,input:InputBag){
   .bind(id,input.request_id,input.direction,input.category,String(input.description).trim(),text(input.counterparty),Number(input.amount_minor),input.occurred_on,input.method,text(input.reference),text(input.note),order?.id??null,actor.name,actor.id,at,at)];
  if(order&&input.payment_status)stmts.push(env.DB.prepare('UPDATE orders SET payment_status=?,updated_at=? WHERE id=?').bind(input.payment_status,at,order.id));
  await env.DB.batch(stmts);
+ if(order&&input.direction==='in')await queueReceipt(env,{type:'order.payment-receipt',id:'payment-receipt-'+id,entryId:id});
  return entryRow(env,id);
 }
 async function current(env:Env,id:string){const row=await env.DB.prepare('SELECT * FROM finance_entries WHERE id=?').bind(id).first<Record<string,unknown>>();if(!row)throw missing();return row;}

@@ -82,6 +82,7 @@ export function EntryDrawer({ direction, row, orderReference, onClose, onSaved }
           <label>{direction === "in" ? "Received from" : "Paid to"} <small>Optional</small><input name="counterparty" maxLength={150} defaultValue={row?.counterparty ?? ""} placeholder={direction === "in" ? "Customer or company" : "Supplier or person"}/></label>
         </div>
         {orderReference && <label>Order payment status<select name="payment_status" defaultValue="Deposit paid"><option value="Deposit paid">Deposit paid, balance to come</option><option value="Paid">Paid in full</option><option value="">Leave as it is</option></select></label>}
+        {orderReference && <p className="ledger-note">The customer is emailed a receipt if they have an email address on file.</p>}
         <label>Receipt or transaction number <small>Optional</small><input name="reference" maxLength={100} defaultValue={row?.reference ?? ""} placeholder="e.g. MoMo ID or invoice number"/></label>
         <label>Note <small>Optional</small><textarea name="note" maxLength={500} rows={2} defaultValue={row?.note ?? ""}/></label>
         <FieldErrors error={error}/>

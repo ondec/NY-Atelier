@@ -2,6 +2,7 @@
 // A sale is one D1 batch: it takes the catalogue revision the till reviewed, takes the stock with
 // "quantity >= sold" guards, and creates the order, its history, the receipt and the stock movements together.
 // If anything changed first, nothing is written. Stock can never go below zero.
+import { queueReceipt } from '../../mail/receipt';
 import type { Env } from '../../env';
 import { isoUtc } from '../../db/dates';
 import { sha256 } from '../../http/auth';
@@ -190,7 +191,10 @@ export async function store(env: Env, viewer: Viewer, input: InputBag): Promise<
           id: `${requestId}-${line.variantId}`, variantId: line.variantId, change: -line.quantity, reason: 'Sale', note: orderReference, occurredAt: iso8601(now),
         }), requestId, nonce)),
       ]);
-      if (results[0].meta.changes === 1) return { body: { receipt, replayed: false }, status: 201 };
+      if (results[0].meta.changes === 1) {
+        await queueReceipt(env, { type: 'sale.receipt', id: 'sale-receipt-' + requestId, saleId: requestId });
+        return { body: { receipt, replayed: false }, status: 201 };
+      }
       // Another sale or catalogue save came first: the same checkout may have been recorded, otherwise review again.
       const raced = await replay(env, requestId, hash);
       if (raced) return { body: raced, status: 200 };
