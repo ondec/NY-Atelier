@@ -18,7 +18,9 @@ export type CourierReadyNotification = { type: 'order.courier-ready'; id: string
 /** OrderAlerts' staff emails for the production hand-offs; userId null is the store's front-desk mailbox. */
 export type StaffAlertKind = 'sent_to_production' | 'back_to_front_desk' | 'to_package' | 'returned';
 export type StaffAlertNotification = { type: 'order.staff-alert'; id: string; kind: StaffAlertKind; eventId: number; userId: number | null };
-export type NotifyMessage = { type: string; id: string } | AppointmentNotification | CustomerCodeNotification | CustomerAlertNotification | StaffNotification | OrderUpdateNotification | CourierReadyNotification | StaffAlertNotification;
+export type PaymentReceiptNotification = { type: 'order.payment-receipt'; id: string; entryId: string };
+export type SaleReceiptNotification = { type: 'sale.receipt'; id: string; saleId: string };
+export type NotifyMessage = { type: string; id: string } | PaymentReceiptNotification | SaleReceiptNotification | AppointmentNotification | CustomerCodeNotification | CustomerAlertNotification | StaffNotification | OrderUpdateNotification | CourierReadyNotification | StaffAlertNotification;
 export interface Env {
   NOTIFY_DEAD_LETTER_QUEUE: string;
   NOTIFICATION_ALERT_EMAIL?: string;
